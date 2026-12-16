@@ -9,201 +9,221 @@
 <script defer src="/vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='vendor/katex/katex.min.js'"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js" onerror="this.onerror=null;this.src='vendor/katex/contrib/auto-render.min.js'"></script>
 <style>
-:root{
-  --blue:#244b88;--accent:#5788cd;--ink:#202b3a;--muted:#67768c;
-  --line:#d6dce5;--pale:#eef5fb;--red:#b91c1c;--green:#15803d;--orange:#c2610a;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:#f7fafd;color:var(--ink);font:22px/1.55 "DengXian","等线","Microsoft YaHei","微软雅黑",Arial,sans-serif}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:14px 26px;background:var(--pale);border-bottom:1px solid var(--line)}
-header h1{font-size:30px;margin:0;color:var(--blue);letter-spacing:.03em}
-header .sub{font-size:16px;color:var(--muted)}
-.tabs{display:flex;gap:8px;margin-left:auto}
-.tabs button{font-size:22px;padding:8px 22px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);cursor:pointer}
-.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-.tabs button:focus-visible{outline:3px solid #bcd3f5;outline-offset:2px}
-main{padding:16px 22px 30px}
-.view{display:none}
-.view.active{display:grid;grid-template-columns:360px minmax(0,1fr) 430px;gap:16px;align-items:start}
-.panel,.chartbox{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.panel h2,.chartbox h2{font-size:23px;color:var(--blue);margin:2px 0 10px}
-.panel .grp{border-top:1px solid #e6ecf4;padding:10px 0 6px;margin-top:6px}
-.panel .grp:first-child{border-top:0;margin-top:0}
-.lbl{display:flex;justify-content:space-between;gap:10px;font-size:22px;margin:6px 0 2px}
-.lbl output{color:var(--blue);font-weight:700;white-space:nowrap}
-input[type=range]{width:100%;height:34px;accent-color:var(--blue)}
-.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-button.ctl{font-size:22px;padding:8px 16px;border:1px solid var(--blue);border-radius:9px;background:#fff;color:var(--blue);cursor:pointer}
-button.ctl:hover{background:var(--pale)}
-button.ctl.on{background:var(--blue);color:#fff}
-button.ctl.warn{border-color:var(--red);color:var(--red)}
-button.ctl.warn.on{background:var(--red);color:#fff}
-button.ctl:disabled{opacity:.45;cursor:not-allowed}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{font-size:21px;padding:6px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
-.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.note{font-size:19px;color:var(--muted);background:var(--pale);border-left:4px solid var(--accent);border-radius:6px;padding:8px 12px;margin:10px 0}
-.note b{color:var(--blue)}
-.stage{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
-.stage svg{display:block;width:100%;height:auto;user-select:none}
-.chartbox canvas{display:block;width:100%;border:1px solid #e6ecf4;border-radius:8px;background:#fff}
-.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:22px;margin:4px 0 8px}
-.stat b{color:var(--blue)}
-footer{padding:10px 26px 20px;color:var(--muted);font-size:17px}
-footer code{overflow-wrap:anywhere}
-.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
-kbd{font:16px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:#fff;color:var(--blue)}
-.steps{list-style:none;margin:8px 0;padding:0}
-.steps li{display:none;font-size:21px;margin:8px 0;padding:10px 12px;border:1px solid #e6ecf4;border-radius:9px;background:#fbfdff}
-.steps li.show{display:block;animation:pop .25s ease}
-.steps li .t{font-weight:700;color:var(--blue)}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.verdict{font-size:24px;font-weight:700;padding:10px 14px;border-radius:10px;margin-top:10px;display:none}
-.verdict.ok{display:block;background:#e9f7ee;color:var(--green);border:1px solid #bfe6cc}
-.verdict.bad{display:block;background:#fdeeee;color:var(--red);border:1px solid #f3c6c6}
-.hintline{font-size:18px;color:var(--muted);margin-top:6px}
-.advanced-normal{display:none}
-/* embed：嵌入PPT/网页时去掉页眉页脚 */
-body.embed header,body.embed footer{display:none}
-body.embed main{padding:8px}
-/* capture=slide：截图/投影模式，隐藏操作提示，进一步放大 */
-body.slide footer{display:none}
-body.slide .hintline{display:none}
-body.slide .view.active{grid-template-columns:330px minmax(0,1fr) 400px}
-@media(max-width:1250px){
-  .view.active{grid-template-columns:330px minmax(0,1fr)}
-  .chartcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-}
-@media(max-width:820px){
-  body{font-size:19px}
-  .view.active{grid-template-columns:1fr}
-  .view.active>*{min-width:0}
-  .chartcol{grid-template-columns:1fr}
-}
+  * { box-sizing:border-box }
+  .tabs { display:flex;flex-wrap:wrap;gap:8px }
+  .tabs button { min-height:44px;padding:6px 12px;font-size:14px;cursor:pointer }
+  .view.lab-workspace:not(.active) { display:none }
+  .view .lab-2d-scene { align-items:center }
+  .view .lab-2d-scene svg { display:block;width:100%;height:auto;max-height:100%;user-select:none }
+  .draggable { touch-action:none }
+  .seg,.stage-actions { display:flex;flex-wrap:wrap;gap:6px }
+  .seg button { min-height:44px;padding:5px 8px;font-size:13px;cursor:pointer }
+  .view button:disabled { opacity:.45;cursor:not-allowed }
+  .view button.on { background:var(--lab-tint);color:var(--lab-blue);border-color:#c9d9f7 }
+  .view [hidden] { display:none!important }
+  .experiment-prompt {
+    flex-basis:100%;margin:0;padding:2px 4px 5px;color:var(--lab-muted);font-size:13px;line-height:1.55
+  }
+  .note { margin:12px 0 4px;padding:8px 10px;border:1px solid var(--lab-rule);
+    border-radius:var(--lab-control-radius);background:var(--lab-bg);color:var(--lab-muted);font-size:13px;line-height:1.6 }
+  .note b,.lab-setting-value { color:var(--lab-blue) }
+  .chartbox { margin-top:14px }
+  .chartbox h3 { margin:0 0 6px;color:var(--lab-ink);font-size:14px }
+  .chartbox p,.hintline { margin:6px 0;color:var(--lab-muted);font-size:12px;line-height:1.55 }
+  .chartbox canvas { display:block;width:100%;border:1px solid var(--lab-rule);border-radius:var(--lab-control-radius) }
+  .results-table { width:100%;border-collapse:collapse;font-size:13px }
+  .results-table th,.results-table td { padding:6px 3px;border-bottom:1px solid var(--lab-rule);text-align:left }
+  .results-table td { font-variant-numeric:tabular-nums }
+  .katex-display { margin:.45rem 0;max-width:100%;overflow:auto hidden;padding:2px 0 }
+  footer { color:var(--lab-muted);font-size:12px }
+  kbd { padding:2px 4px;border:1px solid var(--lab-rule);border-radius:4px;background:var(--lab-card);
+    color:var(--lab-blue);font:inherit }
+  body.embed .lab-masthead,body.embed .tabs,body:is(.embed,.slide) footer,body.slide .lab-masthead,
+  body.slide .hintline { display:none }
+  @media(pointer:coarse) { footer { display:none } }
 </style>
+<link rel="stylesheet" href="./lab-navigation.css">
+<link rel="stylesheet" href="./lab-workspace.css">
 </head>
-<body>
-<header>
-  <div>
-    <h1>电磁感应交互实验室</h1>
-    <div class="sub">法拉第电磁感应定律 · 楞次定律 · 涡流阻尼 ｜ 大学物理课堂演示（离线可用）</div>
+<body class="lab-2d">
+<header class="lab-masthead">
+  <div class="lab-masthead-inner">
+    <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+    <h1 class="lab-title">电磁感应</h1>
+    <p class="lab-heading-note">改变磁通量，比较感应电动势和涡流阻尼。</p>
   </div>
-  <nav class="tabs" aria-label="场景切换">
-    <button type="button" data-view="experiment" class="active">① 电磁感应实验台</button>
-    <button type="button" data-view="tube">② 磁铁落铜管</button>
-  </nav>
 </header>
-<main>
-<!-- ═══════════════ 场景一：电磁感应实验台 ═══════════════ -->
-<section class="view active" id="view-experiment" aria-label="电磁感应实验台">
-  <div class="panel">
-    <h2>操作台</h2>
-    <div class="grp">
-      <div class="lbl"><span>子模式</span></div>
-      <div class="seg" id="segSub">
-        <button type="button" data-sub="field" class="on">变化磁场</button>
-        <button type="button" data-sub="area">改变有效面积</button>
-      </div>
+<main class="lab-2d-main">
+  <nav class="tabs lab-tabs lab-workspace-modes" aria-label="场景切换">
+    <button type="button" data-view="experiment" class="active" aria-pressed="true">电磁感应实验台</button>
+    <button type="button" data-view="tube" aria-pressed="false">磁铁落铜管</button>
+  </nav>
+
+  <section class="view active lab-workspace" id="view-experiment" data-lab-workspace aria-label="电磁感应实验台">
+    <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+      <button type="button" class="lab-control" data-lab-toggle="parameters" aria-expanded="true" aria-controls="params-experiment">参数</button>
+      <button type="button" class="lab-control" data-lab-toggle="data" aria-expanded="true" aria-controls="data-experiment">数据</button>
     </div>
-    <div class="grp" id="ctlField">
-      <div class="btnrow">
-        <button type="button" class="ctl" id="btnSwitch">闭合开关</button>
-        <button type="button" class="ctl" id="btnMove">拔出线圈</button>
-      </div>
-      <div class="lbl"><span>励磁电压 U₁</span><output id="outU">6.0 V</output></div>
-      <input type="range" id="rngU" min="0" max="10" step="0.1" value="6">
-      <div class="lbl"><span>励磁回路电阻 R₁</span><output id="outR1">2.0 Ω</output></div>
-      <input type="range" id="rngR1" min="1" max="10" step="0.1" value="2">
-      <div class="lbl"><span>插拔速度 v</span><output id="outSpeed">0.40 s⁻¹</output></div>
-      <input type="range" id="rngSpeed" min="0.1" max="1" step="0.05" value="0.4">
-      <div class="lbl"><span>感应回路电阻 R₂</span><output id="outR2">5.0 Ω</output></div>
-      <input type="range" id="rngR2" min="1" max="20" step="0.5" value="5">
-      <div class="note"><b>R₁ 与 R₂ 的角色不同：</b>R₁ 改变励磁电流 I₁（装置图中的变阻器滑片可直接拖动），从而改变磁场与磁通量本身；R₂ 只改变感应电流 i₂＝ε₂/R₂ 的大小（检流计偏转），<b>不改变感应电动势 ε₂</b>。</div>
+    <div class="lab-workspace-grid">
+      <aside class="lab-workspace-pane" id="params-experiment" data-lab-pane="parameters" aria-labelledby="experiment-parameter-title">
+        <div class="lab-pane-heading">
+          <h2 id="experiment-parameter-title">实验参数</h2>
+          <button type="button" class="lab-control lab-reset-parameters" id="btnReset1">重置参数</button>
+        </div>
+        <div class="seg" id="segSub" role="group" aria-label="改变磁通量的方式">
+          <button type="button" class="lab-control on" data-sub="field" aria-pressed="true">变化磁场</button>
+          <button type="button" class="lab-control" data-sub="area" aria-pressed="false">改变有效面积</button>
+        </div>
+        <div id="ctlField">
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngU">励磁电压 U₁</label><output class="lab-setting-value" id="outU" for="rngU">6.0 V</output></div>
+            <input class="lab-range" type="range" id="rngU" min="0" max="10" step="0.1" value="6">
+          </div>
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngR1">励磁回路电阻 R₁</label><output class="lab-setting-value" id="outR1" for="rngR1">2.0 Ω</output></div>
+            <input class="lab-range" type="range" id="rngR1" min="1" max="10" step="0.1" value="2">
+          </div>
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngSpeed">插拔速度 v</label><output class="lab-setting-value" id="outSpeed" for="rngSpeed">0.40 s⁻¹</output></div>
+            <input class="lab-range" type="range" id="rngSpeed" min="0.1" max="1" step="0.05" value="0.4">
+          </div>
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngR2">感应回路电阻 R₂</label><output class="lab-setting-value" id="outR2" for="rngR2">5.0 Ω</output></div>
+            <input class="lab-range" type="range" id="rngR2" min="1" max="20" step="0.5" value="5">
+          </div>
+          <div class="note"><b>R₁</b> 改变励磁电流 I₁，从而改变磁场与磁通量。装置图中的变阻器滑片可直接拖动。<b>R₂</b> 改变感应电流 \(i_2=\varepsilon_2/R_2\) 和检流计的偏转幅度。感应电动势由磁通链的变化率决定。</div>
+        </div>
+        <div id="ctlArea" hidden>
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngB">磁感应强度 B</label><output class="lab-setting-value" id="outB" for="rngB">0.50 T</output></div>
+            <input class="lab-range" type="range" id="rngB" min="0.2" max="1" step="0.05" value="0.5">
+          </div>
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngRodV">移动速度 v</label><output class="lab-setting-value" id="outRodV" for="rngRodV">0.30 m/s</output></div>
+            <input class="lab-range" type="range" id="rngRodV" min="0.05" max="0.6" step="0.05" value="0.3">
+          </div>
+          <div class="lab-setting">
+            <div class="lab-setting-label"><label for="rngR2b">回路电阻 R</label><output class="lab-setting-value" id="outR2b" for="rngR2b">5.0 Ω</output></div>
+            <input class="lab-range" type="range" id="rngR2b" min="1" max="20" step="0.5" value="5">
+          </div>
+          <div class="note">在匀强磁场中，导体棒沿导轨运动时电动势大小为 \(|\varepsilon|=BLv\)。</div>
+        </div>
+      </aside>
+
+      <section class="lab-workspace-stage" aria-label="实验画面">
+        <div class="lab-2d-scene">
+          <svg id="svgExp" viewBox="0 0 820 560" role="img" aria-label="电磁感应实验装置图"></svg>
+        </div>
+        <div class="lab-stage-controls">
+          <p class="experiment-prompt" id="promptField">闭合开关后，等磁通量稳定，再拔出线圈，比较两次电动势的方向。</p>
+          <p class="experiment-prompt" id="promptArea" hidden>让导体棒向两侧移动，比较电动势的正负。保持磁场不变，再增大移动速度。</p>
+          <div class="stage-actions" id="actionsField">
+            <button type="button" class="lab-control" id="btnSwitch">闭合开关</button>
+            <button type="button" class="lab-control" id="btnMove">拔出线圈</button>
+          </div>
+          <div class="stage-actions" id="actionsArea" hidden>
+            <button type="button" class="lab-control" id="btnRodL">左移导体棒</button>
+            <button type="button" class="lab-control" id="btnRodR">右移导体棒</button>
+          </div>
+          <button type="button" class="lab-control" id="btnPause1" aria-pressed="false">暂停</button>
+        </div>
+      </section>
+
+      <aside class="lab-workspace-pane" id="data-experiment" data-lab-pane="data" aria-labelledby="experiment-data-title">
+        <div class="lab-pane-heading"><h2 id="experiment-data-title">实时数据</h2></div>
+        <div class="lab-data-row"><span id="fluxLabel">磁通链 Ψ₂</span><b class="lab-data-value" id="stPhi">0.000 Wb</b></div>
+        <div class="lab-data-row"><span>感应电动势</span><b class="lab-data-value" id="stEps">0.000 V</b></div>
+        <div class="lab-data-row"><span>感应电流</span><b class="lab-data-value" id="stCur">0.000 A</b></div>
+        <section class="chartbox">
+          <h3 id="fluxChartTitle">磁通链随时间变化</h3>
+          <canvas id="cvPhi" width="430" height="240" role="img" aria-labelledby="fluxChartTitle"></canvas>
+        </section>
+        <section class="chartbox">
+          <h3>感应电动势随时间变化</h3>
+          <canvas id="cvEps" width="430" height="240" role="img" aria-label="感应电动势随时间变化的曲线"></canvas>
+        </section>
+        <section class="note">
+          <b>法拉第电磁感应定律</b>
+          <div id="modelField">\[\Psi_2=M(x)\,I_1,\qquad \varepsilon_2=-\frac{d\Psi_2}{dt}\]
+            <p>比较两条曲线。磁通链保持恒定时，感应电动势为零。</p>
+          </div>
+          <div id="modelArea" hidden>\[\Phi=-BLx,\qquad \varepsilon=-\frac{d\Phi}{dt}\]
+            <p>回路法向取纸面向外，磁场垂直纸面向里。观察导体棒静止时的磁通量和电动势。</p>
+          </div>
+        </section>
+      </aside>
     </div>
-    <div class="grp" id="ctlArea" hidden>
-      <div class="btnrow">
-        <button type="button" class="ctl" id="btnRodL">◀ 左移</button>
-        <button type="button" class="ctl" id="btnRodR">右移 ▶</button>
-      </div>
-      <div class="lbl"><span>磁感应强度 B</span><output id="outB">0.50 T</output></div>
-      <input type="range" id="rngB" min="0.2" max="1" step="0.05" value="0.5">
-      <div class="lbl"><span>移动速度 v</span><output id="outRodV">0.30 m/s</output></div>
-      <input type="range" id="rngRodV" min="0.05" max="0.6" step="0.05" value="0.3">
-      <div class="lbl"><span>回路电阻 R</span><output id="outR2b">5.0 Ω</output></div>
-      <input type="range" id="rngR2b" min="1" max="20" step="0.5" value="5">
-      <div class="note">匀强磁场中导体棒切割磁感线：\(\varepsilon=-\dfrac{d\Phi}{dt},\quad |\varepsilon|=BLv\)。也可以直接用鼠标拖动导体棒。</div>
+  </section>
+
+  <section class="view lab-workspace" id="view-tube" data-lab-workspace aria-label="磁铁落铜管">
+    <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+      <button type="button" class="lab-control" data-lab-toggle="parameters" aria-expanded="true" aria-controls="params-tube">参数</button>
+      <button type="button" class="lab-control" data-lab-toggle="data" aria-expanded="true" aria-controls="data-tube">数据</button>
     </div>
-    <div class="grp">
-      <div class="btnrow">
-        <button type="button" class="ctl warn" id="btnPause1">暂停</button>
-        <button type="button" class="ctl" id="btnReset1">复位</button>
-      </div>
-      <div class="hintline">空格＝暂停 · R＝复位 · ←/→＝切换场景</div>
+    <div class="lab-workspace-grid">
+      <aside class="lab-workspace-pane" id="params-tube" data-lab-pane="parameters" aria-labelledby="tube-parameter-title">
+        <div class="lab-pane-heading">
+          <h2 id="tube-parameter-title">实验参数</h2>
+          <button type="button" class="lab-control lab-reset-parameters" id="btnResetTube">重置参数</button>
+        </div>
+        <div class="lab-setting-label">管材</div>
+        <div class="seg" id="segMat" role="group" aria-label="管材">
+          <button type="button" class="lab-control" data-mat="plastic" aria-pressed="false">塑料管</button>
+          <button type="button" class="lab-control on" data-mat="copper" aria-pressed="true">完整铜管</button>
+          <button type="button" class="lab-control" data-mat="slit" aria-pressed="false">开缝铜管</button>
+        </div>
+        <div class="note">可点击装置图选择管材，也可把磁铁拖到管口后松手释放。</div>
+      </aside>
+
+      <section class="lab-workspace-stage" aria-label="实验画面">
+        <div class="lab-2d-scene">
+          <svg id="svgTube" viewBox="0 0 820 540" role="img" aria-label="三根管子与下落磁铁"></svg>
+        </div>
+        <div class="lab-stage-controls">
+          <p class="experiment-prompt">先预测哪根管中的磁铁落得最快，再依次释放并比较三次读数。</p>
+          <button type="button" class="lab-control is-primary" id="btnDrop">释放磁铁</button>
+          <button type="button" class="lab-control" id="btnPause3" aria-pressed="false">暂停</button>
+        </div>
+      </section>
+
+      <aside class="lab-workspace-pane" id="data-tube" data-lab-pane="data" aria-labelledby="tube-data-title">
+        <div class="lab-pane-heading"><h2 id="tube-data-title">实时数据</h2></div>
+        <div class="lab-data-row"><span>速度</span><b class="lab-data-value" id="stV">0.00 m/s</b></div>
+        <div class="lab-data-row"><span>下落高度</span><b class="lab-data-value" id="stH">0.00 m</b></div>
+        <div class="lab-data-row"><span>电磁阻力</span><b class="lab-data-value" id="stF">0.000 N</b></div>
+        <div class="lab-data-row"><span>阻尼系数</span><b class="lab-data-value" id="stK">k = 0.15 kg/s</b></div>
+        <div class="lab-data-row"><span>终端速度</span><b class="lab-data-value" id="stVt">vₜ = 1.31 m/s</b></div>
+        <section class="chartbox">
+          <h3 id="comparisonHeading">下落对照</h3>
+          <table class="results-table" aria-labelledby="comparisonHeading">
+            <thead><tr><th scope="col">管材</th><th scope="col">时间（s）</th><th scope="col">末速（m/s）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">塑料管</th><td id="time-plastic">—</td><td id="speed-plastic">—</td></tr>
+              <tr><th scope="row">完整铜管</th><td id="time-copper">—</td><td id="speed-copper">—</td></tr>
+              <tr><th scope="row">开缝铜管</th><td id="time-slit">—</td><td id="speed-slit">—</td></tr>
+            </tbody>
+          </table>
+          <p id="tubeStatus" role="status">每种管材保留上一次完成的模拟读数。</p>
+        </section>
+        <section class="chartbox">
+          <h3>速度与时间</h3>
+          <canvas id="cvV" width="430" height="250" role="img" aria-label="磁铁速度随时间变化的曲线"></canvas>
+          <p class="hintline">虚线表示模型给出的终端速度。</p>
+        </section>
+        <section class="chartbox">
+          <h3>能量去向</h3>
+          <canvas id="cvEnergy" width="430" height="250" role="img" aria-label="势能、动能和焦耳热的图表"></canvas>
+          <p class="hintline">重力势能转化为动能和焦耳热。</p>
+        </section>
+        <div class="note"><b>低速、准静态模型</b>
+          \[m\frac{dv}{dt}=mg-kv,\qquad v_t=\frac{mg}{k}\]
+          模型用于比较下落过程。把纵向开缝理想化为完全切断闭合涡流路径时，开缝铜管与塑料管均取 \(k\approx0\)。
+        </div>
+      </aside>
     </div>
-  </div>
-  <div class="stage">
-    <svg id="svgExp" viewBox="0 0 820 560" role="img" aria-label="电磁感应实验装置图"></svg>
-    <div class="stat">
-      <span>磁通量 <b id="stPhi">0.000 Wb</b></span>
-      <span>感应电动势 <b id="stEps">0.000 V</b></span>
-      <span>感应电流 <b id="stCur">0.000 A</b></span>
-    </div>
-  </div>
-  <div class="chartcol" style="display:grid;gap:14px;align-content:start">
-    <div class="chartbox"><h2>磁通量 Ψ₂(t)</h2><canvas id="cvPhi" width="430" height="240"></canvas></div>
-    <div class="chartbox"><h2>感应电动势 ε₂(t)</h2><canvas id="cvEps" width="430" height="240"></canvas></div>
-    <div class="chartbox"><h2>统一模型</h2>
-      <div style="font-size:23px">\[\Psi_2=M(x)\,I_1,\qquad \varepsilon_2=-\frac{d\Psi_2}{dt}\]</div>
-      <div class="note" style="margin:4px 0 0">改变励磁电流 I₁ 与改变线圈位置 x，本质都是改变磁通量 Ψ₂。</div>
-    </div>
-  </div>
-</section>
-<!-- ═══════════════ 场景二：磁铁落铜管 ═══════════════ -->
-<section class="view" id="view-tube" aria-label="磁铁落铜管">
-  <div class="panel">
-    <h2>实验设置</h2>
-    <div class="grp">
-      <div class="lbl"><span>管子（也可直接点选）</span></div>
-      <div class="seg" id="segMat">
-        <button type="button" data-mat="plastic">塑料管</button>
-        <button type="button" data-mat="copper" class="on">完整铜管</button>
-        <button type="button" data-mat="slit">开缝铜管</button>
-      </div>
-      <div class="note">把磁铁<b>拖到管口</b>后松手释放；或选好管子点“释放磁铁”。</div>
-    </div>
-    <div class="grp">
-      <div class="btnrow">
-        <button type="button" class="ctl on" id="btnDrop">释放磁铁</button>
-        <button type="button" class="ctl" id="btnResetTube">复位</button>
-        <button type="button" class="ctl warn" id="btnPause3">暂停</button>
-      </div>
-      <div class="stat" style="font-size:21px">
-        <span>阻尼系数 <b id="stK">k = 8.0</b></span>
-        <span>终端速度 <b id="stVt">vₜ = 1.23 m/s</b></span>
-      </div>
-    </div>
-    <div class="grp">
-      <div class="note"><b>模型（低速、准静态近似）：</b>\[m\frac{dv}{dt}=mg-kv,\qquad v_t=\frac{mg}{k}\]仅用于定性与半定量演示，<b>不精确预测真实下落时间</b>。本演示将纵向开缝理想化为完全切断闭合涡流路径，因此开缝铜管与塑料管均取 k≈0。</div>
-    </div>
-  </div>
-  <div class="stage">
-    <svg id="svgTube" viewBox="0 0 820 540" role="img" aria-label="三根管子与下落磁铁"></svg>
-    <div class="stat">
-      <span>速度 <b id="stV">0.00 m/s</b></span>
-      <span>下落高度 <b id="stH">0.00 m</b></span>
-      <span>电磁阻力 <b id="stF">0.00 N</b></span>
-    </div>
-  </div>
-  <div class="chartcol" style="display:grid;gap:14px;align-content:start">
-    <div class="chartbox"><h2>v–t 曲线</h2><canvas id="cvV" width="430" height="250"></canvas>
-      <div class="hintline">三种管材都按实际下落过程自适应坐标；下落中能够达到的终端速度用虚线表示</div></div>
-    <div class="chartbox"><h2>能量去向</h2><canvas id="cvEnergy" width="430" height="250"></canvas>
-      <div class="hintline">重力势能 → 动能 + 焦耳热（铜管发热）</div></div>
-  </div>
-</section>
+  </section>
 </main>
-<footer>
+<footer class="lab-workspace-modes">
   键盘：<kbd>空格</kbd> 暂停/继续 · <kbd>←</kbd><kbd>→</kbd> 切换场景 · <kbd>R</kbd> 当前场景复位
 </footer>
 <script>
@@ -214,6 +234,26 @@ const $=id=>document.getElementById(id);
 function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function fmt(v,d=3){return (v>=0?' ':'')+v.toFixed(d);}
+function bindDrag(target,start,move,finish=()=>{}){
+  let pointer=null;
+  target.classList.add('draggable');
+  target.addEventListener('pointerdown',event=>{
+    if(pointer!==null||!event.isPrimary||event.button!==0||!start(event))return;
+    pointer=event.pointerId;
+    event.preventDefault();
+    target.setPointerCapture(pointer);
+  });
+  target.addEventListener('pointermove',event=>{
+    if(event.pointerId===pointer)move(event);
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    target.addEventListener(type,event=>{
+      if(event.pointerId!==pointer)return;
+      pointer=null;
+      finish(event,event.type==='pointerup');
+    });
+  }
+}
 /* 箭头（直线+箭头头），返回g */
 function arrow(g,x1,y1,x2,y2,color,w=4){
   const a=E('g',{stroke:color,fill:color,'stroke-width':w},g);
@@ -306,8 +346,11 @@ let activeView='experiment';
 const scenes={}; // 每场景: {update(dt),reset(),togglePause(),paused}
 function showView(name){
   activeView=name;
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===name));
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  document.querySelectorAll('.tabs button').forEach(button=>{
+    const selected=button.dataset.view===name;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
   VIEWS.forEach(v=>$('view-'+v).classList.toggle('active',v===name));
   const u=new URL(location.href);u.searchParams.set('view',name);history.replaceState(null,'',u);
 }
@@ -320,11 +363,11 @@ function parseURL(){
   return q;
 }
 window.addEventListener('keydown',e=>{
-  const tag=(document.activeElement||{}).tagName;
-  if(e.key===' '&&tag!=='BUTTON'){e.preventDefault();const s=scenes[activeView];if(s)s.togglePause();}
-  else if(e.key==='ArrowRight'&&tag!=='INPUT'){showView(VIEWS[(VIEWS.indexOf(activeView)+1)%VIEWS.length]);}
-  else if(e.key==='ArrowLeft'&&tag!=='INPUT'){showView(VIEWS[(VIEWS.indexOf(activeView)-1+VIEWS.length)%VIEWS.length]);}
-  else if((e.key==='r'||e.key==='R')&&tag!=='INPUT'){const s=scenes[activeView];if(s)s.reset();}
+  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('button,a,input,select,textarea,summary,[contenteditable]'))return;
+  if(e.key===' '){e.preventDefault();scenes[activeView]?.togglePause();}
+  else if(e.key==='ArrowRight'){showView(VIEWS[(VIEWS.indexOf(activeView)+1)%VIEWS.length]);}
+  else if(e.key==='ArrowLeft'){showView(VIEWS[(VIEWS.indexOf(activeView)-1+VIEWS.length)%VIEWS.length]);}
+  else if(e.key==='r'||e.key==='R'){scenes[activeView]?.reset();}
 });
 /* ════════ 主循环 ════════ */
 let lastT=performance.now();
@@ -344,7 +387,7 @@ window.addEventListener('load',()=>{
   const S={
     paused:false,sub:'field',t:0,
     sw:false,U:6,R1:2,I1:0,secPos:0,moving:0,speed:0.4,R2:5,psiPrev:0,epsS:0,
-    B:0.5,rod:0.35,rodV:0.3,rodMoving:0,dragging:false,R2b:5,phiPrevA:null,epsA:0
+    B:0.5,rod:0.35,rodV:0.3,rodTarget:null,R2b:5,phiPrevA:null,epsA:0
   };
   const secCX=()=>245+S.secPos*395;           // 副线圈中心：245=插入螺线管内，640=拔出
   const M=x=>M0/(1+9*x*x);                    // 互感随间距衰减
@@ -395,7 +438,7 @@ window.addEventListener('load',()=>{
   // 实物式直流电源盒
   E('rect',{x:235,y:372,width:82,height:70,rx:8,fill:'#e7ebef',stroke:'#4b5968','stroke-width':2.5,filter:'url(#apparatusShadow)'},gPrimary);
   E('rect',{x:246,y:383,width:60,height:24,rx:3,fill:'#263445'},gPrimary);
-  E('text',{x:276,y:401,'font-size':16,fill:'#8ff0a4','text-anchor':'middle','font-family':'monospace',text:'DC 6.0'},gPrimary);
+  const dcLabel=E('text',{x:276,y:401,'font-size':16,fill:'#8ff0a4','text-anchor':'middle','font-family':'monospace',text:'DC 6.0'},gPrimary);
   jack(gPrimary,252,424,'#d22f2f');jack(gPrimary,300,424,'#111827');
   E('text',{x:276,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',text:'直流电源 U₁'},gPrimary);
   // 刀闸开关：底座、接线柱和红色手柄
@@ -415,16 +458,10 @@ window.addEventListener('load',()=>{
   E('rect',{x:-17,y:358,width:34,height:52,fill:'rgba(0,0,0,0)'},rheoHandle);
   function rheoX(){return 344+(S.R1-1)/9*102;}
   function syncRheo(){rheoHandle.setAttribute('transform',`translate(${rheoX()},0)`);}
-  const rheoOn=e=>{e.preventDefault();S.rheoDrag=true;};
-  rheoHandle.addEventListener('pointerdown',rheoOn);rheoHandle.addEventListener('mousedown',rheoOn);
-  const rheoMove=e=>{
-    if(!S.rheoDrag)return;
+  bindDrag(rheoHandle,()=>true,e=>{
     S.R1=Math.round(clamp(1+(svgX(e)-344)/102*9,1,10)*10)/10;
     $('rngR1').value=S.R1;$('outR1').textContent=S.R1.toFixed(1)+' Ω';syncRheo();
-  };
-  window.addEventListener('pointermove',rheoMove);window.addEventListener('mousemove',rheoMove);
-  const rheoOff=()=>{S.rheoDrag=false;};
-  window.addEventListener('pointerup',rheoOff);window.addEventListener('mouseup',rheoOff);
+  });
   E('text',{x:396,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',text:'滑动变阻器 R₁'},gPrimary);
   // 励磁回路：红黑导线沿底板边缘布置，避免与副回路交叉
   insulatedWire(gF,'M150 264 C92 330 95 455 130 484','#c73535',5);
@@ -528,13 +565,18 @@ window.addEventListener('load',()=>{
   E('text',{x:465,y:432,'font-size':18,fill:'#64748b',text:'拖动铜棒改变闭合回路面积'},gA);
   const gAreaCur=E('g',{},gA);
   /* ---------- 曲线 ---------- */
-  const pPhi=new Plot($('cvPhi'),{unit:'Wb',color:'#244b88',y0:0.05,ylabel:'Ψ',win:8});
+  const pPhi=new Plot($('cvPhi'),{unit:'Wb',color:'#244b88',y0:0.05,ylabel:'Ψ₂',win:8});
   const pEps=new Plot($('cvEps'),{unit:'V',color:'#b91c1c',y0:0.05,ylabel:'ε',win:8});
   /* ---------- 控件 ---------- */
+  const resetRanges=[];
   function bindRange(id,outId,key,unit,fix=1,cb){
-    $(id).addEventListener('input',e=>{S[key]=+e.target.value;$(outId).textContent=S[key].toFixed(fix)+' '+unit;if(cb)cb();});
+    const range=$(id);
+    function sync(){S[key]=+range.value;$(outId).textContent=S[key].toFixed(fix)+' '+unit;if(cb)cb();}
+    range.addEventListener('input',sync);
+    resetRanges.push(()=>{range.value=range.defaultValue;sync();});
   }
-  bindRange('rngU','outU','U','V');bindRange('rngR1','outR1','R1','Ω',1,syncRheo);
+  bindRange('rngU','outU','U','V',1,()=>{dcLabel.textContent='DC '+S.U.toFixed(1);});
+  bindRange('rngR1','outR1','R1','Ω',1,syncRheo);
   bindRange('rngSpeed','outSpeed','speed','s⁻¹',2);bindRange('rngR2','outR2','R2','Ω');
   bindRange('rngB','outB','B','T',2);bindRange('rngRodV','outRodV','rodV','m/s',2);bindRange('rngR2b','outR2b','R2b','Ω');
   $('btnSwitch').addEventListener('click',()=>{S.sw=!S.sw;syncSwitch();});
@@ -558,33 +600,38 @@ window.addEventListener('load',()=>{
   $('segSub').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     S.sub=b.dataset.sub;
-    document.querySelectorAll('#segSub button').forEach(x=>x.classList.toggle('on',x===b));
-    $('ctlField').hidden=S.sub!=='field';$('ctlArea').hidden=S.sub!=='area';
+    document.querySelectorAll('#segSub button').forEach(button=>{
+      button.classList.toggle('on',button===b);
+      button.setAttribute('aria-pressed',String(button===b));
+    });
+    const field=S.sub==='field';
+    for(const id of ['ctlField','modelField','actionsField','promptField']) $(id).hidden=!field;
+    for(const id of ['ctlArea','modelArea','actionsArea','promptArea']) $(id).hidden=field;
+    $('fluxLabel').textContent=field?'磁通链 Ψ₂':'磁通量 Φ';
+    $('fluxChartTitle').textContent=field?'磁通链随时间变化':'磁通量随时间变化';
     gF.setAttribute('visibility',S.sub==='field'?'visible':'hidden');
     gA.setAttribute('visibility',S.sub==='area'?'visible':'hidden');
-    S.psiPrev=null;S.phiPrevA=null;pPhi.reset();pEps.reset();
+    S.psiPrev=null;S.phiPrevA=null;S.epsS=0;S.epsA=0;S.rodTarget=null;S.t=0;
+    pPhi.ylabel=S.sub==='field'?'Ψ₂':'Φ';
+    clearPlots();
+    update(0);
   });
-  function hold(id,dir){
-    const el=$(id);
-    const on=e=>{e.preventDefault();S.rodMoving=dir;};
-    const off=()=>{S.rodMoving=0;};
-    el.addEventListener('pointerdown',on);el.addEventListener('mousedown',on);
-    ['pointerup','pointerleave','pointercancel','mouseup','mouseleave'].forEach(ev=>el.addEventListener(ev,off));
+  for(const [id,direction] of [['btnRodL',-1],['btnRodR',1]]){
+    $(id).addEventListener('click',()=>{S.rodTarget=clamp((S.rodTarget??S.rod)+direction*.2,0,1);});
   }
-  hold('btnRodL',-1);hold('btnRodR',1);
-  // 导体棒拖拽（pointer + mouse 双通道）
+  // 导体棒拖拽
   function svgX(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse()).x;}
   const rodHit=E('line',{x1:0,y1:145,x2:0,y2:355,stroke:'rgba(0,0,0,0)','stroke-width':34,style:'cursor:ew-resize'},gA);
-  const dragOn=e=>{e.preventDefault();S.dragging=true;};
-  [rodEl,rodKnob,rodHit].forEach(el=>{el.addEventListener('pointerdown',dragOn);el.addEventListener('mousedown',dragOn);});
-  const dragMove=e=>{if(!S.dragging)return;S.rod=clamp((svgX(e)-250)/450,0,1);};
-  window.addEventListener('pointermove',dragMove);
-  window.addEventListener('mousemove',dragMove);
-  const dragOff=()=>{S.dragging=false;};
-  window.addEventListener('pointerup',dragOff);window.addEventListener('mouseup',dragOff);
-  $('btnReset1').addEventListener('click',()=>scenes.experiment.reset());
+  for(const target of [rodEl,rodKnob,rodHit]){
+    bindDrag(target,()=>{if(S.paused)return false;S.rodTarget=null;return true;},e=>{S.rod=clamp((svgX(e)-250)/450,0,1);});
+  }
+  $('btnReset1').addEventListener('click',()=>{
+    resetRanges.forEach(reset=>reset());
+    scenes.experiment.reset();
+  });
   $('btnPause1').addEventListener('click',()=>scenes.experiment.togglePause());
   /* ---------- 每帧更新 ---------- */
+  function clearPlots(){pPhi.reset();pEps.reset();pPhi.draw();pEps.draw();}
   function update(dt){
     S.t+=dt;
     let Phi,eps,R2;
@@ -594,21 +641,25 @@ window.addEventListener('load',()=>{
       if(S.moving){S.secPos=clamp(S.secPos+S.moving*S.speed*dt,0,1);if(S.secPos<=0||S.secPos>=1){S.moving=0;syncMove();}}
       Phi=M(S.secPos)*S.I1;
       if(S.psiPrev==null)S.psiPrev=Phi;
-      const raw=-(Phi-S.psiPrev)/dt;S.psiPrev=Phi;
+      const raw=dt>0?-(Phi-S.psiPrev)/dt:0;S.psiPrev=Phi;
       S.epsS+= (raw-S.epsS)*0.35;eps=S.epsS;if(Math.abs(eps)<1e-4&&Math.abs(raw)<1e-4)eps=0;
       R2=S.R2;
       tI1.textContent='I₁ = '+S.I1.toFixed(2)+' A';
     }else{
-      if(S.rodMoving)S.rod=clamp(S.rod+S.rodMoving*S.rodV*dt/0.56,0,1);
+      if(S.rodTarget!==null){
+        const distance=S.rodTarget-S.rod,step=S.rodV*dt/.56;
+        if(Math.abs(distance)<=step){S.rod=S.rodTarget;S.rodTarget=null;}
+        else S.rod+=Math.sign(distance)*step;
+      }
       const xm=S.rod*0.56,Lm=0.14;
       Phi=-S.B*Lm*xm; // 法向取纸面向外，B向里 → Φ<0
       if(S.phiPrevA==null)S.phiPrevA=Phi;
-      const raw=-(Phi-S.phiPrevA)/dt;S.phiPrevA=Phi;
+      const raw=dt>0?-(Phi-S.phiPrevA)/dt:0;S.phiPrevA=Phi;
       S.epsA+=(raw-S.epsA)*0.35;eps=S.epsA;if(Math.abs(eps)<1e-4&&Math.abs(raw)<1e-4)eps=0;
       R2=S.R2b;
     }
     const i2=eps/R2;
-    pPhi.push(S.t,Phi);pEps.push(S.t,eps);
+    if(dt>0){pPhi.push(S.t,Phi);pEps.push(S.t,eps);}
     $('stPhi').textContent=fmt(Phi)+' Wb';
     $('stEps').textContent=fmt(eps)+' V';
     $('stCur').textContent=fmt(i2)+' A';
@@ -670,12 +721,14 @@ window.addEventListener('load',()=>{
   /* ---------- 场景接口 ---------- */
   scenes.experiment={
     get paused(){return S.paused;},
-    togglePause(){S.paused=!S.paused;$('btnPause1').textContent=S.paused?'继续':'暂停';$('btnPause1').classList.toggle('on',S.paused);},
+    togglePause(){
+      S.paused=!S.paused;
+      $('btnPause1').textContent=S.paused?'继续':'暂停';
+      $('btnPause1').setAttribute('aria-pressed',String(S.paused));
+    },
     reset(){
-      S.t=0;S.I1=0;S.secPos=0;S.moving=0;S.psiPrev=null;S.phiPrevA=null;S.epsS=0;S.epsA=0;S.rod=0.35;S.rodMoving=0;
-      S.sw=false;syncSwitch();syncMove();pPhi.reset();pEps.reset();
-      needle.setAttribute('transform','rotate(0 660 325)');
-      needleA.setAttribute('transform','rotate(0 130 405)');
+      S.t=0;S.I1=0;S.secPos=0;S.moving=0;S.psiPrev=null;S.phiPrevA=null;S.epsS=0;S.epsA=0;S.rod=0.35;S.rodTarget=null;
+      S.sw=false;syncSwitch();syncMove();clearPlots();update(0);
     },
     update,
     preset(name){
@@ -693,9 +746,10 @@ window.addEventListener('load',()=>{
 (function(){
   const svg=$('svgTube');
   const M=0.02,G=9.8,LEN=2.2,SCALE=185,TOP=60,HOME_Y=6,T_SLOW=0.35; // 慢放演示
+  const DEFAULT_MATERIAL='copper';
   const MATS={plastic:{k:0,name:'塑料管'},copper:{k:0.15,name:'完整铜管'},slit:{k:0,name:'开缝铜管'}};
   const X={plastic:180,copper:410,slit:640};
-  const S={paused:false,mat:'copper',running:false,done:false,t:0,y:0,v:0,drag:false,home:true,mx:X.copper,my:HOME_Y};
+  const S={paused:false,mat:DEFAULT_MATERIAL,running:false,done:false,t:0,y:0,v:0,endTime:0,mx:X[DEFAULT_MATERIAL],my:HOME_Y};
   const vt=k=>k>0?M*G/k:Infinity, tau=k=>k>0?M/k:0;
   /* ---------- SVG：立体管壁、内腔与材质差异 ---------- */
   const defsT=E('defs',{},svg);
@@ -731,7 +785,7 @@ window.addEventListener('load',()=>{
     }
     E('rect',{x:cx-57,y:485,width:114,height:34,rx:17,fill:copper?'#fff5e8':'#eef6ff',stroke:copper?'#d5a062':'#aac1dc','stroke-width':1.5},g);
     E('text',{x:cx,y:508,'font-size':19,fill:copper?'#7d3517':'#315d78','font-weight':700,'text-anchor':'middle',text:MATS[key].name},g);
-    g.addEventListener('click',()=>{if(S.running)return;S.mat=key;syncMatBtns();goHome();});
+    g.addEventListener('click',()=>selectTube(key));
   }
   const gRings=E('g',{},svg);      // 涡流环
   const gForceT=E('g',{},svg);     // 阻力箭头
@@ -782,58 +836,80 @@ window.addEventListener('load',()=>{
   }
   /* ---------- 拖放与释放 ---------- */
   function svgPt(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
-  const magDown=e=>{if(S.running)return;e.preventDefault();S.drag=true;};
-  const magMove=e=>{
-    if(!S.drag)return;const p=svgPt(e);
+  bindDrag(gMag,()=>!S.running&&!S.paused,e=>{
+    const p=svgPt(e);
     S.mx=clamp(p.x,40,780);S.my=clamp(p.y,20,470);
-  };
-  const magUp=e=>{
-    if(!S.drag)return;S.drag=false;
+  },(e,released)=>{
+    if(!released){goHome();return;}
     const p=svgPt(e);
     let best=null,bd=1e9;
     for(const k in X){const d=Math.abs(p.x-X[k]);if(d<bd){bd=d;best=k;}}
     if(bd<70&&p.y<TOP+60)dropIn(best);else goHome();
-  };
-  gMag.addEventListener('pointerdown',magDown);gMag.addEventListener('mousedown',magDown);
-  window.addEventListener('pointermove',magMove);window.addEventListener('mousemove',magMove);
-  window.addEventListener('pointerup',magUp);window.addEventListener('mouseup',magUp);
-  function goHome(){S.running=false;S.done=false;S.t=0;S.y=0;S.v=0;S.home=true;S.mx=X[S.mat];S.my=HOME_Y;syncMatBtns();pV.reset();prepareSpeedPlot(MATS[S.mat].k);drawEnergy(M*G*(LEN-0.33),0,0);syncStats();}
-  function dropIn(mat){
-    S.mat=mat;syncMatBtns();
-    S.running=true;S.done=false;S.home=false;S.t=0;S.y=0;S.v=0;
-    S.mx=X[mat];S.my=HOME_Y;pV.reset();prepareSpeedPlot(MATS[mat].k);
-    updateInfo();
+  });
+  function goHome(){
+    S.running=false;S.done=false;S.t=0;S.y=0;S.v=0;S.mx=X[S.mat];S.my=HOME_Y;
+    pV.reset();prepareSpeedPlot(MATS[S.mat].k);
+    syncControls();updateInfo();update(0);
   }
-  function syncMatBtns(){
-    document.querySelectorAll('#segMat button').forEach(b=>b.classList.toggle('on',b.dataset.mat===S.mat));
+  function dropIn(mat){
+    if(S.running||S.paused)return;
+    S.mat=mat;S.endTime=expectedDropTime(MATS[mat].k);
+    S.running=true;S.done=false;S.t=0;S.y=0;S.v=0;
+    S.mx=X[mat];S.my=HOME_Y;pV.reset();prepareSpeedPlot(MATS[mat].k);
+    syncControls();updateInfo();
+    $('tubeStatus').textContent=MATS[mat].name+'：磁铁正在下落。';
+  }
+  function syncControls(){
+    document.querySelectorAll('#segMat button').forEach(button=>{
+      const selected=button.dataset.mat===S.mat;
+      button.classList.toggle('on',selected);
+      button.setAttribute('aria-pressed',String(selected));
+      button.disabled=S.running;
+    });
     for(const key in tubeFrames)tubeFrames[key].setAttribute('opacity',key===S.mat?.9:0);
+    $('btnDrop').disabled=S.running||S.paused;
+    $('btnDrop').textContent=S.running?'下落中':S.done?'再次释放':'释放磁铁';
+  }
+  function selectTube(key){
+    if(S.running||!Object.hasOwn(MATS,key))return;
+    S.mat=key;goHome();
+    $('tubeStatus').textContent='已选择'+MATS[key].name+'。';
   }
   $('segMat').addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b)return;S.mat=b.dataset.mat;syncMatBtns();if(!S.running)goHome();
+    const button=e.target.closest('button');if(button)selectTube(button.dataset.mat);
   });
   $('btnDrop').addEventListener('click',()=>{if(!S.running)dropIn(S.mat);});
-  $('btnResetTube').addEventListener('click',()=>scenes.tube.reset());
+  $('btnResetTube').addEventListener('click',()=>{
+    S.mat=DEFAULT_MATERIAL;
+    scenes.tube.reset();
+  });
   $('btnPause3').addEventListener('click',()=>scenes.tube.togglePause());
   function updateInfo(){
     const k=MATS[S.mat].k;
-    $('stK').textContent='k = '+k.toFixed(2);
-    $('stVt').textContent=k>0?('vₜ = '+vt(k).toFixed(2)+' m/s'):'vₜ → ∞（无阻尼）';
+    $('stK').textContent='k = '+k.toFixed(2)+' kg/s';
+    $('stVt').textContent=k>0?('vₜ = '+vt(k).toFixed(2)+' m/s'):'无有限终端速度';
   }
   function syncStats(){
-    $('stV').textContent=S.v.toFixed(2)+' m/s'+(S.done?'（落地）':'');
+    $('stV').textContent=S.v.toFixed(2)+' m/s';
     $('stH').textContent=S.y.toFixed(2)+' m';
-    $('stF').textContent=S.done?'0.000 N（已落地）':(MATS[S.mat].k*S.v).toFixed(3)+' N';
+    $('stF').textContent=(S.done?0:MATS[S.mat].k*S.v).toFixed(3)+' N';
   }
   /* ---------- 每帧 ---------- */
   function update(dt){
     const k=MATS[S.mat].k;
     if(S.running&&!S.done){
-      S.t+=dt*T_SLOW;
+      S.t=Math.min(S.endTime,S.t+dt*T_SLOW);
       const t=S.t;
       if(k>0){const T=tau(k),V=vt(k);S.v=V*(1-Math.exp(-t/T));S.y=V*t-V*T*(1-Math.exp(-t/T));}
       else{S.v=G*t;S.y=0.5*G*t*t;}
       const yMax=LEN-0.33;
-      if(S.y>=yMax){S.y=yMax;S.done=true;S.running=false;} // 保留触底瞬间速度，不人为跳到 vₜ
+      if(S.t>=S.endTime){
+        S.y=yMax;S.done=true;S.running=false;
+        $('time-'+S.mat).textContent=S.t.toFixed(2);
+        $('speed-'+S.mat).textContent=S.v.toFixed(2);
+        $('tubeStatus').textContent=MATS[S.mat].name+'：下落时间 '+S.t.toFixed(2)+' 秒，末速 '+S.v.toFixed(2)+' m/s。';
+        syncControls();
+      }
       S.mx=X[S.mat];S.my=TOP+S.y*SCALE;
       pV.push(S.t,S.v);
     }
@@ -843,10 +919,10 @@ window.addEventListener('load',()=>{
     gMag.setAttribute('transform',`translate(${S.mx},${S.my+60})`);
     // 涡流环：磁铁上方与下方方向相反；开缝→断裂；塑料→无
     gRings.textContent='';
-    if((S.running||S.done)&&k>0&&!S.home){
+    if(S.running&&k>0){
       const cy=S.my+30,cx=S.mx;
       const full=S.mat==='copper';
-      const alpha=S.done?0.25:clamp(S.v/(vt(k)||1),0.1,0.9);
+      const alpha=clamp(S.v/(vt(k)||1),0.1,0.9);
       for(const s of [-1,1]){ // s=-1上方，+1下方
         const ry=cy+s*46;
         if(ry<TOP+8||ry>TOP+LEN*SCALE-8)continue;
@@ -873,21 +949,31 @@ window.addEventListener('load',()=>{
   }
   scenes.tube={
     get paused(){return S.paused;},
-    togglePause(){S.paused=!S.paused;$('btnPause3').textContent=S.paused?'继续':'暂停';$('btnPause3').classList.toggle('on',S.paused);},
-    reset(){goHome();},
+    togglePause(){
+      S.paused=!S.paused;
+      $('btnPause3').textContent=S.paused?'继续':'暂停';
+      $('btnPause3').setAttribute('aria-pressed',String(S.paused));
+      syncControls();
+    },
+    reset(){goHome();$('tubeStatus').textContent='已复位，保留原有对照读数。';},
     update,
-    configure(p){const b=document.querySelector(`#segMat button[data-mat="${p.material}"]`);if(b)b.click();}
+    configure(p){selectTube(p.material);}
   };
-  goHome();updateInfo();
+  goHome();
 })();
 /* ════════ 初始化：URL参数 + 启动主循环 ════════ */
 (function(){
   const q=parseURL();
-  const view=q.get('view')||'experiment';
+  const view=activeView;
+  showView(view);
   if(view==='experiment'&&q.get('preset'))scenes.experiment.preset(q.get('preset'));
   if(view==='tube')scenes.tube.configure({material:q.get('material')});
   requestAnimationFrame(t=>{lastT=t;requestAnimationFrame(loop);});
 })();
+</script>
+<script type="module">
+import { connectLabPanels } from './lab-workspace.js';
+document.querySelectorAll('[data-lab-workspace]').forEach(connectLabPanels);
 </script>
 </body>
 </html>

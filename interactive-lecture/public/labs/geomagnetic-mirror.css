@@ -1,0 +1,74 @@
+.mirror-toolbar,
+.mirror-seeking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  background: #101e32;
+  color: #d9e7f7;
+}
+
+.mirror-toolbar { border-bottom: 1px solid #2a4563; }
+.mirror-seeking { border-top: 1px solid #2a4563; }
+.mirror-mode-switch, .mirror-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.mirror-mode-switch { padding-inline-end: 7px; border-inline-end: 1px solid #35536f; }
+
+:is(.mirror-toolbar, .mirror-seeking) .lab-control {
+  min-height: 44px;
+  padding-inline: 9px;
+  border-color: #496884;
+  background: #1a314a;
+  color: #eef6ff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mirror-toolbar #mirror-trapped { background: #ceeede; border-color: #a5d3c0; color: #153e35; }
+.mirror-toolbar #mirror-loss { background: #f6e6dc; border-color: #e8c4ae; color: #5a3025; }
+.mirror-toolbar .mirror-mode-switch .lab-control[aria-pressed="true"] {
+  border-color: #b7e2f2;
+  background: #d6edf8;
+  color: #17395c;
+  font-weight: 700;
+}
+:is(.mirror-toolbar, .mirror-seeking) .lab-control:hover { box-shadow: inset 0 0 0 1px #c0e1ff; }
+:is(.mirror-toolbar, .mirror-seeking) .lab-control:focus-visible { outline-color: #bde1fd; outline-offset: 2px; }
+.mirror-seeking .lab-control:is(:hover, :focus-visible, :active) { background: #294a66; color: #fff; }
+
+.mirror-status {
+  margin-inline-start: auto;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #223c55;
+  color: #e3f0ff;
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mirror-seeking label { font-size: 12px; }
+.mirror-seeking input { flex: 1 1 65px; min-width: 40px; width: auto; accent-color: #a4dbed; }
+.mirror-jumps { display: flex; gap: 5px; }
+
+.mirror-energy {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #d5e2f2;
+  border-radius: 9px;
+  background: #f3f8fd;
+}
+
+.mirror-energy h3 { margin: 0 0 7px; color: var(--lab-ink); font-size: 14px; }
+.mirror-energy-bars { display: flex; overflow: hidden; height: 9px; border-radius: 5px; background: #d7e2f2; }
+.mirror-energy-bars span:first-child { background: #376eaa; }
+.mirror-energy-bars span:last-child { background: #c17230; }
+.mirror-energy p { margin: 6px 0 0; color: #284c70; font-size: 12px; }
+.mirror-energy .mirror-sign-note { margin-top: 3px; color: var(--lab-muted); }
+
+@media (max-width: 600px) {
+  .mirror-toolbar, .mirror-seeking { padding: 5px 6px; gap: 5px; }
+  :is(.mirror-toolbar, .mirror-seeking) .lab-control { padding-inline: 7px; }
+  .mirror-status { padding-inline: 5px; margin-inline-start: 0; }
+  .lab-workspace:has(.mirror-toolbar) .lab-workspace-pane { max-height: 28dvh; }
+}

@@ -3,68 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>角动量守恒 · 转台收臂实验 | 3D 交互模拟 v3.1（含实验记录）</title>
+<script>
+  // Preserve the original parameterized scenes used by older teaching slides.
+  const query = new URLSearchParams(location.search);
+  const legacy = ['r','w0','cam','mode','M','b','demo','expfull','exp','pts','rend'];
+  if (!legacy.some(key => query.has(key))) {
+    query.set('lab','angular-momentum-conservation');
+    location.replace('/labs/experiment-3d.html?' + query + location.hash);
+  }
+</script>
+<title>角动量守恒 · 交互实验</title>
 
 <!-- KaTeX（defer，与 three 模块加载互不阻塞） -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="/learn/vendor/katex/katex.min.css">
+<script defer src="/learn/vendor/katex/katex.min.js"></script>
+<script defer src="/learn/vendor/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/weblec/sp5/vendor/three.module.js","three/addons/":"/weblec/sp5/vendor/addons/"}}</script>
 
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --accent: #1d4ed8; --line: #e5e7eb; --ink: #1f2937; --sub: #6b7280; --faint: #9ca3af;
-    --serif: "Songti SC", "STSong", "SimSun", serif;
+    --accent: var(--lab-blue); --line: var(--lab-rule); --ink: var(--lab-ink);
+    --sub: var(--lab-muted); --faint: var(--lab-muted);
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --panelw: 306px;
   }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    color: var(--ink); }
-  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  #scene3d { position: fixed; inset: 0; z-index: 0; display: block; touch-action: none; }
 
-  .card { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
-
-  /* ---- 顶部标题条 ---- */
-  #topbar { position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
-    background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line); pointer-events: none; }
-  #topbar .tl { display: flex; align-items: baseline; gap: 12px; }
-  #topbar h1 { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: .08em; color: #111827; }
-  #topbar .sub { font-size: 12px; color: var(--sub); }
-  #topbar .sub .mono { color: var(--accent); }
-  #topbar .tag { font-size: 11px; color: var(--sub); letter-spacing: .1em; white-space: nowrap;
-    border: 1px solid var(--line); background: rgba(255,255,255,.8); border-radius: 999px; padding: 3px 11px;
-    margin-right: 48px; }   /* 让位于右上角「数据」折叠按钮 */
-
-  /* ---- 折叠按钮（左面板 ‹/› · 右上数据卡） ---- */
-  #panelToggle, #dataToggle { position: fixed; top: 10px; z-index: 30; width: 36px; height: 36px;
-    border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #374151;
-    font-size: 16px; line-height: 1; font-family: inherit; cursor: pointer; padding: 0;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,.10); -webkit-tap-highlight-color: transparent; user-select: none;
-    transition: left .28s ease, color .15s, border-color .15s; }
-  #panelToggle { left: calc(var(--panelw) + 22px); }   /* 打开时贴面板右缘（面板 left 14px + 8px 间距） */
-  #dataToggle { right: 10px; font-size: 11px; letter-spacing: .1em; }
-  #panelToggle:hover, #dataToggle:hover { color: var(--accent); border-color: var(--accent); }
-  #panelToggle:focus-visible, #dataToggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  body.pclosed #panelToggle { left: 10px; }            /* 收起时贴屏幕左缘 */
-  body.pclosed #topbar { padding-left: 54px; }         /* 收起时标题给按钮让位 */
-
-  /* ---- 左列：核心规律卡 + 控制面板 + 公式条 ---- */
-  #panelwrap { position: fixed; left: 14px; top: 64px; bottom: 14px; width: var(--panelw); z-index: 10;
-    display: flex; flex-direction: column; gap: 8px; transition: transform .28s ease; }
-  #panelwrap.collapsed { transform: translateX(-110%); }
-
-  #coreCard { padding: 10px 14px 11px; flex: none; }
-  #coreCard .ctitle { display: flex; align-items: center; gap: 7px; font-family: var(--serif);
-    font-size: 13.5px; font-weight: 700; color: #111827; letter-spacing: .14em; }
+  #coreCard {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--lab-control-radius);
+    background: var(--lab-bg);
+  }
+  #coreCard .ctitle { display: flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 700; color: var(--ink); }
   #coreCard .ctitle::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); flex: none; }
   #coreCard .cmain { text-align: center; padding-top: 3px; }
   #coreCard .cmain .katex { font-size: 15.5px; }
@@ -75,84 +47,41 @@
   #coreCard .canalogy .katex { font-size: 11.5px; color: #374151; }
   #coreCard .katex-display { margin: 5px 0; }
 
-  #panel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; font-size: 12px; }
-  #panel::-webkit-scrollbar { width: 6px; }
-  #panel::-webkit-scrollbar-thumb { background: #dfe3e8; border-radius: 3px; }
-
-  /* 面板底部公式条（KaTeX 行内，auto-render 渲染） */
-  #fbar { flex: none; padding: 8px 10px; text-align: center; color: #374151; line-height: 2; }
-  #fbar .katex { font-size: 13px; }
-  #fbar .fsep { color: var(--faint); margin: 0 8px; }
-
-  .grp { font-size: 10.5px; color: var(--faint); letter-spacing: .16em; margin: 13px 0 5px;
+  .grp { font-size: 12px; color: var(--sub); font-weight: 700; margin: 13px 0 5px;
     display: flex; align-items: center; gap: 8px; }
   .grp::after { content: ''; flex: 1; border-top: 1px solid #f1f2f4; }
   .grp:first-child { margin-top: 0; }
   .grp.off { opacity: .45; }
 
-  .mode { display: flex; flex-direction: column; gap: 5px; }
-  .mode label { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line);
-    border-radius: 6px; padding: 6px 9px; cursor: pointer; color: #4b5563; transition: all .15s; font-size: 11.5px; }
-  .mode label.on { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
-  .mode input { accent-color: var(--accent); }
 
-  .ctl { margin: 8px 0; }
-  .ctl .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-  .ctl label { color: #374151; font-size: 12px; }
-  .val { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 11px;
-    color: var(--accent); background: #f3f4f6; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
-
-  /* 滑块：4px 轨道 + 填充渐变（--p 由 JS 更新）+ 14px 白色圆头 */
-  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 16px;
-    background: transparent; cursor: pointer; --p: 50%; border-radius: 8px; }
-  input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
-    background: linear-gradient(to right, var(--accent) var(--p), #e5e7eb var(--p)); }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px;
-    border-radius: 50%; background: #fff; border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
-  input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px;
-    background: linear-gradient(to right, var(--accent) var(--p), #e5e7eb var(--p)); }
-  input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff;
-    border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
-  input[type="range"]:focus { outline: none; }
-  input[type="range"]:focus-visible { box-shadow: 0 0 0 3px rgba(29,78,216,.16); }
-  input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
-
-  .btns { display: flex; gap: 6px; margin-top: 10px; }
-  .btns button { flex: 1; padding: 6px 0; font-size: 12px; background: #fff; color: #374151;
-    border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; transition: all .15s; }
-  .btns button:hover { border-color: var(--accent); color: var(--accent); }
-  .btns button.on { background: var(--accent); color: #fff; border-color: var(--accent);
-    box-shadow: 0 2px 8px rgba(29,78,216,.25); }
+  .btns { display: flex; gap: 6px; margin-top: 12px; }
+  .btns button, .expRow button { flex: 1; min-height: 40px; padding: 4px 6px; font-size: 12px; cursor: pointer; }
+  .btns button.on { background: var(--lab-tint); color: var(--accent); border-color: var(--accent); }
 
   .chartbox { border: 1px solid #f1f2f4; border-radius: 6px; background: #fcfcfd; overflow: hidden; }
   #chart { display: block; width: 100%; height: 150px; }
   #expPlot { display: block; width: 100%; height: 136px; border: 1px solid #f1f2f4; border-radius: 6px; background: #fcfcfd; }
-  body.expfull #scene3d, body.expfull #topbar, body.expfull #datawrap, body.expfull #fbar,
-  body.expfull #panelToggle, body.expfull #dataToggle, body.expfull #explain,
-  body.expfull #panel > *:not(.expsec) { display: none !important; }
-  body.expfull #panelwrap { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%);
-    width: min(1180px, 94vw); max-height: none; }
-  body.expfull #panel { overflow: visible; padding: 26px 34px 22px; }
-  body.expfull .expsec .grp { font-size: 17px; letter-spacing: .06em; margin-bottom: 12px; }
+  body.expfull :is(#topbar, .lab-workspace-bar, .lab-workspace-stage, #datawrap, #panelwrap > :not(.expsec)) {
+    display: none !important;
+  }
+  body.expfull .lab-workspace { display: block; max-width: 1180px; height: auto; margin: 0 auto; padding: clamp(12px, 3vw, 32px); }
+  body.expfull .lab-workspace-grid { display: block; }
+  body.expfull #panelwrap { display: block !important; height: auto; max-height: none; overflow: visible; padding: clamp(14px, 3vw, 34px); }
+  body.expfull .expsec .grp { font-size: 17px; margin-bottom: 12px; }
   body.expfull .expsec .expTag { font-size: 13px; padding: 2px 12px; }
   body.expfull .expsec .expRow { max-width: 420px; }
-  body.expfull .expsec .expRow button { font-size: 15px; padding: 11px 0; border-radius: 10px; }
+  body.expfull .expsec .expRow button { font-size: 15px; padding: 11px 0; }
   body.expfull .expsec .hint { font-size: 14px; line-height: 1.7; margin: 12px 0; max-width: 900px; }
-  body.expfull .expsec #expPlot { height: 400px; border-color: #e5e7eb; }
-  body.expfull .expsec .expConc { font-size: 16px; line-height: 1.75; padding: 14px 18px; margin-top: 14px; border-radius: 10px; }
+  body.expfull .expsec #expPlot { height: clamp(230px, 55vh, 400px); }
+  body.expfull .expsec .expConc { font-size: 16px; line-height: 1.75; padding: 14px 18px; margin-top: 14px; }
   .expRow { display: flex; gap: 6px; margin-top: 2px; }
-  .expRow button { flex: 1; padding: 6px 0; font-size: 11.5px; background: #fff; color: #374151;
-    border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-family: inherit; }
-  .expRow button:hover { border-color: var(--accent); color: var(--accent); }
-  .expRow button.acc { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .expRow button.acc:hover { background: #1e40af; }
-  .hint { font-size: 10.5px; color: #9ca3af; line-height: 1.55; margin: 6px 0 6px; }
+  .hint { font-size: 11.5px; color: var(--sub); line-height: 1.55; margin: 6px 0 6px; }
   .expConc { font-size: 11px; color: #374151; line-height: 1.6; margin-top: 7px; padding: 6px 9px;
     border-radius: 6px; background: #f8fafc; border: 1px solid #eef0f3; }
   .expConc b { color: var(--accent); font-family: var(--mono); }
   .expConc .dim { color: #9ca3af; }
-  .expTag { display: inline-block; font-size: 9.5px; color: var(--accent); background: #eff6ff;
-    border: 1px solid #dbe6fd; border-radius: 999px; padding: 0 7px; margin-left: 5px; letter-spacing: .04em; }
+  .expTag { display: inline-block; font-size: 9.5px; color: var(--accent); background: var(--lab-tint);
+    border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; margin-left: 5px; letter-spacing: .04em; }
 
   .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin-top: 2px; }
   .checks label { display: flex; align-items: center; gap: 5px; color: #4b5563; cursor: pointer; }
@@ -161,16 +90,8 @@
   #foot { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--line);
     font-size: 10.5px; color: var(--faint); line-height: 1.75; }
 
-  /* ---- 右列：数据卡 + 两本账 ---- */
-  #datawrap { position: fixed; right: 14px; top: 64px; width: 236px; z-index: 10;
-    display: flex; flex-direction: column; gap: 8px; pointer-events: none; transition: transform .28s ease; }
-  #datawrap.collapsed { transform: translateX(110%); }
-  #data { padding: 10px 14px; }
-  .drow { display: flex; justify-content: space-between; align-items: baseline; padding: 3px 0; }
-  .drow .k { color: var(--sub); }
+  #data { margin-bottom: 15px; }
   .drow .k sub { font-size: 9px; }
-  .drow .v { font-family: var(--mono); font-variant-numeric: tabular-nums;
-    font-size: clamp(10px, 2.6vw, 12.5px); color: #111827; }
   .drow .v small { color: var(--faint); font-size: 10px; margin-left: 3px; }
   #badge { display: inline-block; border: 1px solid var(--accent); background: #fff; color: var(--accent);
     font-size: 10px; line-height: 1; border-radius: 999px; padding: 2px 7px; margin-left: 6px;
@@ -179,166 +100,184 @@
     font-size: 10.5px; color: var(--faint); display: flex; gap: 10px; justify-content: center; }
   #legend .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
 
-  #ledger { padding: 9px 12px; font-size: 11px; color: #4b5563; line-height: 1.8;
-    background: rgba(249,250,251,.94); }
-  #ledger .lt { font-family: var(--serif); font-weight: 700; color: #111827; font-size: 11.5px;
-    letter-spacing: .1em; margin-bottom: 2px; }
+  #ledger { margin-top: 12px; font-size: 12px; color: var(--sub); line-height: 1.7; }
+  #ledger .lt { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
   #ledger .hl { color: var(--accent); }
-
-  /* ---- 底部解释条 ---- */
-  #explain { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 10;
-    max-width: min(640px, calc(100vw - 680px)); min-width: 280px;
-    background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.06);
-    padding: 8px 16px; font-size: 12.5px; color: #374151; pointer-events: none; text-align: center; }
-  #explain::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent); margin-right: 8px; vertical-align: 2px; }
-
-  @media (max-width: 1150px) {
-    :root { --panelw: 276px; }
-    #datawrap { width: 212px; }
-  }
+  #explain { margin: 10px 0 14px; }
   @media (max-width: 900px) {
-    :root { --panelw: min(340px, calc(100vw - 70px)); }
-    #topbar { padding: 0 12px; }
-    #topbar h1 { font-size: 16px; letter-spacing: .05em; }
-    #topbar .sub, #topbar .tag { display: none; }
-    #panelwrap { top: 58px; }
-    #datawrap { width: 184px; }
-    #data { padding: 8px 10px; }
-    #coreCard .cmain .katex { font-size: 13px; }
-    #fbar { padding: 6px 8px; }
-    #fbar .katex { font-size: 11.5px; }
-    #fbar .fsep { margin: 0 5px; }
-    #chart { height: 120px; }
-    #explain { left: 12px; right: 12px; transform: none; max-width: none; min-width: 0; }
+    .btns button, .expRow button { min-height: 44px; }
+    #chart { height: 132px; }
   }
 </style>
+<link rel="stylesheet" href="/labs/lab-navigation.css">
+<link rel="stylesheet" href="/labs/lab-workspace.css">
+<link rel="stylesheet" href="./standalone-observation.css">
 </head>
-<body>
+<body class="lab-3d">
+<section class="lab-webgl-fallback" id="lab-webgl-fallback" hidden>
+  <h1>此设备无法启动三维实验</h1>
+  <p>可以通过下面的页面继续学习这个知识点。</p>
+  <a href="/learn/textbook.html?ch=ch04&sec=4.3">阅读角动量守恒课本</a>
+  <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+</section>
 
-<header id="topbar">
-  <div class="tl">
-    <h1>角动量守恒</h1>
-    <span class="sub">转台收臂实验 · <span class="mono">\(L = I\omega = \text{常量}\)</span></span>
+<header id="topbar" class="lab-masthead">
+  <div class="lab-masthead-inner">
+    <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+    <h1 class="lab-title">角动量守恒</h1>
+    <p class="lab-heading-note">转台上收臂或伸臂，观察角速度与角动量</p>
   </div>
-  <span class="tag">大学物理 · 演示实验</span>
 </header>
 
-<!-- 折叠按钮：左控制面板 ‹/› · 右上数据卡「数据」（z-index 高于两栏卡片） -->
-<button id="panelToggle" aria-label="收起面板" aria-expanded="true" aria-controls="panelwrap" title="收起/展开控制面板">‹</button>
-<button id="dataToggle" aria-label="收起数据卡" aria-expanded="true" aria-controls="datawrap" title="收起/展开数据卡">数据</button>
-
-<div id="panelwrap">
-  <!-- 核心规律（视觉焦点，PPT 原句） -->
-  <div id="coreCard" class="card">
-    <div class="ctitle">核心规律</div>
-    <div class="cmain">$$\vec M_{\text{外}}=0\ \Longrightarrow\ L=I\omega=\text{常量}$$</div>
-    <div class="cdiv"></div>
-    <div class="crows">$$K=\tfrac{1}{2}I\omega^2=\frac{L^2}{2I},\qquad I=I_0+2mr^2,\qquad \omega=\frac{L}{I}$$</div>
-    <div class="canalogy">平动 ↔ 转动类比：\(p=mv\rightarrow L=I\omega\)、\(F\rightarrow M\)、\(m\rightarrow I\)、\(v\rightarrow\omega\)</div>
+<main class="lab-workspace" data-lab-workspace>
+  <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+    <button id="panelToggle" class="lab-control" type="button" data-lab-toggle="parameters" aria-expanded="true" aria-controls="panelwrap">参数</button>
+    <button id="dataToggle" class="lab-control" type="button" data-lab-toggle="data" aria-expanded="true" aria-controls="datawrap">数据</button>
   </div>
+  <div class="lab-workspace-grid">
+    <aside id="panelwrap" class="lab-workspace-pane" data-lab-pane="parameters" aria-labelledby="parameter-title">
+      <div class="lab-pane-heading">
+        <h2 id="parameter-title">实验参数</h2>
+        <button id="btn-reset" class="lab-control lab-reset-parameters" type="button">重置参数</button>
+      </div>
+      <div class="grp">模式</div>
+      <div class="mode lab-choices">
+        <label id="modeA" class="on"><input type="radio" name="mode" value="A" checked><span>A · 无外力矩（角动量守恒）</span></label>
+        <label id="modeB"><input type="radio" name="mode" value="B"><span>B · 施加力矩或摩擦</span></label>
+      </div>
 
-  <div id="panel" class="card">
-    <div class="grp">模式</div>
-    <div class="mode">
-      <label id="modeA" class="on"><input type="radio" name="mode" value="A" checked><span>A · 无外力矩（角动量守恒）</span></label>
-      <label id="modeB"><input type="radio" name="mode" value="B"><span>B · 外力矩 + 摩擦（不守恒）</span></label>
-    </div>
+      <div class="grp">参数</div>
+      <div class="lab-setting">
+        <div class="lab-setting-label"><label for="s-w0">初始角速度 ω₀</label><span class="lab-setting-value" id="v-w0"></span></div>
+        <input class="lab-range" type="range" id="s-w0" min="0" max="8" step="0.1" value="4.0">
+      </div>
+      <div class="lab-setting">
+        <div class="lab-setting-label"><label for="s-m">哑铃质量 m</label><span class="lab-setting-value" id="v-m"></span></div>
+        <input class="lab-range" type="range" id="s-m" min="0.5" max="3.0" step="0.05" value="1.5">
+      </div>
+      <div class="lab-setting">
+        <div class="lab-setting-label"><label for="s-I0">本体转动惯量 I₀</label><span class="lab-setting-value" id="v-I0"></span></div>
+        <input class="lab-range" type="range" id="s-I0" min="0.5" max="2.0" step="0.05" value="1.0">
+      </div>
+      <div class="lab-setting">
+        <div class="lab-setting-label"><label for="s-r">哑铃距转轴 r</label><span class="lab-setting-value" id="v-r"></span></div>
+        <input class="lab-range" type="range" id="s-r" min="0.25" max="1.00" step="0.01" value="0.80">
+      </div>
 
-    <div class="grp">参数</div>
-    <div class="ctl">
-      <div class="row"><label for="s-w0">初始角速度 ω₀</label><span class="val" id="v-w0"></span></div>
-      <input type="range" id="s-w0" min="0" max="8" step="0.1" value="4.0">
-    </div>
-    <div class="ctl">
-      <div class="row"><label for="s-m">哑铃质量 m</label><span class="val" id="v-m"></span></div>
-      <input type="range" id="s-m" min="0.5" max="3.0" step="0.05" value="1.5">
-    </div>
-    <div class="ctl">
-      <div class="row"><label for="s-I0">本体转动惯量 I₀</label><span class="val" id="v-I0"></span></div>
-      <input type="range" id="s-I0" min="0.5" max="2.0" step="0.05" value="1.0">
-    </div>
-    <div class="ctl">
-      <div class="row"><label for="s-r">臂长 r（收臂 ↔ 伸臂）</label><span class="val" id="v-r"></span></div>
-      <input type="range" id="s-r" min="0.25" max="1.00" step="0.01" value="0.80">
-    </div>
+      <div class="grp off" id="grpB">仅模式 B 生效</div>
+      <div class="lab-setting">
+        <div class="lab-setting-label"><label for="s-M">外力矩 M</label><span class="lab-setting-value" id="v-M"></span></div>
+        <input class="lab-range" type="range" id="s-M" min="-3" max="3" step="0.05" value="0" disabled>
+      </div>
+      <div class="lab-setting">
+        <div class="lab-setting-label"><label for="s-b">粘性摩擦 b</label><span class="lab-setting-value" id="v-b"></span></div>
+        <input class="lab-range" type="range" id="s-b" min="0" max="0.4" step="0.01" value="0" disabled>
+      </div>
 
-    <div class="grp off" id="grpB">仅模式 B 生效</div>
-    <div class="ctl">
-      <div class="row"><label for="s-M">外力矩 M</label><span class="val" id="v-M"></span></div>
-      <input type="range" id="s-M" min="-3" max="3" step="0.05" value="0" disabled>
-    </div>
-    <div class="ctl">
-      <div class="row"><label for="s-b">粘性摩擦 b</label><span class="val" id="v-b"></span></div>
-      <input type="range" id="s-b" min="0" max="0.4" step="0.01" value="0" disabled>
-    </div>
+      <div class="btns">
+        <button id="btn-demo" class="lab-control" type="button">花滑演示</button>
+      </div>
 
-    <div class="btns">
-      <button id="btn-pause">暂停</button>
-      <button id="btn-reset">重置</button>
-      <button id="btn-demo">花滑演示</button>
-    </div>
+      <div class="expsec">
+        <div class="grp">实验 · 数据记录<span class="expTag">L = Iω 是否恒定</span></div>
+        <div class="expRow">
+          <button id="btn-record" class="lab-control is-primary" type="button">记录本点</button>
+          <button id="btn-scan" class="lab-control" type="button">自动扫臂</button>
+          <button id="btn-clear" class="lab-control" type="button">清空</button>
+        </div>
+        <div class="hint" id="expHint">把 r 从 1.00 m 依次收到 0.25 m，每档点一次『记录本点』；看每个数据点的 Iω 是否都落在同一条双曲线上。</div>
+        <canvas id="expPlot" width="330" height="136" role="img" aria-label="记录的转动惯量与角速度数据点"></canvas>
+        <div class="expConc" id="expConc">尚未记录数据点。<span class="dim">理论：M = 0 ⟹ L = Iω = 常量。</span></div>
+      </div>
 
-    <div class="grp">ω–I 守恒图 · 双曲线</div>
-    <div class="chartbox"><canvas id="chart" width="240" height="150"></canvas></div>
+      <div class="grp">显示</div>
+      <div class="checks">
+        <label><input type="checkbox" id="c-L" checked> L 矢量</label>
+        <label><input type="checkbox" id="c-w" checked> ω 矢量</label>
+        <label><input type="checkbox" id="c-v" checked> 速度矢量</label>
+        <label><input type="checkbox" id="c-ring" checked> 轨迹圆环</label>
+      </div>
 
-    <div class="expsec">
-    <div class="grp">实验 · 数据记录<span class="expTag">L = Iω 是否恒定</span></div>
-    <div class="expRow">
-      <button id="btn-record" class="acc">记录本点</button>
-      <button id="btn-scan">自动扫臂</button>
-      <button id="btn-clear">清空</button>
-    </div>
-    <div class="hint" id="expHint">把 r 从 1.00 m 依次收到 0.25 m，每档点一次『记录本点』；看每个数据点的 Iω 是否都落在同一条双曲线上。</div>
-    <canvas id="expPlot" width="330" height="136"></canvas>
-    <div class="expConc" id="expConc">尚未记录数据点。<span class="dim">理论：M = 0 ⟹ L = Iω = 常量。</span></div>
-    </div>
+      <div id="foot">对照 · 脉冲星：\(I\propto R^2\)，恒星坍缩成中子星后 ω 提升约 10⁹ 倍（25 天 → 毫秒级）——同一条 \(I\omega=\text{常量}\)。</div>
+    </aside>
 
-    <div class="grp">显示</div>
-    <div class="checks">
-      <label><input type="checkbox" id="c-L" checked> L 矢量</label>
-      <label><input type="checkbox" id="c-w" checked> ω 矢量</label>
-      <label><input type="checkbox" id="c-v" checked> 速度矢量</label>
-      <label><input type="checkbox" id="c-ring" checked> 轨迹圆环</label>
-    </div>
+    <section class="lab-workspace-stage" aria-label="三维展示">
+      <div class="instrument-stage-tools" aria-label="转台测量"><button id="rotation-plan" type="button" aria-pressed="false">俯视量半径</button><button id="rotation-period" type="button">测一周</button><output id="period-reading"></output></div>
+      <div class="lab-viewport" data-lab-viewport></div>
+      <div class="observation-strip">
+        <p class="observation-values" aria-label="参照值与当前值">
+          <span>虚线参照 → 当前</span>
+          <span>r <strong id="compare-r"></strong> m</span>
+          <span>ω <strong id="compare-w"></strong> rad/s</span>
+          <span>L <strong id="compare-L"></strong> kg·m²/s</span>
+        </p>
+        <div class="observation-actions" role="group" aria-label="比较伸臂与收臂">
+          <button id="btn-pause" class="lab-control" type="button">暂停</button>
+          <button class="lab-control" type="button" data-arm-radius="0.30">收臂</button>
+          <button class="lab-control" type="button" data-arm-radius="0.90">伸臂</button>
+          <button class="lab-control" id="arm-reference" type="button" title="虚线圆标出参照半径">以当前为参照</button>
+        </div>
+      </div>
+      <div class="lab-stage-controls" data-lab-view-controls></div>
+    </section>
 
-    <div id="foot">对照 · 脉冲星：\(I\propto R^2\)，恒星坍缩成中子星后 ω 提升约 10⁹ 倍（25 天 → 毫秒级）——同一条 \(I\omega=\text{常量}\)。</div>
+    <aside id="datawrap" class="lab-workspace-pane" data-lab-pane="data" aria-labelledby="data-title">
+      <div class="lab-pane-heading"><h2 id="data-title">实时数据</h2></div>
+      <div id="data">
+        <div class="drow lab-data-row"><span class="k">I 转动惯量</span><span class="v lab-data-value"><span id="d-I">—</span><small>kg·m²</small></span></div>
+        <div class="drow lab-data-row"><span class="k">ω 角速度</span><span class="v lab-data-value"><span id="d-w">—</span><small>rad/s</small></span></div>
+        <div class="drow lab-data-row"><span class="k">　└ 转速</span><span class="v lab-data-value"><span id="d-rpm">—</span><small>r/min</small></span></div>
+        <div class="drow lab-data-row"><span class="k">L 角动量</span><span class="v lab-data-value"><span id="d-L">—</span><small>kg·m²/s</small><span id="badge">守恒</span></span></div>
+        <div class="drow lab-data-row"><span class="k">E<sub>k</sub> 动能</span><span class="v lab-data-value"><span id="d-Ek">—</span><small>J</small></span></div>
+        <div id="legend">
+          <span><i class="dot" style="background:#1d4ed8"></i>L</span>
+          <span><i class="dot" style="background:#16a34a"></i>ω</span>
+          <span><i class="dot" style="background:#ea580c"></i>v</span>
+        </div>
+      </div>
+      <div class="grp">ω–I 守恒图 · 双曲线</div>
+      <div class="chartbox"><canvas id="chart" width="240" height="150" role="img" aria-label="角速度随转动惯量变化的实时曲线"></canvas></div>
+      <p id="explain" class="lab-pane-note">外力矩为零：L = Iω 守恒。</p>
+      <div id="coreCard">
+        <div class="ctitle">核心规律</div>
+        <div class="cmain">$$\vec M_{\text{外}}=0\ \Longrightarrow\ L=I\omega=\text{常量}$$</div>
+        <div class="cdiv"></div>
+        <div class="crows">$$K=\tfrac{1}{2}I\omega^2=\frac{L^2}{2I},\qquad I=I_0+2mr^2,\qquad \omega=\frac{L}{I}$$</div>
+        <div class="canalogy">平动 ↔ 转动类比：\(p=mv\rightarrow L=I\omega\)、\(F\rightarrow M\)、\(m\rightarrow I\)、\(v\rightarrow\omega\)</div>
+      </div>
+      <div id="ledger">
+        <div class="lt">角动量与动能</div>
+        <div>角动量守恒不要求转动动能守恒。<b>L 不变时 \(K = L^2/2I\)</b>，I 变则 K 变，差额由内力做功补足。</div>
+      </div>
+    </aside>
   </div>
-
-  <!-- 左面板底部公式条（KaTeX 行内，auto-render 处理 \( \) 定界符） -->
-  <div id="fbar" class="card">\(L = I\omega\)<span class="fsep">·</span>\(I = I_0 + 2mr^2\)<span class="fsep">·</span>\(E_k = \tfrac{1}{2}I\omega^2 = \dfrac{L^2}{2I}\)</div>
-</div>
-
-<div id="datawrap">
-  <div id="data" class="card">
-    <div class="drow"><span class="k">I 转动惯量</span><span class="v"><span id="d-I">—</span><small>kg·m²</small></span></div>
-    <div class="drow"><span class="k">ω 角速度</span><span class="v"><span id="d-w">—</span><small>rad/s</small></span></div>
-    <div class="drow"><span class="k">　└ 转速</span><span class="v"><span id="d-rpm">—</span><small>r/min</small></span></div>
-    <div class="drow"><span class="k">L 角动量</span><span class="v"><span id="d-L">—</span><small>kg·m²/s</small><span id="badge">守恒</span></span></div>
-    <div class="drow"><span class="k">E<sub>k</sub> 动能</span><span class="v"><span id="d-Ek">—</span><small>J</small></span></div>
-    <div id="legend">
-      <span><i class="dot" style="background:#1d4ed8"></i>L</span>
-      <span><i class="dot" style="background:#16a34a"></i>ω</span>
-      <span><i class="dot" style="background:#ea580c"></i>v</span>
-    </div>
-  </div>
-  <div id="ledger" class="card">
-    <div class="lt">两本账 · 难点提醒</div>
-    <div>角动量守恒不要求转动动能守恒——<b>L 不变时 \(K = L^2/2I\)</b>，I 变则 K 变，差额由内力做功补足。<span class="hl">守恒的是角动量，不是能量。</span></div>
-  </div>
-</div>
-
-<div id="explain">外力矩为零：L = Iω 守恒。</div>
+</main>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { rotationInstrument } from './rotation-instrument.js';
+import { connectLabWorkspace } from './lab-workspace.js';
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch {
+  document.body.classList.add('lab-no-webgl');
+  document.getElementById('lab-webgl-fallback').hidden = false;
+}
+
+// Initialize the simulation only after the device creates a graphics context.
+if (renderer) {
+  runSimulation(renderer);
+}
+
+function runSimulation(renderer) {
 
 /* ================= 常量与工具 ================= */
-const ACCENT = 0x1d4ed8;
-const COL_L = 0x1d4ed8, COL_W = 0x16a34a, COL_V = 0xea580c;   // L 蓝 / ω 绿 / v 橙
+const ACCENT = 0x83ddd1;
+const COL_L = 0x82bcff, COL_W = 0x57d6b3, COL_V = 0xffa55f;   // L 蓝 / ω 绿 / v 橙
 const SHOULDER_Y = 1.36;                                       // 肩关节（=哑铃）世界高度
 const SH_X = 0.21, SH_Z = 0.02;                                // 肩关节位置（x 外侧，z 略靠前）
 const A_UP = 0.42, B_FORE = 0.40;                              // 上臂 / 前臂长度
@@ -349,28 +288,26 @@ const smooth = t => t * t * (3 - 2 * t);
 const $ = id => document.getElementById(id);
 
 /* ================= 渲染器 / 场景 / 相机 ================= */
-const scene = new THREE.Scene();                     // 不设背景色：clearAlpha 0，body 纯白透出
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(4.4, 3.0, 5.8);                  // 略俯视
+const scene = new THREE.Scene();                     // 透出页面背景
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+camera.position.set(3.15, 2.90, 4.45);                  // 略俯视
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setClearAlpha(0);                           // 纯白背景由 CSS 提供
+renderer.setClearAlpha(0);                           // 透出页面背景
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.domElement.id = 'scene3d';
-document.body.appendChild(renderer.domElement);
+document.querySelector('[data-lab-viewport]').appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.target.set(0, 0.85, 0);
+controls.target.set(0, 1.38, 0);
 controls.minDistance = 2;
 controls.maxDistance = 25;
-controls.maxPolarAngle = Math.PI * 0.55;
+controls.maxPolarAngle = Math.PI * 0.485;
 
 /* ================= 环境反射：RoomEnvironment（PMREM 只生成一次） ================= */
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -405,6 +342,7 @@ ground.receiveShadow = true;
 scene.add(ground);
 const grid = new THREE.GridHelper(12, 24, 0xd8dbe0, 0xe9ebee);
 grid.position.y = 0.001;
+grid.material.transparent = true; grid.material.opacity = 0.10;
 scene.add(grid);
 
 /* ================= 材质 ================= */
@@ -412,10 +350,10 @@ const std = (c, roughness = 0.6, metalness = 0, extra = {}) =>
   new THREE.MeshStandardMaterial({ color: c, roughness, metalness, ...extra });
 const matMetal  = std(0x9aa2ac, 0.35, 0.75);   // 金属底座
 const matMetal2 = std(0x7e858e, 0.40, 0.75);   // 立柱
-const matWood   = std(0xcfc8bd, 0.60, 0);      // 暖灰木感盘面
+const matWood   = std(0x49616a, 0.46, 0.38);      // 暖灰木感盘面
 const matRubber = std(0x24262a, 0.90, 0);      // 深色橡胶环
-const matBody   = std(0xd9d5cf, 0.55, 0);      // 人台哑光暖灰
-const matJoint  = std(0xb9b3a9, 0.50, 0.15);   // 球关节
+const matBody   = std(0x468f99, 0.60, 0);      // 人台哑光暖灰
+const matJoint  = std(0x364b55, 0.48, 0.28);   // 球关节
 const matDumb   = std(0xc9ced6, 0.28, 0.85);   // 哑铃金属
 const matAccent = std(ACCENT, 0.5, 0, { emissive: ACCENT, emissiveIntensity: 0.3 });
 
@@ -474,24 +412,40 @@ rotor.add(mannequin);
 
 const pelvis = mkMesh(new THREE.SphereGeometry(0.115, 18, 14), matBody);
 pelvis.position.y = 0.44;
-const torso = mkMesh(new THREE.CapsuleGeometry(0.16, 0.42, 8, 20), matBody);
+const profile = [[.105,-.25],[.13,-.22],[.123,-.12],[.14,-.04],[.187,.13],[.202,.218],[.162,.25],[.070,.28]];
+const torso = mkMesh(new THREE.LatheGeometry(profile.map(([r,y]) => new THREE.Vector2(r,y)),48),matBody);
+torso.scale.z = .75;
 torso.position.y = 0.70;
 torso.receiveShadow = true;
-const neck = mkMesh(new THREE.CylinderGeometry(0.045, 0.045, 0.10, 12), matBody);
-neck.position.y = 1.08;
-const head = mkMesh(new THREE.SphereGeometry(0.125, 24, 18), matBody);
+const skin = std(0xc9a48a, .76);
+const neck = mkMesh(new THREE.CylinderGeometry(.050,.060,.14,24),skin);
+neck.position.y = 1.003;
+const head = mkMesh(new THREE.SphereGeometry(0.115, 32, 24), skin);
+head.scale.set(.90,1.18,1.0);
 head.position.y = 1.19;
-mannequin.add(pelvis, torso, neck, head);
+const hair = mkMesh(new THREE.SphereGeometry(.120,40,24,0,2*Math.PI,0,1.43),std(0x413935,.93));
+hair.scale.set(.90,1.18,1.0);
+hair.position.copy(head.position);
+hair.rotation.x=-.06;
+const nose = mkMesh(new THREE.SphereGeometry(.021,16,12),skin);
+nose.scale.set(.63,.8,1.0);nose.position.set(0,1.185,.112);
+const collarRing = mkMesh(new THREE.TorusGeometry(.073,.015,10,48),matJoint);
+collarRing.rotation.x=Math.PI/2;collarRing.position.y=.965;
+mannequin.add(pelvis,torso,neck,head,hair,nose,collarRing);
 
 /* ---- 哑铃：金属手柄 + 两端球（体积随 m 缩放） ---- */
 function buildDumbbell() {
   const g = new THREE.Group();
   const handle = mkMesh(new THREE.CylinderGeometry(0.020, 0.020, 0.13, 16), matDumb);
   handle.rotation.x = Math.PI / 2;                  // 手柄沿局部 z（切向握持）
-  const ballGeo = new THREE.SphereGeometry(0.052, 20, 14);
+  const ballGeo = new THREE.CylinderGeometry(.066,.066,.065,12).rotateX(Math.PI/2);
   const b1 = mkMesh(ballGeo, matDumb); b1.position.z = 0.085;
   const b2 = mkMesh(ballGeo, matDumb); b2.position.z = -0.085;
   g.add(handle, b1, b2);
+  for(const side of [-1,1]){
+    const plug=mkMesh(new THREE.CylinderGeometry(.044,.044,.015,32).rotateX(Math.PI/2),matAccent);
+    plug.position.z=side*.122;g.add(plug);
+  }
   return g;
 }
 
@@ -549,10 +503,16 @@ for (let i = 0; i <= 160; i++) {
 }
 const ring = new THREE.Line(
   new THREE.BufferGeometry().setFromPoints(ringPts),
-  new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.15 })
+  new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.66 })
 );
 ring.position.y = SHOULDER_Y;
 scene.add(ring);
+const referenceRing = new THREE.Line(ring.geometry.clone(), new THREE.LineDashedMaterial({
+  color: 0xffbd63, dashSize: 0.12, gapSize: 0.07, transparent: true, opacity: 0.72
+}));
+referenceRing.computeLineDistances();
+referenceRing.position.y = SHOULDER_Y;
+scene.add(referenceRing);
 
 /* ================= 矢量箭头（加粗配色 + 大锥头 + 轻微自发光） ================= */
 function makeArrow(col, origin, headLen, headW) {
@@ -560,18 +520,31 @@ function makeArrow(col, origin, headLen, headW) {
   a.cone.material = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.45, roughness: 0.4 });
   return a;
 }
-const arrowL = makeArrow(COL_L, new THREE.Vector3(0, 2.0, 0), 0.24, 0.15);
-const arrowW = makeArrow(COL_W, new THREE.Vector3(0.36, 2.0, 0), 0.24, 0.15);
+const arrowL = makeArrow(COL_L, new THREE.Vector3(0, 1.76, 0), 0.24, 0.15);
+const arrowW = makeArrow(COL_W, new THREE.Vector3(.33, 1.76, 0), 0.24, 0.15);
 const arrowVR = makeArrow(COL_V, new THREE.Vector3(), 0.17, 0.11);
 const arrowVL = makeArrow(COL_V, new THREE.Vector3(), 0.17, 0.11);
 scene.add(arrowL, arrowW, arrowVR, arrowVL);
+function vectorLabel(symbol, color) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 96;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#' + color.toString(16);
+  ctx.font = 'italic bold 64px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(symbol,48,50);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const label = new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false,toneMapped:false}));
+  label.scale.setScalar(.25);scene.add(label);return label;
+}
+const lLabel=vectorLabel('L',COL_L),omegaLabel=vectorLabel('ω',COL_W);
 
 /* ================= 状态与物理 ================= */
 const S = {
   mode: 'A',
   omega0: 4.0, m: 1.5, I0: 1.0, r: 0.80, M: 0.0, b: 0.0,
   L: 0, omega: 0,
-  paused: false,
+  paused: false, armMove: null,
   demo: false, demoT: 0, demoR0: 0.9, rDir: 0,
   showL: true, showW: true, showV: true, showRing: true,
   Iref: 0                                           // 上次给 L 定值时的 I，用于判断收臂/伸臂
@@ -704,7 +677,7 @@ function sampleChart(dt) {                           // 采样最近 (I, ω) 作
 /* ================= 实验记录：验证 L = Iω 恒定 ================= */
 const EXPA = [];                                     // {I, w, L}
 const expCvA = $('expPlot');
-let expScanA = false, expPlotW = 330, expPlotH = 136;
+let scanTimer = null, expPlotW = 330, expPlotH = 136;
 
 function expRecordA() {
   const I = inertia(S.r), w = S.omega, L = I * w;
@@ -713,18 +686,23 @@ function expRecordA() {
   EXPA.sort((a, b) => a.I - b.I);
   drawExpA();
 }
-function expClearA() { EXPA.length = 0; drawExpA(); }
+function stopScan() {
+  clearTimeout(scanTimer);
+  scanTimer = null;
+}
+function expClearA() { stopScan(); EXPA.length = 0; drawExpA(); }
 function expScanArm() {
-  if (expScanA) return;
-  expScanA = true;
+  if (scanTimer !== null) return;
+  stopDemo();
+  S.armMove = null;
   const seq = [1.00, 0.90, 0.80, 0.70, 0.60, 0.50, 0.40, 0.32, 0.25];
   let i = 0;
   const step = () => {
-    if (i >= seq.length) { expScanA = false; return; }
+    if (i >= seq.length) { scanTimer = null; return; }
     setR(seq[i++]);
     S.omega = S.L / inertia(S.r);
     expRecordA();
-    setTimeout(step, 320);
+    scanTimer = setTimeout(step, 320);
   };
   step();
 }
@@ -805,12 +783,15 @@ function drawExpA() {
   if (!fit) conc.innerHTML = '尚未记录数据点。<span class="dim">理论：M = 0 ⟹ L = Iω = 常量。</span>';
   else conc.innerHTML = '已记录 <b>' + fit.n + '</b> 点：L = Iω = <b>' + fmt(fit.Lm) + '</b> kg·m²/s　' +
     '最大相对偏差 <b>' + fit.dev.toFixed(2) + '%</b>' +
-    '<br><span class="dim">I 收小 ' + (EXPA[EXPA.length - 1].I / EXPA[0].I).toFixed(1) + ' 倍，ω 便放大多少倍——乘积纹丝不动。</span>';
+    '<br><span class="dim">最大与最小转动惯量之比为 ' + (Math.max(...EXPA.map(p => p.I)) / Math.min(...EXPA.map(p => p.I))).toFixed(2) + '。</span>';
 }
 
 /* ================= UI 交互函数 ================= */
-function setPaused(p) { S.paused = p; $('btn-pause').textContent = p ? '继续' : '暂停'; }
+function setPaused(p) { S.paused = p; $('btn-pause').setAttribute('aria-pressed', String(p)); $('btn-pause').textContent = p ? '继续' : '暂停'; }
 function startDemo() {
+  stopScan();
+  S.armMove = null;
+  setPaused(false);
   S.demo = true; S.demoT = 0; S.demoR0 = S.r;
   $('btn-demo').classList.add('on'); $('btn-demo').textContent = '停止演示';
 }
@@ -823,9 +804,32 @@ function setR(v) {
   S.r = clamp(v, 0.25, 1.0);
   $('s-r').value = S.r.toFixed(2);
   $('v-r').textContent = S.r.toFixed(2) + ' m';
-  paintSlider($('s-r'));
 }
-function resetSim() {                                // 重置：按当前滑块重建 L
+let armReference;
+function setArmReference() {
+  armReference = { r: S.r, w: S.omega, L: S.L };
+  referenceRing.scale.set(S.r, 1, S.r);
+}
+$('arm-reference').addEventListener('click', setArmReference);
+for (const button of document.querySelectorAll('[data-arm-radius]')) {
+  button.addEventListener('click', () => {
+    stopScan();
+    stopDemo();
+    const target = Number(button.dataset.armRadius);
+    if (S.paused || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      S.armMove = null;
+      setR(target);
+      S.omega = S.L / inertia(S.r);
+      chartDirty = true;
+    } else {
+      S.armMove = { start: S.r, target, elapsed: 0 };
+    }
+  });
+}
+let instrument;
+function resetSim() {
+  instrument?.resetTimer();                                // 重置：按当前滑块重建 L
+  S.armMove = null;
   S.L = inertia(S.r) * S.omega0;
   S.omega = S.omega0;
   S.Iref = inertia(S.r);
@@ -834,25 +838,35 @@ function resetSim() {                                // 重置：按当前滑块
   rotor.rotation.y = 0;
   stopDemo();
   setPaused(false);
+  setArmReference();
 }
 
 $('btn-pause').addEventListener('click', () => setPaused(!S.paused));
-$('btn-reset').addEventListener('click', resetSim);
+$('btn-reset').addEventListener('click', () => {
+  stopScan();
+  for (const slider of document.querySelectorAll('#panelwrap .lab-range')) {
+    slider.value = slider.defaultValue;
+    slider.dispatchEvent(new Event('input'));
+  }
+  document.querySelector('input[name="mode"][value="A"]').checked = true;
+  applyModeUI('A');
+  for (const option of document.querySelectorAll('#panelwrap .checks input')) {
+    option.checked = option.defaultChecked;
+    option.dispatchEvent(new Event('change'));
+  }
+  resetSim();
+  drawExpA();
+});
 $('btn-demo').addEventListener('click', () => (S.demo ? stopDemo() : startDemo()));
 $('btn-record').addEventListener('click', expRecordA);
 $('btn-scan').addEventListener('click', expScanArm);
 $('btn-clear').addEventListener('click', expClearA);
 
-function paintSlider(el) {                           // 已填充轨道：linear-gradient(to right, #1d4ed8 p%, #e5e7eb p%)
-  const p = (+el.value - +el.min) / (+el.max - +el.min) * 100;
-  el.style.setProperty('--p', p + '%');
-}
 function bindSlider(id, valId, key, fmtFn, onChange) {
   const el = $(id), lab = $(valId);
   const apply = () => {
     S[key] = parseFloat(el.value);
     lab.textContent = fmtFn(S[key]);
-    paintSlider(el);
     if (onChange) onChange();
   };
   el.addEventListener('input', apply);
@@ -876,6 +890,8 @@ bindSlider('s-I0', 'v-I0', 'I0', x => x.toFixed(2) + ' kg·m²', () => {
   chartDirty = true;
 });
 bindSlider('s-r', 'v-r', 'r', x => x.toFixed(2) + ' m', () => {
+  stopScan();
+  S.armMove = null;
   stopDemo();
   S.omega = S.L / inertia(S.r);
   chartDirty = true;
@@ -901,32 +917,6 @@ document.querySelectorAll('input[name="mode"]').forEach(rd =>
 [['c-L', 'showL'], ['c-w', 'showW'], ['c-v', 'showV'], ['c-ring', 'showRing']].forEach(([id, key]) =>
   $(id).addEventListener('change', e => { S[key] = e.target.checked; }));
 
-/* ================= 面板折叠（左控制栏 ‹/› · 右上数据卡，小屏默认收起） ================= */
-const panelwrap = $('panelwrap'), datawrap = $('datawrap');
-const btnPanel = $('panelToggle'), btnData = $('dataToggle');
-
-function setPanelCollapsed(c) {
-  panelwrap.classList.toggle('collapsed', c);        // .collapsed → translateX(-110%)
-  document.body.classList.toggle('pclosed', c);      // 按钮移到屏幕左缘 + 标题让位
-  btnPanel.textContent = c ? '›' : '‹';
-  btnPanel.setAttribute('aria-expanded', String(!c));
-  btnPanel.setAttribute('aria-label', c ? '展开面板' : '收起面板');
-}
-function setDataCollapsed(c) {
-  datawrap.classList.toggle('collapsed', c);         // .collapsed → translateX(110%)
-  btnData.setAttribute('aria-expanded', String(!c));
-  btnData.setAttribute('aria-label', c ? '展开数据卡' : '收起数据卡');
-}
-btnPanel.addEventListener('click', () => setPanelCollapsed(!panelwrap.classList.contains('collapsed')));
-btnData.addEventListener('click', () => setDataCollapsed(!datawrap.classList.contains('collapsed')));
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  sizeChart();
-});
-
 /* ================= 动画循环 ================= */
 const clock = new THREE.Clock();
 const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tC = new THREE.Vector3();
@@ -942,13 +932,15 @@ function updateDemo(dt) {                            // 收臂 3s → 展臂 3s�
   }
 }
 
-function axialArrow(arrow, value, k, minLen, maxLen, show) {   // 轴向矢量 L / ω
+function axialArrow(arrow, label, value, k, minLen, maxLen, show) {   // 轴向矢量 L / ω
   const a = Math.abs(value);
-  if (!show || a < 0.02) { arrow.visible = false; return; }
+  if (!show || a < 0.02) { label.visible = arrow.visible = false; return; }
   let len = clamp(a * k, minLen, maxLen);
   const down = value < 0;
   if (down) len = Math.min(len, 1.45);               // 向下时不穿出地面
-  arrow.visible = true;
+  label.visible = arrow.visible = true;
+  label.position.copy(arrow.position);
+  label.position.y += (down ? -1 : 1)*(len+.11);
   arrow.setDirection(tA.set(0, down ? -1 : 1, 0));
   arrow.setLength(len, Math.min(0.24, len * 0.4), Math.min(0.15, len * 0.24));
 }
@@ -965,8 +957,18 @@ function updateVArrow(arr, db) {                     // 哑铃切向速度 v = �
   arr.setLength(len, Math.min(0.17, len * 0.45), Math.min(0.11, len * 0.28));
 }
 
+function compare(id, previous, current) {
+  const value = previous + ' → ' + current;
+  const output = $(id);
+  if (output.textContent !== value) output.textContent = value;
+}
+
 function updateHUD() {
   const I = inertia(S.r);
+  compare('compare-r', armReference.r.toFixed(2), S.r.toFixed(2));
+  compare('compare-w', fmt(armReference.w), fmt(S.omega));
+  compare('compare-L', fmt(armReference.L), fmt(S.L));
+  referenceRing.visible = S.showRing && Math.abs(S.r - armReference.r) > 0.006;
   $('d-I').textContent = fmt(I);
   $('d-w').textContent = fmt(S.omega);
   $('d-rpm').textContent = fmt(Math.abs(S.omega) * 60 / (2 * Math.PI));
@@ -1008,9 +1010,17 @@ function fmt(x) {                                    // 3 位有效数字
 function tick() {
   const frameDt = Math.min(clock.getDelta(), 0.05);
   const dt = S.paused ? 0 : frameDt;
+  const oldAngle = rotor.rotation.y;
 
   if (dt > 0) {
     if (S.demo) updateDemo(dt);
+    if (S.armMove) {
+      const move = S.armMove;
+      move.elapsed += dt;
+      const fraction = Math.min(1, move.elapsed / 0.7);
+      setR(move.start + (move.target - move.start) * smooth(fraction));
+      if (fraction === 1) S.armMove = null;
+    }
     const I = inertia(S.r);
     if (S.mode === 'B') {
       const w = S.L / I;
@@ -1028,8 +1038,8 @@ function tick() {
   ring.scale.set(S.r, 1, S.r);
   ring.visible = S.showRing;
 
-  axialArrow(arrowL, S.L, 0.085, 0.35, 2.3, S.showL);
-  axialArrow(arrowW, S.omega, 0.11, 0.30, 2.0, S.showW);
+  axialArrow(arrowL, lLabel, S.L, 0.085, 0.35, 2.3, S.showL);
+  axialArrow(arrowW, omegaLabel, S.omega, 0.11, 0.30, 2.0, S.showW);
   updateVArrow(arrowVR, armR.dumb);
   updateVArrow(arrowVL, armL.dumb);
 
@@ -1040,6 +1050,8 @@ function tick() {
   if (!S.paused || chartDirty) { drawChart(); chartDirty = false; }
 
   controls.update();
+  camera.updateMatrixWorld();
+  instrument?.update(dt, oldAngle);
   renderer.render(scene, camera);
   updateHUD();
 }
@@ -1048,10 +1060,6 @@ function tick() {
 resetSim();
 applyModeUI('A');
 sizeChart();
-if (window.innerWidth < 900) {                       // 小屏默认收起两栏
-  setPanelCollapsed(true);
-  setDataCollapsed(true);
-}
 sizeExpPlotA();
 drawExpA();
 
@@ -1068,14 +1076,44 @@ drawExpA();
   if (Q.get('M') !== null) { const el = $('s-M'); el.value = Q.get('M'); el.dispatchEvent(new Event('input')); }
   if (Q.get('b') !== null) { const el = $('s-b'); el.value = Q.get('b'); el.dispatchEvent(new Event('input')); }
   if (Q.get('demo') === '1') startDemo();
-  if (Q.get('expfull') === '1') { document.body.classList.add('expfull'); sizeExpPlotA(); drawExpA(); }
+  setArmReference();
+  if (Q.get('expfull') === '1') {
+    document.body.classList.add('expfull');
+    sizeExpPlotA();
+    drawExpA();
+  }
   if (Q.get('exp') === 'scan') setTimeout(expScanArm, 500);
   if (Q.get('exp') === 'pts') { const seq = (Q.get('pts') || '1.00,0.80,0.60,0.45,0.32,0.25').split(',');
     seq.forEach((rv, k) => setTimeout(() => { setR(parseFloat(rv)); S.omega = S.L / inertia(S.r); expRecordA(); }, 200 + k * 120));
     if (Q.get('rend')) setTimeout(() => { setR(parseFloat(Q.get('rend'))); S.omega = S.L / inertia(S.r); }, 200 + seq.length * 120 + 120); }
 })();
 
+connectLabWorkspace({
+  camera,
+  controls,
+  onResize(width, height) {
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.zoom = new URLSearchParams(location.search).has("cam") ? 1 : Math.min(1.26, 1.33*camera.aspect);
+    camera.updateProjectionMatrix();
+  },
+});
+if (!document.body.classList.contains('expfull')) instrument=rotationInstrument(THREE,{scene,rotor,camera,controls,state:S});
+const chartsObserver = new ResizeObserver(entries => {
+  for (const entry of entries) {
+    if (entry.contentRect.width <= 0) continue;
+    if (entry.target === chart) {
+      sizeChart();
+    } else {
+      sizeExpPlotA();
+      drawExpA();
+    }
+  }
+});
+chartsObserver.observe(chart);
+chartsObserver.observe(expCvA);
 renderer.setAnimationLoop(tick);
+}
 </script>
 </body>
 </html>

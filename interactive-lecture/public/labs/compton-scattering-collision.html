@@ -6,113 +6,106 @@
 <meta name="description" content="康普顿散射交互演示：调节散射角和入射波长，观察散射光子、反冲电子及波长和能量变化。">
 <title>康普顿散射｜光子—电子碰撞交互演示</title>
 <style>
-:root{
-  --bg:#edf6fb;--card:#ffffff;--ink:#243d3a;--green:#0b7566;
-  --blue:#2e6597;--red:#a63d2c;--muted:#6f858e;--line:#c9d9de;
-  --pale:#dcebe8;--gold:#d89a32;--shadow:0 14px 34px rgba(36,61,58,.10);
+:root {
+  --bg: var(--lab-bg);
+  --card: var(--lab-card);
+  --ink: var(--lab-ink);
+  --blue: var(--lab-blue);
+  --muted: var(--lab-muted);
+  --line: var(--lab-rule);
+  --pale: var(--lab-tint);
+  --red: #a63d2c;
+  --photon: #2e6597; --gold: #d89a32;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
-body{font-family:"DengXian","等线","Microsoft YaHei",Arial,sans-serif;font-size:20px;line-height:1.45;overflow-x:hidden}
+body{font-family:var(--lab-font);font-size:16px;line-height:1.5;overflow-x:hidden}
 button,input{font:inherit}
-header{height:92px;padding:18px 30px 14px;display:flex;align-items:center;gap:22px;border-bottom:1px solid rgba(11,117,102,.14);background:rgba(237,246,251,.94)}
-.brand{display:flex;align-items:center;min-width:0}
-h1{font-size:31px;line-height:1.2;margin:0;color:var(--green);font-weight:800;white-space:nowrap}
-.subtitle{font-size:16px;color:var(--muted);margin-top:3px}
-.head-chip{margin-left:auto;padding:9px 18px;border-radius:999px;background:var(--pale);color:var(--green);font-size:17px;font-weight:700;white-space:nowrap}
-main{display:grid;grid-template-columns:330px minmax(620px,1fr) 330px;gap:16px;padding:16px 20px 18px;max-width:1680px;margin:auto}
-.card{background:var(--card);border:1px solid rgba(111,133,142,.20);border-radius:16px;box-shadow:var(--shadow)}
-.controls,.data{padding:16px 18px}
-.controls h2,.data h2{font-size:22px;color:var(--green);margin:0 0 12px;font-weight:800}
+
 .group{padding:13px 0;border-top:1px solid #e7eff1}
-.group:first-of-type{border-top:0;padding-top:2px}
-.labelrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:19px;font-weight:700}
-output{color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;height:34px;accent-color:var(--green);cursor:pointer}
-.scale{display:flex;justify-content:space-between;margin-top:-6px;font-size:13px;color:#91a2a8}
-.preset,.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-button{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:8px 13px;cursor:pointer;font-weight:700;transition:.16s ease}
-button:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)}
-button.active,.primary{background:var(--green);border-color:var(--green);color:#fff}
-button.primary:hover{color:#fff;background:#08675a}
-.ghost{color:var(--muted)}
-.note{font-size:16px;color:var(--muted);background:#f5fafb;border-left:4px solid var(--blue);border-radius:8px;padding:9px 11px;margin-top:9px}
-.stage{min-width:0;display:flex;flex-direction:column;overflow:hidden}
-.stage-head{display:flex;justify-content:space-between;align-items:center;padding:13px 18px 8px}
-.stage-head h2{font-size:22px;color:var(--green);margin:0;font-weight:800}
-.status{font-size:16px;color:var(--red);font-weight:700;background:#fff7f3;border:1px solid #efd9d1;border-radius:999px;padding:5px 12px}
-#scene{display:block;width:100%;height:auto;min-height:470px;background:#fff}
+.lab-pane-heading + .group{border-top:0;padding-top:2px}
+.lab-workspace-pane .lab-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.lab-choices button{min-height:38px;padding:5px 10px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;margin-top:-3px;font-size:12px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);background:var(--bg);border-left:3px solid var(--blue);border-radius:8px;padding:9px 11px;margin:10px 0 0}
+.compton-scene{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px;min-width:0}
+.stage-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.stage-head h2{font-size:16px;color:var(--ink);margin:0}
+.status{font-size:13px;color:var(--red);font-weight:700;background:#fff7f3;border:1px solid #efd9d1;border-radius:8px;padding:5px 9px}
+#scene{display:block;width:100%;height:auto;min-width:0}
 #scene .scene-label{paint-order:stroke fill;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
-.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 18px 14px;color:var(--muted);font-size:15px}
-.stage-foot b{color:var(--ink)}
-.formula{background:var(--pale);border-radius:12px;padding:13px 10px;text-align:center;margin-bottom:14px}
-.formula .main{font:700 25px/1.3 "Times New Roman",serif;color:var(--green);white-space:nowrap}
-.formula .sub{font:18px/1.35 "Times New Roman",serif;color:var(--ink);margin-top:7px}
-.spectrum{margin:0 0 12px;padding:9px 10px 7px;background:#f9fcfd;border:1px solid #dfeaec;border-radius:12px}
-.spectrum h3{font-size:17px;color:var(--green);margin:0 0 3px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.formula{background:var(--pale);border-radius:8px;padding:10px 8px;text-align:center;margin:12px 0}
+.formula .main{font:700 20px/1.3 "Times New Roman",serif;color:var(--blue)}
+.formula .sub{font:16px/1.35 "Times New Roman",serif;color:var(--ink);margin-top:6px}
+.spectrum{margin:0 0 12px;padding:9px 10px 7px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.spectrum h3{font-size:14px;color:var(--ink);margin:0 0 3px;font-weight:700}
 .spectrum svg{display:block;width:100%;height:auto}
-.spectrum-note{text-align:center;color:var(--muted);font-size:13px;margin-top:-2px}
-.metric{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:10px 2px;border-bottom:1px solid #e7eff1;align-items:baseline}
-.metric span{font-size:17px;color:var(--muted)}
-.metric strong{font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.spectrum-note{text-align:center;color:var(--muted);font-size:12px;margin-top:-2px}
 .metric.em strong{color:var(--red)}
 .metric.blue strong{color:var(--blue)}
-.conclusion{margin-top:13px;border-radius:12px;padding:12px 13px;background:#fff8f4;border:1px solid #efd9d1;color:var(--red);font-size:18px;font-weight:700}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.conclusion{margin:12px 0 0;border-radius:8px;padding:10px;background:#fff8f4;border:1px solid #efd9d1;color:var(--red);font-size:14px;font-weight:650}
+.legend{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .swatch{display:inline-flex;align-items:center;gap:6px}.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
-.kbd{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:#fff}
-body.slide header{height:74px;padding-top:10px;padding-bottom:8px}
-body.slide .subtitle,body.slide .stage-foot .help{display:none}
-body.slide main{padding-top:10px}
-@media(max-width:1250px){main{grid-template-columns:300px 1fr}.data{grid-column:1/-1;display:grid;grid-template-columns:250px repeat(3,1fr);gap:10px}.data h2{grid-column:1/-1}.formula{margin:0}.conclusion{margin:0}.metric{padding:7px}}
-@media(max-width:850px){header{height:auto;align-items:flex-start}.head-chip{display:none}h1{font-size:25px;white-space:normal}main{grid-template-columns:1fr}.data{display:block}.stage{order:-1}#scene{min-height:370px}}
+.stage-help{margin:0;color:var(--muted);font-size:12px}
+.stage-help kbd{font:11px ui-monospace,SFMono-Regular,Menlo,monospace}
+body.slide .stage-help{display:none}
+@media(pointer:coarse),(max-width:600px){.stage-help{display:none}}
+@media(max-width:900px){.lab-choices button{min-height:44px}}
 </style>
+<link rel="stylesheet" href="/labs/lab-navigation.css">
+<link rel="stylesheet" href="./lab-workspace.css">
 </head>
-<body>
-<header>
-  <div class="brand">
-    <div><h1>康普顿散射：光子—电子碰撞</h1><div class="subtitle">拖动参数，观察一次碰撞中波长、方向、能量和动量如何同时改变</div></div>
+<body class="lab-2d">
+<header class="lab-masthead">
+  <div class="lab-masthead-inner">
+    <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+    <h1 class="lab-title">康普顿散射</h1>
+    <p class="lab-heading-note">改变散射角，观察光子波长和反冲电子的变化。</p>
   </div>
-  <div class="head-chip">相对论能量—动量守恒</div>
 </header>
 
-<main>
-  <aside class="card controls">
-    <h2>实验控制</h2>
-    <div class="group">
-      <div class="labelrow"><label for="angle">光子散射角 θ</label><output id="angleOut">90°</output></div>
-      <input id="angle" type="range" min="0" max="180" step="1" value="90">
+<main class="lab-workspace" data-lab-workspace>
+  <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+    <button type="button" class="lab-control" data-lab-toggle="parameters" aria-controls="comptonParameters" aria-expanded="true">参数</button>
+    <button type="button" class="lab-control" data-lab-toggle="data" aria-controls="comptonData" aria-expanded="true">数据</button>
+  </div>
+  <div class="lab-workspace-grid">
+  <aside class="lab-workspace-pane" id="comptonParameters" data-lab-pane="parameters" aria-labelledby="comptonParameterTitle">
+    <div class="lab-pane-heading">
+      <h2 id="comptonParameterTitle">实验参数</h2>
+      <button type="button" class="lab-control lab-reset-parameters" id="resetParameters">重置参数</button>
+    </div>
+    <div class="group lab-setting">
+      <div class="lab-setting-label"><label for="angle">光子散射角 θ</label><output class="lab-setting-value" id="angleOut">90°</output></div>
+      <input id="angle" class="lab-range" type="range" min="0" max="180" step="1" value="90">
       <div class="scale"><span>0° 前向</span><span>180° 背向</span></div>
-      <div class="preset" aria-label="散射角预设">
-        <button type="button" data-angle="45">45°</button>
-        <button type="button" data-angle="90" class="active">90°</button>
-        <button type="button" data-angle="135">135°</button>
-        <button type="button" data-angle="180">180°</button>
+      <div class="lab-choices" role="group" aria-label="散射角预设">
+        <button type="button" class="lab-control" data-angle="45">45°</button>
+        <button type="button" class="lab-control active" data-angle="90">90°</button>
+        <button type="button" class="lab-control" data-angle="135">135°</button>
+        <button type="button" class="lab-control" data-angle="180">180°</button>
       </div>
     </div>
-    <div class="group">
-      <div class="labelrow"><label for="wavelength">入射波长 λ₀</label><output id="waveOut">0.0709 nm</output></div>
-      <input id="wavelength" type="range" min="0.0200" max="0.2000" step="0.0001" value="0.0709">
+    <div class="group lab-setting">
+      <div class="lab-setting-label"><label for="wavelength">入射波长 λ₀</label><output class="lab-setting-value" id="waveOut">0.0709 nm</output></div>
+      <input id="wavelength" class="lab-range" type="range" min="0.0200" max="0.2000" step="0.0001" value="0.0709">
       <div class="scale"><span>短波 · 高能</span><span>长波 · 低能</span></div>
-      <div class="preset" aria-label="入射波长预设">
-        <button type="button" data-wave="0.0500">0.050 nm</button>
-        <button type="button" data-wave="0.0709" class="active">Mo Kα</button>
-        <button type="button" data-wave="0.1200">0.120 nm</button>
+      <div class="lab-choices" role="group" aria-label="入射波长预设">
+        <button type="button" class="lab-control" data-wave="0.0500">0.050 nm</button>
+        <button type="button" class="lab-control active" data-wave="0.0709">Mo Kα</button>
+        <button type="button" class="lab-control" data-wave="0.1200">0.120 nm</button>
       </div>
     </div>
     <div class="group">
-      <div class="actions">
-        <button type="button" id="play" class="primary">▶ 演示碰撞</button>
-        <button type="button" id="pause">暂停</button>
-        <button type="button" id="reset" class="ghost">复位</button>
-      </div>
-      <div class="note"><b>课堂观察：</b>先保持 λ₀ 不变，只增大 θ。关注 Δλ，而不是示意波纹的绝对疏密。</div>
+      <div class="note"><b>课堂观察</b>　保持入射波长不变，依次比较 45°、90° 和 180° 时的波长改变量 Δλ。</div>
       <div class="note"><b>显示说明：</b>波纹间距和粒子位移均按比例放大；箭头表示方向，不代表真实尺度。</div>
     </div>
   </aside>
 
-  <section class="card stage">
-    <div class="stage-head"><h2>碰撞过程</h2><div id="status" class="status">准备：电子静止</div></div>
+  <section class="lab-workspace-stage" aria-label="实验画面">
+    <div class="lab-2d-scene compton-scene">
+      <div class="stage-head"><h2>碰撞过程</h2><div id="status" class="status">准备：电子静止</div></div>
     <svg id="scene" viewBox="0 0 900 520" role="img" aria-label="康普顿散射中入射光子与静止电子碰撞，产生散射光子和反冲电子">
       <defs>
         <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2e6597"/></marker>
@@ -165,14 +158,27 @@ body.slide main{padding-top:10px}
         <text x="20" y="80" fill="#6f858e" font-size="14">横向动量由反冲电子平衡</text>
       </g>
     </svg>
-    <div class="stage-foot">
-      <div class="legend"><span class="swatch"><i class="dot" style="background:var(--blue)"></i>入射光子</span><span class="swatch"><i class="dot" style="background:var(--red)"></i>散射光子</span><span class="swatch"><i class="dot" style="background:var(--gold)"></i>反冲电子</span></div>
-      <div class="help"><span class="kbd">Space</span> 播放/暂停　<span class="kbd">R</span> 复位　<span class="kbd">F</span> 投影模式</div>
+      <div class="legend"><span class="swatch"><i class="dot" style="background:var(--photon)"></i>入射光子</span><span class="swatch"><i class="dot" style="background:var(--red)"></i>散射光子</span><span class="swatch"><i class="dot" style="background:var(--gold)"></i>反冲电子</span></div>
+    </div>
+    <div class="lab-stage-controls">
+      <button type="button" id="play" class="lab-control is-primary">▶ 演示碰撞</button>
+      <button type="button" id="pause" class="lab-control">暂停</button>
+      <button type="button" id="reset" class="lab-control">回到起点</button>
+      <p class="stage-help"><kbd>Space</kbd> 播放/暂停　<kbd>R</kbd> 回到起点　<kbd>F</kbd> 投影模式</p>
     </div>
   </section>
 
-  <aside class="card data">
-    <h2>实时计算</h2>
+  <aside class="lab-workspace-pane" id="comptonData" data-lab-pane="data" aria-labelledby="comptonDataTitle">
+    <div class="lab-pane-heading"><h2 id="comptonDataTitle">实时数据</h2></div>
+    <div class="lab-data-row metric blue"><span>入射波长 λ₀</span><strong class="lab-data-value" id="mLambda0">0.0709 nm</strong></div>
+    <div class="lab-data-row metric em"><span>波长改变量 Δλ</span><strong class="lab-data-value" id="mDelta">0.0024 nm</strong></div>
+    <div class="lab-data-row metric em"><span>散射波长 λ′</span><strong class="lab-data-value" id="mLambda1">0.0733 nm</strong></div>
+    <div class="lab-data-row metric blue"><span>入射光子能量 E₀</span><strong class="lab-data-value" id="mE0">17.49 keV</strong></div>
+    <div class="lab-data-row"><span>散射光子能量 E′</span><strong class="lab-data-value" id="mE1">16.91 keV</strong></div>
+    <div class="lab-data-row"><span>电子动能 Kₑ</span><strong class="lab-data-value" id="mKe">0.58 keV</strong></div>
+    <div class="lab-data-row"><span>电子反冲角 φ</span><strong class="lab-data-value" id="mPhi">43.4°</strong></div>
+    <div class="lab-data-row"><span>能量核对</span><strong class="lab-data-value" id="mCheck">E₀ = E′ + Kₑ</strong></div>
+    <div class="conclusion" id="conclusion">θ 增大 → 光子波长增加 → 光子把更多能量和动量交给电子</div>
     <div class="formula">
       <div class="main">λ′ − λ₀ = λ<sub>C</sub>(1 − cos θ)</div>
       <div class="sub">λ<sub>C</sub> = h/(m<sub>e</sub>c) = 0.002426 nm</div>
@@ -196,16 +202,8 @@ body.slide main{padding-top:10px}
       </svg>
       <div id="spectrumCaption" class="spectrum-note" aria-live="polite">蓝线位置固定，红线随 θ 向长波方向移动</div>
     </div>
-    <div class="metric blue"><span>入射波长 λ₀</span><strong id="mLambda0">0.0709 nm</strong></div>
-    <div class="metric em"><span>波长改变量 Δλ</span><strong id="mDelta">0.0024 nm</strong></div>
-    <div class="metric em"><span>散射波长 λ′</span><strong id="mLambda1">0.0733 nm</strong></div>
-    <div class="metric blue"><span>入射光子能量 E₀</span><strong id="mE0">17.49 keV</strong></div>
-    <div class="metric"><span>散射光子能量 E′</span><strong id="mE1">16.91 keV</strong></div>
-    <div class="metric"><span>电子动能 Kₑ</span><strong id="mKe">0.58 keV</strong></div>
-    <div class="metric"><span>电子反冲角 φ</span><strong id="mPhi">43.4°</strong></div>
-    <div class="metric"><span>能量核对</span><strong id="mCheck">E₀ = E′ + Kₑ</strong></div>
-    <div class="conclusion" id="conclusion">θ 增大 → 光子波长增加 → 光子把更多能量和动量交给电子</div>
   </aside>
+  </div>
 </main>
 
 <script>
@@ -341,8 +339,13 @@ body.slide main{padding-top:10px}
     if(theta===0)$('conclusion').textContent='θ = 0° 时 Δλ = 0：前向散射不产生康普顿波移';
     else if(theta===180)$('conclusion').textContent='θ = 180° 时 Δλ = 2λC：康普顿波移达到最大值';
     else $('conclusion').textContent='θ 增大 → 光子波长增加 → 光子把更多能量和动量交给电子';
-    document.querySelectorAll('[data-angle]').forEach(b=>b.classList.toggle('active',+b.dataset.angle===theta));
-    document.querySelectorAll('[data-wave]').forEach(b=>b.classList.toggle('active',Math.abs(+b.dataset.wave-lambda0)<1e-7));
+    for(const [key,value] of [['angle',theta],['wave',lambda0]]){
+      document.querySelectorAll(`[data-${key}]`).forEach(button=>{
+        const selected=Math.abs(+button.dataset[key]-value)<1e-7;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+      });
+    }
     updateSpectrum(q);
     updateScene();
   }
@@ -356,18 +359,32 @@ body.slide main{padding-top:10px}
   function play(){if(playing)return;playing=true;last=0;$('play').textContent='▶ 演示中';raf=requestAnimationFrame(tick)}
   function pause(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ 继续演示';$('status').textContent='已暂停'}
   function reset(){playing=false;cancelAnimationFrame(raf);progress=0;last=0;$('play').textContent='▶ 演示碰撞';$('status').textContent='准备：电子静止';updateScene()}
+  function resetParameters(){
+    angle.value = angle.defaultValue;
+    wavelength.value = wavelength.defaultValue;
+    theta = Number(angle.value);
+    lambda0 = Number(wavelength.value);
+    reset();
+    updateData();
+  }
   angle.addEventListener('input',()=>{theta=+angle.value;progress=0;updateData()});
   wavelength.addEventListener('input',()=>{lambda0=+wavelength.value;progress=0;updateData()});
   document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{theta=+b.dataset.angle;angle.value=theta;progress=0;updateData()}));
   document.querySelectorAll('[data-wave]').forEach(b=>b.addEventListener('click',()=>{lambda0=+b.dataset.wave;wavelength.value=lambda0;progress=0;updateData()}));
   $('play').addEventListener('click',play);$('pause').addEventListener('click',pause);$('reset').addEventListener('click',reset);
+  $('resetParameters').addEventListener('click',resetParameters);
   addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('a,button,input,select,textarea'))return;
     if(e.code==='Space'){e.preventDefault();playing?pause():play()}
     if(e.key.toLowerCase()==='r')reset();
     if(e.key.toLowerCase()==='f')document.body.classList.toggle('slide');
   });
   updateData();
 })();
+</script>
+<script type="module">
+import { connectLabPanels } from './lab-workspace.js';
+document.querySelectorAll('[data-lab-workspace]').forEach(connectLabPanels);
 </script>
 </body>
 </html>

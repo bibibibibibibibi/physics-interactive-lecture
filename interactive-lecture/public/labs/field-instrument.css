@@ -1,0 +1,18 @@
+.field-instrument {
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap;
+  gap: 3px 6px; padding: 4px 9px; background: #152b38; color: #e5f3f5;
+  border-top: 1px solid #365360;
+}
+.field-instrument button {
+  min-height: 40px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid #506977; background: #213b48; color: #d9e8ed; font: 500 13px var(--lab-font);
+}
+.field-instrument button:is(:hover,[aria-pressed="true"]) { background: #34565d; color: white; border-color: #80b9b3; }
+.field-instrument button:focus-visible { outline: 2px solid #afdcd0; }
+.field-instrument button:disabled { opacity: .5; cursor: default; }
+.field-instrument-reading { margin-inline-start: auto; color: #cbe4e4; font: 500 12px var(--lab-font); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .field-instrument { padding: 2px 5px; gap: 2px 4px; }
+  .field-instrument button { min-height: 44px; padding: 2px 6px; font-size: 12px; }
+  .field-instrument-reading { font-size: 11px; }
+}

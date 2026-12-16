@@ -1,0 +1,89 @@
+.aw-stage .lab-viewport { background:#dde1df; }
+.aw-tracer-choice { display:flex; align-items:center; gap:6px; width:fit-content; min-height:40px; font:500 13px var(--lab-font); color:#38534e; cursor:pointer; }
+.aw-tracer-choice input { width:16px; height:16px; accent-color:#26685e; }
+.aw-pair { display:flex; flex:1; min-height:0; min-width:0; }
+.aw-pair .lab-viewport { min-width:0; }
+.aw-plot-dock {
+  flex:0 0 clamp(322px,39%,640px); min-height:0; box-sizing:border-box; overflow:auto;
+  padding:clamp(12px,2vw,28px); background:#f6faf8; border-left:1px solid #c9dcd5;
+  color:#23423e; font-size:14px; scrollbar-width:thin;
+}
+.aw-plot-dock .aw-diagram { margin:14px 0 0; padding:0; border:0; border-radius:0; background:transparent; }
+.aw-plot-dock .aw-diagram > svg { max-height:51dvh; }
+.aw-plot-dock .aw-diagram p { margin-top:8px; line-height:1.55; }
+.aw-bath-controls { border-bottom:1px solid #c9dcd5; padding-bottom:5px; }
+.aw-bath-controls summary { color:#315950; font-weight:650; cursor:pointer; padding:8px 0; }
+.aw-bath-controls .lab-setting:last-child { margin-bottom:8px; }
+.aw-link-toggle[aria-expanded="true"] { color:#1d5348; background:#d9eee5; border-color:#9bc5b4; }
+@media(max-width:900px) {
+  body:has(.aw-linked) { height:auto; min-height:100dvh; overflow:auto; }
+  .aw-linked .lab-workspace-grid { flex:0 0 auto; }
+  .aw-linked .aw-stage { flex:none; }
+  .aw-linked .aw-pair { display:contents; }
+  .aw-linked .lab-viewport { flex:none; height:clamp(156px,30dvh,306px); order:0; }
+  .aw-linked .aw-console { order:1; }
+  .aw-linked .aw-plot-dock {
+    order:2; flex:none; border:0; overflow:visible; padding:5px 10px 12px;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 6px;
+  }
+  .aw-linked .lab-stage-controls { order:3; }
+  .aw-plot-dock .aw-diagram { display:contents; }
+  .aw-plot-dock .aw-diagram figcaption { grid-column:1; grid-row:1; min-width:0; }
+  .aw-plot-dock .aw-diagram figcaption select { max-width:100%; }
+  .aw-plot-dock .aw-bath-controls { grid-column:2; grid-row:1; border:0; padding:0; font-size:12px; }
+  .aw-plot-dock .aw-bath-controls[open] { grid-column:1 / -1; grid-row:2; }
+  .aw-plot-dock .aw-diagram > :not(figcaption) { grid-column:1 / -1; }
+  .aw-plot-dock .aw-diagram svg { margin-top:0; height:clamp(136px,25dvh,260px); }
+  .aw-linked .aw-bath-controls summary { min-height:44px; align-content:center; }
+}
+.experiment-body .aw-stage #scene-reading { display:none; }
+.aw-scene-status { position:absolute; top:12px; right:12px; display:grid; gap:3px; padding:6px 9px; border-radius:6px; background:rgb(12 37 42 / 86%); text-align:right; color:#c8e1db; font-size:13px; line-height:1.3; pointer-events:none; }
+.aw-scene-status strong { font-size:clamp(14px,2.3cqw,21px); color:#f3f8ef; font-weight:650; }
+.aw-gesture { position:absolute; left:10px; bottom:8px; color:#d6e5e4; background:#112931ba; border-radius:4px; padding:3px 7px; font-size:12px; pointer-events:none; }
+.aw-stage .lab-viewport #scene3d.andrews-dragging { cursor:ns-resize; }
+.aw-stage .lab-viewport #scene3d.andrews-wheel-dragging { cursor:grabbing; }
+.aw-console { flex:none; border-top:1px solid #47626a; color:#e0efed; background:#17323b; padding:7px clamp(8px,2.4cqw,20px) 4px; font-variant-numeric:tabular-nums; }
+.aw-console-heading,.aw-travel { display:flex; align-items:center; gap:10px; }
+.aw-console-heading { min-height:28px; flex-wrap:wrap; column-gap:12px; row-gap:0; }
+.aw-console-heading span { font-size:13px; }
+.aw-console-heading span + span { color:#b9d6d4; }
+.aw-console-heading strong { margin-left:auto; color:#f8d4a3; font:650 clamp(15px,2.5cqw,22px)/1.15 var(--lab-font); }
+.aw-travel input { flex:1; min-width:35px; height:36px; accent-color:#86d4c4; cursor:pointer; }
+.aw-travel button { min-height:36px; min-width:46px; color:#e0eeeb; background:#23434b; border:1px solid #5e7a7e; font:600 13px var(--lab-font); cursor:pointer; }
+.aw-travel button[aria-pressed="true"] { color:#102e29; background:#abdace; border-color:#abdace; }
+.aw-travel button:disabled { opacity:.5; cursor:default; }
+.aw-travel :focus-visible { outline:2px solid #e1efc1; outline-offset:1px; }
+.aw-checkpoint { display:flex; align-items:stretch; gap:6px; }
+.aw-checkpoint button { min-height:38px; padding:4px 12px; border:1px solid #799a9c; border-radius:7px; background:#23434b; color:#e4f1ee; cursor:pointer; font:600 13px var(--lab-font); }
+.aw-checkpoint button:first-child { color:#10332e; background:#b8e5d5; border-color:#b8e5d5; }
+.aw-checkpoint button:last-child { margin-left:auto; }
+.aw-checkpoint button:focus-visible { outline:2px solid #ffe0a9; outline-offset:1px; }
+.aw-awaiting-choice .aw-console-heading span:first-child { color:#b8e5d5; font-weight:650; }
+.aw-awaiting-choice :is(#toggle-motion,#step-motion) { display:none; }
+.aw-landmarks { min-width:0; margin:13px 0 0; padding:8px 0 0; border:0; border-top:1px solid #dce5e7; }
+.aw-landmarks legend { font-size:13px; font-weight:650; color:#2d4d53; padding-right:10px; }
+.aw-jumps { display:flex; flex-wrap:wrap; gap:5px; }
+.aw-jumps:has(> button:nth-child(4)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.aw-jumps button { flex:1 1 auto; min-height:40px; padding:4px 7px; font-size:13px; cursor:pointer; }
+.aw-explanation { margin:10px 0 0; color:#405d62; font-size:13px; }
+.aw-diagram { margin:4px 0 12px; padding:8px; background:#f5faf8; border:1px solid #c8dcd5; border-radius:9px; }
+.aw-diagram figcaption select { margin:0; min-height:36px; color:#234e48; background:#fdfefd; border-color:#c7d9d1; font-weight:650; }
+.aw-diagram svg { display:block; width:100%; height:auto; margin-top:5px; }
+.aw-diagram p { margin:3px 0 0; font-size:12px; color:#455e57; }
+.aw-diagram svg path { stroke-linejoin:round; stroke-linecap:round; }
+.aw-axes path { fill:none; stroke:#d7e3df; stroke-width:0.8; }
+.aw-axes path.aw-axis { stroke:#78948d; stroke-width:1.05; }
+.aw-axes text { font:11px var(--lab-font); fill:#4d655d; }
+.aw-cursor { fill:#bf632c; stroke:#fff; stroke-width:1.7; pointer-events:none; }
+.aw-offscale { fill:#866045; font:11px var(--lab-font); }
+.aw-sources { display:flex; flex-wrap:wrap; gap:4px 10px; padding-top:5px; font-size:12px; }
+@media(max-width:900px) {
+  .aw-jumps button,.aw-travel button,.aw-travel input,.aw-checkpoint button,.aw-diagram figcaption select { min-height:44px; }
+  .aw-checkpoint button { padding-inline:8px; }
+  .aw-console { padding-top:4px; }
+}
+@media(max-width:900px) and (max-height:740px) {
+  .lab-workspace-grid:has(.aw-stage) .lab-workspace-pane { max-height:32dvh; }
+  .aw-scene-status { top:7px; right:7px; font-size:11px; }
+  .aw-gesture { bottom:3px; left:4px; font-size:11px; }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维交互实验 · 物含妙理</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./lab-navigation.css">
+<link rel="stylesheet" href="./lab-workspace.css">
+<link rel="stylesheet" href="./experiment-3d.css">
+<script type="importmap">
+{"imports":{"three":"/weblec/sp5/vendor/three.module.js","three/addons/":"/weblec/sp5/vendor/addons/"}}
+</script>
+<script type="module" src="./experiment-3d.js"></script>
+</head>
+<body class="lab-3d experiment-body">
+<header class="lab-masthead">
+  <div class="lab-masthead-inner">
+    <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+    <h1 class="lab-title" id="lab-title">三维交互实验</h1>
+    <p class="lab-heading-note" id="lab-summary"></p>
+  </div>
+</header>
+<main class="lab-workspace" data-lab-workspace>
+  <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+    <button class="lab-control" data-lab-toggle="parameters" type="button" aria-expanded="true" aria-controls="parameters">参数</button>
+    <button class="lab-control" data-lab-toggle="data" type="button" aria-expanded="true" aria-controls="data">数据</button>
+    <nav class="experiment-navigation" aria-label="三维实验顺序">
+      <a id="previous-experiment" class="lab-control" hidden>上一项</a>
+      <a id="next-experiment" class="lab-control" hidden>下一项</a>
+    </nav>
+  </div>
+  <div class="lab-workspace-grid">
+    <aside class="lab-workspace-pane" data-lab-pane="parameters" id="parameters" aria-labelledby="parameters-heading">
+      <div class="lab-pane-heading">
+        <h2 id="parameters-heading">实验参数</h2>
+        <button class="lab-control lab-reset-parameters" type="button" id="reset-parameters" disabled>重置参数</button>
+      </div>
+      <div id="settings"></div>
+      <section class="experiment-task" id="task-section" hidden>
+        <h3>课堂任务</h3>
+        <p id="experiment-task"></p>
+      </section>
+    </aside>
+    <section class="lab-workspace-stage" aria-label="三维展示">
+      <div class="lab-viewport" data-lab-viewport>
+        <p class="experiment-loading" id="experiment-loading" role="status">正在载入三维场景</p>
+      </div>
+      <div class="experiment-glance" id="scene-reading" role="group" aria-label="场景读数" hidden>
+        <label class="experiment-glance-picker">
+          <span id="scene-reading-label"></span>
+          <select id="scene-reading-select" aria-label="选择随画面显示的观测量" aria-describedby="scene-reading-value"></select>
+        </label>
+        <strong id="scene-reading-value"></strong>
+        <button id="scene-reading-details" type="button" aria-controls="data">全部数据</button>
+      </div>
+      <ul id="experiment-legend" class="experiment-legend" aria-label="图例" hidden></ul>
+      <div class="lab-stage-controls" data-lab-view-controls>
+        <div class="experiment-transport" id="transport" role="group" aria-label="动画播放" hidden>
+          <button class="lab-control" type="button" id="toggle-motion" aria-pressed="false">暂停</button>
+          <select class="lab-control" id="playback-rate" aria-label="播放速度" title="播放速度">
+            <option value="0.25">¼×</option><option value="0.5">½×</option>
+            <option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+          <button class="lab-control" type="button" id="step-motion" title="推进 0.1 秒动画时间" hidden>单步</button>
+        </div>
+      </div>
+    </section>
+    <aside class="lab-workspace-pane" data-lab-pane="data" id="data" aria-labelledby="data-heading">
+      <div class="lab-pane-heading">
+        <h2 id="data-heading" tabindex="-1">实时数据</h2>
+        <button class="lab-control lab-reset-parameters" type="button" id="record-observation" disabled>记录读数</button>
+      </div>
+      <dl class="experiment-readings" id="readings"></dl>
+      <figure class="experiment-histogram" id="histogram" hidden>
+        <figcaption>分子速率分布（m/s）</figcaption>
+        <ul id="histogram-bins"></ul>
+      </figure>
+      <section id="observation-section" class="experiment-observations" hidden>
+        <div class="experiment-record-heading"><h3>观测对照</h3><button class="lab-control lab-reset-parameters" type="button" id="clear-observations">清空</button></div>
+        <p class="experiment-record-note" id="observation-note"></p>
+        <div id="observation-comparison"></div>
+        <ol id="observations"></ol>
+      </section>
+      <section id="model-section" class="experiment-model" hidden>
+        <h3>模型说明</h3>
+        <p id="model-note"></p>
+        <nav id="textbook-links" aria-label="相关课本小节"></nav>
+      </section>
+    </aside>
+  </div>
+</main>
+<section class="lab-webgl-fallback" id="lab-webgl-fallback" hidden>
+  <h1 id="fallback-heading">此设备无法启动三维实验</h1>
+  <p id="fallback-message">可以阅读对应课本小节，或返回实验目录。</p>
+  <a id="fallback-textbook" hidden>阅读对应课本</a>
+  <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+</section>
+<noscript><p class="experiment-noscript">请开启浏览器的 JavaScript 以使用三维实验。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,260 @@
+.zeroth-stage .lab-viewport {
+  background: #c7d0d1;
+}
+
+.zeroth-stage #scene-reading {
+  display: none;
+}
+
+.zeroth-stage :is(#toggle-motion, #step-motion):disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.zeroth-instrument {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 10px clamp(9px, 1.3vw, 18px);
+  border-top: 1px solid #49666c;
+  background: #17323b;
+  color: #e6f1ef;
+  font-variant-numeric: tabular-nums;
+}
+
+.zeroth-instrument .lab-control,
+.zeroth-prediction summary {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid #55747a;
+  border-radius: 7px;
+  background: #25454d;
+  color: #eef8f4;
+  font: 600 13px/1.25 var(--lab-font);
+  cursor: pointer;
+}
+
+.zeroth-instrument .lab-control:enabled:not([aria-pressed="true"]):hover,
+.zeroth-prediction summary:hover {
+  background: #315a62;
+}
+
+.zeroth-instrument .lab-control[aria-pressed="true"] {
+  border-color: #a5d4c7;
+  background: #b4dcd1;
+  color: #173b33;
+}
+
+.zeroth-instrument .lab-control:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.zeroth-instrument :focus-visible {
+  outline: 2px solid #c9ede1;
+  outline-offset: 2px;
+}
+
+.zeroth-conditions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 7px;
+}
+
+.zeroth-setups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.zeroth-setups .lab-control,
+.zeroth-prediction summary {
+  border-color: #547077;
+  background: #1d3942;
+}
+
+.zeroth-prediction {
+  position: relative;
+}
+
+.zeroth-prediction summary {
+  display: list-item;
+  align-content: center;
+  white-space: nowrap;
+}
+
+.zeroth-prediction-options {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 calc(100% + 6px) auto;
+  display: flex;
+  gap: 5px;
+  width: max-content;
+  max-width: calc(100vw - 42px);
+  padding: 6px;
+  border: 1px solid #44676f;
+  border-radius: 9px;
+  background: #17323b;
+  box-shadow: 0 9px 20px rgb(13 25 31 / 26%);
+}
+
+.zeroth-contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 5px;
+}
+
+.zeroth-readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 7px;
+  border-top: 1px solid #44636a;
+}
+
+.zeroth-readings > div + div {
+  padding-inline-start: clamp(8px, 1.25vw, 16px);
+  border-inline-start: 1px solid #36535b;
+}
+
+.zeroth-readings dt {
+  color: #c5ddda;
+  font-size: 12px;
+}
+
+.zeroth-readings dd {
+  margin: 1px 0 0;
+  color: #d5f3e9;
+  font: 680 clamp(16px, 1.7vw, 24px)/1.15 var(--lab-font);
+  white-space: nowrap;
+}
+
+.zeroth-readings [data-probe-reading="current"] {
+  color: #f6d49f;
+}
+
+.zeroth-readings .zeroth-reading-pending {
+  padding-block: 3px;
+  color: #b2caca;
+  font-size: clamp(10px, 1.05vw, 13px);
+}
+
+.zeroth-contact-status {
+  margin: 0;
+  min-height: 1.5em;
+  color: #cee2de;
+  font-size: 12px;
+}
+
+.zeroth-chart {
+  margin: 4px 0 12px;
+  padding: 9px;
+  border: 1px solid #d1e1de;
+  border-radius: 9px;
+  background: #f5f9f7;
+}
+
+.zeroth-chart figcaption {
+  color: #234943;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.zeroth-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block-start: 5px;
+}
+
+.zeroth-chart-grid path {
+  fill: none;
+  stroke: #d8e4e0;
+  stroke-width: .8;
+}
+
+.zeroth-chart-grid .zeroth-chart-axis {
+  stroke: #859b96;
+  stroke-width: 1.1;
+}
+
+.zeroth-chart-grid text {
+  fill: #4b665e;
+  font: 11px var(--lab-font);
+}
+
+.zeroth-chart path[class^="zeroth-chart-"]:not(.zeroth-chart-axis) {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.zeroth-chart circle {
+  fill: var(--series);
+  stroke: #f5f9f7;
+  stroke-width: .9;
+}
+
+.zeroth-chart-a { --series: #ad5327; }
+.zeroth-chart-b { --series: #166b60; }
+.zeroth-chart-c { --series: #304f88; }
+.zeroth-chart path.zeroth-chart-b { stroke-dasharray: 5 4; }
+
+.zeroth-chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zeroth-chart-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #3e5d56;
+  font-size: 11px;
+}
+
+.zeroth-chart-key li::before {
+  content: "";
+  width: 13px;
+  border-top: 2px solid var(--series);
+}
+
+.zeroth-chart-key .zeroth-chart-b::before {
+  border-top-style: dashed;
+}
+
+@media (max-width: 900px) {
+  body:has(.zeroth-stage) {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+  .zeroth-stage .lab-viewport {
+    flex: 1 0 clamp(218px, 41dvh, 380px);
+  }
+  .zeroth-instrument .lab-control,
+  .zeroth-prediction summary {
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+  .zeroth-instrument {
+    gap: 6px;
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 370px) {
+  .zeroth-instrument .lab-control,
+  .zeroth-prediction summary {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,61 @@
+.induction-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  background: #101e32;
+  border-bottom: 1px solid #2a4563;
+}
+
+.induction-toolbar > .lab-control {
+  min-height: 44px;
+  padding-inline: 12px;
+  border-color: #4c6885;
+  background: #1b314a;
+  color: #eef6ff;
+}
+
+.induction-toolbar > .induction-ground {
+  min-width: 94px;
+  font-weight: 700;
+  background: #e7effb;
+  border-color: #bfd7f2;
+  color: #173a62;
+}
+
+.induction-toolbar > .induction-ground[aria-pressed="true"] {
+  color: #193b34;
+  background: #bceadd;
+  border-color: #79ccb6;
+}
+
+.induction-toolbar > .lab-control:hover { border-color: #c7deff; box-shadow: inset 0 0 0 1px #c7deff; }
+.induction-status { margin: 0 2px; color: #cfdaeb; font-size: 12px; line-height: 1.45; }
+
+.induction-comparison {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #d1e2f4;
+  border-radius: 10px;
+  background: #f3f8fe;
+}
+
+.induction-comparison h3 { margin: 0; color: var(--lab-ink); font-size: 14px; }
+.induction-sequences { display: grid; gap: 6px; }
+.induction-sequences button {
+  min-height: 44px;
+  padding-inline: 10px;
+  background: #fff;
+  color: #194674;
+  text-align: start;
+}
+.induction-sequences button[aria-pressed="true"] { background: #dceefe; border-color: #a9cce9; }
+.induction-progress { margin: 0; color: #244a70; font-size: 12px; }
+.induction-progress:empty { display: none; }
+
+@media (max-width: 640px) {
+  .induction-status { flex-basis: 100%; }
+}

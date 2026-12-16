@@ -1,0 +1,38 @@
+figure.michelson-detector {
+  margin: 4px 0 14px;
+  padding: 10px;
+  border: 1px solid #cad7de;
+  border-radius: 12px;
+  color: #233d48;
+  background: #f6f9fa;
+  font: 13px/1.45 var(--lab-font, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.michelson-detector figcaption { padding: 0 1px 8px; font-weight: 650; }
+.michelson-detector .md-body { display: grid; gap: 8px; }
+.michelson-detector .md-image { display: grid; align-items: center; background: #101e26; border-radius: 6px; }
+.michelson-detector canvas { display: block; width: 100%; height: auto; border-radius: 6px; cursor: crosshair; touch-action: none; }
+.michelson-detector canvas:focus-visible { outline: 2px solid #67b5d4; outline-offset: -2px; }
+.michelson-detector .md-meter { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1px 5px; }
+.michelson-detector .md-meter span, .michelson-detector .md-step-label { color: #49616f; font-size: 11px; }
+.michelson-detector .md-meter output { color: #174d52; font: 650 22px/1.2 var(--lab-font, system-ui, sans-serif); }
+.michelson-detector .md-position { grid-column: 1 / -1; color: #466173; font-size: 12px; }
+.michelson-detector .md-profile { margin-top: 8px; padding: 6px 9px; border-radius: 5px; background: #172832; color: #e1e9ed; font-size: 11px; }
+.michelson-detector .md-profile svg { display: block; width: 100%; max-height: 72px; }
+.michelson-detector .md-step-label { margin: 8px 0 4px; }
+.michelson-detector .md-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.michelson-detector .md-actions button { min-height: 44px; padding: 4px 9px; font-size: 13px; cursor: pointer; }
+.michelson-detector .md-actions button:disabled { opacity: .5; cursor: default; }
+
+.michelson-screen-view .michelson-detector {
+  width: min(100%, 750px); max-width: 100%; margin: auto;
+  border-color: #314954; color: #dfebea; background: #14252e;
+}
+.michelson-screen-view .michelson-detector :is(.md-meter span, .md-step-label, .md-position) { color: #bbd1d6; }
+.michelson-screen-view .michelson-detector .md-meter output { color: #bcf5da; }
+.michelson-screen-view .michelson-detector .md-profile { background: #0e1d24; }
+@container (min-width: 490px) {
+  .michelson-screen-view .md-body { grid-template-columns: minmax(0, 1.8fr) minmax(145px, 1fr); align-items: center; gap: 16px; }
+  .michelson-screen-view .md-meter { display: grid; grid-template-columns: 1fr; }
+  .michelson-screen-view .md-meter output { font-size: clamp(24px, 3vw, 40px); }
+}

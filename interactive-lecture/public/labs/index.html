@@ -1,88 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>交互实验 · 物理课堂</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互实验 · 物含妙理</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-  :root {
-    --ink: #273d3a; --mute: #61716a; --accent: #47675b; --rule: #d8dcd0;
-    --gold: #e5c98b; --gold-ink: #203f32;
-    --serif: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #f7f7f0; color: var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
-  a { color: inherit; text-decoration: none; }
-  .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
-  header { background: #fafaf5; border-bottom: 1px solid var(--rule);
-           position: sticky; top: 0; z-index: 10; }
-  .bar { display: flex; align-items: center; gap: 14px; min-height: 64px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 54px; height: auto; display: block; }
-  .brand-name { font: 500 17px/1.1 var(--serif); letter-spacing: .11em; color: #304c40; }
-  .brand-dept { font-size: 9px; letter-spacing: .12em; color: #647367; margin-top: 3px; }
-  .back { margin-left: auto; font-size: 13px; color: var(--mute);
-          border: 1px solid var(--rule); border-radius: 8px; padding: 7px 12px; background: #fff; }
-  .back:hover { background: #ecefe4; }
-  h1 { font: 500 34px/1.3 var(--serif); margin: 34px 0 6px; }
-  .sub { color: var(--mute); font-size: 14px; margin-bottom: 26px; }
-  h2 { font: 500 19px/1.4 var(--serif); color: var(--accent);
-       margin: 26px 0 10px; display: flex; align-items: baseline; gap: 10px; }
-  h2 small { font: 12px/1.4 sans-serif; color: var(--mute); letter-spacing: .05em; }
-  ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-  li a { display: flex; align-items: center; gap: 10px; background: #fdfdf9;
-         border: 1px solid var(--rule); border-radius: 10px; padding: 13px 16px; font-size: 14px;
-         transition: background .15s ease; }
-  li a:hover { background: #ecefe4; }
-  li a::before { content: ''; width: 8px; height: 8px; border-radius: 50%;
-                 background: var(--gold); border: 1.5px solid #b38e4f; flex: none; }
-  li a::after { content: '↗'; margin-left: auto; color: var(--mute); font-size: 12px; }
-  footer { margin-top: 44px; padding-block: 20px; border-top: 1px solid var(--rule);
-           color: var(--mute); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-</style>
+<link rel="stylesheet" href="/assets/site-header.css">
+<link rel="stylesheet" href="./lab-navigation.css">
+<link rel="stylesheet" href="./lab-catalog.css">
+<script type="module" src="/assets/course-account.js"></script>
 </head>
 <body>
-<header><div class="wrap bar">
-  <a class="brand" href="/">
-    <img src="/assets/gewu-header.svg" alt="" onerror="this.style.display='none'">
-    <span><span class="brand-name">物理课堂</span><div class="brand-dept">暨南大学物理学系</div></span>
-  </a>
-  <a class="back" href="/">← 返回课程目录</a>
-</div></header>
-<main class="wrap">
-  <h1>交互实验</h1>
-  <p class="sub">可调参数的物理模拟：拖动、暂停、换条件，把公式变成手上的感觉。</p>
-
-  <h2>力学 <small>第四章 · 刚体转动</small></h2>
-  <ul>
-    <li><a href="/labs/angular-momentum-conservation-3d.html">角动量守恒 · 转台收臂实验（3D）</a></li>
+<header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="/" aria-label="物含妙理首页">
+      <span class="site-brand-caption">
+        <span class="site-brand-name">物含妙理</span>
+        <span class="site-brand-department">暨南大学物理学系</span>
+      </span>
+    </a>
+    <a class="site-account" href="/classroom/" data-course-account>登录</a>
+  </div>
+</header>
+<main class="lab-directory">
+  <a class="lab-return-link" href="/?menu=physics#catalog">大学物理课程目录</a>
+  <header class="lab-directory-heading">
+    <h1>交互实验</h1>
+    <p>调节参数，看看公式里的量会怎样一起变化。</p>
+  </header>
+  <div id="lab-filters" class="lab-filters" role="group" aria-label="按学科筛选实验" hidden>
+    <button type="button" data-subject="" aria-pressed="true">全部实验</button>
+    <button type="button" data-subject="mechanics" aria-pressed="false">力学</button>
+    <button type="button" data-subject="electromagnetism" aria-pressed="false">电磁学</button>
+    <button type="button" data-subject="waves" aria-pressed="false">振动与波</button>
+    <button type="button" data-subject="optics" aria-pressed="false">光学</button>
+    <button type="button" data-subject="quantum" aria-pressed="false">量子物理</button>
+    <button type="button" data-subject="thermal" aria-pressed="false">热学</button>
+  </div>
+  <p id="lab-status" class="lab-status" role="status"></p>
+  <ul id="lab-list" class="lab-list">
+    <li data-subject="electromagnetism"><a class="lab-card" href="/labs/electromagnetic-induction-lab.html">
+      <img src="./previews/induction.webp" alt="" width="640" height="260">
+      <div class="lab-card-copy"><span class="lab-subject">电磁学 · 第八章</span>
+        <h2>电磁感应</h2><p>改变磁通量，观察感应电动势的大小和方向。</p></div>
+    </a></li>
+    <li data-subject="waves"><a class="lab-card" href="/labs/standing-wave-lab.html">
+      <img src="./previews/standing-wave.webp" alt="" width="640" height="260">
+      <div class="lab-card-copy"><span class="lab-subject">振动与波 · 第十章</span>
+        <h2>驻波</h2><p>叠加两列反向行波，找出波节并测量波节间距。</p></div>
+    </a></li>
+    <li data-subject="optics"><a class="lab-card" href="/labs/circular-aperture-diffraction-principles.html">
+      <img src="./previews/airy-pattern.webp" alt="" width="640" height="260" loading="lazy">
+      <div class="lab-card-copy"><span class="lab-subject">光学 · 第十一章</span>
+        <h2>圆孔衍射原理</h2><p>调节口径，从艾里图样和强度曲线读出第一暗环。</p></div>
+    </a></li>
+    <li data-subject="optics"><a class="lab-card" href="/labs/circular-aperture-diffraction-3d.html">
+      <img src="./previews/aperture.webp" alt="" width="640" height="260" loading="lazy">
+      <div class="lab-card-copy"><span class="lab-subject">光学 · 第十一章</span>
+        <h2>圆孔衍射三维实验</h2><p>拖动光阑调节孔径，到观察屏上测量第一暗环，判断相邻两点能否分辨。</p></div>
+    </a></li>
+    <li data-subject="optics"><a class="lab-card" href="/labs/diffraction-grating-lab.html">
+      <img src="./previews/grating.webp" alt="" width="640" height="260" loading="lazy">
+      <div class="lab-card-copy"><span class="lab-subject">光学 · 第十一章</span>
+        <h2>衍射光栅</h2><p>调节缝距和缝数，比较亮纹的位置、锐度和缺级。</p></div>
+    </a></li>
+    <li data-subject="quantum"><a class="lab-card" href="/labs/compton-scattering-collision.html">
+      <img src="./previews/compton.webp" alt="" width="640" height="260" loading="lazy">
+      <div class="lab-card-copy"><span class="lab-subject">量子物理 · 第十五章</span>
+        <h2>康普顿散射</h2><p>改变散射角，观察光子波长和反冲电子的变化。</p></div>
+    </a></li>
   </ul>
-
-  <h2>电磁学 <small>第八章 · 电磁感应</small></h2>
-  <ul>
-    <li><a href="/labs/electromagnetic-induction-lab.html">电磁感应交互实验室</a></li>
-  </ul>
-
-  <h2>振动与波 <small>第十章 · 波动</small></h2>
-  <ul>
-    <li><a href="/labs/standing-wave-lab.html">驻波配套动画</a></li>
-  </ul>
-
-  <h2>光学 <small>第十一章 · 光学</small></h2>
-  <ul>
-    <li><a href="/labs/circular-aperture-diffraction-principles.html">圆孔衍射原理 · 从惠更斯–菲涅耳到艾里图样</a></li>
-    <li><a href="/labs/circular-aperture-diffraction-3d.html">圆孔的夫琅禾费衍射 · 艾里图样（3D）</a></li>
-    <li><a href="/labs/diffraction-grating-lab.html">衍射光栅交互实验室</a></li>
-  </ul>
-
-  <h2>量子与粒子物理 <small>第十五章 · 量子物理</small></h2>
-  <ul>
-    <li><a href="/labs/compton-scattering-collision.html">康普顿散射 · 光子—电子碰撞演示</a></li>
-  </ul>
-
-  <footer><span>物理课堂 · 暨南大学物理学系</span><a href="/learn/formulas.html">公式速查</a><a href="/learn/knowledge-map.html">知识图谱</a></footer>
 </main>
+<script type="module">
+  import { experimentUrl, labExperiments } from './lab-experiments.js';
+
+  const filters = document.getElementById('lab-filters');
+  const status = document.getElementById('lab-status');
+  const buttons = [...filters.querySelectorAll('button')];
+  const list = document.getElementById('lab-list');
+  for (const experiment of labExperiments) {
+    const item = document.createElement('li');
+    item.dataset.subject = experiment.subject;
+    const card = document.createElement('a');
+    card.className = 'lab-card';
+    card.href = experimentUrl(experiment.id);
+    const preview = new Image(640, 266);
+    preview.alt = '';
+    preview.loading = 'lazy';
+    preview.src = './previews/' + experiment.id + '.webp';
+    const copy = document.createElement('div');
+    copy.className = 'lab-card-copy';
+    const subject = document.createElement('span');
+    subject.className = 'lab-subject';
+    const label = buttons.find(button => button.dataset.subject === experiment.subject).textContent;
+    subject.textContent = label + ' · §' + experiment.section;
+    const title = document.createElement('h2');
+    title.textContent = experiment.title;
+    const summary = document.createElement('p');
+    summary.textContent = experiment.summary;
+    copy.append(subject, title, summary);
+    card.append(preview, copy);
+    item.append(card);
+    list.append(item);
+  }
+  const cards = [...document.querySelectorAll('#lab-list > li')];
+  function selectSubject(subject) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.subject === subject));
+    for (const card of cards) card.hidden = Boolean(subject) && card.dataset.subject !== subject;
+    status.textContent = `已显示 ${cards.filter(card => !card.hidden).length} 个实验`;
+  }
+  const url = new URL(location.href);
+  const initial = url.searchParams.get('subject');
+  if (buttons.some(button => button.dataset.subject === initial)) selectSubject(initial);
+  filters.hidden = false;
+  for (const button of buttons) button.addEventListener('click', () => {
+    const { subject } = button.dataset;
+    if (subject) url.searchParams.set('subject', subject);
+    else url.searchParams.delete('subject');
+    history.replaceState(null, '', url);
+    selectSubject(subject);
+  });
+</script>
 </body>
 </html>

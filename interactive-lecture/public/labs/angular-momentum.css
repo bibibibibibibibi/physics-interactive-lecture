@@ -1,0 +1,417 @@
+/* Angular momentum uses the shared workspace with a dedicated instrument strip. */
+.angular-lab {
+  --angular-ink: #17343e;
+  --angular-muted: #526a72;
+  --angular-rule: #d4e2e3;
+  --angular-accent: #16766a;
+  --angular-reference: #647b8e;
+}
+
+.angular-lab .lab-viewport { background: #e0e7e5; }
+.angular-lab .lab-workspace-stage { border-color: #a7b8bd; }
+.angular-lab .lab-workspace-bar { flex-wrap: wrap; }
+.angular-lab .angular-scene-switch {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  margin-inline-end: 4px;
+  padding: 3px;
+  border: 1px solid #cadbdb;
+  border-radius: 10px;
+  background: #e3eeee;
+}
+.angular-lab .angular-scene-switch .lab-control {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-color: transparent;
+  color: #36545a;
+  background: transparent;
+}
+.angular-lab .angular-scene-switch .lab-control[aria-pressed="true"] {
+  border-color: #abc9c6;
+  color: #0f4c48;
+  background: #fbfdfd;
+  box-shadow: 0 1px 2px rgb(22 53 55 / 10%);
+}
+.angular-lab .angular-demo-note {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--angular-rule);
+  color: var(--angular-muted);
+  font: 12px/1.5 var(--lab-font);
+}
+.angular-lab .angular-skate-guide { color: #bddad6; }
+body.angular-lab[data-angular-view="skater"] .angular-plot-dock { background: #f0f6f7; }
+.angular-lab .experiment-glance { display: none; }
+.angular-lab .angular-pair {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.angular-lab .angular-plot-dock {
+  position: relative;
+  flex: 0 0 clamp(282px, 35%, 495px);
+  min-width: 0;
+  overflow: auto;
+  padding: clamp(12px, 1.65vw, 24px);
+  border-inline-start: 1px solid var(--angular-rule);
+  background: #f2f7f7;
+  scrollbar-width: thin;
+}
+
+.angular-lab .angular-scene-status {
+  position: absolute;
+  inset: 9px 9px auto auto;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  max-width: calc(100% - 106px);
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 8px;
+  color: #d0e5df;
+  background: rgb(15 38 44 / 88%);
+  text-align: end;
+  font: 500 12px/1.3 var(--lab-font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.angular-lab .angular-scene-status strong {
+  color: #f5faf8;
+  font-size: clamp(14px, 2.4cqw, 20px);
+  font-weight: 650;
+}
+
+.angular-lab .angular-console {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, .85fr);
+  align-items: center;
+  gap: 5px 18px;
+  padding: 8px 12px;
+  border-top: 1px solid #50717a;
+  color: #d9ede9;
+  background: #17343e;
+  font: 500 13px/1.45 var(--lab-font);
+}
+
+.angular-lab .angular-console :is(button, select) {
+  min-height: 38px;
+  padding: 4px 10px;
+  border-color: #647f87;
+  color: #e7f6f4;
+  background: #244a53;
+  font: inherit;
+  cursor: pointer;
+}
+
+.angular-lab .angular-console button:is(.is-primary, [aria-pressed="true"]):not(:disabled) {
+  border-color: #a0dacf;
+  color: #143a3b;
+  background: #aee0d3;
+  font-weight: 700;
+}
+
+.angular-lab .angular-console button:hover:not(:disabled) { border-color: #b1e0d8; }
+.angular-lab .angular-console button:disabled { color: #9db6bc; opacity: .55; cursor: default; }
+.angular-lab .angular-console input[type="range"] { min-height: 38px; accent-color: #9de2cf; }
+.angular-lab .angular-console :is(button, select, input):focus-visible { outline: 2px solid #ffd2a0; outline-offset: 2px; }
+
+.angular-lab .angular-controls,
+.angular-lab .angular-control,
+.angular-lab .angular-run-actions,
+.angular-lab .angular-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  min-width: 0;
+}
+
+.angular-lab .angular-run-actions .lab-control { min-width: 4em; }
+.angular-lab .angular-run-actions #toggle-motion {
+  width: auto;
+  min-width: 5.4em;
+  border-color: #a0dacf;
+  color: #143a3b;
+  background: #aee0d3;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.angular-lab .angular-run-actions .experiment-transport { margin: 0; }
+.angular-lab .angular-run-actions .experiment-transport #step-motion { width: auto; min-width: 0; white-space: nowrap; }
+.angular-lab .angular-console .angular-control { display: grid; grid-template-columns: auto minmax(42px, 1fr) auto; }
+.angular-lab .angular-control input[type="range"] { width: 100%; margin: 0; }
+.angular-lab .angular-control output { min-width: 7ch; color: #ffe2b6; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.angular-lab .angular-measure {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.angular-lab .angular-measure button { flex: none; }
+.angular-lab .angular-timing {
+  flex: 1 1 8.5em;
+  min-width: 0;
+  padding-inline-start: 4px;
+  color: #d1e6e4;
+  font: 500 12px/1.4 var(--lab-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.angular-lab .angular-baseline {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 4px 13px;
+  min-width: 0;
+  margin: 3px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid #45636b;
+  color: #f0f5ed;
+  font: 600 13px/1.35 var(--lab-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.angular-lab .angular-baseline-label { grid-column: 1 / -1; color: #adc6ca; font-size: 11px; }
+.angular-lab .angular-baseline > div { min-width: 0; }
+.angular-lab .angular-baseline dt { color: #b7d0d0; font-size: 11px; font-weight: 500; }
+.angular-lab .angular-baseline dd { margin: 1px 0 0; overflow-wrap: anywhere; }
+.angular-lab .angular-baseline strong { color: #ffe2b6; }
+
+.angular-lab .angular-controls {
+  justify-content: start;
+  margin: 0 0 11px;
+  padding: 6px 8px 8px;
+  border: 1px solid var(--angular-rule);
+  border-radius: 7px;
+}
+
+.angular-lab .angular-controls legend {
+  padding: 0 4px;
+  color: var(--angular-ink);
+  font: 650 12px/1.35 var(--lab-font);
+}
+
+.angular-lab .angular-controls button {
+  min-height: 34px;
+  padding: 3px 7px;
+  border-color: #c3d6d8;
+  color: #254955;
+  font: 600 12px/1.35 var(--lab-font);
+  cursor: pointer;
+}
+
+.angular-lab .angular-controls button[aria-pressed="true"] {
+  border-color: #a3c9bb;
+  color: #205343;
+  background: #e0f3ea;
+}
+
+.angular-lab .angular-controls.is-presets { margin-block-end: 14px; }
+.angular-lab #settings .angular-controls { display: grid; margin-top: 10px; }
+.angular-lab #settings .angular-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 29px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.angular-lab #settings .angular-controls input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--angular-accent);
+}
+
+.angular-lab .angular-diagram {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: clamp(9px, 1.25vw, 15px);
+  border: 1px solid var(--angular-rule);
+  border-radius: 10px;
+  color: var(--angular-ink);
+  background: #fbfdfd;
+}
+
+.angular-lab .angular-plot-dock .angular-diagram { margin-bottom: 0; }
+.angular-lab .angular-diagram-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 10px;
+}
+
+.angular-lab .angular-diagram-title {
+  grid-column: 1 / -1;
+  font: 650 13px/1.3 var(--lab-font);
+}
+
+.angular-lab .angular-diagram-select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 4px 7px;
+  border-color: #c3d8d9;
+  color: #244955;
+  background: #fdfefe;
+  font: 650 12px/1.3 var(--lab-font);
+  cursor: pointer;
+}
+
+.angular-lab .angular-diagram-reading {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  padding-inline-start: 7px;
+  border-inline-start: 1px solid var(--angular-rule);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.angular-lab .angular-diagram-value {
+  color: #153943;
+  font: 720 clamp(17px, 1.9vw, 23px)/1 var(--lab-font);
+}
+
+.angular-lab .angular-diagram-unit { color: var(--angular-muted); font-size: 10px; }
+.angular-lab .angular-diagram-plot { display: block; width: 100%; height: auto; overflow: visible; }
+.angular-lab .angular-diagram-axes path { fill: none; stroke: #deeaeb; stroke-width: .9; }
+.angular-lab .angular-diagram-axes .angular-axis-frame { stroke: #819da4; stroke-width: 1.1; }
+.angular-lab .angular-diagram-axes .angular-zero-line { stroke: #a3b7bd; stroke-width: 1.1; }
+.angular-lab .angular-diagram-axes text { fill: #3e5961; font: 11px var(--lab-font); }
+.angular-lab .angular-diagram-axes .angular-axis-label { fill: #274853; font-weight: 650; }
+
+.angular-lab .angular-diagram-trace,
+.angular-lab .angular-diagram-theory {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.angular-lab .angular-diagram-trace { stroke: var(--angular-accent); stroke-width: 2.5; }
+.angular-lab .angular-diagram-theory { stroke: var(--angular-reference); stroke-dasharray: 5 3; stroke-width: 1.55; }
+.angular-lab .angular-diagram-cursor { fill: #b75f2c; stroke: #fff; stroke-width: 1.45; }
+.angular-lab .angular-diagram-anchor { fill: #fff; stroke: #526f83; stroke-width: 1.8; }
+
+.angular-lab .angular-diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 9px 0 0;
+  padding: 0;
+  color: var(--angular-muted);
+  list-style: none;
+  font-size: 11px;
+}
+
+.angular-lab .angular-diagram-legend li { display: inline-flex; align-items: center; gap: 4px; }
+.angular-lab .angular-diagram-swatch { width: 17px; border-top: 2px solid var(--angular-accent); }
+.angular-lab .is-reference .angular-diagram-swatch { border-top-style: dashed; border-color: var(--angular-reference); }
+.angular-lab .is-baseline .angular-diagram-swatch { width: 7px; height: 7px; margin-inline: 4px; border: 1.5px solid #526f83; border-radius: 50%; }
+.angular-lab .angular-diagram-note { margin: 7px 0 0; color: var(--angular-muted); font: 12px/1.5 var(--lab-font); }
+
+@media (min-width: 901px) {
+  .angular-lab .angular-plot-dock > details { margin-bottom: 10px; }
+}
+
+@container (max-width: 690px) {
+  .angular-lab .angular-console { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  body.angular-lab:has(.angular-pair .angular-plot-dock:not([hidden])) { height: auto; min-height: 100dvh; overflow: auto; }
+  .angular-lab .angular-pair { display: contents; }
+  .angular-lab .angular-pair:has(.angular-plot-dock:not([hidden])) .lab-viewport { flex: none; height: clamp(210px, 37dvh, 385px); }
+  .angular-lab .angular-console { order: 1; }
+  .angular-lab .angular-plot-dock { order: 2; flex: none; border-inline-start: 0; border-top: 1px solid var(--angular-rule); }
+  .angular-lab .lab-stage-controls { order: 3; }
+  .angular-lab .angular-console :is(button, select, input),
+  .angular-lab .angular-diagram-select,
+  .angular-lab .angular-controls button { min-height: 44px; }
+  .angular-lab #settings .angular-controls label { min-height: 44px; }
+  .angular-lab .angular-plot-dock .angular-diagram { display: flex; flex-direction: column; }
+  .angular-lab .angular-plot-dock .angular-diagram > .angular-controls { order: 1; margin: 10px 0 0; }
+}
+
+@media (max-width: 420px) {
+  .angular-lab .angular-console { padding-inline: 8px; }
+  .angular-lab .angular-console :is(.angular-controls, .angular-run-actions) { gap: 4px 5px; }
+  .angular-lab .angular-baseline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .angular-lab .angular-scene-switch { flex: 1 1 100%; margin-inline-end: 0; }
+  .angular-lab .angular-scene-switch .lab-control { flex: 1; min-height: 44px; }
+  .angular-lab .angular-scene-status {
+    inset: auto 8px 6px auto;
+    padding: 4px 7px;
+  }
+  .angular-lab .angular-scene-status strong { font-size: 12px; }
+  .angular-lab .angular-scene-status span { display: none; }
+  body.angular-lab[data-angular-view="rig"] .angular-scene-status { inset: auto auto 6px 8px; }
+  body.angular-lab[data-angular-view="skater"] .angular-pair:has(.angular-plot-dock:not([hidden])) .lab-viewport {
+    height: clamp(225px, 37dvh, 340px);
+  }
+  body.angular-embed[data-angular-view="skater"] .angular-pair:has(.angular-plot-dock:not([hidden])) .lab-viewport {
+    height: clamp(120px, 60dvh, 210px);
+  }
+}
+
+@media (max-width: 355px) {
+  .angular-lab .angular-run-actions :is(#toggle-motion, #step-motion, .lab-control) {
+    min-width: 44px;
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .angular-lab .angular-run-actions #playback-rate { width: 44px; }
+}
+
+body.angular-lab.angular-embed {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow: auto;
+}
+
+.angular-embed :is(.lab-masthead, .experiment-navigation) { display: none; }
+.angular-embed .lab-workspace { grid-template-rows: auto minmax(0, 1fr); gap: 5px; padding: 5px; }
+.angular-embed .lab-workspace-stage { min-height: min(450px, calc(100dvh - 51px)); }
+.angular-embed .angular-pair .lab-viewport { flex: none; height: clamp(160px, 58dvh, 380px); }
+.angular-embed .angular-plot-dock { padding: 5px; }
+.angular-embed .angular-plot-dock .angular-diagram { padding: 7px; }
+.angular-embed .angular-plot-dock .angular-diagram-heading { margin-block-end: 3px; }
+.angular-embed .angular-plot-dock .angular-diagram-plot { max-height: clamp(110px, 35dvh, 224px); }
+
+@media (min-width: 560px) {
+  .angular-embed .lab-workspace-grid { flex-direction: row; }
+  .angular-embed .lab-workspace-pane { max-height: min(520px, calc(100dvh - 54px)); }
+  .angular-embed .angular-pair:has(.angular-plot-dock:not([hidden])) {
+    display: flex;
+    flex: 0 0 clamp(154px, 54dvh, 325px);
+    height: clamp(154px, 54dvh, 325px);
+  }
+  .angular-embed .angular-pair:has(.angular-plot-dock:not([hidden])) .lab-viewport {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+  }
+  .angular-embed .angular-plot-dock { flex: 0 0 clamp(221px, 39%, 324px); }
+}
+
+@media (max-width: 559px) {
+  .angular-embed .angular-pair:has(.angular-plot-dock:not([hidden])) .lab-viewport {
+    height: clamp(120px, 64dvh, 220px);
+  }
+}

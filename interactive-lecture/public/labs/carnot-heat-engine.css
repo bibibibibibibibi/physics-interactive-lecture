@@ -1,0 +1,220 @@
+.experiment-body .carnot-stage .lab-viewport { background: #c7d0d1; }
+.carnot-stage #scene-reading { display: none; }
+
+.carnot-pair { display: flex; flex: 1; min-width: 0; min-height: 0; }
+.carnot-pair > .lab-viewport { min-width: 0; }
+.carnot-plot-dock {
+  flex: 0 0 clamp(300px, 36%, 490px);
+  min-height: 0;
+  padding: clamp(12px, 1.5vw, 24px);
+  overflow: auto;
+  scrollbar-width: thin;
+  background: #f3f8f5;
+  border-inline-start: 1px solid #cfddd8;
+}
+.experiment-body .lab-workspace-bar > .carnot-link-toggle[aria-expanded="true"] {
+  border-color: #9bc5b4;
+  background: #d9eee5;
+  color: #1d5348;
+}
+
+.carnot-reservoir-state {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  gap: 2px;
+  padding: 5px 8px;
+  border: 1px solid #ffffff36;
+  border-radius: 6px;
+  background: #172f38e8;
+  color: #d1e6e1;
+  text-align: end;
+  font: 12px/1.3 var(--lab-font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.carnot-reservoir-state strong { color: #f4eee4; font-weight: 650; font-size: 14px; }
+.carnot-reservoir-state[data-reservoir="hot"] { color: #ffd0a7; }
+.carnot-reservoir-state[data-reservoir="cold"] { color: #a9dff6; }
+
+.carnot-instrument {
+  flex: none;
+  display: grid;
+  gap: 7px;
+  padding: 8px clamp(8px, 1.5cqw, 18px) 5px;
+  border-top: 1px solid #4c6870;
+  background: #17323b;
+  color: #deeeeb;
+  font-variant-numeric: tabular-nums;
+}
+.carnot-strokes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.carnot-instrument .lab-control {
+  min-width: 0;
+  min-height: 35px;
+  padding: 3px 6px;
+  border: 1px solid #527179;
+  border-radius: 7px;
+  background: #24434c;
+  color: #eef7f4;
+  font: 600 13px/1.2 var(--lab-font);
+  cursor: pointer;
+}
+.carnot-instrument .lab-control:enabled:not([aria-pressed="true"]):hover { background: #335660; }
+.carnot-instrument .lab-control:disabled { color: #9cb6b8; opacity: .65; cursor: default; }
+.carnot-instrument :focus-visible { outline: 2px solid #e5f9f2; outline-offset: 1px; }
+.carnot-strokes button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 7px;
+}
+.carnot-strokes button[data-carnot-stroke="0"] { --stroke-accent: #ffd2ad; --stroke-ink: #452614; }
+.carnot-strokes button[data-carnot-stroke="1"] { --stroke-accent: #b9dacf; --stroke-ink: #143731; }
+.carnot-strokes button[data-carnot-stroke="2"] { --stroke-accent: #bbddef; --stroke-ink: #18384b; }
+.carnot-strokes button[data-carnot-stroke="3"] { --stroke-accent: #d1d6e2; --stroke-ink: #2b3546; }
+.carnot-stroke-path { color: var(--stroke-accent); font-size: 11px; white-space: nowrap; }
+.carnot-strokes button[aria-pressed="true"] {
+  background: var(--stroke-accent);
+  border-color: var(--stroke-accent);
+  color: var(--stroke-ink);
+}
+.carnot-strokes button[aria-pressed="true"] .carnot-stroke-path { color: inherit; }
+.carnot-stroke-detail {
+  margin: 0;
+  color: #d1e4e0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.carnot-balance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid #466068;
+  padding-block-start: 6px;
+}
+.carnot-balance > div { min-width: 0; padding-inline: clamp(3px, 1.5cqw, 15px); }
+.carnot-balance > div:first-child { padding-inline-start: 0; }
+.carnot-balance > div + div { border-inline-start: 1px solid #456369; }
+.carnot-balance dt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  color: #bfd4d5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.carnot-balance dt b { color: var(--accent); font: italic 650 14px Georgia, serif; }
+.carnot-balance dd {
+  margin: 2px 0 0;
+  color: var(--accent);
+  font: 650 clamp(14px, 2.7cqw, 24px)/1.15 var(--lab-font);
+  white-space: nowrap;
+}
+.carnot-balance-heatIn { --accent: #ffc79b; }
+.carnot-balance-heatOut { --accent: #a9dcf4; }
+.carnot-balance-work { --accent: #dcf2e7; }
+.carnot-balance-efficiency { --accent: #e4edd7; }
+.carnot-seek { display: flex; align-items: center; gap: 7px; }
+.carnot-seek :is(label, output) { color: #cde1df; font-size: 12px; white-space: nowrap; }
+.carnot-seek output { min-width: 3em; text-align: end; }
+.carnot-seek input { flex: 1; width: 0; min-width: 38px; height: 30px; accent-color: #8bd8c8; cursor: pointer; }
+.carnot-seek button { flex: none; min-width: 70px; }
+
+.carnot-diagram {
+  margin: 4px 0 12px;
+  padding: 9px;
+  border: 1px solid #ccded8;
+  border-radius: 9px;
+  background: #f4f9f6;
+}
+.carnot-plot-dock .carnot-diagram { margin: 0; padding: 0; border: 0; background: transparent; }
+.carnot-diagram figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: #254941;
+  font-size: 14px;
+}
+.carnot-point-reading { color: #4c695f; font-size: 11px; font-variant-numeric: tabular-nums; }
+.carnot-diagram svg { display: block; width: 100%; height: auto; margin-top: 7px; }
+.carnot-plot-dock .carnot-diagram svg { max-height: 48dvh; }
+.carnot-grid path { fill: none; stroke: #d9e6e0; stroke-width: .9; }
+.carnot-grid .carnot-axis { stroke: #839c92; stroke-width: 1.2; }
+.carnot-grid text, .carnot-corners text { fill: #466458; font: 13px var(--lab-font); }
+.carnot-corners text { font-weight: 700; }
+.carnot-corners circle { fill: #f5faf6; stroke: #416f65; stroke-width: 1.4; }
+.carnot-cycle-area { fill: #33967830; }
+.carnot-guides { fill: none; stroke: #8da79c; stroke-width: .95; stroke-dasharray: 3 3; }
+.carnot-diagram [data-carnot-stroke="0"] { --series: #a3532c; }
+.carnot-diagram [data-carnot-stroke="1"] { --series: #466f65; }
+.carnot-diagram [data-carnot-stroke="2"] { --series: #306e99; }
+.carnot-diagram [data-carnot-stroke="3"] { --series: #64647b; }
+.carnot-curve {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.carnot-active-curve .carnot-curve { stroke-width: 3.5; }
+.carnot-diagram [data-carnot-stroke="1"] .carnot-curve { stroke-dasharray: 5 3; }
+.carnot-diagram [data-carnot-stroke="3"] .carnot-curve { stroke-dasharray: 2 3; }
+.carnot-direction { fill: var(--series); }
+.carnot-current-point { fill: #1a473e; stroke: #f7fff8; stroke-width: 1.8; }
+.carnot-cycle-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #e5efe8;
+  color: #315c50;
+  font-size: 12px;
+}
+.carnot-cycle-result strong { color: #26584a; font-size: 15px; font-variant-numeric: tabular-nums; }
+.carnot-plot-note { margin: 7px 0 0; color: #506a61; font-size: 12px; line-height: 1.45; }
+
+@media (max-width: 900px) {
+  body:has(.carnot-stage) { height: auto; min-height: 100dvh; overflow: auto; }
+  .carnot-stage .carnot-pair { min-height: clamp(215px, 37dvh, 360px); }
+  .carnot-linked .carnot-pair { display: contents; }
+  .carnot-linked .lab-viewport { flex: 0 0 clamp(215px, 37dvh, 360px); }
+  .carnot-linked .carnot-instrument { order: 1; }
+  .carnot-linked .lab-stage-controls { order: 2; }
+  .carnot-linked .carnot-plot-dock {
+    flex: none;
+    order: 3;
+    padding: 12px;
+    border-top: 1px solid #cfddd8;
+    border-inline-start: 0;
+    overflow: visible;
+  }
+  .carnot-instrument .lab-control, .carnot-seek input { min-height: 44px; }
+}
+
+@media (max-width: 600px) {
+  .lab-workspace:has(.carnot-stage) .lab-workspace-bar { gap: 4px; }
+  .experiment-body .lab-workspace:has(.carnot-stage) .lab-workspace-bar > button {
+    min-width: 44px;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .lab-workspace:has(.carnot-stage) .experiment-navigation { gap: 4px; }
+  .experiment-body .lab-workspace:has(.carnot-stage) .experiment-navigation a { padding-inline: 5px; }
+  .carnot-strokes button { flex-direction: column; gap: 2px; font-size: 12px; }
+  .carnot-balance dt { display: grid; gap: 1px; }
+  .carnot-instrument { gap: 6px; }
+  .carnot-reservoir-state { top: 7px; right: 7px; }
+}

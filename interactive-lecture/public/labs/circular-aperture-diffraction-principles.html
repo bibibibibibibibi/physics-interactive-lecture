@@ -5,67 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="圆孔的夫琅禾费衍射（爱里图样）：从惠更斯–菲涅耳原理出发的六步推导、数值图像与分辨本领的物理意义。">
 <title>圆孔的夫琅禾费衍射：从惠更斯–菲涅耳原理到爱里图样</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="/learn/vendor/katex/katex.min.css">
+<script defer src="/learn/vendor/katex/katex.min.js"></script>
+<script defer src="/learn/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <style>
 :root{
-  --ink:#1f2937;
-  --ink2:#4b5563;
-  --ink3:#6b7280;
-  --accent:#b91c1c;
-  --line:#e5e7eb;
+  --ink:var(--lab-ink);
+  --ink2:var(--lab-muted);
+  --ink3:var(--lab-muted);
+  --accent:var(--lab-blue);
+  --line:var(--lab-rule);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{
-  margin:0;background:#ffffff;color:var(--ink);
+  margin:0;background:var(--lab-bg);color:var(--ink);
   font-size:17px;line-height:1.8;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-family:var(--lab-font);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-::selection{background:#fee2e2}
-h1,h2{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;text-wrap:balance}
-.hero{max-width:860px;margin:0 auto;padding:46px 24px 8px}
-.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin:0 0 10px}
-h1{font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+::selection{background:var(--lab-tint)}
+h2{text-wrap:balance}
+.hero{max-width:860px;margin:0 auto;padding:26px 24px 20px}
 .lead{color:var(--ink2);font-size:16.5px;margin:0;text-wrap:pretty}
-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-nav .wrap{max-width:860px;margin:0 auto;padding:0 12px;display:flex;overflow-x:auto;scrollbar-width:none}
-nav .wrap::-webkit-scrollbar{display:none}
-nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:13.5px;padding:11px 11px 9px;border-bottom:2px solid transparent;white-space:nowrap}
-nav a:hover{color:var(--accent)}
-nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
-main{max-width:860px;margin:0 auto;padding:6px 24px 32px}
-section{margin-top:54px}
-h2{font-size:23px;font-weight:700;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.derivation-nav{position:sticky;top:0;z-index:40;background:var(--lab-card);border-bottom:1px solid var(--line)}
+.derivation-nav .wrap{max-width:860px;margin:0 auto;padding:0 12px;display:flex;overflow-x:auto;scrollbar-width:none}
+.derivation-nav .wrap::-webkit-scrollbar{display:none}
+.derivation-nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:13.5px;min-height:44px;padding:10px 11px 8px;border-bottom:2px solid transparent;white-space:nowrap}
+.derivation-nav a:hover{color:var(--accent)}
+.derivation-nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.derivation-content{max-width:860px;margin:0 auto;padding:6px 24px 32px}
+.derivation-content section{margin-top:54px}
+.derivation-content h2{font-size:23px;font-weight:700;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 h2 .no{color:var(--accent);margin-right:10px;font-size:19px}
 h3{font-size:17.5px;font-weight:700;margin:26px 0 8px}
 p{margin:12px 0;text-wrap:pretty}
 li{text-wrap:pretty}
 strong{font-weight:650}
 .katex-display{margin:16px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.why{border:1px dashed #d1d5db;background:#fcfcfa;padding:12px 16px;margin:16px 0 8px;font-size:15px;color:var(--ink2);line-height:1.75}
+.why{border:1px solid var(--line);border-radius:var(--lab-control-radius);background:var(--lab-tint);padding:12px 16px;margin:16px 0 8px;font-size:15px;color:var(--ink2);line-height:1.75}
 .why .wtag{color:var(--accent);font-weight:700;margin-right:6px}
 .template{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 10px;margin:24px 0;text-align:center;font-size:16px}
 figure{margin:28px 0}
-.frame{border:1px solid var(--line);padding:16px;background:#fff}
+.frame{padding:16px;margin-inline:0}
 canvas{display:block}
-#airyCanvas{width:min(100%,430px);aspect-ratio:1/1;margin:0 auto}
-#curveCanvas{width:100%;height:370px}
-#rayCanvas{width:100%;height:330px}
-.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px auto 0;width:min(100%,430px);font-size:14px;color:var(--ink2)}
-.ctrl.wide{width:100%}
-.ctrl label{white-space:nowrap}
-.ctrl input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
-.ctrl output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink);white-space:nowrap}
 figcaption{font-size:14px;color:var(--ink3);line-height:1.75;margin-top:10px;text-wrap:pretty}
 figcaption b{color:var(--ink2);font-weight:650}
-table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.table-scroll{margin:18px 0;overflow-x:auto}
+.table-scroll:focus-visible{outline:2px solid var(--lab-blue);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:0;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;line-height:1.7}
 thead th{border-bottom:1.5px solid #9ca3af;font-size:13.5px;color:var(--ink3);font-weight:650;white-space:nowrap}
 tbody tr:last-child td{border-bottom:1px solid #d1d5db}
-.summary{border:1.5px solid var(--ink);padding:18px 26px 20px;margin:24px 0}
+.summary{padding:18px 26px 20px;margin:24px 0}
 .summary h3{margin-top:2px}
 .summary ol{margin:8px 0;padding-left:24px}
 .summary li{margin:6px 0}
@@ -79,18 +71,161 @@ summary:hover{color:var(--accent)}
 .ans{margin-top:8px;color:var(--ink2);font-size:15.5px}
 .refs{font-size:13.5px;color:var(--ink3);margin-top:40px;padding-top:14px;border-top:1px solid var(--line)}
 footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:var(--ink3)}
-@media (max-width:640px){h1{font-size:26px}body{font-size:16px}h2{font-size:20px}}
-</style>
-</head>
-<body>
+@media (max-width:640px){
+  html{scroll-padding-top:104px}
+  body{font-size:16px}
+  .derivation-content h2{font-size:20px}
+  .hero,.derivation-content,footer{padding-inline:14px}
+  .frame{padding:12px}
+  .derivation-nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}
+  .derivation-nav a{padding-inline:2px;text-align:center;font-size:13px}
+}
 
-<header class="hero">
-  <p class="kicker">波动光学 · 夫琅禾费衍射 · 教学推导页</p>
-  <h1>圆孔的夫琅禾费衍射：从惠更斯–菲涅耳原理到爱里图样</h1>
-  <p class="lead">光一旦被孔径限制，就永远得不到绝对锐利的像——本页从「波前上每一点都是相干次波源」出发，用六步小步积分推导圆孔远场衍射的精确公式 \(I=I_0\left[2J_1(u)/u\right]^2\)，读出暗环、次极大与能量分布，并解释它如何为望远镜、显微镜和眼睛划下分辨率的极限。</p>
+body.lab-2d.lab-principles { display:block; height:auto; overflow:auto }
+.principles-workspace { height:calc(100dvh - var(--lab-header-height)); min-height:470px }
+.principles-workspace .lab-workspace-modes > a {
+  display:inline-flex; align-items:center; text-decoration:none; margin-inline-start:auto;
+}
+.principles-workspace .lab-2d-scene canvas { flex:1; min-height:0; width:100%; max-height:445px }
+#airyCanvas { align-self:center; object-fit:contain; width:min(100%, 540px) }
+#curveCanvas,#rayCanvas { background:var(--lab-card); border:1px solid var(--line); border-radius:var(--lab-control-radius) }
+.principles-workspace .lab-stage-controls p { margin:0; color:var(--lab-muted); font-size:13px }
+.principles-workspace .lab-workspace-pane p { color:var(--lab-muted); font-size:14px }
+.principles-workspace .lab-workspace-pane p strong { color:var(--lab-ink) }
+.principles-workspace .lab-reading-note { overflow-wrap:anywhere }
+.derivation-head { margin-top:16px; border-top:1px solid var(--line) }
+.derivation-head h2 { margin:0 0 8px; font-size:23px }
+.derivation-head .lab-return-link { margin-top:10px }
+.figure-link { display:inline-flex; align-items:center; min-height:38px; color:var(--lab-blue); font-weight:600 }
+@media(max-width:900px){
+  .principles-workspace { height:auto; min-height:calc(100dvh - var(--lab-header-height)) }
+  .principles-workspace .lab-2d-scene canvas { flex:0 0 auto }
+  .principles-workspace #airyCanvas { width:min(100%, 370px); aspect-ratio:1 }
+  .principles-workspace :is(#curveCanvas,#rayCanvas) { height:clamp(220px,38dvh,345px) }
+}
+@media(max-width:380px){.principles-workspace .lab-workspace-modes > :is(button,a){padding-inline:7px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="/labs/lab-navigation.css">
+<link rel="stylesheet" href="./lab-workspace.css">
+</head>
+<body class="lab-2d lab-principles">
+<header class="lab-masthead">
+  <div class="lab-masthead-inner">
+    <a class="lab-return-link" href="/labs/index.html">实验目录</a>
+    <h1 class="lab-title">圆孔衍射原理</h1>
+    <p class="lab-heading-note">观察艾里斑与第一暗环，理解孔径如何影响分辨率。</p>
+  </div>
 </header>
 
-<nav>
+<main>
+<div class="lab-2d-main principles-workspace" id="experiments">
+  <nav class="lab-workspace-modes lab-tabs" aria-label="圆孔衍射实验">
+    <button type="button" data-principles-view="airy-experiment" aria-pressed="true">爱里图样</button>
+    <button type="button" data-principles-view="profile-experiment" aria-pressed="false">强度对比</button>
+    <button type="button" data-principles-view="rayleigh-experiment" aria-pressed="false">双点分辨</button>
+    <a class="lab-control" href="#derivation">推导与说明</a>
+  </nav>
+  <section id="airy-experiment" class="lab-workspace" data-lab-workspace aria-label="屏上的爱里图样">
+    <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+      <button type="button" class="lab-control" data-lab-toggle="parameters" aria-controls="airy-experiment-parameters" aria-expanded="true">参数</button>
+      <button type="button" class="lab-control" data-lab-toggle="data" aria-controls="airy-experiment-data" aria-expanded="true">数据</button>
+    </div>
+    <div class="lab-workspace-grid">
+      <aside class="lab-workspace-pane" id="airy-experiment-parameters" data-lab-pane="parameters">
+        <div class="lab-pane-heading"><h2>实验参数</h2><button type="button" class="lab-control lab-reset-parameters" data-reset-demo="airy-experiment">重置参数</button></div>
+
+        <div class="lab-setting">
+          <div class="lab-setting-label"><label for="dSlider">口径与波长之比</label><output id="dOut" class="lab-setting-value" for="dSlider">D/λ = 8.0</output></div>
+          <input type="range" class="lab-range" id="dSlider" min="3" max="20" step="0.5" value="8">
+        </div>
+      </aside>
+      <section class="lab-workspace-stage" aria-label="实验画面">
+        <div class="lab-2d-scene">
+          <h2>屏上的爱里图样</h2>
+          <canvas id="airyCanvas" role="img" aria-label="逐像素绘制的爱里图样，口径可调"></canvas>
+        </div>
+        <div class="lab-stage-controls"><p>调节口径，比较中央亮斑与第一暗环的大小。</p></div>
+      </section>
+      <aside class="lab-workspace-pane" id="airy-experiment-data" data-lab-pane="data">
+        <div class="lab-pane-heading"><h2>实时数据</h2></div>
+
+        <div class="lab-data-row"><span>第一暗环</span><output id="t1Out" class="lab-data-value" for="dSlider">sinθ₁ = 1.22λ/D = 0.153</output></div>
+        <div class="lab-data-row"><span>第一亮环相对强度</span><span class="lab-data-value">1.75%</span></div>
+        <p class="lab-reading-note">蓝色虚线标出第一暗环。亮度作幂律拉伸以显示较弱的外环。</p>
+      </aside>
+    </div>
+  </section>
+  <section id="profile-experiment" class="lab-workspace" data-lab-workspace aria-label="圆孔与单缝的强度对比" hidden>
+    <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+      <button type="button" class="lab-control" data-lab-toggle="parameters" aria-controls="profile-experiment-parameters" aria-expanded="true">参数</button>
+      <button type="button" class="lab-control" data-lab-toggle="data" aria-controls="profile-experiment-data" aria-expanded="true">数据</button>
+    </div>
+    <div class="lab-workspace-grid">
+      <aside class="lab-workspace-pane" id="profile-experiment-parameters" data-lab-pane="parameters">
+        <div class="lab-pane-heading"><h2>实验参数</h2><button type="button" class="lab-control lab-reset-parameters" data-reset-demo="profile-experiment">重置参数</button></div>
+
+        <div class="lab-choices" role="group" aria-label="显示曲线">
+          <label><input type="radio" name="profile" value="both" checked> 同时比较</label>
+          <label><input type="radio" name="profile" value="airy"> 仅圆孔</label>
+          <label><input type="radio" name="profile" value="slit"> 仅单缝</label>
+        </div>
+      </aside>
+      <section class="lab-workspace-stage" aria-label="实验画面">
+        <div class="lab-2d-scene">
+          <h2>圆孔与单缝的强度对比</h2>
+          <canvas id="curveCanvas" role="img" aria-label="圆孔与单缝的归一化强度曲线"></canvas>
+        </div>
+        <div class="lab-stage-controls"><p>红实线为圆孔，灰虚线为单缝。比较第一暗纹和第一旁瓣。</p></div>
+      </section>
+      <aside class="lab-workspace-pane" id="profile-experiment-data" data-lab-pane="data">
+        <div class="lab-pane-heading"><h2>实时数据</h2></div>
+
+        <div class="lab-data-row"><span>圆孔第一暗环</span><span class="lab-data-value">u₁ = 3.832</span></div>
+        <div class="lab-data-row"><span>单缝第一暗纹</span><span class="lab-data-value">π ≈ 3.142</span></div>
+        <div class="lab-data-row"><span>第一旁瓣强度</span><span class="lab-data-value">圆孔 1.75% · 单缝 4.72%</span></div>
+      </aside>
+    </div>
+  </section>
+  <section id="rayleigh-experiment" class="lab-workspace" data-lab-workspace aria-label="两个点源的成像" hidden>
+    <div class="lab-workspace-bar" role="group" aria-label="实验面板">
+      <button type="button" class="lab-control" data-lab-toggle="parameters" aria-controls="rayleigh-experiment-parameters" aria-expanded="true">参数</button>
+      <button type="button" class="lab-control" data-lab-toggle="data" aria-controls="rayleigh-experiment-data" aria-expanded="true">数据</button>
+    </div>
+    <div class="lab-workspace-grid">
+      <aside class="lab-workspace-pane" id="rayleigh-experiment-parameters" data-lab-pane="parameters">
+        <div class="lab-pane-heading"><h2>实验参数</h2><button type="button" class="lab-control lab-reset-parameters" data-reset-demo="rayleigh-experiment">重置参数</button></div>
+
+        <div class="lab-setting">
+          <div class="lab-setting-label"><label for="raySlider">点源角距离</label><output id="rayDistance" class="lab-setting-value" for="raySlider">1.00 θ₁</output></div>
+          <input type="range" class="lab-range" id="raySlider" min="0.4" max="3" step="0.02" value="1">
+        </div>
+      </aside>
+      <section class="lab-workspace-stage" aria-label="实验画面">
+        <div class="lab-2d-scene">
+          <h2>两个点源的成像</h2>
+          <canvas id="rayCanvas" role="img" aria-label="两个点源像的非相干叠加随角距离的变化"></canvas>
+        </div>
+        <div class="lab-stage-controls"><p>改变两个点源的角距离，观察峰间凹陷。</p></div>
+      </section>
+      <aside class="lab-workspace-pane" id="rayleigh-experiment-data" data-lab-pane="data">
+        <div class="lab-pane-heading"><h2>实时数据</h2></div>
+
+        <div class="lab-data-row"><span>中点强度 / 峰值</span><output id="rayOut" class="lab-data-value" for="raySlider">73.5%</output></div>
+        <div class="lab-data-row"><span>瑞利判据</span><output id="rayResolution" class="lab-data-value" for="raySlider">恰可分辨</output></div>
+        <p class="lab-reading-note">θ₁ 为单个点源像的第一暗环角半径。红线表示两源叠加，灰线表示各自的强度。</p>
+      </aside>
+    </div>
+  </section>
+</div>
+<article id="derivation" class="derivation-head" aria-labelledby="derivation-title">
+<div class="hero">
+  <h2 id="derivation-title">推导与说明</h2>
+  <p class="lead">光一旦被孔径限制，就永远得不到绝对锐利的像——本页从「波前上每一点都是相干次波源」出发，用六步小步积分推导圆孔远场衍射的精确公式 \(I=I_0\left[2J_1(u)/u\right]^2\)，读出暗环、次极大与能量分布，并解释它如何为望远镜、显微镜和眼睛划下分辨率的极限。</p>
+  <a href="#experiments" class="lab-return-link">返回实验</a>
+</div>
+
+<nav class="derivation-nav" aria-label="圆孔衍射原理目录">
   <div class="wrap">
     <a href="#s1">现象</a>
     <a href="#s2">原理</a>
@@ -103,7 +238,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   </div>
 </nav>
 
-<main>
+<div class="derivation-content">
 
 <section id="s1">
   <h2><span class="no">一</span>现象：光穿圆孔，为什么得不到边缘清晰的亮斑</h2>
@@ -111,15 +246,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   <p>几何光学会说：光沿直线走，屏上亮斑应该和孔一样大。实际亮斑却大得多，而且明暗相间——这是光的<strong>波动性</strong>的直接证据：孔面各处发出的次波到达屏上时走过不同路程，相位各异，某些方向同相相长、某些方向相消。衍射不是「光会拐弯」的例外现象，而是波动传播被边界限制之后的必然结果。真正的问题是：<strong>亮暗如何分布？</strong>这需要定量计算。图 1 就是这个分布——它由本页脚本用衍射公式逐像素实时算出，你还可以拖动滑杆先「玩」一下口径的作用。</p>
 
   <figure>
-    <div class="frame">
-      <canvas id="airyCanvas" role="img" aria-label="逐像素计算绘制的爱里图样，口径可调"></canvas>
-      <div class="ctrl">
-        <label for="dSlider">口径 D（以 λ 为单位）</label>
-        <input type="range" id="dSlider" min="3" max="20" step="0.5" value="8" aria-label="调节口径与波长之比">
-        <output id="dOut">D/λ = 8.0</output>
-        <output id="t1Out">sinθ₁ = 1.22λ/D = 0.153</output>
-      </div>
-    </div>
+    <a class="figure-link" href="#airy-experiment">查看爱里图样</a>
     <figcaption><b>图 1　爱里图样（实时计算）。</b>颜色为强度的 \(I^{0.4}\) 拉伸映射——线性显示下第一亮环只有主极大的 1.75%，肉眼几乎看不见，γ 拉伸是天文图像处理的标准做法。拖动滑杆改变口径：口径越大，中央亮斑与环系越小越密。虚线圆标出第一暗环，其角半径 \(\theta_1=1.22\,\lambda/D\) 中的「1.22」正是第 4 节要推导的目标。</figcaption>
   </figure>
 </section>
@@ -155,7 +282,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   <div class="why"><span class="wtag">为什么可以这样做</span>夫琅禾费条件下，所有面元的观察方向相同，程差是「位移在观察方向上的投影」的线性函数；二阶项 \(\propto\rho^2/r_0\) 在远场可忽略——这正是「夫琅禾费衍射」的定义本身，而不是额外近似。θ 与 (ρ, φ) 的几何关系见图 2。</div>
 
   <figure>
-    <div class="frame">
+    <div class="frame lab-panel">
       <svg viewBox="0 0 860 320" style="width:100%;height:auto;display:block" role="img" aria-label="圆孔衍射几何：侧视图与孔面正视图">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#374151"/></marker>
@@ -253,6 +380,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   <h2><span class="no">五</span>图像解读：暗环、次极大与能量分布</h2>
   <p>孔是圆的，花样就绕轴旋转对称，二维图样完全由一维剖面 \(I(u)\) 决定。函数 \(\left[2J_1(u)/u\right]^2\) 的行为由 \(J_1\) 的零点与极值点决定：\(J_1(u)=0\) 处光强为零，形成<strong>暗环</strong>；相邻暗环之间出现<strong>次极大</strong>。全部关键数值列于表 1，这些数字都可用页内脚本独立复算。</p>
 
+  <div class="table-scroll" role="region" aria-label="艾里斑各亮环和暗环数据" tabindex="0">
   <table>
     <thead><tr><th>特征位置</th><th>u</th><th>sinθ（以 λ/a 计）</th><th>sinθ（以 λ/D 计）</th><th>I/I₀</th></tr></thead>
     <tbody>
@@ -265,6 +393,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
       <tr><td>第三亮环</td><td>≈11.62</td><td>≈1.85</td><td>≈3.70</td><td>0.16%</td></tr>
     </tbody>
   </table>
+  </div>
   <p style="font-size:14px;color:var(--ink3);margin-top:-8px">表 1　暗环条件为 \(J_1(u)=0\)，零点 \(u=3.832,\,7.016,\,10.174,\,13.324,\dots\)；换算 \(\sin\theta=u\lambda/(\pi D)=u\lambda/(2\pi a)\)。次极大位置由 \(J_1\) 的极值点确定。</p>
 
   <p><strong>能量集中度</strong>：把强度对盘面积分（每个亮环的能量即相邻两暗环之间那一份份额），第一暗环以内集中约 <strong>83.8%</strong> 的总能量，第一亮环约 <strong>7.2%</strong>，第二亮环约 <strong>2.8%</strong>。也就是说，中央亮斑拿走六分之五弱的能量，其余 16.2% 摊在一串迅速变暗的环上——这正是「爱里斑」这个名字通常只指中央亮斑的原因：讨论分辨率时它就是主角，外面的环是杂散光的主要来源。</p>
@@ -272,6 +401,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   <h3>与单缝对照：「1.22」从哪里来</h3>
   <p>把缝宽取作与孔直径相等（\(a=D\)），则单缝的 \(\beta=\pi D\sin\theta/\lambda=u\)，两条曲线可以画在同一横轴上直接比较：</p>
 
+  <div class="table-scroll" role="region" aria-label="单缝与圆孔衍射比较" tabindex="0">
   <table>
     <thead><tr><th>特征量</th><th>单缝（宽 a = D）</th><th>圆孔（直径 D）</th></tr></thead>
     <tbody>
@@ -282,13 +412,12 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
       <tr><td>数学来源</td><td>一维矩形函数的傅里叶变换</td><td>二维圆盘函数的傅里叶变换</td></tr>
     </tbody>
   </table>
+  </div>
 
   <p>第一暗环与单缝第一零点之比 \(3.8317/\pi=1.2197\approx1.22\)——这就是那个神秘系数的身世：<strong>它不是经验拟合参数，而是第一类一阶贝塞尔函数第一个零点与 π 之比，是「圆对称取代矩形对称」在零点位置上的精确数学后果</strong>。同时注意圆孔的旁瓣（1.75%）远低于单缝旁瓣（4.72%）：同样的能量，圆对称把它更紧地压向中心。</p>
 
   <figure>
-    <div class="frame">
-      <canvas id="curveCanvas" role="img" aria-label="圆孔爱里图样与单缝强度剖面的对比曲线"></canvas>
-    </div>
+    <a class="figure-link" href="#profile-experiment">对比强度曲线</a>
     <figcaption><b>图 3　横截面强度对比。</b>红实线：圆孔 \(I/I_0=[2J_1(u)/u]^2\)；灰虚线：单缝 \(I/I_0=(\sin u/u)^2\)（缝宽取 \(a=D\)，故单缝的 \(\beta=u\)，两曲线同轴可比）。圆孔第一暗环 \(u_1=3.83\) 比单缝第一零点 \(u=\pi\approx3.14\) 推远 1.22 倍；红点标出的次极大依次为 1.75%、0.42%、0.16%，均远低于单缝第一旁瓣的 4.72%——能量更向中心集中。</figcaption>
   </figure>
 </section>
@@ -304,19 +433,13 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   <p>时，认为二者「恰好可分辨」。此时合成强度曲线出现一个浅鞍点，其强度约为峰值的 73.5%——「有没有凹陷」就是眼睛和探测器判断「一个还是两个」的依据。判据本身带有人为约定的成分（把判据上移或下移一点并无原则性错误），但它抓住了本质：<strong>分辨极限由 \(\theta_1=1.22\lambda/D\) 决定——口径越大、波长越短，分辨越细；放大率再大也无效</strong>，因为放大率放大的是已经模糊的像，不是信息。</p>
 
   <figure>
-    <div class="frame">
-      <canvas id="rayCanvas" role="img" aria-label="两个点源像的非相干叠加随角距离的变化"></canvas>
-      <div class="ctrl wide">
-        <label for="raySlider">角距离 d（以 θ₁ 为单位）</label>
-        <input type="range" id="raySlider" min="0.4" max="3" step="0.02" value="1" aria-label="调节两源角距离">
-        <output id="rayOut">d = 1.00 θ₁，鞍点/峰值 ≈ 73.5%</output>
-      </div>
-    </div>
+    <a class="figure-link" href="#rayleigh-experiment">调整双点角距离</a>
     <figcaption><b>图 4　瑞利判据实时演示。</b>灰细线为两个点源各自的爱里剖面，红粗线为非相干叠加。拖动滑杆：d 明显小于 1 时凹陷消失、融为一个斑；d = 1（判据位置）时鞍点约为峰值的 73.5%；d 继续增大，两峰分开。曲线由页内脚本用式 (6) 实时计算。</figcaption>
   </figure>
 
   <h3>三个数量级：眼睛、哈勃与射电阵列</h3>
 
+  <div class="table-scroll" role="region" aria-label="光学仪器分辨率比较" tabindex="0">
   <table>
     <thead><tr><th>成像系统</th><th>口径 D</th><th>波长 λ</th><th>θ₁ = 1.22λ/D</th><th>备注</th></tr></thead>
     <tbody>
@@ -325,6 +448,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
       <tr><td>射电干涉阵列（等效口径 = 基线 B）</td><td>≈1×10⁴ km</td><td>1.3 mm</td><td>≈λ/B ≈ 1.2×10⁻¹⁰ rad ≈ 25 μas</td><td>事件视界望远镜，按 λ/B 估算</td></tr>
     </tbody>
   </table>
+  </div>
 
   <p>人眼这一行值得多看一眼：眼球焦距约 17 mm，把 \(\theta_1\) 的亮斑画在视网膜上，半径 \(r=f\theta_1\approx5.7\) μm，恰好覆盖约两个中央凹视锥细胞（间距 2.5~3 μm）。感光细胞的密度再提高也买不到更多细节——<strong>瓶颈在衍射，不在采样</strong>；演化把两者调到了同一量级，谁也不浪费。</p>
   <p>射电这一行则展示另一条路：射电波长在毫米—米量级，比可见光长四到六个数量级。要靠单天线达到角秒级分辨，由 \(\theta_1=1.22\lambda/D\) 反推需要 \(D\approx1.22\lambda/\theta_1\)——对 λ = 21 cm 的氢线，这意味着约 50 km 的口径，工程上不可能。于是改用<strong>干涉</strong>：相距 B 的两台天线相干叠加，等效口径是基线 B 而非天线直径，分辨角按 λ/B 计算。把基线拉到地球尺度（乃至空间 VLBI），毫米波上的分辨本领推进到微角秒量级，超过哈勃两千余倍——这是「用几何布局买口径」，是衍射极限公式的胜利而非违背。</p>
@@ -343,7 +467,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
 <section id="s8">
   <h2><span class="no">八</span>小结与思考题</h2>
 
-  <div class="summary">
+  <div class="summary lab-panel">
     <h3>一条推导链</h3>
     <ol>
       <li>惠更斯–菲涅耳原理：总场 = 波前上相干次波的叠加；远场时相位线性化。</li>
@@ -378,6 +502,8 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 60px;font-size:13.5px;color:
   <p class="refs">推导与数值与以下标准教材一致：E. Hecht, <em>Optics</em>（第 5 版）第 10 章；M. Born &amp; E. Wolf, <em>Principles of Optics</em> §8.5；赵凯华、钟锡华《光学》。本页全部图示由页内脚本实时计算绘制，保存为单个 HTML 文件即可离线使用（公式渲染需联网加载 KaTeX）。</p>
 </section>
 
+</div>
+</article>
 </main>
 
 <footer>圆孔的夫琅禾费衍射 · 爱里图样 · 教学推导页</footer>
@@ -473,7 +599,7 @@ function setupCanvas(cv){
 }
 
 /* ===== 图 3：爱里 sinc² 剖面对比 ===== */
-function drawProfileCurve(cv){
+function drawProfileCurve(cv, series){
   const s=setupCanvas(cv);
   const ctx=s.ctx,W=s.w,H=s.h;
   const padL=52,padR=14,padT=34,padB=56;
@@ -508,57 +634,44 @@ function drawProfileCurve(cv){
   ctx.textAlign="left";
   ctx.font="13px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
   ctx.fillText("I/I₀",8,16);
-  /* 单缝第一零点 π 的小标记 */
-  ctx.strokeStyle="#94a3b8";ctx.setLineDash([3,3]);
-  ctx.beginPath();ctx.moveTo(X(Math.PI),Y(0));ctx.lineTo(X(Math.PI),Y(0.55));ctx.stroke();
-  ctx.setLineDash([]);
-  /* 第一暗环标注 */
-  ctx.strokeStyle="rgba(185,28,28,0.4)";ctx.setLineDash([5,4]);
-  ctx.beginPath();ctx.moveTo(X(U1),Y(0));ctx.lineTo(X(U1),Y(1.02));ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle="#b91c1c";
-  ctx.textAlign="left";
-  ctx.font="12.5px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
-  ctx.fillText("第一暗环 u₁ = 3.83",X(U1)+7,20);
-  /* 单缝曲线（灰虚线） */
-  ctx.strokeStyle="#64748b";ctx.lineWidth=1.6;ctx.setLineDash([6,4]);
-  ctx.beginPath();
-  for(let u=0;u<=umax+1e-9;u+=0.02){
-    const y=Y(sinc2(u));
-    if(u===0){ctx.moveTo(X(u),y);}else{ctx.lineTo(X(u),y);}
+  if(series !== "airy"){
+    /* 单缝第一零点 π 的小标记 */
+    ctx.strokeStyle="#94a3b8";ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(X(Math.PI),Y(0));ctx.lineTo(X(Math.PI),Y(0.55));ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle="#64748b";ctx.lineWidth=1.6;ctx.setLineDash([6,4]);
+    ctx.beginPath();
+    for(let u=0;u<=umax+1e-9;u+=0.02){
+      const y=Y(sinc2(u));
+      if(u===0){ctx.moveTo(X(u),y);}else{ctx.lineTo(X(u),y);}
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
   }
-  ctx.stroke();
-  ctx.setLineDash([]);
-  /* 爱里曲线（红实线） */
-  ctx.strokeStyle="#b91c1c";ctx.lineWidth=2.2;
-  ctx.beginPath();
-  for(let u=0;u<=umax+1e-9;u+=0.02){
-    const y=Y(airy(u));
-    if(u===0){ctx.moveTo(X(u),y);}else{ctx.lineTo(X(u),y);}
+  if(series !== "slit"){
+    ctx.strokeStyle="rgba(185,28,28,0.4)";ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(X(U1),Y(0));ctx.lineTo(X(U1),Y(1.02));ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#b91c1c";
+    ctx.textAlign="left";
+    ctx.font="12.5px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText("第一暗环 u₁ = 3.83",X(U1)+7,20);
+    ctx.strokeStyle="#b91c1c";ctx.lineWidth=2.2;
+    ctx.beginPath();
+    for(let u=0;u<=umax+1e-9;u+=0.02){
+      const y=Y(airy(u));
+      if(u===0){ctx.moveTo(X(u),y);}else{ctx.lineTo(X(u),y);}
+    }
+    ctx.stroke();
+    /* 次极大点 */
+    ctx.fillStyle="#b91c1c";
+    [[SEC1,0.0175],[SEC2,0.00416],[SEC3,0.0016]].forEach(function(m){
+      ctx.beginPath();ctx.arc(X(m[0]),Y(m[1]),3,0,Math.PI*2);ctx.fill();
+    });
+    ctx.fillStyle="#4b5563";
+    ctx.font="12.5px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText("次极大 1.75%",X(SEC1)+8,Y(0.0175)-7);
   }
-  ctx.stroke();
-  /* 次极大点 */
-  ctx.fillStyle="#b91c1c";
-  [[SEC1,0.0175],[SEC2,0.00416],[SEC3,0.0016]].forEach(function(m){
-    ctx.beginPath();ctx.arc(X(m[0]),Y(m[1]),3,0,Math.PI*2);ctx.fill();
-  });
-  ctx.fillStyle="#4b5563";
-  ctx.font="12.5px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
-  ctx.fillText("次极大 1.75%",X(SEC1)+8,Y(0.0175)-7);
-  /* 图例 */
-  const lw=208,lh=56,lx=W-padR-lw-6,ly=padT-6;
-  ctx.fillStyle="rgba(255,255,255,0.92)";
-  ctx.fillRect(lx,ly,lw,lh);
-  ctx.strokeStyle="#e5e7eb";ctx.lineWidth=1;
-  ctx.strokeRect(lx+0.5,ly+0.5,lw,lh);
-  ctx.strokeStyle="#b91c1c";ctx.lineWidth=2.2;
-  ctx.beginPath();ctx.moveTo(lx+10,ly+18);ctx.lineTo(lx+38,ly+18);ctx.stroke();
-  ctx.fillStyle="#1f2937";ctx.font=CANVAS_FONT;ctx.textAlign="left";
-  ctx.fillText("圆孔 [2J₁(u)/u]²",lx+46,ly+22);
-  ctx.strokeStyle="#64748b";ctx.lineWidth=1.6;ctx.setLineDash([6,4]);
-  ctx.beginPath();ctx.moveTo(lx+10,ly+40);ctx.lineTo(lx+38,ly+40);ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillText("单缝 (sin u/u)²（a=D）",lx+46,ly+44);
 }
 
 /* ===== 图 4：瑞利判据 ===== */
@@ -653,31 +766,82 @@ if(typeof globalThis!=="undefined"){
 function init(){
   const $=function(id){return document.getElementById(id);};
   const airyCanvas=$("airyCanvas"),curveCanvas=$("curveCanvas"),rayCanvas=$("rayCanvas");
-  const dSlider=$("dSlider"),dOut=$("dOut"),t1Out=$("t1Out");
-  const raySlider=$("raySlider"),rayOut=$("rayOut");
-  if(!airyCanvas||!curveCanvas||!rayCanvas)return;
-  let dVal=parseFloat(dSlider.value);
-  let rayVal=parseFloat(raySlider.value);
+  const dSlider=$("dSlider"), dOut=$("dOut"), t1Out=$("t1Out");
+  const raySlider=$("raySlider"), rayOut=$("rayOut");
+  const modeButtons=[...document.querySelectorAll("[data-principles-view]")];
+  const demos=new Map(modeButtons.map(button => [button.dataset.principlesView, $(button.dataset.principlesView)]));
+  const profileOptions=[...document.querySelectorAll('input[name="profile"]')];
+
   function updatePattern(){
-    dOut.textContent="D/λ = "+dVal.toFixed(1);
-    t1Out.textContent="sinθ₁ = 1.22λ/D = "+(1.22/dVal).toFixed(3);
-    drawAiryPattern(airyCanvas,dVal);
+    const ratio=Number(dSlider.value);
+    dOut.textContent="D/λ = "+ratio.toFixed(1);
+    t1Out.textContent="sinθ₁ = 1.22λ/D = "+(1.22/ratio).toFixed(3);
+    if(airyCanvas.clientWidth) drawAiryPattern(airyCanvas,ratio);
+  }
+  function updateProfile(){
+    if(!curveCanvas.clientWidth) return;
+    const series=profileOptions.find(option => option.checked).value;
+    drawProfileCurve(curveCanvas,series);
   }
   function updateRay(){
-    rayOut.textContent="d = "+rayVal.toFixed(2)+" θ₁，鞍点/峰值 ≈ "+(saddleRatio(rayVal)*100).toFixed(1)+"%";
-    drawRayleigh(rayCanvas,rayVal);
+    const distance=Number(raySlider.value);
+    $("rayDistance").textContent=distance.toFixed(2)+" θ₁";
+    rayOut.textContent=(saddleRatio(distance)*100).toFixed(1)+"%";
+    $("rayResolution").textContent=distance<1?"低于分辨限":distance>1?"超过分辨限":"恰可分辨";
+    if(rayCanvas.clientWidth) drawRayleigh(rayCanvas,distance);
   }
-  function redrawAll(){updatePattern();drawProfileCurve(curveCanvas);updateRay();}
-  dSlider.addEventListener("input",function(){dVal=parseFloat(dSlider.value);updatePattern();});
-  raySlider.addEventListener("input",function(){rayVal=parseFloat(raySlider.value);updateRay();});
-  let rT=null;
-  window.addEventListener("resize",function(){
-    if(rT)clearTimeout(rT);
-    rT=setTimeout(redrawAll,150);
+
+  const drawCanvas=new Map([[airyCanvas,updatePattern],[curveCanvas,updateProfile],[rayCanvas,updateRay]]);
+  const observer=new ResizeObserver(entries => {
+    for(const {target,contentRect} of entries){
+      if(contentRect.width && contentRect.height) drawCanvas.get(target)();
+    }
   });
-  redrawAll();
+  for(const canvas of drawCanvas.keys()) observer.observe(canvas);
+
+  function showDemo(id){
+    for(const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.principlesView===id));
+    for(const [key,section] of demos) section.hidden=key!==id;
+  }
+  function openLinkedDemo(){
+    const id=location.hash.slice(1);
+    if(demos.has(id)){
+      showDemo(id);
+      $("experiments").scrollIntoView();
+    }
+  }
+
+  for(const button of modeButtons) button.addEventListener("click", () => showDemo(button.dataset.principlesView));
+  for(const link of document.querySelectorAll(".figure-link")){
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const id=link.hash.slice(1);
+      showDemo(id);
+      history.pushState(null,"",link.hash);
+      $("experiments").scrollIntoView();
+      modeButtons.find(button => button.dataset.principlesView===id).focus({preventScroll:true});
+    });
+  }
+  window.addEventListener("hashchange", openLinkedDemo);
+  dSlider.addEventListener("input",updatePattern);
+  raySlider.addEventListener("input",updateRay);
+  for(const option of profileOptions) option.addEventListener("change",updateProfile);
+
+  document.querySelector('[data-reset-demo="airy-experiment"]').addEventListener("click", () => {
+    dSlider.value=dSlider.defaultValue;
+    updatePattern();
+  });
+  document.querySelector('[data-reset-demo="profile-experiment"]').addEventListener("click", () => {
+    profileOptions[0].checked=true;
+    updateProfile();
+  });
+  document.querySelector('[data-reset-demo="rayleigh-experiment"]').addEventListener("click", () => {
+    raySlider.value=raySlider.defaultValue;
+    updateRay();
+  });
+  openLinkedDemo();
   /* 锚点导航高亮 */
-  const links=Array.prototype.slice.call(document.querySelectorAll("nav a[href^='#']"));
+  const links=Array.prototype.slice.call(document.querySelectorAll(".derivation-nav a[href^='#']"));
   if("IntersectionObserver" in window&&links.length){
     const byId={};
     links.forEach(function(l){byId[l.getAttribute("href").slice(1)]=l;});
@@ -690,7 +854,7 @@ function init(){
         }
       });
     },{rootMargin:"-40% 0px -55% 0px"});
-    document.querySelectorAll("main section[id]").forEach(function(sec){obs.observe(sec);});
+    document.querySelectorAll(".derivation-content section[id]").forEach(function(sec){obs.observe(sec);});
   }
 }
 if(typeof document!=="undefined"){
@@ -698,6 +862,10 @@ if(typeof document!=="undefined"){
   else{init();}
 }
 })();
+</script>
+<script type="module">
+import { connectLabPanels } from './lab-workspace.js';
+document.querySelectorAll('[data-lab-workspace]').forEach(connectLabPanels);
 </script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+.aw-plot-key { display:flex; flex-wrap:wrap; gap:2px 9px; padding:0; margin:2px 0 5px; list-style:none; color:#34534e; font:500 11.5px/1.3 var(--lab-font); }
+.aw-plot-key li { display:inline-flex; align-items:center; gap:3px; }
+.aw-plot-key label { display:inline-flex; min-height:24px; align-items:center; gap:3px; cursor:pointer; }
+.aw-plot-key input { width:15px; height:15px; margin:0 2px 0 0; accent-color:#176d70; }
+.aw-plot-key label:has(input:not(:checked)) svg { opacity:.45; }
+.aw-plot-key input:focus-visible { outline:2px solid #176d70; outline-offset:2px; }
+.aw-diagram .aw-plot-key svg { width:24px; height:10px; margin:0; }
+.aw-maxwell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  padding-block: 7px;
+  border-block: 1px solid #c5dad3;
+  font-variant-numeric: tabular-nums;
+}
+.aw-maxwell label {
+  display: grid;
+  flex: 1 1 146px;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 5px;
+  min-width: 0;
+  font: 600 13px var(--lab-font);
+  color: #244c48;
+}
+.aw-maxwell output { text-align: right; font-weight: 500; }
+.aw-maxwell input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  accent-color: #176d70;
+  cursor: pointer;
+}
+.aw-maxwell button { min-height: 32px; font-size: 12px; }
+@media (pointer: coarse) {
+  .aw-maxwell input, .aw-maxwell button { min-height: 44px; }
+}

@@ -1,0 +1,138 @@
+.equipotential-measurements {
+  margin: 14px 0;
+  padding: 10px;
+  border: 1px solid #d5e2f2;
+  border-radius: 11px;
+  background: linear-gradient(150deg, #f2f7ff, #f9fbfe 65%);
+  color: var(--lab-ink);
+}
+
+.potential-measurement-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.potential-measurement-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.equipotential-measurements button {
+  min-height: 44px;
+  padding: 5px 8px;
+  border-color: #c7dbef;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.equipotential-measurements button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.equipotential-measurements :is(.potential-measurement-instructions, .potential-measurement-warning, .potential-profile-note) {
+  margin: 5px 0 8px;
+  color: #45607e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.equipotential-measurements .potential-measurement-warning {
+  padding-inline-start: 6px;
+  border-inline-start: 2px solid #c28347;
+  color: #7c3d15;
+}
+
+.potential-measurement-actions, .potential-measurement-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.potential-measurement-cards { margin-top: 8px; }
+.equipotential-measurements [data-point="A"] { --point-ink: #155d83; --point-tint: #eaf7fc; }
+.equipotential-measurements [data-point="B"] { --point-ink: #5e4396; --point-tint: #f3edff; }
+.equipotential-measurements .potential-mark {
+  background: var(--point-tint);
+  color: var(--point-ink);
+}
+
+.potential-measurement-point {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid #d6e2ef;
+  border-radius: 7px;
+  background: white;
+}
+
+.potential-measurement-point-title {
+  color: var(--point-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.potential-measurement-point-value {
+  color: #193b60;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.potential-measurement-point-coordinates {
+  color: #4b6079;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.potential-measurement-summary {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+
+.potential-measurement-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 1px 4px;
+  border-bottom: 1px solid #dbe7f3;
+}
+
+.potential-measurement-summary dt { color: #405d7c; }
+.potential-measurement-summary dd {
+  margin: 0;
+  color: #193b60;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.potential-measurement-profile { margin: 10px 0 0; }
+.potential-measurement-profile figcaption {
+  margin-bottom: 5px;
+  color: #2c5278;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.potential-profile-plot {
+  display: block;
+  width: 100%;
+  height: 136px;
+  border-radius: 7px;
+  background: radial-gradient(ellipse at 50% 43%, #234564, #12253d 87%);
+}
+
+.potential-measurement-status {
+  margin: 5px 0 0;
+  color: #365b80;
+  font-size: 12px;
+}
+
+.potential-measurement-status:empty { margin: 0; }

@@ -1,0 +1,74 @@
+.observation-strip {
+  padding: 8px clamp(9px, 1vw, 16px);
+  border-top: 1px solid var(--lab-rule);
+  background: var(--lab-card);
+}
+.observation-actions, .observation-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+}
+.observation-values {
+  margin: 0 0 6px;
+  color: var(--lab-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.observation-values strong { color: var(--lab-ink); font-weight: 650; }
+.observation-actions { gap: 4px 6px; }
+.observation-actions .lab-control {
+  min-height: 38px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.observation-strip .lab-control[aria-pressed="true"] {
+  background: var(--lab-tint);
+  border-color: var(--lab-blue);
+  color: var(--lab-blue);
+}
+.observation-strip [hidden], .lab-workspace-stage > [hidden] { display: none; }
+@media (max-width: 900px) {
+  body.lab-3d:has(.observation-strip):not(.expfull) {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+    grid-template-rows: auto 1fr;
+  }
+  .lab-workspace:has(.observation-strip) .lab-workspace-stage { flex: none; }
+  .lab-workspace:has(.observation-strip) .lab-viewport {
+    flex: none;
+    height: clamp(225px, 46svh, 430px);
+  }
+  .lab-workspace:has(.observation-strip) .lab-workspace-pane { max-height: none; }
+  .observation-actions .lab-control { min-height: 44px; }
+}
+
+body.lab-3d .lab-viewport:has(.instrument-handle) {
+  background: radial-gradient(ellipse at 40% 28%,#344d58,#203641 56%,#12232e);
+}
+.instrument-handle {
+  position:absolute; left:0; top:0; z-index:1; display:inline-flex; align-items:center;
+  gap:5px; padding:3px 7px; border:1px solid #91bfc1; border-radius:5px;
+  color:#dffbfc; background:#153039ee; font:600 12px/1.4 var(--lab-font);
+  font-variant-numeric:tabular-nums; cursor:grab; touch-action:none; user-select:none;
+}
+.instrument-handle::before { content:'↔'; color:#8be2d8; }
+.instrument-handle::after { content:''; position:absolute; inset:-11px -3px; }
+.instrument-handle:active { cursor:grabbing; }
+.instrument-handle:focus-visible { outline:2px solid #ffe3ae; }
+.instrument-stage-tools {
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:5px 8px;
+  border-bottom:1px solid #395560; background:#182e38; color:#e3f2f1;
+}
+.instrument-stage-tools button {
+  padding:4px 9px; min-height:40px; border:1px solid #54727b; border-radius:6px;
+  color:#e3f4f3; background:#243f49; font:600 13px var(--lab-font); cursor:pointer;
+}
+.instrument-stage-tools button[aria-pressed="true"] { background:#365c62;border-color:#99c0bc; }
+.instrument-stage-tools output { margin-left:auto;font:600 12px/1.35 var(--lab-font);font-variant-numeric:tabular-nums; }
+@media (max-width:600px) {
+  .instrument-stage-tools button { min-height:44px; font-size:12px; }
+  .instrument-handle { font-size:11px; }
+}
+.lab-viewport:has(#probe-view:not([hidden])) .instrument-handle { display:none; }
