@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Board (horizontal surface)
+  \draw[thick] (-1,-0.5) -- (6,-0.5);
+  \node[below] at (5,-0.5) {$m_{k}$};
+  % Cylinder on board
+  \draw[thick] (3,0) circle (1.0);
+  \fill[pt] (3,0) circle (1.2pt) node[above] {$C$};
+  \node at (3,-1.5) {$m, R$};
+  % Velocity v of cylinder center
+  \draw[vec, thick] (3,0.3) -- (5,0.3) node[midway, above] {$\mathbf{v}$};
+  % Omega
+  \draw[vec] (3.5,0.5) arc [start angle=30, end angle=330, radius=0.5];
+  \node at (4.2,0) {$\omega$};
+\end{tikzpicture}
+\end{document}

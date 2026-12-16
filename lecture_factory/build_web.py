@@ -6,7 +6,7 @@
   audio.mp3    全部页面合并的配音（句间停顿 + 页间 0.8s）
   weblec.json  页面元素、步进揭示时间、句级字幕、问答、激光/红线标记
 """
-import json, math, os, re, subprocess, sys, time
+import json, math, os, re, subprocess, sys, time, wave
 from pathlib import Path
 
 FACTORY = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +17,7 @@ FF = gen_audio.FF
 STYLE = json.load(open(os.path.join(FACTORY, "style.json"), encoding="utf-8"))
 WEB_PUBLIC = os.path.normpath(os.path.join(FACTORY, "..", "interactive-lecture", "public", "weblec"))
 PAGE_GAP = 0.8
+SAMPLE_RATE = 24000
 
 
 def web_public(course_dir):
@@ -163,10 +164,12 @@ def main():
     build_work.mkdir(parents=True, exist_ok=False)
     sil_n = str(build_work / "_sil_n.mp3")
     sil_e = str(build_work / "_sil_e.mp3")
-    sil_p = str(build_work / "_sil_p.mp3")
+    sil_p = str(build_work / "_sil_p.wav")
     gen_audio.silence(sil_n, gen_audio.GAP_NORMAL)
     gen_audio.silence(sil_e, gen_audio.GAP_EMOT)
-    gen_audio.silence(sil_p, PAGE_GAP)
+    with wave.open(sil_p, "wb") as gap:
+        gap.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
+        gap.writeframes(bytes(2 * round(PAGE_GAP * SAMPLE_RATE)))
 
     # ---------- 逐页逐句配音 ----------
     pages_out, subtitles = [], []
@@ -180,7 +183,6 @@ def main():
         sidecar = os.path.join(course, f"page{n}.times.json")
         if os.path.exists(page_mp3) and os.path.exists(sidecar):
             times = json.load(open(sidecar, encoding="utf-8"))
-            dur = gen_audio.probe(page_mp3)
         else:
             # Fresh work paths prevent filename-only reuse and preserve every old sentence cache.
             sentence_dir = Path(FACTORY).parent / 'work' / 'audio-cache' / os.path.basename(course) / str(time.time_ns())
@@ -209,8 +211,15 @@ def main():
                             "-c", "copy", page_mp3], cwd=adir,
                            capture_output=True, check=True)
             json.dump(times, open(sidecar, "w", encoding="utf-8"), ensure_ascii=False)
-            dur = gen_audio.probe(page_mp3)
-        concat_parts.append(page_mp3)
+        # MP3 container duration includes padding. Use the actual samples both
+        # for the page clock and for the assembled track so cues never drift.
+        pcm_page = str(build_work / f"page{n}.wav")
+        subprocess.run([FF, "-nostdin", "-v", "error", "-i", page_mp3, "-vn",
+                        "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le",
+                        pcm_page], check=True)
+        with wave.open(pcm_page, "rb") as samples:
+            dur = samples.getnframes() / SAMPLE_RATE
+        concat_parts.append(pcm_page)
         concat_parts.append(sil_p)
 
         # 步进时间（页内相对 → 绝对；句内按标记位置比例插值）
@@ -276,7 +285,7 @@ def main():
                 sys.exit(1)
             out = {"t": round(trigger + t_abs, 3),
                    "q": it["q"], "answer": it.get("answer")}
-            for opt in ("options", "explain", "type", "task", "observe",
+            for opt in ("options", "explain", "type", "task", "observe", "diagram",
                         "plannedSeconds", "feedbackPerOption"):
                 if it.get(opt) is not None:
                     out[opt] = it[opt]
@@ -313,13 +322,11 @@ def main():
     with open(lst, "w", encoding="utf-8") as fp:
         for p in concat_parts:
             fp.write("file '" + p.replace("\\", "/").replace("'", "'\\''") + "'\n")
-    # Stream-copy concatenation can replace a page-initial short sentence with silence.
-    # Decode every page and encode the continuous lecture once; duration is then probed
-    # from the actual deliverable rather than inferred from container timestamps.
+    # The concat list contains only PCM with identical sample format.
     subprocess.run([FF, "-y", "-f", "concat", "-safe", "0", "-i", lst,
                     "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "96k", full],
                    capture_output=True, check=True)
-    total = gen_audio.probe(full)
+    total = t_abs
 
     # 页面左上角 logo：唯一源是 lecture_factory/assets/logo_gewu.png（与 new_webcourse.py 一致）
     import shutil as _sh

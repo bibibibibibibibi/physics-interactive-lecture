@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-33: Infinite line charge potential reference
+  \draw[axis] (-0.5,0)--(4,0) node[right]{$x$};
+  \draw[axis] (0,-1.5)--(0,2.5) node[left]{$y$};
+  % Infinite line (z-axis, perpendicular to page)
+  \fill[pt] (0,0) circle (2pt) node[above right]{$\lambda$};
+  % Point P at distance r
+  \fill[pt] (2.5,0.8) circle (1.5pt) node[above right]{$P$};
+  \draw[vec,dashed] (0,0)--(2.5,0.8) node[midway,above]{$r$};
+  % Point B (reference)
+  \fill[pt] (3.5,1.2) circle (1.2pt) node[right]{$B$};
+  \draw[vec,dashed] (0,0)--(3.5,1.2) node[midway,above]{$r_B$};
+  % E vector at P (radial outward)
+  \draw[vec,thick] (2.5,0.8)--(3.1,1.0) node[right]{$\mathbf{E}$};
+  % Wire extending in z
+  \node at (0.3,0.3){$\odot$};
+  \node at (0,-1.8){$\lambda$ (线电荷密度)};
+\end{tikzpicture}
+\end{document}

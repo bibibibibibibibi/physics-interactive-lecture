@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-29(a): Charged ring on axis
+  \draw[axis] (-0.5,0)--(5,0) node[right]{$x$};
+  \draw[axis] (0,-1.5)--(0,2.5) node[left]{$y$};
+  \node[below left] at (0,0){$O$};
+  % Ring in yz plane (seen from side as vertical line)
+  \draw[thick] (0,-1.2)--(0,1.2);
+  \node[left] at (0,1.0){$R$};
+  % Point P on x axis
+  \fill[pt] (3,0) circle (1.5pt) node[below]{$P$};
+  % Distance from ring to P
+  \draw[cons] (0,0.8)--(3,0);
+  \draw[cons] (0,-0.8)--(3,0);
+  \node at (1.5,0.5){$r$};
+  % x coordinate
+  \draw[<->] (0,-0.3)--(3,-0.3) node[midway,below]{$x$};
+  % dl on ring
+  \draw[thick,->] (0,0.8)--(0.3,0.9) node[right]{$\mathrm{d}l$};
+  \node at (0.5,1.8){$\lambda$};
+  % z axis (out of page)
+  \node at (0,-1.8){$z$ (out)};
+  % Coordinate axes
+  \draw[vec] (0,0)--(0,1.8);
+  % Plus signs on ring
+  \foreach \y in {-1.0,-0.6,-0.2,0.2,0.6,1.0}
+    \node at (0,\y){\small $+$};
+\end{tikzpicture}
+\end{document}

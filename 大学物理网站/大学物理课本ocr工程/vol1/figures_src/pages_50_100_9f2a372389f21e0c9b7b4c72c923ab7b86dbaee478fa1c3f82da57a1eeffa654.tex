@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Axes
+  \draw[axis] (-0.5,0) -- (5.5,0) node[below] {$x$};
+  \draw[vec] (0,-0.5) -- (0,4) node[left] {$F$};
+
+  % F-x curve: typical irregular curve
+  \draw[thick] (0.3,1.2) .. controls (1.5,2.5) and (2.5,1.0) .. (4.5,3.0);
+
+  % x1 and x2 vertical dashed lines
+  \draw[cons] (0.8,0) -- (0.8,1.8) node[midway, below] at (0.8,0) {$x_{1}$};
+  \draw[cons] (4.2,0) -- (4.2,2.8) node[midway, below] at (4.2,0) {$x_{2}$};
+
+  % Shaded area under curve between x1 and x2
+  \fill[gray!30] (0.8,0) -- (0.8,1.8) .. controls (1.5,2.5) and (2.5,1.0) .. (4.2,2.8) -- (4.2,0) -- cycle;
+
+  % Label
+  \node at (2.5,1.2) {$W$};
+
+\end{tikzpicture}
+\end{document}

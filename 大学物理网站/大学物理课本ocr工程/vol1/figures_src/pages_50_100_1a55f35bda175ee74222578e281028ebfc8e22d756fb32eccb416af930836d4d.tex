@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% 图2-6 — 竖直平面内圆周运动（单摆）
+% hash: 1a55f35bda175ee7
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.3, color=ink]
+
+  % ---- Parameters (use pgfmathsetmacro to avoid \def of reserved names) ----
+  \pgfmathsetmacro{\rodlen}{4.0}
+  \pgfmathsetmacro{\ang}{35}
+
+  % ---- Fixed point O ----
+  \coordinate (O) at (0,0);
+  \fill[pt] (O) circle (0.07) node[above=2pt] {$O$};
+
+  % ---- Ball position A ----
+  \coordinate (A) at ({\rodlen*sin(\ang)},{-\rodlen*cos(\ang)});
+
+  % ---- Lowest position ----
+  \coordinate (L) at (0,-\rodlen);
+
+  % ---- Vertical dashed reference line ----
+  \draw[cons, thin] (0,-0.15) -- (0,{-\rodlen-0.9});
+
+  % ---- Trajectory arc (dashed) from lowest position to current position ----
+  \draw[cons, thin] (L) arc[start angle=-90, delta angle=\ang, radius=\rodlen];
+
+  % ---- String (thick line from O to A) ----
+  \draw[thick] (O) -- (A);
+
+  % ---- Ball at A ----
+  \filldraw[fill=gray!20, thick] (A) circle (0.20);
+  \node[font=\footnotesize] at (A) {$m$};
+
+  % ---- Angle theta at O ----
+  \draw[vec] (0,-1.2) arc[start angle=-90, delta angle=\ang, radius=1.2];
+  \node at ({\ang/2-90}:1.55) {$\theta$};
+
+  % ---- Length label l ----
+  \path (O) -- (A) node[midway, left] {$l$};
+
+  % ---- Velocity v at A (tangent direction, along increasing theta) ----
+  \draw[vec, line width=1.1pt, blue!60!black]
+    (A) -- ($(A) + 1.6*({cos(\ang)},{sin(\ang)})$)
+    node[right] {$\mathbf{v}$};
+
+  % ---- Initial velocity v0 at lowest position ----
+  \draw[vec, line width=1.1pt, blue!60!black]
+    ($(L) + (0.20,0)$) -- ++(1.6,0)
+    node[right] {$\mathbf{v}_{0}$};
+
+  % ---- Gravity P = mg at A (straight down) ----
+  \draw[vec, line width=1.1pt]
+    (A) -- ($(A) + (0,-1.7)$)
+    node[below] {$\mathbf{P}=m\mathbf{g}$};
+
+  % ---- Natural coordinate axes at A (thin gray) ----
+  % e_t: tangent direction
+  \draw[vec, gray, thick]
+    (A) -- ($(A) + 1.2*({cos(\ang)},{sin(\ang)})$)
+    node[right, black] {$\mathbf{e}_{\mathrm{t}}$};
+
+  % e_n: normal direction toward O
+  \draw[vec, gray, thick]
+    (A) -- ($(A) + 1.2*({-sin(\ang)},{cos(\ang)})$)
+    node[above left, black] {$\mathbf{e}_{\mathrm{n}}$};
+
+  % ---- Tension F_T along string toward O ----
+  \draw[vec, line width=1.1pt]
+    (A) -- ($(A) + 2.1*({-sin(\ang)},{cos(\ang)})$)
+    node[above left] {$\mathbf{F}_{\mathrm{T}}$};
+
+\end{tikzpicture}
+\end{document}

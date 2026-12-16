@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Pendulum sub-figure (small)
+  \fill (-0.1,2.0) rectangle (0.1,2.15);
+  \draw[thick] (0,2.0) -- (0.7,-0.5);
+  \fill[pt] (0.7,-0.5) circle (3pt);
+  % arc
+  \draw[vec, thin] (0.35,-0.1) arc (-30:-60:0.7);
+  \node at (0.55,-0.45) {\small $\theta$};
+
+\end{tikzpicture}
+\end{document}

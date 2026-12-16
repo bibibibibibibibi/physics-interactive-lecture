@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % triangle vertices
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (3.3,3.2);
+
+  % base:牵连速度 u
+  \draw[vec, thick] (A) -- (B) node[midway, below] {$u(\text{牵连速度})$};
+
+  % right side:相对速度 v' (arrow at C)
+  \draw[vec, thick] (B) -- (C) node[midway, right] {$v'(\text{相对速度})$};
+
+  % left side:绝对速度 v (arrow at C)
+  \draw[vec, thick] (A) -- (C) node[midway, left] {$(\text{绝对速度})v$};
+\end{tikzpicture}
+\end{document}

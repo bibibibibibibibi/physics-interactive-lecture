@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % propagation direction
+  \draw[vec,thick] (-3.5,0) -- (3.5,0) node[right] {$v$};
+
+  % points along ray
+  \foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5} {
+    \fill[pt] (\x,0) circle (1.5pt);
+  }
+
+  % in-plane vibrations (vertical double arrows)
+  \foreach \x in {-2.5,-0.5,1.5} {
+    \draw[vec,thick] (\x,-0.35) -- (\x,0.35);
+    \draw[vec,thick] (\x,0.35) -- (\x,-0.35);
+  }
+
+  % out-of-plane vibrations (dots)
+  \foreach \x in {-1.5,0.5,2.5} {
+    \draw[fill=white,thick] (\x,0) circle (3pt);
+    \fill[pt] (\x,0) circle (1.2pt);
+  }
+\end{tikzpicture}
+\end{document}

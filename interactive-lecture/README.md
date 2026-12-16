@@ -2,6 +2,8 @@
 
 本目录是交互课堂与教师静态放映页共用的 React、TypeScript、Vite 应用。项目入口、环境准备和课程说明见[根目录 README](../README.md)；special 专题的制作、分工、交接与验收统一执行[专题课件制作规范](../lecture_factory/专题课件制作经验.md)。
 
+新增或改造三维演示时，见 [3D 交互实验制作交接](../docs/3d-experiment-production.md)。
+
 ## 使用已构建课堂
 
 - 在线使用版：[打开 Demo 课程列表](http://8.134.180.157:8080/)，无需下载或启动本地服务。在线答疑使用内置离线库，发布范围见[在线发布说明](../docs/repository-storage.md)。
@@ -13,12 +15,31 @@
 
 技术入口可用与范围明确的技术验收，不能代替完整人工听审和最终教师教学核准。逐课完成情况及证据边界见[专题系列复盘](../docs/special-series-review.md)。
 
+## 班级教学
+
+带后台的网站使用 `npm run classroom` 启动。课程目录中每节课均可打开对应作业单，教师可按实际课节布置给班级。首页及课程页面提供登录入口，电子教材可直接进入本章讨论。初始化教师账号、配置 AI 和部署数据库的方式见[班级教学运行说明](../docs/classroom.md)。
+
+### 教学站和课程系列
+
+`/` 是「物含妙理」总主页。大学物理和分析力学各有独立目录，教学节段专题作为选讲入口。原有 `/?course=…` 课节链接和 `/#catalog` 书签仍可使用。
+
+要加入新系列，在 `src/lib/teaching-series.ts` 登记系列名称、简介和课程清单。总首页、导航和系列目录从同一处读取数据。要让后台也能按新增课节布置作业，在 `server/lessons.mjs` 接入对应的班级作业单。
+
 ## 文件归属
+
+“课本内容”和“公式速查”共用 `public/learn/data/chapters/` 中的章节源文件。修订正文、图注或例题后，在本目录执行 `node scripts/build-textbook.mjs`，更新阅读页、章节索引和课堂入口映射。章节与课堂的节号有差异时，在该脚本中按课堂 ID 指定实际对应的小节。
+
+各节物理修订、例题复算和网页核查见[课本逐节校订记录](../docs/textbook-review.md)。
+
+“知识图谱”从 `public/learn/data/knowledge/` 读取概念及其关系。每个概念的 `ch` 和 `sec` 指向阅读小节，`match` 引用该节定义或推导中的一小段原文，用于定位正文。更新图谱或重新生成阅读页后，可在本目录运行 `node scripts/check-knowledge-map.mjs`，检查小节覆盖、关系有效性和正文定位。
+
+部分课本配图由 [TikZ 和 PGFPlots 的 LaTeX 源码](../docs/textbook-figures/README.md)生成。编辑源码后，在本目录运行 `node scripts/build-textbook-figures.mjs`，即可重新导出网页使用的 SVG。
 
 | 路径 | 用途与保留要求 |
 | --- | --- |
 | `src/` | 正式应用代码，共用播放器及目录页面。 |
 | `public/` | 应用构建输入，含正式课件数据、媒体和讲师素材；与单课创作源码的职责不同。 |
+| `server/` | 班级教学服务、教师题库、章节讨论及服务端测试。 |
 | `dist/` | 本地部署产品，退出 Git，通过 Release ZIP 分发。 |
 | `slides-export/` | 本地静态导出，退出 Git，可随发布包分发；专题 HTTP 版本依赖同源课件媒体。 |
 | `dist-slides/` | 静态导出的中间构建目录，由 `.gitignore` 排除。 |

@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  \def\apx{1.5} \def\lensx{4.0} \def\screenx{9.0}
+  \def\aper{0.8}
+
+  % aperture stop (two vertical bars with circular hole)
+  \draw[line width=2pt] (\apx,1.6) -- (\apx,\aper);
+  \draw[line width=2pt] (\apx,-\aper) -- (\apx,-1.6);
+  % circular opening
+  \draw[fill=white] (\apx,0) circle (\aper);
+  \draw[thick] (\apx,0) circle (\aper);
+
+  % lens
+  \draw[fill=gray!20] (\lensx,1.6) arc[start angle=90, end angle=-90, x radius=0.35, y radius=1.6]
+    -- (\lensx,-1.6) arc[start angle=-90, end angle=90, x radius=-0.35, y radius=1.6] -- cycle;
+  \node[above] at (\lensx,1.8) {$L$};
+
+  % screen
+  \draw[line width=3pt,gray] (\screenx,-2.0) -- (\screenx,2.0);
+  \node[right] at (\screenx,1.7) {$P$};
+
+  % source label S
+  \node[left] at (-0.5,0) {$S$};
+
+  % incoming parallel rays
+  \foreach \y in {0.6,0.0,-0.6} {
+    \draw[vec] (-0.3,\y) -- (\apx-0.85,\y);
+  }
+
+  % rays through aperture edges to focal point O
+  \draw[vec,thin,gray] (\apx,\aper) -- (\lensx,0.45) -- (\screenx,0.45);
+  \draw[vec,thin,gray] (\apx,-\aper) -- (\lensx,-0.45) -- (\screenx,-0.45);
+  \draw[vec,thin,gray,dashed] (\apx,0) -- (\screenx,0);
+
+  % aperture diameter D
+  \draw[<->] (\apx-0.7,\aper) -- (\apx-0.7,-\aper) node[midway,left] {$D$};
+
+  % focal length f
+  \draw[<->] (\lensx,-1.8) -- (\screenx,-1.8) node[midway,below] {$f$};
+
+  % Airy disk on screen (concentric circles)
+  \draw[fill=gray!10] (\screenx,0) circle (0.55);
+  \draw[gray] (\screenx,0) circle (0.20);
+  \draw[gray] (\screenx,0) circle (0.40);
+  \draw[gray] (\screenx,0) circle (0.55);
+
+  % disk diameter d
+  \draw[<->] (\screenx+0.65,0.55) -- (\screenx+0.65,-0.55) node[midway,right] {$d$};
+
+  % angle 2theta
+  \draw (\lensx+0.3,0) arc[start angle=0, end angle=12, radius=0.3];
+  \draw (\lensx+0.3,0) arc[start angle=0, end angle=-12, radius=0.3];
+  \node at (\lensx+0.9,0) {$2\theta$};
+\end{tikzpicture}
+\end{document}

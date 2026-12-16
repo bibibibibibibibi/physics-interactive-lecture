@@ -1,6 +1,7 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, loadEnv, type Plugin } from "vite"
+import { readPublicChapter } from './scripts/public-chapters.mjs'
 import { inspectAttr } from 'kimi-plugin-inspect-react'
 
 /**
@@ -80,14 +81,45 @@ function askAiPlugin(env: Record<string, string>): Plugin {
   }
 }
 
+function publicTextbookPlugin(): Plugin {
+  return {
+    name: 'public-textbook',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname)
+        const match = /^\/(?:public\/)?learn\/data\/chapters\/(ch\d+\.json)$/i.exec(pathname)
+        if (!match) return next()
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          res.writeHead(405, { Allow: 'GET, HEAD' }).end()
+          return
+        }
+        try {
+          const chapter = readPublicChapter(path.join(server.config.publicDir, 'learn/data/chapters', match[1]))
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' })
+          res.end(req.method === 'HEAD' ? undefined : chapter)
+        } catch {
+          res.writeHead(404).end()
+        }
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     base: './',
-    plugins: [inspectAttr(), react(), askAiPlugin(env)],
+    plugins: [publicTextbookPlugin(), inspectAttr(), react(), askAiPlugin(env)],
     server: {
       port: 3000,
+      fs: {
+        deny: [
+          '.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/**', '**/learn/data/chapters/**',
+          // Authoring scripts include reviewed exercise answers and source corrections.
+          path.resolve(__dirname, 'scripts').split(path.sep).join('/') + '/**',
+        ],
+      },
       // 之前只绑到 IPv6 回环 [::1]，导致 http://127.0.0.1:3000 连不上（浏览器
       // 若把 localhost 解析为 IPv4 就是一片空白）。绑到全部 IPv4 网卡，
       // 127.0.0.1 / localhost / 局域网 IP 都能访问。

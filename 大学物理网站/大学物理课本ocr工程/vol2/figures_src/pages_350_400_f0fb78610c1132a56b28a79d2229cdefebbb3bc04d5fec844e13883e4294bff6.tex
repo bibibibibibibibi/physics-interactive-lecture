@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % z-axis
+  \draw[axis] (0,0) -- (0,4) node[above] {$z$};
+  % L vectors for l=1, m=-1,0,1
+  \draw[vec,blue,very thick] (0,0) -- (1.5,2.5);
+  \node[right] at (1.5,2.5) {$m=+1$};
+  \draw[vec,blue,very thick] (0,0) -- (0,2.8);
+  \node[right] at (0.1,2.8) {$m=0$};
+  \draw[vec,blue,very thick] (0,0) -- (-1.5,2.5);
+  \node[left] at (-1.5,2.5) {$m=-1$};
+  % angle labels
+  \draw (0,1.2) arc (90:60:1.2);
+  \node at (0.45,1.5) {$\theta$};
+  \draw (0,1.2) arc (90:120:1.2);
+  \node at (-0.45,1.5) {$\theta$};
+
+\end{tikzpicture}
+\end{document}

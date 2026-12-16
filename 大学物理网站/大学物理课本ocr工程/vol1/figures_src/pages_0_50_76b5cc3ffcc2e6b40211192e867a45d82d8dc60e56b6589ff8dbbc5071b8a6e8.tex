@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % axes
+  \draw[axis] (-0.3,0) -- (6.5,0) node[below] {$x$};
+  \draw[axis] (0,-0.3) -- (0,4.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % parabolic trajectory: vertex at (3,2), passing through (0,0) and (6,0)
+  % y = -(2/9)*(x-3)^2 + 2 = -(2/9)x^2 + (4/3)x
+  \draw[thick, domain=0:6, samples=100] plot (\x, {-(2/9)*\x*\x + (4/3)*\x});
+
+  % point P at the peak
+  \coordinate (P) at (3,2);
+  \fill[pt] (P) circle (1.4pt) node[above right] {$P$};
+
+  % P' directly above P: tip of v0*t vector
+  \coordinate (Ptop) at (3,2.8);
+
+  % vector r from O to P
+  \draw[vec, thick] (0,0) -- (P) node[midway, below right] {$\boldsymbol{r}$};
+
+  % vector v0*t from O to P'
+  \draw[vec, thick] (0,0) -- (Ptop) node[midway, above left] {$\boldsymbol{v}_{0}t$};
+
+  % vector (1/2)gt^2 downward from P' to P
+  \draw[vec, thick] (Ptop) -- (P) node[midway, right] {$\dfrac{1}{2}gt^{2}$};
+
+  % angle alpha at origin
+  \draw (0.9,0) arc [start angle=0, end angle=43, radius=0.9];
+  \node at (1.15,0.32) {$\alpha$};
+\end{tikzpicture}
+\end{document}

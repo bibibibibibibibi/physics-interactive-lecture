@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % sample surface with evanescent wave
+  \draw[thick,fill=blue!10] (0,0) rectangle (5,1.2);
+  \node at (2.5,0.6) {\small sample};
+  % optical fiber tip
+  \draw[thick,fill=gray!40] (3.5,2.0) -- (3.7,2.8) -- (4.1,2.8) -- (4.3,2.0) -- cycle;
+  \node at (3.9,2.4) {\small tip};
+  % evanescent wave arrows
+  \draw[vec,red,thick] (2.0,1.3) -- (3.6,2.0);
+  \draw[vec,red,thick] (2.5,1.3) -- (3.8,2.0);
+  \draw[vec,red,thick] (3.0,1.3) -- (4.0,2.0);
+  \node at (1.5,1.7) {\small evanescent};
+
+\end{tikzpicture}
+\end{document}

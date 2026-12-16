@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.2,line cap=round,line join=round, color=ink]
+
+  % Parameters
+  \def\L{3.2}          % pendulum length
+  \def\theta{38}       % swing angle (degrees)
+
+  % Ceiling / support bar
+  \fill[pattern=north east lines] (-1.2,0) rectangle (1.2,0.18);
+  \draw[thick] (-1.2,0) -- (1.2,0);
+
+  % Pivot point A
+  \coordinate (A) at (0,0);
+  \node[above left] at (A) {$A$};
+
+  % Equilibrium point O (directly below A)
+  \coordinate (O) at (0,-\L);
+  \node[below] at (O) {$O$};
+
+  % Vertical reference line (dashed)
+  \draw[cons] (A) -- ($(O)-(0,0.25)$);
+
+  % Pendulum bob position (at angle θ from vertical)
+  \pgfmathsetmacro{\thrad}{\theta}
+  \coordinate (m) at ({-\L*sin(\thrad)}, {-\L*cos(\thrad)});
+
+  % String / rod
+  \draw[thick] (A) -- (m) node[midway,right] {$l$};
+
+  % Bob (filled circle)
+  \filldraw[fill=gray!40,draw=black,thick] (m) circle (4pt);
+  \node[above right] at (m) {$m$};
+
+  % Arc path (dashed, showing swing range)
+  \draw[cons] ({-\L*sin(55)}, {-\L*cos(55)})
+        arc[start angle=-55, end angle=-20, radius=\L];
+
+  % Equilibrium marker (open circle at O)
+  \draw[thick,fill=white] (O) circle (2.5pt);
+
+  % Angle θ
+  \draw (0,-0.9) arc[start angle=-90, end angle={-90+\theta}, radius=0.9];
+  \node at (0.38,-0.65) {$\theta$};
+
+  % Force vectors at bob
+  % Tension F_T along string (upward toward A)
+  \pgfmathsetmacro{\FTlen}{1.4}
+  \coordinate (FT) at ($(m)+({\FTlen*sin(\thrad)},{\FTlen*cos(\thrad)})$);
+  \draw[vec,very thick] (m) -- (FT) node[above left] {$F_{\mathrm{T}}$};
+
+  % Weight P (downward)
+  \coordinate (P) at ($(m)+(0,-1.3)$);
+  \draw[vec,very thick] (m) -- (P) node[right] {$P$};
+
+  % Right-angle mark at O (between vertical and horizontal reference)
+  \draw (0.18,-\L+0.18) -- ++(0,0.18) -- ++(-0.18,0);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,78 @@
+.teacher-mode {
+  --paper:#f6f8fb; --card:#fff; --ink:#18243b; --muted:#58677c; --line:#dce2ec;
+  --green:#3451ae; --green-dark:#243b85; --soft:#eef2fa; --teacher-accent:#3451ae;
+  --serif:var(--sans);
+  background:var(--paper);
+}
+.teacher-mode .site-header { z-index:35; }
+.teacher-mode .site-bar { width:min(1392px,calc(100% - 64px)); }
+.teacher-mode .site-account-menu { margin-inline-start:auto; }
+.teacher-account-panel { position:absolute; top:calc(100% + 10px); right:0; width:min(312px,calc(100vw - 24px)); max-height:75vh; overflow:auto; padding:18px; border:1px solid var(--line); border-radius:12px; background:white; box-shadow:0 8px 32px #243b6628; color:var(--ink); }
+.teacher-chevron { width:7px; height:7px; display:inline-block; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+.teacher-mode .teacher-workbench { width:min(1392px,calc(100% - 64px)); margin:28px auto 60px; display:grid; grid-template-columns:clamp(176px,16vw,218px) minmax(0,1fr); gap:clamp(22px,3.4vw,52px); align-items:start; }
+.teacher-sidebar { position:sticky; top:22px; display:grid; gap:18px; min-width:0; }
+.teacher-class-context { padding:0 0 17px; border-bottom:1px solid var(--line); }
+.teacher-class-context label { color:var(--muted); font-size:12px; }
+.teacher-class-context select { font-size:14px; font-weight:600; text-overflow:ellipsis; }
+.teacher-sidebar nav { display:grid; gap:4px; }
+.teacher-sidebar nav[hidden] { display:none; }
+.teacher-nav-link { display:flex; align-items:center; min-height:44px; padding:7px 14px; border-radius:8px; color:#46536b; font-size:15px; font-weight:560; text-decoration:none; }
+.teacher-nav-link:hover { color:var(--green-dark); background:#ebeef5; }
+.teacher-nav-link[aria-current="page"] { color:var(--green-dark); font-weight:680; background:#e2e9fa; box-shadow:inset 3px 0 #4864c7; }
+.teacher-sidebar > .inner { border:0; border-top:1px solid var(--line); border-radius:0; padding:14px 4px; }
+.teacher-sidebar > .inner > summary { color:var(--muted); font-size:13px; }
+.teacher-menu-toggle { display:none; }
+.teacher-mode .teacher-surface { gap:18px; }
+.teacher-heading { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid var(--line); }
+.teacher-heading-text { display:grid; gap:5px; min-width:0; }
+.teacher-heading h1 { font-size:clamp(26px,3.3vw,40px); line-height:1.25; letter-spacing:-.035em; font-weight:690; overflow-wrap:anywhere; }
+.teacher-heading h1:focus { outline:none; }
+.teacher-back { font-size:13px; text-decoration:none; margin-bottom:1px; }
+.teacher-back:hover { text-decoration:underline; }
+.teacher-back::before { content:'‹'; margin-inline-end:6px; }
+.teacher-compose { align-self:center; white-space:nowrap; }
+.teacher-surface h2 { font-size:clamp(19px,2vw,24px); letter-spacing:-.015em; }
+.teacher-mode .panel { border-radius:12px; padding:clamp(15px,2vw,25px); }
+.teacher-mode :is(input,select,textarea) { border-color:#bcc7d7; }
+.teacher-mode :is(button,a,input,select,textarea,summary):focus-visible { outline-color:#4968bd; }
+.teacher-mode .notice:not(.error) { border-color:#617ab8; background:#edf2fb; }
+.teacher-mode .assignment-timing { background:#f6f8fc; }
+.teacher-mode .stat { background:#f0f3fa; }
+.teacher-roster-search { display:grid; gap:3px; flex:1 1 15rem; max-width:30rem; }
+.teacher-roster-list { padding:0; margin:0; list-style:none; }
+.teacher-roster-list > li { display:grid; grid-template-columns:minmax(9em,1fr) minmax(10em,1fr); align-items:start; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
+.teacher-roster-list > li:last-child { border-bottom:0; }
+.teacher-roster-list .inner { border:0; padding:2px 0; }
+.teacher-roster-list summary { font-size:13px; }
+.teacher-roster-list .field { max-width:26em; }
+.teacher-roster-list strong,.teacher-roster-list small { display:block; overflow-wrap:anywhere; }
+.teacher-roster-list .inner[open] { grid-column:1 / -1; }
+.teacher-roster-list .inner:not([open]) { justify-self:end; }
+.teacher-roster-list .inner summary, .teacher-analysis-nav a { min-height:44px; align-content:center; }
+.teacher-roster-list .inner[open] form { margin-top:10px; }
+.teacher-enroll { width:100%; }
+.teacher-enroll[open] > .stack { padding-top:12px; max-width:38rem; }
+.teacher-enroll > summary { min-height:30px; color:var(--green-dark); }
+.teacher-analysis-filter { min-width:min(100%,12rem); }
+.teacher-analysis-nav { display:flex; flex-wrap:wrap; gap:5px; padding:0; }
+.teacher-analysis-nav a { padding:6px 12px; border:1px solid var(--line); border-radius:7px; font-size:14px; text-decoration:none; color:var(--muted); }
+.teacher-analysis-nav a[aria-current="page"] { background:var(--green-dark); color:#fff; border-color:var(--green-dark); }
+.teacher-surface [hidden] { display:none !important; }
+@media (max-width:760px) {
+  .teacher-mode .site-bar { width:calc(100% - 28px); padding-block:5px; }
+  .teacher-mode .teacher-workbench { width:calc(100% - 24px); grid-template-columns:minmax(0,1fr); gap:17px; margin:14px auto 40px; }
+  .teacher-sidebar { position:static; gap:8px; }
+  .teacher-sidebar > .inner { padding:7px 0; }
+  .teacher-sidebar .teacher-class-context { display:flex; align-items:end; justify-content:space-between; gap:8px; padding:0; border:0; }
+  .teacher-class-context .field { flex:1; }
+  .teacher-menu-toggle { display:inline-flex; gap:8px; align-items:center; justify-content:center; min-height:42px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--green-dark); font-size:13px; }
+  .teacher-sidebar:has(nav[hidden]) > .inner { display:none; }
+  .teacher-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); padding:8px; border:1px solid var(--line); border-radius:10px; background:white; }
+  .teacher-heading { padding-bottom:12px; gap:6px 12px; }
+  .teacher-mode .teacher-surface { gap:13px; }
+}
+@media (max-width:460px) {
+  .teacher-roster-list > li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .teacher-analysis-nav { display:grid; grid-template-columns:1fr 1fr; }
+  .teacher-analysis-nav a { padding-inline:8px; text-align:center; }
+}

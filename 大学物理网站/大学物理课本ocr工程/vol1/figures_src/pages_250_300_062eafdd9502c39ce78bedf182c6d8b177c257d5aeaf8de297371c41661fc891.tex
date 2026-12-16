@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-23: Two parallel long wires
+  \draw[axis] (-0.5,0)--(5,0) node[right]{$x$};
+  \fill[pt] (0.5,0) circle (2.5pt) node[above]{$A$};
+  \fill[pt] (4.5,0) circle (2.5pt) node[above]{$B$};
+  \node at (0.5,0.5){$+\lambda$};
+  \node at (4.5,0.5){$-\lambda$};
+  \node at (0.5,-0.5){$O$};
+  \node at (4.5,-0.5){$O'$};
+  \draw[<->] (0.5,0.7)--(4.5,0.7) node[midway,above]{$d$};
+  \fill[pt] (2.5,0) circle (1.2pt) node[below]{$P$};
+  \node at (2.5,0.3){$x$};
+  \node at (0.8,-0.3){$R$};
+  \node at (4.2,-0.3){$R$};
+  \draw[vec,thick] (2.5,0.6)--(3.2,0.6) node[above]{$\mathbf{E}$};
+\end{tikzpicture}
+\end{document}

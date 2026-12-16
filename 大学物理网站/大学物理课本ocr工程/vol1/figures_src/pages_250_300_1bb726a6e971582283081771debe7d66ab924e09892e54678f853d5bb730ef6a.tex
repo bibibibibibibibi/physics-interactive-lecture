@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Electrostatic precipitator schematic
+  \draw[thick] (0,-1)--(0,2);
+  \draw[thick] (3,-1)--(3,2);
+  \node at (-0.5,0.5){$-$};
+  \node at (3.5,0.5){$+$};
+  \draw[thick] (-0.3,1.5)--(3.3,1.5);
+  \draw[thick] (-0.3,-1.5)--(3.3,-1.5);
+  \node at (1.5,2){进气};
+  \node at (1.5,-2){出气};
+  % Particles
+  \foreach \y in {0,0.5,1.0} {
+    \fill[pt] (1.0,\y) circle (0.8pt);
+    \fill[pt] (2.0,\y) circle (0.8pt);
+  }
+  \node at (1.5,-2.5){静电除尘};
+\end{tikzpicture}
+\end{document}

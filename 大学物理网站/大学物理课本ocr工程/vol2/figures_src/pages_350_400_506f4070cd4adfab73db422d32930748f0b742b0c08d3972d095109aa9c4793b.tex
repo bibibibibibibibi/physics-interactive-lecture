@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % origin and radial lines
+  \draw[axis] (0,0,0) -- (3.5,0,0) node[right] {$x$};
+  \draw[axis] (0,0,0) -- (0,3,0) node[above] {$z$};
+  \draw[axis] (0,0,0) -- (0,0,2.5) node[below left] {$y$};
+  % point at (r,theta,phi)
+  \coordinate (P) at (2.0,2.2,1.4);
+  \fill[red] (P) circle (1.5pt);
+  \node[above] at (P) {$P$};
+  % dr edge
+  \draw[thick,blue] (P) -- (2.4,2.6,1.6);
+  \node[right] at (2.3,2.5,1.6) {$dr$};
+  % theta arc
+  \draw[thick,blue] (0,0,0) -- (P);
+  \draw (0,1.2,0) arc (90:48:1.2);
+  \node at (0.35,1.3,0) {$\theta$};
+  % phi arc on xy-ish plane
+  \draw[cons,gray] (0,0,0) -- (2.2,0,1.5);
+  \draw (0,0.7,0) arc (90:35:0.7);
+  \node at (0.5,0.55,0) {$\varphi$};
+  % volume element label
+  \node at (1.0,-0.6,0) {$dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$};
+
+\end{tikzpicture}
+\end{document}

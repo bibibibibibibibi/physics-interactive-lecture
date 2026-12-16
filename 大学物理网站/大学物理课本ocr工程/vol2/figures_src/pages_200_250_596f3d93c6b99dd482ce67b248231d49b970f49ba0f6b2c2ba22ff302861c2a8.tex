@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=3.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % Rigid dumbbell diatomic molecule
+  \draw[thick] (0.5,0.8) -- (4.5,2.2);
+  \filldraw[fill=white] (0.5,0.8) circle (5pt) node[below left] {$m_2$};
+  \filldraw[fill=white] (4.5,2.2) circle (6pt) node[above right] {$m_1$};
+  \filldraw (2.5,1.5) circle (1.5pt) node[above] {$C$};
+\end{tikzpicture}
+\end{document}

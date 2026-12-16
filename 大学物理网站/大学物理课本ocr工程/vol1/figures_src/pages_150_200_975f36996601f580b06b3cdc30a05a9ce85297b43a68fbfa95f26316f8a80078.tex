@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \draw[thick] (0,0) rectangle (5,-1);
+  \draw[thick] (2,-1) circle (0.6);
+  \node at (2,-2) {$m,R$};
+  \draw[vec,thick] (2,-0.4)--(4,-0.4) node[midway,above]{$\mathbf{v}$};
+  \draw[vec] (2.5,0) arc[start angle=30,end angle=330,radius=0.3];
+\end{tikzpicture}
+\end{document}

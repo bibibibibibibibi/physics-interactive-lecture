@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=6.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\foreach \r in {0.3,0.6,0.9,1.2,1.5,1.8,2.1} {\draw[thick,blue!70!black] (3,3) circle(\r);}
+\fill[black] (3,3) circle(0.12);
+\node[below] at (3,0.4) {Newton's rings (concentric circles)};
+\node[above] at (3,5.6) {screen};
+\end{tikzpicture}
+\end{document}

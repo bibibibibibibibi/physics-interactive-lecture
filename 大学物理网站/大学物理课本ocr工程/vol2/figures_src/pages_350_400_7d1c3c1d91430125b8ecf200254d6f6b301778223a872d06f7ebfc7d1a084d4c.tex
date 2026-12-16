@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \fill[blue] (0.5,1.5) circle (5pt);
+  \draw[vec] (1.5,0) -- (1.5,3) node[above] {$E$};
+  \draw[thick] (1.7,2.5) -- (3.2,2.5) node[right] {$E_2$};
+  \draw[thick] (1.7,0.5) -- (3.2,0.5) node[right] {$E_1$};
+  \draw[vec,red,very thick] (0.2,2.8) -- (0.8,1.6);
+  \draw[vec,red,very thick] (0.8,1.4) -- (2.2,2.8);
+  \draw[vec,red,very thick] (2.0,2.5) -- (2.0,0.5);
+  \node[above] at (0.2,2.95) {$h\nu$};
+  \node[above] at (2.0,2.95) {$h\nu$};
+
+\end{tikzpicture}
+\end{document}

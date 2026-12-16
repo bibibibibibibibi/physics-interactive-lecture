@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (6,0) node[right] {$T/{\rm K}$};
+  \draw[vec] (0,0) -- (0,3.8) node[above] {$C_{\rm m}$};
+
+  % Silver heat capacity curve: rises from 0 to 3R
+  \draw[thick,smooth] plot coordinates {
+    (0.1,0.02)(0.3,0.15)(0.6,0.5)(1.0,1.1)(1.5,1.85)
+    (2.0,2.4)(2.5,2.7)(3.0,2.85)(3.5,2.92)(4.2,2.97)(5.2,3.0)(5.8,3.02)
+  };
+
+  % Reference lines
+  \draw[cons,gray] (0,3.02) -- (5.9,3.02) node[left,pos=0] {$3R$};
+  \draw[cons,gray] (0,2.01) -- (5.9,2.01) node[left,pos=0] {$2R$};
+  \draw[cons,gray] (0,1.0) -- (5.9,1.0) node[left,pos=0] {$R$};
+
+  % x-axis labels
+  \node[below] at (0,0) {$O$};
+  \foreach \x/\lab in {1/50,2/100,3/150,4/200,5/250} {
+    \node[below,font=\tiny] at (\x,0) {\lab};
+  }
+\end{tikzpicture}
+\end{document}

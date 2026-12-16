@@ -1,51 +1,42 @@
-import courseLogo from '@/assets/gewu-header.svg'
+import { ArrowLeft, BookOpenText, ClipboardList, Clock3, Layers3, Presentation } from 'lucide-react'
+import SiteHeader, { type SiteNavItem } from '@/components/SiteHeader'
 import '@/chrome.css'
+import './lesson-studio.css'
 
-export interface ChromeNavItem {
-  href: string
-  label: string
-  current?: boolean
-}
+export type LessonTone = 'mechanics' | 'electricity' | 'waves' | 'optics' | 'thermal' | 'relativity' | 'quantum' | 'mathematics' | 'special'
 
 interface PageChromeProps {
-  /** 课节标题（课程行左侧，衬线） */
   title: string
-  /** 标题旁的灰字提示 */
-  hint?: string
-  /** 返回所属目录页 */
   back?: { href: string; label: string }
-  /** 课程行右侧自定义操作区（如上一节/下一节），存在时替代 back 按钮 */
-  actions?: React.ReactNode
-  /** 顶部三个板块导航 */
-  nav?: ChromeNavItem[]
+  textbookHref?: string
+  slidesHref?: string
+  nav?: SiteNavItem[]
+  lessonId?: string | null
+  context: { chapter: string; tone: LessonTone; minutes?: number; pages?: number }
   children: React.ReactNode
 }
 
-/** 内页共享外框：页头（品牌 + 板块导航 + 课程行）+ 内容区。
-    交互课堂、静态幻灯片、课程门页都套这一层，保证风格一致。 */
-export default function PageChrome({ title, hint, back, actions, nav, children }: PageChromeProps) {
+export default function PageChrome({ title, back, textbookHref, slidesHref, nav, lessonId, context, children }: PageChromeProps) {
+  const { chapter, tone, minutes, pages } = context
   return (
-    <div className="chrome min-h-screen">
-      <header className="chrome-head">
-        <div className="chrome-bar">
-          <a className="chrome-brand" href="/" aria-label="格物 · 物理课堂首页">
-            <img src={courseLogo} alt="" width={416} height={207} />
-            <span className="chrome-brand-caption">
-              <span className="chrome-brand-name">物理课堂</span>
-              <span className="chrome-brand-dept">暨南大学物理学系</span>
-            </span>
-          </a>
-          {nav && <nav className="chrome-nav" aria-label="课程板块">
-            {nav.map(n => <a key={n.href} href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
-          </nav>}
+    <div className="chrome studio-lesson min-h-screen" data-lesson-tone={tone}>
+      <title>{`${title} · 物含妙理`}</title>
+      <SiteHeader nav={nav} />
+      <header className="studio-lesson-masthead studio-lesson-wrap">
+        <div className="studio-lesson-byline">
+          <p className="studio-lesson-context">{chapter}</p>
+          {(minutes != null || pages != null) && <ul className="studio-lesson-meta" aria-label="课时与页数">
+            {minutes != null && <li><Clock3 size={15} aria-hidden="true" />约 {minutes} 分钟</li>}
+            {pages != null && <li><Layers3 size={15} aria-hidden="true" />{pages} 页</li>}
+          </ul>}
         </div>
-        <div className="chrome-course">
-          <h1 className="chrome-course-title">{title}</h1>
-          {hint && <span className="chrome-course-hint">{hint}</span>}
-          <span className="ml-auto flex items-center gap-2">
-            {actions ?? (back && <a href={back.href} className="chrome-btn px-3 py-1.5 text-xs">{back.label}</a>)}
-          </span>
-        </div>
+        <h1>{title}</h1>
+        <nav className="studio-lesson-resources" aria-label="本节资源">
+          {back && <a href={back.href}><ArrowLeft size={16} aria-hidden="true" />{back.label}</a>}
+          {textbookHref && <a href={textbookHref}><BookOpenText size={16} aria-hidden="true" />课本内容</a>}
+          {slidesHref && <a href={slidesHref}><Presentation size={16} aria-hidden="true" />静态幻灯片</a>}
+          {lessonId && <a href={`/classroom/?lesson=${encodeURIComponent(lessonId)}`}><ClipboardList size={16} aria-hidden="true" />作业</a>}
+        </nav>
       </header>
       {children}
     </div>

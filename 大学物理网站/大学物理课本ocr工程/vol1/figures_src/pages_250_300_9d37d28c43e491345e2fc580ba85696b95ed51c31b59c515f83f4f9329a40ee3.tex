@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-8(b): Battery moving charge from B to A
+  \draw[thick] (-0.5,1.5)--(-0.5,0.5);
+  \draw[thick] (0.5,1.5)--(0.5,0.5);
+  \draw[thick] (0.5,-0.5)--(0.5,-1.5);
+  \draw[thick] (-0.5,-0.5)--(-0.5,-1.5);
+  \draw[thick] (-0.5,0.5)--(-1.5,0.5)--(-1.5,-0.5)--(-0.5,-0.5);
+  \draw[thick] (0.5,0.5)--(1.5,0.5)--(1.5,-0.5)--(0.5,-0.5);
+  \draw[thick,->] (-0.5,1.8)--(0.2,1.8) node[midway,above]{$\mathbf{F}'$};
+  \draw[thick,->] (0.2,1.5)--(-0.2,1.5) node[midway,below]{$\mathbf{F}$};
+  \node at (0,1.0){$A$};
+  \node at (0,-1.0){$B$};
+  \node at (0,1.8){$+$};
+  \node at (0,-1.8){$-$};
+  \node at (-1.0,0){$R$};
+  \draw[vec] (1.2,0.2)--(1.2,-0.2) node[midway,right]{$I$};
+  \node at (0,-2.2){(b)};
+  \node at (2.5,0){电源};
+\end{tikzpicture}
+\end{document}

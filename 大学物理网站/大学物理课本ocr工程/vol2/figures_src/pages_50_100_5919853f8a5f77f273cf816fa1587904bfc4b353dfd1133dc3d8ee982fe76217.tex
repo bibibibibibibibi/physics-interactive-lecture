@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7.5cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\coordinate (O) at (1.0,3.0);
+\draw[blue,thin] (O) circle (0.9);
+\draw[blue,thin] (O) circle (1.8);
+\draw[blue,thin] (O) circle (2.7);
+\draw[vec,red,thick] (3.7,3.0) -- (3.7,4.0) node[above] {E};
+\draw[vec,blue,thick] (3.7,3.0) -- (4.7,3.0) node[right] {H};
+\draw[vec,thick] (1.0,3.0) -- (3.7,3.0) node[midway,above] {propagation};
+\end{tikzpicture}
+\end{document}

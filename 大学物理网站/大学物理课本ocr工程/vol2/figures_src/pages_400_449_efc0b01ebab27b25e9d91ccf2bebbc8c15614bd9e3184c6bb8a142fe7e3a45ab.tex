@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % outer ring of Fe atoms
+  \foreach \a in {0,20,40,...,340} {
+    \fill[blue] ($(2,1.5)+(\a:1.3)$) circle (3pt);
+  }
+  % concentric standing waves inside
+  \draw[thick,red] (2,1.5) circle (0.3);
+  \draw[thick,red] (2,1.5) circle (0.7);
+  \draw[thick,red] (2,1.5) circle (1.0);
+
+\end{tikzpicture}
+\end{document}

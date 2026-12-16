@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Optical axis
+  \draw[thick] (-1.0,0) -- (5.5,0);
+
+  % Object (person) at left
+  \draw[thick, fill=gray!30] (-0.7,0) -- (-0.7,1.0);
+  % head
+  \draw[thick, fill=gray!30] (-0.7,1.2) circle (0.15);
+  % body
+  \draw[thick, fill=gray!30] (-0.9,0.5) rectangle (-0.5,1.0);
+  \draw[thick, fill=gray!30] (-0.7,0.5) -- (-0.7,0);
+
+  % Camera lens (right)
+  \draw[thick, fill=gray!20] (1.0,-0.6) ellipse (0.1 and 0.6);
+  \draw[thick, fill=gray!20] (1.2,-0.6) ellipse (0.1 and 0.6);
+  \draw[thick] (1.0,-0.6) -- (1.2,-0.6);
+
+  % Camera body
+  \draw[thick, fill=gray!15] (1.2,-0.8) rectangle (3.0,0.8);
+  \draw[thick, fill=gray!30] (3.0,-0.8) rectangle (3.5,0.8);
+
+  % Film/sensor plane
+  \draw[thick, fill=gray!50] (2.7,-0.8) rectangle (2.8,0.8);
+
+  % Rays from top of person to lens to film
+  \draw[vec, thick] (-0.7,1.0) -- (1.1,0.0);
+  \draw[vec, thick] (1.1,0.0) -- (2.7,-0.5);
+
+  \draw[vec, thick] (-0.7,0.5) -- (1.1,0.0);
+  \draw[vec, thick] (1.1,0.0) -- (2.7,-0.3);
+
+  \draw[vec, thick] (-0.7,0) -- (1.1,0.0);
+  \draw[vec, thick] (1.1,0.0) -- (2.7,0);
+
+  % Inverted image on film (small arrow)
+  \draw[thick] (2.7,0) -- (2.7,-0.4);
+  \draw[vec, very thick] (2.7,-0.4) -- (2.7,0);
+
+  % Distance p (object to lens)
+  \draw[<->] (-0.7,-1.3) -- (1.0,-1.3);
+  \node[below] at (0.15,-1.3) {\small $p$};
+
+  % Distance p' (lens to film)
+  \draw[<->] (1.0,-1.5) -- (2.7,-1.5);
+  \node[below] at (1.85,-1.5) {\small $p'$};
+
+\end{tikzpicture}
+\end{document}

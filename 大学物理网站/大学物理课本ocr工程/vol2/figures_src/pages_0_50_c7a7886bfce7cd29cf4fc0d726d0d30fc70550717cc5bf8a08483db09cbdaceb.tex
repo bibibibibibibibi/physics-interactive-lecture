@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Charge vs time in LC oscillation
+  \draw[vec] (-2.0,0) -- (2.3,0) node[right] {\small $t$};
+  \draw[vec] (0,-1.4) -- (0,1.5) node[above] {\small $q$};
+
+  % Cosine charge oscillation
+  \draw[thick, blue, smooth] plot coordinates {
+    (-2.0,1.2) (-1.5,1.2) (-1.0,0.0) (-0.5,-1.2)
+    (0.0,-1.2) (0.5,0.0) (1.0,1.2) (1.5,1.2)
+    (2.0,0.0)
+  };
+
+  % Current (derivative, -sine) as dashed
+  \draw[thick, red, dashed, smooth] plot coordinates {
+    (-2.0,0.0) (-1.5,-1.0) (-1.0,-1.2) (-0.5,0.0)
+    (0.0,1.2) (0.5,1.2) (1.0,0.0) (1.5,-1.2)
+    (2.0,0.0)
+  };
+  \node[red, right] at (2.0,0.8) {\small $i$};
+  \node[blue, right] at (2.0,-0.8) {\small $q$};
+
+\end{tikzpicture}
+\end{document}

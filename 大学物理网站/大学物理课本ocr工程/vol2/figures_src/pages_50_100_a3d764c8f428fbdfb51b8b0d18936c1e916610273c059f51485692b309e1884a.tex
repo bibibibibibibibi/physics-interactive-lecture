@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[thick] (3,-1.5) -- (3,1.5);
+\fill[red] (3,1.5) circle (3pt) node[above] {$+$};
+\fill[blue] (3,-1.5) circle (3pt) node[below] {$-$};
+\draw[blue,thin] (3,0.6) ellipse (2.2 and 0.35);
+\draw[blue,thin] (3,-0.6) ellipse (2.2 and 0.35);
+\draw[vec,red,thick] (3,0.4) -- (3,1.2);
+\node at (3,3.0) {oscillating dipole};
+\end{tikzpicture}
+\end{document}

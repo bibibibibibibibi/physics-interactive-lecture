@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Ex 6-28: Parallel plate capacitor half-filled with dielectric
+  \draw[thick] (-2.5,1.5)--(2.5,1.5);
+  \draw[thick] (-2.5,-1.5)--(2.5,-1.5);
+  % Dielectric in left half
+  \draw[thick,fill=gray!20] (-2.5,1.5)--(0,1.5)--(0,-1.5)--(-2.5,-1.5)--cycle;
+  \node at (-1.2,0){$\varepsilon$};
+  \node at (1.2,0){$\varepsilon_0$};
+  \draw[cons] (0,1.5)--(0,-1.5);
+  \fill[pt] (1.5,0.5) circle (1pt) node[right]{$A$};
+  \fill[pt] (-1.5,0.5) circle (1pt) node[left]{$B$};
+  \draw[<->] (2.2,1.5)--(2.2,-1.5) node[midway,right]{$d$};
+  \node at (0,1.8){$S$};
+  \node at (3.0,0){$U$};
+\end{tikzpicture}
+\end{document}

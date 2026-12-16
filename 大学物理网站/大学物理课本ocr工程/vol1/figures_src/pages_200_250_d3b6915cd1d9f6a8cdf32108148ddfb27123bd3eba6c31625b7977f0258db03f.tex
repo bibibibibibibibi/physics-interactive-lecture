@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-12(b): Polar molecules in external E field - tend to align
+  \draw[vec,thick] (-2.5,-0.3)--(2.5,-0.3) node[right]{$\mathbf{E}$};
+  \foreach \x in {-2,-1,0,1,2} {
+    \draw[vec,thick] (\x,0)--(\x+0.35,0);
+  }
+  \node at (0,-1.0){(b) 有极分子在外电场中受到力矩作用};
+\end{tikzpicture}
+\end{document}

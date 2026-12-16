@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \def\R{2.2}
+  % circle
+  \draw[thick] (0,0) circle (\R);
+
+  % center O
+  \coordinate (O) at (0,0);
+  \node[below left] at (O) {$O$};
+
+  % point A at angle 20 degrees from +x axis (upper-right quadrant)
+  \coordinate (A) at ({\R*cos(11)}, {\R*sin(11)});
+  \node[right] at (A) {$A$};
+
+  % radius R
+  \draw (O) -- (A);
+  \coordinate (M) at ($(O)!0.5!(A)$);
+  \node at ($(M)!0.25cm!-90:(A)$) {$R$};
+
+  % velocity vector v (tangent at A, upward-left, perpendicular to OA)
+  \draw[vec, thick] (A) -- ++({-2.3*sin(11)}, {2.3*cos(11)}) node[right] {$\boldsymbol{v}$};
+
+  % tangential unit vector e_t (same tangent direction as v)
+  \draw[vec, thick] ($(A)+({-0.2*sin(11)}, {0.2*cos(11)})$) -- ++({-0.7*sin(11)}, {0.7*cos(11)}) node[right] {$\boldsymbol{e}_{\mathrm{t}}$};
+\end{tikzpicture}
+\end{document}

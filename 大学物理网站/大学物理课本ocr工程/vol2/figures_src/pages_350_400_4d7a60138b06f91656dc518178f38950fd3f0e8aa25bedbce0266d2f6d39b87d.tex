@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % potential walls at x=0 and x=a
+  \draw[axis] (-0.2,0) -- (5.2,0) node[right] {$x$};
+  \draw[vec] (0,-0.2) -- (0,3) node[above] {$V$};
+  \draw[very thick,red] (0.5,0) -- (0.5,2.8);
+  \draw[very thick,red] (4.5,0) -- (4.5,2.8);
+  \draw[thick,blue] (0.5,0) -- (4.5,0);
+  \node[below] at (0.5,-0.1) {$0$};
+  \node[below] at (4.5,-0.1) {$a$};
+  \node[right] at (0.5,2.8) {$\infty$};
+  \node[right] at (4.5,2.8) {$\infty$};
+  \node at (2.5,1.0) {$V=0$};
+
+\end{tikzpicture}
+\end{document}

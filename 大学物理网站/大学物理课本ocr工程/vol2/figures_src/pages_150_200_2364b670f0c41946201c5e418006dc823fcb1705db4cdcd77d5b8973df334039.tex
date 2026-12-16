@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=12cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Optical axis (main horizontal)
+  \draw[thick] (-1.0,0) -- (5.5,0);
+
+  % Spherical refracting surface (curve at left of middle)
+  \draw[thick] (0,1.4) .. controls (0.5,0.6) and (0.5,-0.6) .. (0,-1.4);
+  % Center C
+  \fill[pt] (1.4,0) circle (0.05);
+  \node[below] at (1.4,0) {\small $C$};
+  % radius r line
+  \draw[cons] (0,0) -- (1.4,0);
+  \node[above] at (0.7,0.05) {\small $r$};
+
+  % O (vertex of surface)
+  \fill[pt] (0,0) circle (0.05);
+  \node[below] at (0,0) {\small $O$};
+
+  % M point on surface (where ray hits)
+  \fill[pt] (0.3,1.0) circle (0.05);
+  \node[above left] at (0.3,1.05) {\small $M$};
+
+  % Normal line at M (dashed, going through C)
+  \draw[cons] (0.3,1.0) -- (1.4,0);
+
+  % Object Q (left side)
+  \draw[thick, fill=black] (-0.7,-0.3) rectangle (-0.6,0.3);
+  \node[below] at (-0.65,0) {\small $Q$};
+
+  % Incident ray from Q to M
+  \draw[vec, thick] (-0.6,0) -- (0.3,1.0);
+  \node at (-0.2,0.4) {\small $i$};
+
+  % Refracted ray from M to Q'
+  \draw[vec, thick] (0.3,1.0) -- (5.0,-0.5);
+  \node at (2.5,0.4) {\small $i'$};
+
+  % Image Q' (right side)
+  \draw[thick, fill=black] (5.0,-0.6) rectangle (5.1,-0.4);
+  \node[below] at (5.05,-0.5) {\small $Q'$};
+
+  % Distance p
+  \draw[<->] (-0.65,-1.0) -- (0,-1.0);
+  \node[below] at (-0.3,-1.0) {\small $p$};
+
+  % Distance p'
+  \draw[<->] (0,-1.0) -- (5.05,-1.0);
+  \node[below] at (2.5,-1.0) {\small $p'$};
+
+  % Index labels
+  \node at (-0.5,1.2) {\small $n$};
+  \node at (2.5,1.0) {\small $n'$};
+
+\end{tikzpicture}
+\end{document}

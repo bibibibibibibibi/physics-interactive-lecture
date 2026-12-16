@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (-0.2,0) -- (4.5,0) node[right] {$r/a_0$};
+  \draw[vec] (0,-0.2) -- (0,2.5) node[above] {$P$};
+  \draw[thick,blue,smooth] plot coordinates {
+    (0,0) (0.3,0.2) (0.8,1.0) (1.5,1.6) (2.5,1.2) (3.5,0.5) (4.0,0.2)
+  };
+  \node[above] at (1.5,1.7) {$n=2$};
+
+\end{tikzpicture}
+\end{document}

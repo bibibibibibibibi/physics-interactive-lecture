@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-31: RC discharging circuit
+  \draw[thick] (0,0)--(3,0)--(3,2)--(1.5,2);
+  \draw[thick] (1.5,2)--(0,2)--(0,1);
+  % Resistor
+  \draw[thick] (1.5,2)--(1.5,2.8)--(1.2,3.2)--(1.8,3.2)--(1.5,2.8);
+  \node at (2.3,2.5){$R$};
+  % Capacitor (charged initially)
+  \draw[thick] (0,0.5)--(0,1);
+  \draw[thick] (-0.5,0.5)--(0.5,0.5);
+  \draw[thick] (-0.5,0)--(0.5,0);
+  \node at (-1.0,0.25){$C$};
+  \node at (-1.0,0.8){$+Q_0$};
+  % Switch
+  \draw[thick] (3,0)--(3.5,0);
+  \draw[thick] (3.2,-0.3)--(3.2,0.3);
+  \draw[thick] (0,0)--(0,-1)--(3.5,-1)--(3.5,-0.5);
+  \node at (3.8,0){$S$};
+  \node at (1.5,-0.5){$q=C\mathcal{E}\,\mathrm{e}^{-t/RC}$};
+\end{tikzpicture}
+\end{document}

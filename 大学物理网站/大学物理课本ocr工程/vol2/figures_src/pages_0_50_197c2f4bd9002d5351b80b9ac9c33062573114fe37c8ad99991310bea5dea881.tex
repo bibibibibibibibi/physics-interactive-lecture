@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % ===== Left: rotating vector =====
+  \begin{scope}[xshift=0cm]
+    \def\R{1.8}
+    \coordinate (O) at (0,0);
+    \draw[thick] (O) circle (\R);
+    \draw[axis] (-\R-0.3,0) -- (\R+0.3,0) node[right] {$x$};
+    \draw[axis] (0,-\R-0.3) -- (0,\R+0.3) node[above] {$y$};
+    \node[below left] at (O) {$O$};
+
+    \def\theta{50}
+    \coordinate (M) at ({\R*cos(\theta)},{\R*sin(\theta)});
+    \draw[vec, thick, blue] (O) -- (M) node[above right] {$\boldsymbol{A}$};
+    \coordinate (P) at ({\R*cos(\theta)},0);
+    \draw[cons] (M) -- (P) node[below] {$x$};
+    \draw[cons] (O) -- (\R,0);
+    \node[below] at (\R,0) {$M_0$};
+    \draw (0.6,0) arc[start angle=0, end angle=\theta, radius=0.6];
+    \node at (0.85,0.3) {$\omega t+\varphi$};
+  \end{scope}
+
+  % ===== Right: x-t curve =====
+  \begin{scope}[xshift=5.5cm]
+    \def\A{1.4}
+    \def\T{3.6}
+    \draw[vec] (-0.3,0) -- (\T+0.4,0) node[right] {$t$};
+    \draw[vec] (0,-1.6) -- (0,1.6);
+    \draw[thick, blue, domain=0:\T, samples=120]
+      plot (\x, {\A*cos(360*\x/\T)});
+    \node[blue, right] at (\T-0.2,1.0) {$x$};
+    % alignment dashed line
+    \draw[cons, gray] (O) -- (0,0);
+  \end{scope}
+
+  % arrow linking projection to curve start
+  \draw[vec, dashed, gray] (1.8*0.643,1.8*0.766) .. controls (3.5,2.2) .. (5.5,1.4);
+
+\end{tikzpicture}
+\end{document}

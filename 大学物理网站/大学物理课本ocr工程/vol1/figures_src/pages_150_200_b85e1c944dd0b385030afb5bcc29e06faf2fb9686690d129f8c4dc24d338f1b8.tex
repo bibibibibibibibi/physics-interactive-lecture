@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Spherical shell
+  \draw[thick] (0,0) circle (2);
+  \draw[cons] (0,0) circle (1.2);
+  \draw[vec] (0,0)--(1.7,1.0) node[midway,above]{$R$};
+  % Mass element ring
+  \draw[thick] (-0.8,0.9) arc[start angle=230,end angle=310,radius=1.2];
+  \node at (0,-2.5){$\mathrm{d}m' = 2\pi R^{2}\sigma\sin\theta\mathrm{d}\theta$};
+\end{tikzpicture}
+\end{document}

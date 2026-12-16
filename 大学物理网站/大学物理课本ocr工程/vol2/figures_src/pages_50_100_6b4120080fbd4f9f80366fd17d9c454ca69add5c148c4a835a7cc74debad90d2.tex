@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[vec,red,thick] (3,3) -- (3,4.8) node[above] {E};
+\draw[vec,blue,thick] (3,3) -- (4.8,3) node[right] {H};
+\draw (3,3) circle (0.3);
+\fill[pt] (3,3) circle (1.5pt);
+\node[below] at (3,2.5) {S};
+\draw[vec,thick] (0,1) -- (0,2.5) node[above] {E};
+\draw[vec,thick] (0,1) -- (1.5,1) node[right] {H};
+\draw (0,1) circle (0.25);\fill[pt] (0,1) circle (1.2pt);
+\node at (0.7,0.4) {right-hand rule};
+\end{tikzpicture}
+\end{document}

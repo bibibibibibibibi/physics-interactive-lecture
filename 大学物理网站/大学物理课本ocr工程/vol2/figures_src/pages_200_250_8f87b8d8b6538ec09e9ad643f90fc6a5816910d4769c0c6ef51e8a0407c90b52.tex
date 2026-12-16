@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % Axes
+  \draw[axis] (-0.3,0) -- (5.5,0) node[right] {$x$};
+  \draw[vec] (0,-0.3) -- (0,2.8) node[above] {$v$};
+
+  % Points A and B on x-axis
+  \filldraw (0.5,0) circle (1.2pt) node[above left] {$A$};
+  \filldraw (4.5,0) circle (1.2pt) node[above right] {$B$};
+
+  % Tilted plane ΔS
+  \draw[thick,fill=gray!10] (2.5,-1.0) -- (3.0,1.5) -- (2.6,1.65) -- (2.1,-0.85) -- cycle;
+  \node at (2.55,0.35) {$\Delta S$};
+
+  % Point on plane
+  \filldraw (2.55,0.25) circle (1.2pt);
+
+  % Distance Δx between A and B
+  \draw[<->] (0.5,-0.5) -- (4.5,-0.5) node[midway,below] {$\Delta x$};
+\end{tikzpicture}
+\end{document}

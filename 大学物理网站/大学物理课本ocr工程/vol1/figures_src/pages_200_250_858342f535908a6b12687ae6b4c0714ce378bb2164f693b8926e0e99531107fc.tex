@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-11: Nonpolar molecule polarization - diagrams
+  % (b) Without E field - random distribution
+  \node at (0,2.5){(b) $E=0$，分子无序};
+  \foreach \x in {-2,-1,0,1,2}
+    \draw (\x,1.5) circle (0.3);
+  \node at (0,1.0){$\sum\mathbf{p}=0$};
+  % (c) With E field - alignment
+  \node at (0,0){(c) 在外电场中，分子产生诱导电偶极矩};
+  \draw[vec,thick] (-2.5,-0.3)--(2.5,-0.3) node[right]{$\mathbf{E}$};
+  \foreach \x in {-2,-1,0,1,2} {
+    \draw (\x,-0.7) ellipse (0.3 and 0.5);
+    \draw[vec] (\x,-0.7)--(\x+0.3,-0.7);
+  }
+  \node at (0,-1.5){$\sum\mathbf{p}\neq0$};
+\end{tikzpicture}
+\end{document}

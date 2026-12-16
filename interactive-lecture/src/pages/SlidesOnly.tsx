@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Element } from '@/components/lecture/SlideStage'
 import { ANIMATED_DIAGRAMS } from '@/components/lecture/animatedDiagrams'
 import QuizCard from '@/components/lecture/QuizCard'
+import CourseAccount from '@/components/CourseAccount'
 import { stripMath, VIDEO_H, VIDEO_W } from '@/lib/lecture'
 import { resolveTheme } from '@/lib/theme'
 import type { WebElement, WebLec, WebPage } from '@/lib/weblec'
@@ -587,6 +588,14 @@ export default function SlidesOnly() {
           onClick={e => e.stopPropagation()}>
           ← {home.label}
         </a>
+      )}
+
+      {!window.__WEBLEC__ && !annotate && !activeQuiz && (
+        <nav className="fixed bottom-16 left-3 z-40 flex gap-2" aria-label="课节作业和账号" onClick={e => e.stopPropagation()}>
+          <CourseAccount className="chrome-pill px-3 py-1.5 text-xs font-bold" />
+          <a className="chrome-pill px-3 py-1.5 text-xs font-bold"
+            href={`/classroom/?lesson=${encodeURIComponent(COURSE_ID ?? DEFAULT_COURSE)}`}>作业</a>
+        </nav>
       )}
 
       {/* Teacher-operated questions remain available without narration. */}

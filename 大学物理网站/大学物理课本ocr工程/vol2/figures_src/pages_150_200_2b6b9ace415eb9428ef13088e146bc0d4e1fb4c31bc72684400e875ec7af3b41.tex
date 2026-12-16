@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % TV outer frame
+  \draw[thick, fill=black] (-3.5,-2.0) rectangle (3.5,2.0);
+  % TV inner screen (slightly inset)
+  \draw[thick, fill=white] (-3.2,-1.7) rectangle (3.2,1.7);
+
+  % Stylized flower image on screen (multiple petals)
+  % center
+  \fill[orange!70] (0,0) circle (0.25);
+  % petals
+  \foreach \a in {0,60,120,180,240,300} {
+    \begin{scope}[shift={(0,0)}, rotate=\a]
+      \draw[thick, fill=pink!50, rotate=30] (0.3,0) ellipse (0.5 and 0.25);
+    \end{scope}
+  }
+  % second flower (upper right)
+  \begin{scope}[shift={(1.5,0.8)}, scale=0.6]
+    \fill[orange!70] (0,0) circle (0.25);
+    \foreach \a in {0,60,120,180,240,300} {
+      \draw[thick, fill=purple!50, rotate=30] (0.3,0) ellipse (0.5 and 0.25);
+    }
+  \end{scope}
+  % leaf (lower left)
+  \draw[thick, fill=green!50] (-1.8,-0.5) .. controls (-2.2,-0.8) and (-2.0,-1.2) .. (-1.4,-1.0) -- cycle;
+
+  % TV stand
+  \draw[thick, fill=black] (-0.6,-2.0) rectangle (0.6,-2.2);
+  \draw[thick, fill=black] (-1.5,-2.2) rectangle (1.5,-2.3);
+
+  % (b) tag
+  \node at (0,-2.7) {$(b)$ 4K LCD TV};
+
+\end{tikzpicture}
+\end{document}

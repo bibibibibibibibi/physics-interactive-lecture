@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=3cm, paperheight=3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % rectangular grating plate
+  \draw[thick,fill=gray!10] (-0.8,-1.0) rectangle (0.8,1.0);
+  \draw[pattern=north east lines] (-0.8,-1.0) rectangle (0.8,1.0);
+  % small tab/handle
+  \draw[fill=gray!30] (0.8,0.3) -- (1.2,0.5) -- (1.2,-0.1) -- (0.8,0.1) -- cycle;
+  % highlight
+  \draw[white,line width=1.5pt] (-0.5,0.8) -- (0.5,-0.8);
+\end{tikzpicture}
+\end{document}

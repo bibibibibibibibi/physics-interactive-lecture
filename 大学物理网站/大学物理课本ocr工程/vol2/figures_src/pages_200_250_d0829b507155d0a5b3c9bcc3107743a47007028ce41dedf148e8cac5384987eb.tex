@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.65,line cap=round,line join=round, color=ink]
+  % 3D cubic arrangement of molecules (close-packed)
+  \def\d{0.45}  % molecular diameter
+  \def\nx{7} \def\ny{7} \def\nz{5}
+
+  % Draw layers of molecules (simplified isometric view)
+  \foreach \k in {0,...,4} {
+    \foreach \j in {0,...,5} {
+      \foreach \i in {0,...,6} {
+        \pgfmathsetmacro{\px}{\i*\d*1.05 + \k*\d*0.35}
+        \pgfmathsetmacro{\py}{\j*\d*0.95 - \k*\d*0.2}
+        \pgfmathsetmacro{\pz}{\k*\d*0.6}
+        % Only draw if roughly in front (simple z-ordering)
+        \draw[fill=white] (\px,\py) circle (\d*0.48);
+      }
+    }
+  }
+
+  % Dimension arrows for d
+  \draw[<->] (-0.2,-0.15) -- (-0.2,\d*0.95-0.15) node[midway,left] {$d$};
+  \draw[<->] (-0.15,-0.4) -- (\d*1.05-0.15,-0.4) node[midway,below] {$d$};
+
+  % Volume label
+  \node at (3.5,4.0) {$N_{\rm A}d^3$};
+\end{tikzpicture}
+\end{document}

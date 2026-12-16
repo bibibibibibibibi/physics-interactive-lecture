@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (-0.2,0) -- (5,0) node[right] {$\theta$};
+  \draw[vec] (0,-0.2) -- (0,3) node[above] {$\Delta\lambda$};
+  \foreach \x/\l in {0.785/$45^\circ$,1.57/$90^\circ$,2.356/$135^\circ$,3.14/$180^\circ$} {
+    \draw (\x,0.08) -- (\x,-0.08) node[below] {\l};
+  }
+  \draw[thick,blue,smooth] plot coordinates {
+    (0,0) (0.3,0.05) (0.785,0.29) (1.2,0.65) (1.57,1.0)
+    (2.0,1.4) (2.356,1.71) (2.7,1.92) (3.14,2.0)
+  };
+  \foreach \x/\y in {(0.785,0.3),(1.57,1.0),(2.356,1.75),(3.14,2.05)} {
+    \fill[red] \x circle (1.5pt);
+  }
+  \node at (3.5,1.0) {\small $\lambda'$};
+  \node at (3.5,0.5) {\small $\lambda_0$};
+
+\end{tikzpicture}
+\end{document}

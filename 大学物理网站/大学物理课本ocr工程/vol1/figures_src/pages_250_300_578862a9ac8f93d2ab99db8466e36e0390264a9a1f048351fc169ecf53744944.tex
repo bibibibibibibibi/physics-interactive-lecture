@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Ex 6-3: Point charge q near grounded conducting sphere
+  \draw[thick] (0,0) circle (1.5);
+  \fill[pt] (0,0) circle (1pt) node[below]{$O$};
+  \node at (0.8,0.6){$R$};
+  \fill[pt] (3,0) circle (2pt) node[above]{$q$};
+  \draw[<->] (0,-0.3)--(3,-0.3) node[midway,below]{$r$};
+  \draw[thick] (0,-2)--(0,-2.5);
+  \draw[thick] (-0.4,-2.5)--(0.4,-2.5);
+  \node at (0,-2.8){接地};
+  % Induced charges on sphere surface
+  \foreach \ang in {0,30,-30}
+    \node at ({1.5*cos(\ang)},{1.5*sin(\ang)}){\small $-$};
+  \foreach \ang in {150,180,210}
+    \node at ({1.5*cos(\ang)},{1.5*sin(\ang)}){\small $+$};
+\end{tikzpicture}
+\end{document}

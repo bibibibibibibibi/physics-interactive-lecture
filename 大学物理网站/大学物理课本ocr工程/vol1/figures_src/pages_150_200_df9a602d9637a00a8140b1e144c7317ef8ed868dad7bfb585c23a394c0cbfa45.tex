@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-19: Arbitrary closed surface around point charge
+  % Arbitrary closed surface
+  \draw[thick] plot[smooth cycle] coordinates{(-0.5,-0.3)(1.5,-1)(3,0)(3.2,1.5)(2,2.8)(0,2.5)(-1,1.5)};
+  % Point charge inside
+  \fill[pt] (1.2,1.2) circle (2pt) node[below]{$q$};
+  % Vector r from q to dS
+  \draw[thick] (2.0,2.2)--(2.3,2.4)--(2.5,2.1)--(2.2,1.9)--cycle;
+  \node at (2.7,2.15){$\mathrm{d}S$};
+  % E at dS
+  \draw[vec,thick] (2.35,2.1)--(2.9,2.4) node[right]{$\mathbf{E}$};
+  % Normal
+  \draw[vec,thick] (2.35,2.1)--(2.8,2.6) node[above]{$\mathbf{e}_{\mathrm{n}}$};
+  % r vector from q to dS
+  \draw[vec,dashed] (1.2,1.2)--(2.35,2.1) node[midway,below left]{$\mathbf{r}$};
+  % Angle theta
+  \draw[vec] (2.2,2.0) arc[start angle=30,end angle=70,radius=0.3];
+  \node at (2.15,2.35){$\theta$};
+  % Point O
+  \fill[pt] (1.2,1.2) circle (0.5pt) node[below]{$O$};
+  % dS' projection
+  \draw[cons] (2.35,2.1)--(2.35,1.2);
+\end{tikzpicture}
+\end{document}

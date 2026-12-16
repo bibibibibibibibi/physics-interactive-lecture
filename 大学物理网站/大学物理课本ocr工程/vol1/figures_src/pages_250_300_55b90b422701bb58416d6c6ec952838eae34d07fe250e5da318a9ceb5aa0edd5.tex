@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-27: Capacitor energy - work to charge
+  \draw[thick] (-1.5,-0.8)--(1.5,-0.8);
+  \draw[thick] (-1.5,0.8)--(1.5,0.8);
+  \node at (-2,0.8){$+q$};
+  \node at (-2,-0.8){$-q$};
+  \node at (0,0){$C$};
+  \draw[vec,thick] (0,0.8)--(0,1.8) node[right]{$\mathrm{d}q$ (正电荷)};
+  \draw[thick] (0,-0.8)--(0,-1.5);
+  % Battery symbol
+  \draw[thick] (-2,1.5)--(-2,0.8);
+  \draw[thick] (-2,-1.5)--(-2,-0.8);
+  \node at (0,-2.2){$W_{\mathrm{e}}=\frac{1}{2}\frac{Q^2}{C}=\frac{1}{2}CU^2$};
+\end{tikzpicture}
+\end{document}

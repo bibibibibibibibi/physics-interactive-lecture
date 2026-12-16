@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,
+    wall/.style={thick},
+    spring/.style={decorate,decoration={coil,aspect=0.5,segment length=3pt,amplitude=2.5pt}},
+    block/.style={draw,thick,fill=gray!60,minimum width=0.7cm,minimum height=0.6cm}]
+
+  % Common dimensions
+  \def\wallx{0}
+  \def\eqx{4.0}       % equilibrium O
+  \def\rightx{6.8}     % right end of axis
+  \def\blockw{0.7}
+  \def\springlenO{3.0}
+  \def\springlenB{4.6}
+  \def\springlenC{1.6}
+
+  % === (a) equilibrium position ===
+  \begin{scope}[yshift=2.8cm]
+    % wall
+    \draw[wall] (\wallx,-0.35) -- (\wallx,1.05);
+    % x-axis
+    \draw[axis] (\wallx,0) -- (\rightx,0) node[below] {$x$};
+    % spring
+    \draw[spring] (\wallx+0.08,0.45) -- (\eqx-\blockw/2,0.45);
+    % block at O
+    \node[block] at (\eqx,0.45) {};
+    % dashed line for O
+    \draw[cons] (\eqx,0) -- (\eqx,1.15);
+    \node[below] at (\eqx,0) {$O$};
+    % label (a)
+    \node[left] at (\wallx-0.1,0.55) {(a)};
+  \end{scope}
+
+  % === (b) stretched to B ===
+  \begin{scope}[yshift=1.0cm]
+    \def\posB{5.6}
+    % wall
+    \draw[wall] (\wallx,-0.35) -- (\wallx,1.05);
+    % x-axis
+    \draw[axis] (\wallx,0) -- (\rightx,0) node[below] {$x$};
+    % spring (stretched)
+    \draw[spring] (\wallx+0.08,0.45) -- (\posB-\blockw/2,0.45);
+    % block at B
+    \node[block] at (\posB,0.45) {};
+    % dashed lines
+    \draw[cons] (\eqx,0) -- (\eqx,1.15);
+    \node[below] at (\eqx,0) {$O$};
+    \draw[cons] (\posB,0) -- (\posB,1.15);
+    \node[below] at (\posB,0) {$B$};
+    % label (b)
+    \node[left] at (\wallx-0.1,0.55) {(b)};
+  \end{scope}
+
+  % === (c) compressed to C ===
+  \begin{scope}[yshift=-0.8cm]
+    \def\posC{2.4}
+    % wall
+    \draw[wall] (\wallx,-0.35) -- (\wallx,1.05);
+    % x-axis
+    \draw[axis] (\wallx,0) -- (\rightx,0) node[below] {$x$};
+    % spring (compressed)
+    \draw[spring] (\wallx+0.08,0.45) -- (\posC-\blockw/2,0.45);
+    % block at C
+    \node[block] at (\posC,0.45) {};
+    % dashed lines
+    \draw[cons] (\eqx,0) -- (\eqx,1.15);
+    \node[below] at (\eqx,0) {$O$};
+    \draw[cons] (\posC,0) -- (\posC,1.15);
+    \node[below] at (\posC,0) {$C$};
+    % label (c)
+    \node[left] at (\wallx-0.1,0.55) {(c)};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

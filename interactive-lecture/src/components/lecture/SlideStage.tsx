@@ -30,8 +30,7 @@ interface Props {
   characterName: string
   charactersSwitchable: boolean
   onSwitchCharacter: () => void
-  /** 章节导航展开状态与切换（点页码指示器展开/收起） */
-  navOpen?: boolean
+  /** 全屏页码入口可退出放映并打开本节目录。 */
   onToggleNav?: () => void
 }
 
@@ -243,7 +242,7 @@ export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
 export default function SlideStage({
   mediaRef, weblec, curPage, t, onTimeUpdate, laserTarget, underlines, onOpenBullet,
   rate, onRateChange, shownPose, character, characterName, charactersSwitchable, onSwitchCharacter,
-  navOpen, onToggleNav, playbackLocked = false,
+  onToggleNav, playbackLocked = false,
 }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
@@ -473,9 +472,10 @@ export default function SlideStage({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
-      if (playbackLocked && (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); return }
-      if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); togglePlay() }
+      const space = e.code === 'Space' || e.key === ' '
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || space && tag === 'BUTTON') return
+      if (playbackLocked && (space || e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); return }
+      if (space) { e.preventDefault(); togglePlay() }
       else if (e.key === 'ArrowRight') stepNav(1)
       else if (e.key === 'ArrowLeft') stepNav(-1)
       else if (e.key === 'b' || e.key === 'B') setBlackout(b => !b)
@@ -484,6 +484,53 @@ export default function SlideStage({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
+
+  // 课程页先显示控制条，放映时把控制条留在舞台和字幕下方。
+  const pagePosition = curPage && (curSection
+    ? `${String(curSectionIdx + 1).padStart(2, '0')} · ${curSection.title}`
+    : `${curPage.id}/${pages.length} ${curPage.heading}`)
+  const playerControls = (
+    <div className={`lesson-player-controls flex items-center gap-3 ${fs ? 'lesson-player-fullscreen mt-3 w-full px-6' : 'mb-3 rounded-xl px-4 py-2.5'}`}
+      style={fs ? { maxWidth: fullscreenStageWidth } : undefined}>
+      <button onClick={() => goPage(-1)} className="chrome-btn px-2.5 py-1.5 text-sm" title="上一页（←）">⏮</button>
+      <button onClick={togglePlay}
+        className="chrome-btn chrome-btn-gold px-3.5 py-1.5 text-sm"
+        title="播放/暂停（空格）">
+        {playing ? '⏸' : '▶'}
+      </button>
+      <button onClick={() => goPage(1)} className="chrome-btn px-2.5 py-1.5 text-sm" title="下一页（→）">⏭</button>
+      <div className="lesson-player-progress relative h-2.5 flex-1 cursor-pointer rounded-full bg-[#dfe3d5] ring-1 ring-[#d8dcd0]"
+        onClick={e => {
+          const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+          const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
+          if (weblec) seekTo(ratio * weblec.duration, playing)
+        }}>
+        <div className="lesson-player-progress-fill absolute left-0 top-0 h-full rounded-full bg-[#47675b]"
+          style={{ width: `${weblec ? (t / weblec.duration) * 100 : 0}%` }} />
+        {/* 分段刻度：大段起点（= 该段第一页 t_start）处画竖刻线 */}
+        {weblec?.sections?.map(s => {
+          const pg = pages.find(p => p.id === s.page)
+          if (!pg || !weblec.duration) return null
+          return (
+            <div key={s.page} className="lesson-player-marker absolute top-[-2px] h-[14px] w-[2px] rounded bg-[#47675b]/60"
+              style={{ left: `${(pg.t_start / weblec.duration) * 100}%` }}
+              title={`${s.title}`} />
+          )
+        })}
+      </div>
+      <span className="lesson-player-clock shrink-0 text-xs text-[#8a948c] tabular-nums">
+        {fmt(t)} / {fmt(weblec?.duration ?? 0)}
+      </span>
+      {pagePosition && (fs && onToggleNav
+        ? <button type="button" onClick={onToggleNav}
+            className="lesson-player-index chrome-btn shrink-0 px-2 py-1 text-xs"
+            aria-label={`${pagePosition}，打开本节目录`} aria-controls="studio-lesson-outline"
+            title="打开本节目录">
+            <span>{pagePosition}</span>
+          </button>
+        : <span className="lesson-player-index lesson-player-position text-xs" title={pagePosition}>{pagePosition}</span>)}
+    </div>
+  )
 
   return (
     <div ref={stageRef} className={fs ? 'flex h-screen w-screen flex-col items-center justify-center bg-black' : ''}>
@@ -499,10 +546,11 @@ export default function SlideStage({
         @keyframes laser-orbit{to{transform:rotate(360deg)}}
         .laser-orbit{animation:laser-orbit 1.6s linear infinite;transform-origin:0 0}
       `}</style>
+      {!fs && playerControls}
       <div ref={innerRef} className="group relative"
         onMouseMove={pokeFsBtn} onMouseEnter={pokeFsBtn} onTouchStart={pokeFsBtn}
         style={fs ? { width: fullscreenStageWidth } : undefined}>
-        <div className={`relative w-full aspect-video overflow-hidden ${fs ? '' : 'rounded-xl shadow-2xl'}`}
+        <div className={`relative w-full aspect-video overflow-hidden ${fs ? '' : 'lesson-stage-viewport rounded-xl shadow-2xl'}`}
           style={{ background: th.background, transition: 'background .6s ease' }}>
           <audio ref={mediaRef} src={`${COURSE_BASE}audio.mp3${weblec?.build_ts ? `?v=${weblec.build_ts}` : ''}`} preload="auto"
             onTimeUpdate={e => onTimeUpdate((e.target as HTMLAudioElement).currentTime)}
@@ -689,48 +737,7 @@ export default function SlideStage({
         </div>
       )}
 
-      {/* 播放控制条：与幻灯片同款浮起卡片（背景也随课程主题，非全屏时） */}
-      <div className={`mt-3 flex items-center gap-3 ${fs ? 'w-full px-6' : 'rounded-xl px-4 py-2.5 shadow-2xl'}`}
-        style={fs ? { maxWidth: fullscreenStageWidth } : { background: th.background, transition: 'background .6s ease' }}>
-        <button onClick={() => goPage(-1)} className="chrome-btn px-2.5 py-1.5 text-sm" title="上一页（←）">⏮</button>
-        <button onClick={togglePlay}
-          className="chrome-btn chrome-btn-gold px-3.5 py-1.5 text-sm"
-          title="播放/暂停（空格）">
-          {playing ? '⏸' : '▶'}
-        </button>
-        <button onClick={() => goPage(1)} className="chrome-btn px-2.5 py-1.5 text-sm" title="下一页（→）">⏭</button>
-        <div className="relative h-2.5 flex-1 cursor-pointer rounded-full bg-[#dfe3d5] ring-1 ring-[#d8dcd0]"
-          onClick={e => {
-            const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
-            const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
-            if (weblec) seekTo(ratio * weblec.duration, playing)
-          }}>
-          <div className="absolute left-0 top-0 h-full rounded-full bg-[#47675b]"
-            style={{ width: `${weblec ? (t / weblec.duration) * 100 : 0}%` }} />
-          {/* 分段刻度：大段起点（= 该段第一页 t_start）处画竖刻线 */}
-          {weblec?.sections?.map(s => {
-            const pg = pages.find(p => p.id === s.page)
-            if (!pg || !weblec.duration) return null
-            return (
-              <div key={s.page} className="absolute top-[-2px] h-[14px] w-[2px] rounded bg-[#47675b]/60"
-                style={{ left: `${(pg.t_start / weblec.duration) * 100}%` }}
-                title={`${s.title}`} />
-            )
-          })}
-        </div>
-        <span className="shrink-0 text-xs text-[#8a948c] tabular-nums">
-          {fmt(t)} / {fmt(weblec?.duration ?? 0)}
-        </span>
-        {curPage && (
-          <button onClick={onToggleNav}
-            className={`chrome-btn shrink-0 px-2 py-1 text-xs ${navOpen ? 'chrome-btn-active font-semibold' : ''}`}
-            title={navOpen ? '收起章节导航' : '展开章节导航'}>
-            {curSection
-              ? `${String(curSectionIdx + 1).padStart(2, '0')} · ${curSection.title}`
-              : `${curPage.id}/${pages.length} ${curPage.heading}`}
-          </button>
-        )}
-      </div>
+      {fs && playerControls}
     </div>
   )
 }

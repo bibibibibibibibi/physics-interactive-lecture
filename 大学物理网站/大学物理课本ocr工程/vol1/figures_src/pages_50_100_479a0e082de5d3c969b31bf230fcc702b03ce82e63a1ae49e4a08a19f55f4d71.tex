@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.3,
+  every node/.style={font=\small}
+]
+
+  % ---- Horizontal plane / ground surface ----
+  \draw[line width=1.2pt] (-0.5,0) -- (9.5,0);
+  \foreach \x in {-0.3,0.2,...,9.3} {
+    \draw[thin] (\x,0) -- ++(-0.08,-0.1);
+  }
+
+  % ---- S frame: origin O on the ground ----
+  \fill[pt] (0.5,0) circle (0.06) node[below=2pt] {$O$};
+  \node[below=12pt] at (0.5,0) {$S$};
+  % x-axis of S
+  \draw[axis, thick] (0.5,0) -- (9.0,0) node[below] {$x$};
+
+  % ---- The train car (S' frame) ----
+  % Car body: a rectangle above the ground
+  \draw[thick] (1.8,1.0) rectangle (7.5,2.2);
+  % Wheels
+  \fill[pt] (2.3,1.0) circle (0.18);
+  \fill[pt] (2.3,1.0) circle (0.06);
+  \fill[pt] (7.0,1.0) circle (0.18);
+  \fill[pt] (7.0,1.0) circle (0.06);
+  % Car floor shading
+  \draw[pattern=north east lines, pattern color=gray!40] (1.8,1.0) rectangle (7.5,1.25);
+
+  % ---- S' frame: origin O' on the car ----
+  \fill[pt] (2.5,1.6) circle (0.06) node[above left=1pt] {$O'$};
+  \node[above=12pt] at (2.5,1.6) {$S'$};
+  % x'-axis of S'
+  \draw[axis, thick] (2.5,1.6) -- (7.0,1.6) node[above] {$x'$};
+
+  % ---- Velocity of car u (S' relative to S) ----
+  \draw[vec, very thick] (4.0,2.8) -- (6.2,2.8)
+    node[midway, above] {$\mathbf{u}$};
+
+  % ---- The ball on the ground plane (current position) ----
+  \fill[pt] (4.5,0) circle (0.22);
+  \fill[white] (4.5,0) circle (0.10);
+  \node at (4.5,0) {\scriptsize $m$};
+
+  % ---- Velocity vectors in S (ground frame) ----
+  % v1 (initial velocity, smaller)
+  \draw[vec, very thick, blue!60!black]
+    (4.72,0.35) -- (5.8,0.35)
+    node[midway, above] {$\mathbf{v}_1$};
+  % v2 (final velocity, larger)
+  \draw[vec, very thick, blue!60!black]
+    (4.72,-0.40) -- (7.0,-0.40)
+    node[midway, below] {$\mathbf{v}_2$};
+
+  % ---- Velocity vectors in S' (car frame) ----
+  % v1 - u  (pointing from ball upward into car frame)
+  \draw[vec, very thick, red!60!black]
+    (4.72,0.75) -- (5.5,0.75)
+    node[midway, above] {$\mathbf{v}_1-\mathbf{u}$};
+  % v2 - u
+  \draw[vec, very thick, red!60!black]
+    (4.72,-0.80) -- (6.2,-0.80)
+    node[midway, below] {$\mathbf{v}_2-\mathbf{u}$};
+
+  % ---- Connecting dashed lines to show frame correspondence ----
+  \draw[cons, gray] (4.5,0.22) -- (4.5,1.6);
+
+  % ---- Annotation: "光滑平面" ----
+  \node[anchor=north east] at (9.3,0) {光滑平面};
+
+\end{tikzpicture}
+\end{document}

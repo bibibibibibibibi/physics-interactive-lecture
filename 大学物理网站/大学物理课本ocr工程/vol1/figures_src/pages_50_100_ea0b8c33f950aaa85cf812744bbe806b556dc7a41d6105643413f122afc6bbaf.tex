@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Curved path from A to B (a smooth curve)
+  \draw[thick] (0,0) .. controls (1.5,2.5) and (4,1.5) .. (6,3)
+    node[pos=0, below left] {$A$}
+    node[pos=1, above right] {$B$};
+
+  % Point P on the path for particle
+  \coordinate (P) at (2.5,2.15);
+  \fill[pt] (P) circle (1.5pt);
+
+  % dr vector (tangent to path at P, pointing along path direction)
+  \pgfmathsetmacro{\tangentAngle}{10}
+  \draw[vec, thick] (P) -- ++({\tangentAngle+10}:2.2) node[right] {$\mathrm{d}\mathbf{r}$};
+
+  % F vector at angle theta from dr
+  \pgfmathsetmacro{\forceAngle}{\tangentAngle+45}
+  \draw[vec, thick] (P) -- ++(\forceAngle:2.0) node[above] {$\mathbf{F}$};
+
+  % Angle arc theta between dr and F
+  \pgfmathsetmacro{\arcStart}{\tangentAngle+10}
+  \pgfmathsetmacro{\arcEnd}{\forceAngle}
+  \draw[vec] ($(P)+({\arcStart}:0.7)$) arc [start angle=\arcStart, end angle=\arcEnd, radius=0.7];
+  \node at ($(P)+({\tangentAngle+37.5}:1.0)$) {$\theta$};
+
+  % Dot at origin
+  \fill[pt] (P) circle (1.2pt);
+
+\end{tikzpicture}
+\end{document}

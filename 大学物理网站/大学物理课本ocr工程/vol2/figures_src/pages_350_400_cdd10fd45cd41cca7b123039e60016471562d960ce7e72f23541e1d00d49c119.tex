@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (-0.2,0) -- (6,0) node[right] {$U/\mathrm{V}$};
+  \draw[vec] (0,-0.2) -- (0,3.2) node[above] {$I$};
+  \draw[thick,blue,smooth] plot coordinates {
+    (0,0.2) (0.8,0.3) (1.5,0.4) (2.0,0.6) (2.5,1.0) (3.0,2.0)
+    (3.3,2.8) (3.6,1.5) (4.2,0.8) (4.8,0.6) (5.3,0.5) (5.8,0.5)
+  };
+  \draw[cons] (3.3,2.8) -- (3.3,-0.15);
+  \node[below] at (3.3,-0.25) {$54$};
+  \node at (4.8,2.2) {$\theta=50^\circ$};
+
+\end{tikzpicture}
+\end{document}

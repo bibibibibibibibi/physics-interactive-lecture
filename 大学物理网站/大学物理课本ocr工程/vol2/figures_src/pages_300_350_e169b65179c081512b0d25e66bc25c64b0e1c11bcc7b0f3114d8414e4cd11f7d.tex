@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.95,line cap=round,line join=round, color=ink]
+  % Massive body (circle, e.g., star or planet)
+  \draw[thick] (0,0) circle (1.5);
+  \fill[gray!10] (0,0) circle (1.5);
+  \node at (-0.3,0.3) {$O$};
+
+  % Horizontal axis line
+  \draw[thick] (0,0) -- (5.5,0);
+
+  % Point A at distance r1
+  \coordinate (A) at (2.8,0);
+  \filldraw (A) circle (1.5pt) node[above] {$A$};
+  \draw[thick] (2.8,-0.08) -- (2.8,0.08);
+
+  % Point B at distance r2
+  \coordinate (B) at (5.2,0);
+  \filldraw (B) circle (1.5pt) node[above] {$B$};
+  \draw[thick] (5.2,-0.08) -- (5.2,0.08);
+
+  % Distance labels
+  \draw[<->,thick] (0,-0.45) -- (2.8,-0.45) node[midway,below] {$r_1$};
+  \draw[<->,thick] (0,-0.85) -- (5.2,-0.85) node[midway,below] {$r_2$};
+\end{tikzpicture}
+\end{document}

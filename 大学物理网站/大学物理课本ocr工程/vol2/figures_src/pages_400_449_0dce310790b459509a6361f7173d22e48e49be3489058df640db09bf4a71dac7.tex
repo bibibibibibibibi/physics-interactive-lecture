@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \node at (0.8,3.3) {\small p};
+  \node at (4.2,3.3) {\small n};
+  \draw[thick,blue] (0,0.8) -- (2.0,0.8) -- (3.2,1.8) -- (5.0,1.8);
+  \draw[thick,red] (0,2.2) -- (2.0,2.2) -- (3.2,3.2) -- (5.0,3.2);
+  \draw[pattern=north east lines,pattern color=gray] (2.0,0.5) rectangle (3.2,3.5);
+  \draw[cons] (0,1.5) -- (2.0,1.5) -- (3.2,2.5) -- (5.0,2.5);
+  \node[right] at (5.1,2.5) {$E_F$};
+  \node at (2.5,0.3) {\small few carriers};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % nucleus
+  \fill[red] (3,1.5) circle (8pt);
+  \node at (3,1.5) {\small $+Ze$};
+  % shells
+  \draw[thick,blue] (3,1.5) circle (0.8);
+  \draw[thick,blue] (3,1.5) circle (1.5);
+  \draw[thick,blue] (3,1.5) circle (2.2);
+  \node[right] at (3.85,1.5) {\small K};
+  \node[right] at (4.55,1.5) {\small L};
+  \node[right] at (5.25,1.5) {\small M};
+  % electrons
+  \foreach \a in {30,90,150,210,270,330} {
+    \fill[green!60!black] ($(3,1.5)+(\a:0.8)$) circle (2pt);
+  }
+  \foreach \a in {20,60,100,140,180,220,260,300,340} {
+    \fill[green!60!black] ($(3,1.5)+(\a:1.5)$) circle (2pt);
+  }
+
+\end{tikzpicture}
+\end{document}

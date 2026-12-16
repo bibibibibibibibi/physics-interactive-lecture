@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-30: Charged disk - ring method
+  \draw[axis] (-0.5,0)--(5,0) node[right]{$x$};
+  \draw[axis] (0,-2)--(0,2.5) node[left]{$y$};
+  \node[below left] at (0,0){$O$};
+  % Disk in yz plane
+  \draw[thick] (0,-1.8)--(0,1.8);
+  % Ring element at radius r, width dr
+  \draw[thick] (0,0.8)--(0,1.2);
+  \node[right] at (0.1,1.0){$\mathrm{d}r$};
+  \node[left] at (0,1.0){$r$};
+  % Radius R
+  \draw[<->] (0.3,-1.8)--(0.3,1.8) node[midway,right]{$R$};
+  % Point P
+  \fill[pt] (3,0) circle (1.5pt) node[below]{$P$};
+  % x distance
+  \draw[<->] (0,-0.3)--(3,-0.3) node[midway,below]{$x$};
+  % Ring to P lines
+  \draw[cons] (0,1.0)--(3,0);
+  \node at (1.5,0.6){$r_1$};
+  % Surface charge sigma
+  \node at (0.5,2.0){$\sigma$};
+  % z axis
+  \node at (0,-2.2){$z$ (out)};
+  % Disk surface shading
+  \foreach \y in {-1.6,-1.2,-0.8,-0.4,0.0,0.4,0.8,1.2,1.6}
+    \node at (0.05,\y){\small $+$};
+\end{tikzpicture}
+\end{document}

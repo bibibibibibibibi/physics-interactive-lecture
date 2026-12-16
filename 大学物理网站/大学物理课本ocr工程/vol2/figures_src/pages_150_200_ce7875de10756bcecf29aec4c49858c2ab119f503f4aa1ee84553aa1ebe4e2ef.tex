@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % top surface (liquid/glass)
+  \draw[thick] (-4,0) -- (2,0);
+
+  % normal at A
+  \draw[cons] (0,-2.5) -- (0,2.5);
+
+  % incident ray
+  \draw[vec,thick] (-3.0,2.0) -- (-0.1,0.05);
+  \foreach \x/\y in {-2.6/1.65,-2.2/1.30,-1.8/0.95} {
+    \draw[fill=white,thick] (\x,\y) circle (2.5pt);
+    \fill[pt] (\x,\y) circle (1pt);
+    \draw[thick] (\x-0.12,\y-0.12) -- (\x+0.12,\y+0.12);
+  }
+
+  % reflected ray (polarized dots)
+  \draw[vec,thick] (0.1,0.05) -- (2.0,1.8);
+  \foreach \x/\y in {0.5/0.45,0.9/0.85,1.4/1.25} {
+    \draw[fill=white,thick] (\x,\y) circle (2.5pt);
+    \fill[pt] (\x,\y) circle (1pt);
+  }
+
+  % refracted ray into glass plate B
+  \draw[vec,thick] (0.05,-0.05) -- (1.5,-2.0);
+  \foreach \x/\y in {0.5/-0.65,0.9/-1.25} {
+    \draw[fill=white,thick] (\x,\y) circle (2pt);
+    \fill[pt] (\x,\y) circle (0.8pt);
+    \draw[thick] (\x-0.10,\y+0.10) -- (\x+0.10,\y-0.10);
+  }
+
+  % glass plate at B (tilted)
+  \begin{scope}[shift={(1.5,-2.0)},rotate=30]
+    \draw[thick,fill=gray!10] (-0.6,-0.08) rectangle (0.6,0.08);
+  \end{scope}
+
+  % reflected ray inside plate
+  \draw[vec,thick] (1.55,-2.0) -- (2.8,-1.0);
+  \foreach \x/\y in {1.9/-1.7,2.3/-1.35} {
+    \draw[fill=white,thick] (\x,\y) circle (2pt);
+    \fill[pt] (\x,\y) circle (0.8pt);
+  }
+
+  % points
+  \fill[pt] (0,0) circle (1.5pt) node[below left] {$A$};
+  \fill[pt] (1.5,-2.0) circle (1.5pt) node[below] {$B$};
+
+  % dashed line from C to B
+  \draw[cons] (-3.5,-0.6) -- (1.5,-2.0);
+  \node[left] at (-3.5,-0.6) {$C$};
+  % angle theta at C
+  \draw (-3.2,-0.6) arc[start angle=0, end angle=-20, radius=0.5];
+  \node at (-3.0,-0.9) {$\theta$};
+
+  % angles at A
+  \draw (0,0.5) arc[start angle=90, end angle=55, radius=0.5];
+  \node at (-0.35,0.75) {$i_1$};
+  \draw (0,-0.4) arc[start angle=-90, end angle=-70, radius=0.4];
+  \node at (0.3,-0.65) {$r$};
+
+  % angle at B
+  \draw (1.5,-1.6) arc[start angle=90, end angle=60, radius=0.4];
+  \node at (1.85,-1.45) {$i_2$};
+\end{tikzpicture}
+\end{document}

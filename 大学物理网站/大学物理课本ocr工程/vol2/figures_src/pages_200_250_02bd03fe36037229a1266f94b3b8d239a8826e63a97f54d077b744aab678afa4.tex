@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[axis] (0,0) -- (5,0) node[right] {$z$};
+  \draw[vec] (0,0) -- (0,4.2) node[above] {$n$};
+  \node[below left] at (0,0) {$O$};
+
+  % n0 point
+  \filldraw (0,3.6) circle (1.5pt) node[left] {$n_0$};
+
+  % Exponential decay curves
+  % T1 (steeper decay)
+  \draw[thick,smooth] plot coordinates {
+    (0,3.6)(0.5,2.9)(1.0,2.3)(1.5,1.8)(2.2,1.25)(3.0,0.8)(4.0,0.45)
+  };
+  \node at (2.2,1.5) {$T_1$};
+
+  % T2 (shallower decay, T2 > T1)
+  \draw[thick,smooth,gray] plot coordinates {
+    (0,3.6)(0.6,3.1)(1.2,2.65)(1.9,2.2)(2.8,1.7)(3.8,1.25)(4.8,0.88)
+  };
+  \node at (3.0,2.6) {$T_2$};
+  \node at (2.8,3.2) {$T_2>T_1$};
+\end{tikzpicture}
+\end{document}

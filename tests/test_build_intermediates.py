@@ -63,6 +63,14 @@ build_web.main()
         merged = json.loads((assets / "weblec.json").read_text(encoding="utf-8"))
         self.assertEqual(len(merged["slides"]), 1)
         self.assertGreater(merged["duration"], 10)
+        for filename, declared in [
+            (course / "audio/page1.mp3", merged["slides"][0]["t_end"]),
+            (assets / "audio.mp3", merged["duration"]),
+        ]:
+            decoded = subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error",
+                                               "-i", str(filename), "-ac", "1", "-ar", "24000",
+                                               "-f", "s16le", "pipe:1"])
+            self.assertAlmostEqual(declared, len(decoded) / 48000, delta=0.001)
         self.assertTrue(list((REPO / "work/audio-build" / course.name).glob("*/_list_all.txt")))
 
 

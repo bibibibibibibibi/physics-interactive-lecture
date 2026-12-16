@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-14: Electric field line density
+  \draw[axis] (-0.5,0)--(5,0) node[right]{$x$};
+  \draw[axis] (0,-0.5)--(0,3.5) node[above]{$y$};
+  % Area element dS
+  \draw[thick] (2,0.5)--(4,0.8)--(4.3,2.2)--(2.3,1.9)--cycle;
+  \node at (3.3,1.4){$\mathrm{d}S$};
+  % E field arrows perpendicular to dS
+  \foreach \x in {2.3,2.9,3.5,4.1}
+    \draw[vec,thick] (\x,0.6+0.18*\x-0.36)--++(0,1.2) node[right]{};
+  \node at (0.5,2.8){$\mathbf{E}$};
+  % Normal vector
+  \draw[vec,thick] (3.15,1.35)--(3.35,2.55) node[right]{$\mathbf{e}_{\mathrm{n}}$};
+\end{tikzpicture}
+\end{document}

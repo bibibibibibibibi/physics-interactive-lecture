@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \def\R{2.5}
+  \def\angA{35}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (\R,0);
+  \coordinate (B) at ({\R*cos(\angA)},{\R*sin(\angA)});
+
+  % circle
+  \draw[thick] (O) circle (\R);
+
+  % center and points
+  \fill[pt] (O) circle (1pt) node[below left] {$O$};
+  \fill[pt] (A) circle (1pt) node[below right] {$A$};
+  \fill[pt] (B) circle (1pt) node[above right] {$B$};
+
+  % radii OA and OB
+  \draw (O) -- (A) node[midway,below] {$r$};
+  \draw (O) -- (B);
+
+  % angle Delta theta at O
+  \draw (0.7,0) arc [start angle=0, end angle=\angA, radius=0.7];
+  \node at ({0.95*cos(\angA/2)},{0.95*sin(\angA/2)}) {$\Delta\theta$};
+
+  % unit tangent and velocity at A (upward)
+  \draw[vec,thick] (A) -- ++(0,0.9) node[pos=0.5,right] {$\boldsymbol{e}_{\mathrm{t}1}$};
+  \draw[vec,thick] (A) -- ++(0,1.7) node[right] {$\boldsymbol{v}_{1}$};
+
+  % unit tangent and velocity at B (perpendicular to OB)
+  \draw[vec,thick] (B) -- ++({-0.9*sin(\angA)},{0.9*cos(\angA)}) node[pos=0.5,right] {$\boldsymbol{e}_{\mathrm{t}2}$};
+  \draw[vec,thick] (B) -- ++({-1.7*sin(\angA)},{1.7*cos(\angA)}) node[right] {$\boldsymbol{v}_{2}$};
+
+  % subfigure label
+  \node at (0,-\R-0.5) {$(\mathrm{a})$};
+\end{tikzpicture}
+\end{document}

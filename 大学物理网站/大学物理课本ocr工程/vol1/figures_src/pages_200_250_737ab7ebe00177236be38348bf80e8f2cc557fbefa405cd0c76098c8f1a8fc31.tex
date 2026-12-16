@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-12(a): Polar molecules - random orientation without E field
+  \node at (0,2.5){(a) $E=0$，有极分子无序排列};
+  \foreach \x in {-2,-1,0,1,2} {
+    \pgfmathsetmacro{\rang}{rand*180}
+    \draw[vec,thick] (\x,1.0)--++({0.4*cos(\rang)},{0.4*sin(\rang)});
+  }
+  \node at (0,0.2){$\sum\mathbf{p}=0$，对外不显电性};
+\end{tikzpicture}
+\end{document}

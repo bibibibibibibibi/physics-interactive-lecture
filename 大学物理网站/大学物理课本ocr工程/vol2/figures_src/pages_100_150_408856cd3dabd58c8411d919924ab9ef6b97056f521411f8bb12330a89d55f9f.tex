@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\draw[thick] (2,2) -- (3.5,1.5) -- (4,3) -- (2.5,4) -- (1.5,3) -- cycle;
+\node[below] at (2.5,1.2){aperture};
+\fill[blue!25] (7,2.8) circle(0.9);
+\foreach \r in {1.1,1.4,1.7} {\draw[blue!50!black,thick] (7,2.8) circle(\r);}
+\node[below] at (7,0.8){diffraction pattern};
+\draw[vec,red,thick] (3.5,2.4) -- (6,2.8);
+\end{tikzpicture}
+\end{document}

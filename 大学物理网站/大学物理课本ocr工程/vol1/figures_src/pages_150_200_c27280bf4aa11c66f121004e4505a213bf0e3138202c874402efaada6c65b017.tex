@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-15(c): Flux through curved surface
+  \draw[axis] (-0.5,0)--(4,0) node[right]{$x$};
+  \draw[axis] (0,-0.5)--(0,3) node[left]{$y$};
+  % Curved surface
+  \draw[thick] plot[smooth] coordinates{(1,0.5)(1.3,1.2)(1.2,1.8)(1.5,2.5)};
+  \node at (2.0,1.5){$S$};
+  % Area element dS
+  \draw[thick] (1.25,1.5)--(1.65,1.3)--(2.0,1.9)--(1.6,2.1)--cycle;
+  \node at (1.9,1.7){$\mathrm{d}\mathbf{S}$};
+  % E field
+  \foreach \y in {0.8,1.4,2.0,2.6}
+    \draw[vec,thick] (0.3,\y)--(0.9,\y);
+  \node at (0.5,2.9){$\mathbf{E}$};
+  \node at (2,-0.3){$\Phi_{\mathrm{e}} = \int_S \mathbf{E} \cdot \mathrm{d}\mathbf{S}$};
+\end{tikzpicture}
+\end{document}

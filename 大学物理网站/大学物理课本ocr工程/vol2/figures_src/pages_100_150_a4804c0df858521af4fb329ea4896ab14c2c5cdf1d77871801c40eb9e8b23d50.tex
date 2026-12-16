@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % axes
+  \draw[vec] (-5.5,0) -- (5.9,0);
+  \draw[vec] (0,-0.3) -- (0,3.6) node[above] {$I$};
+
+  % envelope (single-slit) zeros at +/-3
+  \draw[cons,gray] plot[smooth,tension=0.7] coordinates {
+    (-5.3,0.05) (-5.0,0.1) (-4.5,0.2) (-4.0,0.45) (-3.5,0.85)
+    (-3.0,1.7) (-2.5,2.5) (-2.0,2.95) (-1.5,2.9) (-1.0,2.4)
+    (-0.5,1.5) (0,3.0) (0.5,1.5) (1.0,2.4) (1.5,2.9)
+    (2.0,2.95) (2.5,2.5) (3.0,1.7) (3.5,0.85) (4.0,0.45)
+    (4.5,0.2) (5.0,0.1) (5.3,0.05)
+  };
+
+  % principal maxima present: k=0, +/-1, +/-2, +/-4, +/-5
+  \foreach \x/\h in {0/3.0, -1/2.6, 1/2.6, -2/1.4, 2/1.4, -4/0.45, 4/0.45, -5/0.15, 5/0.15} {
+    \draw[thick] (\x,0) -- (\x,\h);
+    \draw[fill=white] (\x,\h) circle (1.5pt);
+  }
+
+  % missing orders k=+/-3 (suppressed, small tick)
+  \foreach \x in {-3,3} {
+    \draw[thin,gray] (\x,0) -- (\x,0.06);
+  }
+
+  % labels
+  \node[above] at (0,3.15) {$k=0$};
+  \node[above] at (-1.0,2.75) {$k=-1$};
+  \node[above] at (1.0,2.75) {$k=1$};
+  \node[above] at (-2.0,1.55) {$k=-2$};
+  \node[above] at (2.0,1.55) {$k=2$};
+  \node[above] at (-4.0,0.6) {$k=-4$};
+  \node[above] at (4.0,0.6) {$k=4$};
+  \node[above] at (-5.0,0.3) {$k=-5$};
+  \node[above] at (5.0,0.3) {$k=5$};
+
+  \node[right] at (4.5,3.0) {$N=5$};
+\end{tikzpicture}
+\end{document}

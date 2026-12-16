@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-38: Two charged rings
+  \draw[axis] (-3,0)--(3,0) node[right]{$x$};
+  \draw[axis] (0,-1.5)--(0,2) node[left]{$y$};
+  \node[below] at (0,0){$O$};
+  % Left ring (+q)
+  \draw[thick] (-1.2,0) ellipse (0.3 and 1.3);
+  \node at (-1.2,1.6){$+q$};
+  % Right ring (-q)
+  \draw[thick] (1.2,0) ellipse (0.3 and 1.3);
+  \node at (1.2,1.6){$-q$};
+  % Distance l between rings
+  \draw[<->] (-1.2,-1.0)--(1.2,-1.0) node[midway,below]{$l$};
+  % Ring radius R
+  \draw[vec] (-1.2,0)--(-1.2,1.3) node[midway,left]{$R$};
+  % Point on x axis
+  \fill[pt] (2.5,0) circle (1pt) node[below]{$x$};
+\end{tikzpicture}
+\end{document}

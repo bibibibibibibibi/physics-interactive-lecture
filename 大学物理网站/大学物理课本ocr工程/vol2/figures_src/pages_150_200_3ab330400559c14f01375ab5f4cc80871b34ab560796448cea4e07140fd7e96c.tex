@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=12cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Optical axis
+  \draw[thick] (-1.0,0) -- (5.5,0);
+
+  % Spherical surface
+  \draw[thick] (0,1.4) .. controls (0.5,0.6) and (0.5,-0.6) .. (0,-1.4);
+
+  % C (center of curvature)
+  \fill[pt] (1.4,0) circle (0.05);
+  \node[below] at (1.4,0) {\small $C$};
+
+  % O (vertex)
+  \fill[pt] (0,0) circle (0.05);
+  \node[below right] at (-0.1,-0.05) {\small $O$};
+
+  % Object Q at left (object arrow up)
+  \draw[thick] (-0.7,0) -- (-0.7,1.0);
+  \draw[vec, very thick] (-0.7,1.0) -- (-0.7,0.0);
+  \node[above] at (-0.7,1.0) {\small $h_o$};
+  \node[below] at (-0.7,0) {\small $Q$};
+
+  % Image Q' at right (inverted)
+  \draw[thick] (5.0,0) -- (5.0,-0.6);
+  \draw[vec, very thick] (5.0,-0.6) -- (5.0,0.0);
+  \node[below] at (5.0,-0.6) {\small $Q'$};
+  \node[below] at (5.0,-0.85) {\small $h_i$};
+
+  % Refracted ray from top of object to top of image
+  \draw[vec, thick] (-0.7,1.0) .. controls (1.0,0.6) and (3.0,-0.3) .. (5.0,-0.6);
+
+  % Principal ray along axis
+  \draw[vec, thick] (-0.7,0) -- (5.0,0);
+
+  % Distance p
+  \draw[<->] (-0.7,-1.2) -- (0,-1.2);
+  \node[below] at (-0.35,-1.2) {\small $p$};
+
+  % Distance p'
+  \draw[<->] (0,-1.2) -- (5.0,-1.2);
+  \node[below] at (2.5,-1.2) {\small $p'$};
+
+  % Index labels
+  \node at (-0.5,1.5) {\small $n$};
+  \node at (2.5,1.2) {\small $n'$};
+
+\end{tikzpicture}
+\end{document}

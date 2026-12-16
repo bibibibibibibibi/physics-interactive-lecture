@@ -1,0 +1,613 @@
+{
+ "ch01": [
+  {
+   "src": "assets/images/ch01/fig1_15b.png",
+   "fig": "图 1-15(b) Δe_t 矢量图",
+   "note": "OCR 未提取到 (b) 子图；按 |Δe_t|=2sin(Δθ/2)→Δθ 的矢量关系用 matplotlib 程序化重绘（fig_redraw_ch01.py）"
+  }
+ ],
+ "ch04": [
+  {
+   "src": "assets/images/ch04/fig4_16_drawn.png",
+   "fig": "图 4-16 平行轴定理：z 轴与过质心的 z_C 轴平行、间距 d",
+   "note": "OCR 此处仅提取到平行轴定理公式位图（已撤）；本站按正文表述程序化补绘（tools/draw_fig4_redraws.py）"
+  },
+  {
+   "src": "assets/images/ch04/fig4_35_drawn.png",
+   "fig": "图 4-35 流线的画法：流线上每一点的切线方向即该点处流体微元的速度方向",
+   "note": "OCR 未提取图 4-35 原图（原锚点位图实为绕流图，已归位图 4-36(a)）；本站按正文表述程序化补绘"
+  },
+  {
+   "src": "assets/images/ch04/fig4_41b_redraw.png",
+   "fig": "图 4-41(b) 小孔附近的流线分布",
+   "note": "fixed 版自带重绘丢失流线（正文明确引用其流线分布）→ 撤下重绘：四条流线过孔收缩、S₂′ 处平行（第二轮巡检发现）"
+  }
+ ],
+ "ch05": [
+  {
+   "src": "assets/images/ch05/fig5_13e_redraw.png",
+   "fig": "图 5-13(e) 两个不等量异号电荷的电场线（数值重绘）",
+   "note": "OCR 未提取图 5-13(e)，按 +2q/−q 电荷对电场线数值积分重绘（tools/draw_fig5_redraws.py），物理形态已目检"
+  },
+  {
+   "src": "assets/images/ch05/fig5_13f_redraw.png",
+   "fig": "图 5-13(f) 带等值异号电荷两平行板的电场线（数值重绘）",
+   "note": "OCR 未提取图 5-13(f)，按两排 ± 电荷模拟平行板数值积分重绘（中部匀直、边缘微弯），物理形态已目检"
+  }
+ ],
+ "ch06": [
+  {
+   "src": "assets/images/ch06/fig6_11d_redraw.png",
+   "fig": "图 6-11(d) 无极分子介质表面出现极化电荷 ±σ′（重绘）",
+   "note": "原图偶极子水平而极化电荷画在上、下面，方位矛盾；重绘介质块左右竖直端面 ±σ′"
+  },
+  {
+   "src": "assets/images/ch06/fig6_11c_redraw.png",
+   "fig": "图 6-11(c) 正、负电荷中心相对位移 r₀，诱导电偶极矩 p = qr₀（重绘）",
+   "note": "原图 +/− 竖排而 E、r₀ 水平，方向不一致；重绘单分子位移极化（− 左 + 右，r₀/E/p 同向）"
+  },
+  {
+   "src": "assets/images/ch06/fig6_12b_redraw.png",
+   "fig": "图 6-12(b) 在外电场中，有极分子受到力矩 M = p×E 的作用（重绘）",
+   "note": "原图只有电场箭头、分子偶极子缺失；重绘力矩作用下偏转的偶极子"
+  },
+  {
+   "src": "assets/images/ch06/fig6_12c_redraw.png",
+   "fig": "图 6-12(c) 有极分子趋于沿外电场方向排列（重绘）",
+   "note": "原图同上（无分子）；重绘大体沿外场排列的偶极子"
+  },
+  {
+   "src": "assets/images/ch06/fig6_12d_redraw.png",
+   "fig": "图 6-12(d) 电介质表面出现极化电荷 ±σ′（重绘）",
+   "note": "原图缺负极化电荷、电场方向未标；重绘端面 ±σ′ 与 E 方向"
+  },
+  {
+   "src": "assets/images/ch06/fig6_14_redraw.png",
+   "fig": "图 6-14 介质中的电场 E = E₀ − E′：E′ 与 E₀ 反向（重绘）",
+   "note": "原图 E′（极化电荷场）与 E₀ 同向，物理错误；重绘 E = E₀ − E′（E′ 反向）"
+  },
+  {
+   "src": "assets/images/ch06/fig6_30a_redraw.png",
+   "fig": "图 6-30(a) 充电时 q = q₀(1−e^(−t/τ))，t = τ 时 q ≈ 0.63q₀（重绘）",
+   "note": "原图充电 q-t 曲线过冲渐近线（手绘失误）；按 q = q₀(1−e^(−t/τ)) 重绘"
+  },
+  {
+   "src": "assets/images/ch06/fig6_30b_redraw.png",
+   "fig": "图 6-30(b) 充电时 I = I₀e^(−t/τ)，按指数衰减（OCR 未提取，按教材重绘）",
+   "note": "图 6-30(b) 充电 i-t 曲线 OCR 未提取；按 I = I₀e^(−t/τ) 补绘"
+  },
+  {
+   "src": "assets/images/ch06/fig6_32a_redraw.png",
+   "fig": "图 6-32(a) 放电时 q = q₀e^(−t/τ)，t = τ 时 q ≈ 0.37q₀（重绘）",
+   "note": "原图放电 q-t 曲线下穿出轴（手绘失误）；按 q = q₀e^(−t/τ) 重绘"
+  },
+  {
+   "src": "assets/images/ch06/fig6_32b_redraw.png",
+   "fig": "图 6-32(b) 放电时电流按指数衰减，方向与充电相反（OCR 未提取，按教材重绘）",
+   "note": "图 6-32(b) 放电 i-t 曲线 OCR 未提取；按指数衰减补绘"
+  },
+  {
+   "src": "assets/images/ch06/fig6_33_redraw.png",
+   "fig": "图 6-33 范德格拉夫静电起电机原理图（重绘：A 球壳 / B 输电带 / C 支柱 / D、D′ 转轴 / E 喷电针尖 / F 刮电针尖）",
+   "note": "原图槽错放成静电除尘草图（与图 6-34 重复且粗糙）；按教材文字重绘范德格拉夫起电机原理图"
+  }
+ ],
+ "ch07": [
+  {
+   "src": "assets/images/ch07/fig7_6_redraw.png",
+   "fig": "图 7-6 欧姆定律微分形式的柱体元",
+   "note": "原图仅 136×91 px 过小（第二轮巡检 TINY 命中）→ 放大重绘柱体元：dS、dl、E、j 同向"
+  },
+  {
+   "src": "assets/images/ch07/fig7_17_redraw.png",
+   "fig": "图 7-17 质谱仪原理图（重绘）",
+   "note": "OCR 未提取原图（图槽被运动电荷方向图错占）；按教材重绘：离子源 S、加速电压 U、B ⊗ 区半圆径迹 R、感光板"
+  },
+  {
+   "src": "assets/images/ch07/fig7_18_redraw.png",
+   "fig": "图 7-18 霍耳效应（重绘）",
+   "note": "原图槽为旋转带电圆盘（属习题 7-24/7-26 配图，正文无引用）弃用；按教材重绘：I 纵向、B 垂直宽面向里、U_H 跨宽 h，与 U_H = IB/(nqb) 几何一致"
+  },
+  {
+   "src": "assets/images/ch07/fig7_21_redraw.png",
+   "fig": "图 7-21 均匀磁场中的矩形载流线圈（重绘）",
+   "note": "原图槽为圆电流磁感线图（已归位图 7-14(d)）；按教材重绘：abcd 线圈、e_n 与 B 成 θ、F_ab 与 F_cd 力偶"
+  }
+ ],
+ "ch08": [
+  {
+   "src": "assets/images/ch08/fig8_4b_redraw.png",
+   "fig": "图 8-4(b) 磁铁抽出（重绘）",
+   "note": "OCR 未提取 (b) 子图；按教材重绘：磁铁 N 极朝下、v 向上抽出、B 向下，Φ>0 而 dΦ/dt<0，ℇ_i 方向与 (a) 相反"
+  },
+  {
+   "src": "assets/images/ch08/fig8_29_redraw.png",
+   "fig": "图 8-29 RL 串联电路（重绘）",
+   "note": "原两图槽均为无关错锚图（载流圆柱、同心圆环截面）撤下；按教材重绘：电源 ℇ、开关 S、电阻 R、自感线圈 L 串联，电流 I 顺时针"
+  }
+ ],
+ "ch09": [
+  {
+   "src": "assets/images/ch09/fig9_6_redraw.png",
+   "fig": "图 9-6 两个同频率简谐振动的相位差：(a) Δφ = π/2，x₂ 超前；(b) Δφ = 3π/2（常说 x₂ 落后 π/2）",
+   "note": "原槽 4 张全为问题 9-2 竖直弹簧配图错锚，真图未提取；按 Δφ=π/2 与 3π/2 重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_7_redraw.png",
+   "fig": "图 9-7 同相和反相的旋转矢量及 x-t 曲线",
+   "note": "原槽为错锚弹簧图与英文版插图；重绘同相/反相"
+  },
+  {
+   "src": "assets/images/ch09/fig9_10_redraw.png",
+   "fig": "图 9-10 单摆",
+   "note": "原图角度符号 θ 被渲染成「38」，重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_11_redraw.png",
+   "fig": "图 9-11 复摆",
+   "note": "原图角度符号 θ 被渲染成「32」，重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_18_redraw.png",
+   "fig": "图 9-18 两个相互垂直的同频率简谐振动的合成（各相位差下的轨迹）",
+   "note": "原槽 5 张全为错锚（LC 电路/摆/余弦等）；正文引用 (a)~(f) 六分图，重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_19_redraw.png",
+   "fig": "图 9-19 借助旋转矢量描绘两个相互垂直同频率简谐振动合成的轨迹",
+   "note": "原提取图非教材双圆作图法构造图，按正文描述重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_20_redraw.png",
+   "fig": "图 9-20 两个相互垂直的同频率而不同相位差的简谐振动的合成轨迹",
+   "note": "原槽 5 张全为错锚（RLC/阻尼/共振曲线互串）；重绘李萨如网格"
+  },
+  {
+   "src": "assets/images/ch09/fig9_22_redraw.png",
+   "fig": "图 9-22 N 个矢量合成的两种特例：(a) Δφ = 2kπ 加强；(b) NΔφ = 2k′π 闭合为零",
+   "note": "原槽为余弦曲线错锚；重绘两种矢量合成特例"
+  },
+  {
+   "src": "assets/images/ch09/fig9_23_redraw.png",
+   "fig": "图 9-23 拍：(a)(b) 两个分振动的 x-t 曲线；(c) 合振动及其包络",
+   "note": "原槽 5 张全为错锚（复平面/q-i/势能与正文 (a)(b)(c) 不符；重绘拍三分图"
+  },
+  {
+   "src": "assets/images/ch09/fig9_24_redraw.png",
+   "fig": "图 9-24 两个同方向不同频率简谐振动的旋转矢量合成",
+   "note": "原槽为拍曲线错锚；重绘双矢量不同角速度图"
+  },
+  {
+   "src": "assets/images/ch09/fig9_25_redraw.png",
+   "fig": "图 9-25 阻尼振动的位移-时间曲线（φ = 0）",
+   "note": "原图带英文标注；重绘指数衰减包络"
+  },
+  {
+   "src": "assets/images/ch09/fig9_26_redraw.png",
+   "fig": "图 9-26 三种阻尼的比较（a 欠阻尼；b 过阻尼；c 临界阻尼）",
+   "note": "原槽为周期定义图错锚；按三种阻尼解析解重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_27_redraw.png",
+   "fig": "图 9-27 不同阻尼下的共振曲线（A 随驱动力角频率 ω_p 的变化）",
+   "note": "原图带英文标注且为单曲线；按共振公式三重阻尼重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_29_redraw.png",
+   "fig": "图 9-29 无阻尼自由电磁振荡：电场能与磁场能的相互转化",
+   "note": "原槽干净 LC 图挪作图 9-28；按正文 (a)~(d) 四相位重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_32_redraw.png",
+   "fig": "图 9-32 起始能量不同导致大角度摆的三种不同运动",
+   "note": "原槽 3 张简易曲线无法对应正文描述；RK4 数值积分重绘 θ-t"
+  },
+  {
+   "src": "assets/images/ch09/fig9_34_redraw.png",
+   "fig": "图 9-34 不同初始条件的相轨迹（a 振动；b 分界线；c 转动）",
+   "note": "原图为嵌套椭圆、缺分界线，与正文 (a)(b)(c) 不符；等能线重绘"
+  },
+  {
+   "src": "assets/images/ch09/fig9_35_redraw.png",
+   "fig": "图 9-35 相平面上的混沌轨道（受迫阻尼摆数值解的一小段）",
+   "note": "原图带英文题注且内容存疑；受迫阻尼摆数值积分重绘混沌轨道"
+  }
+ ],
+ "ch10": [
+  {
+   "src": "assets/images/ch10/fig10_1_redraw.png",
+   "fig": "图 10-1 横波与纵波的形成",
+   "note": "原槽 (a)(b) 两张均为英文替代图；按教材绳波/弹簧波描述重绘"
+  },
+  {
+   "src": "assets/images/ch10/fig10_2_redraw.png",
+   "fig": "图 10-2 波线、波面与波前",
+   "note": "原图为英文替代图；重绘球面波/平面波双图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_5_redraw.png",
+   "fig": "图 10-5 波线上各质元简谐振动的位移-时间曲线",
+   "note": "原槽 5 张全错锚（撤 4）；重绘 x=0…λ 五条 y-t 曲线"
+  },
+  {
+   "src": "assets/images/ch10/fig10_6_redraw.png",
+   "fig": "图 10-6 不同时刻波线上各质元的位移分布——波形图",
+   "note": "原图错锚；重绘 t 与 t+Δt 双波形"
+  },
+  {
+   "src": "assets/images/ch10/fig10_7_redraw.png",
+   "fig": "图 10-7 波形的传播",
+   "note": "原图错锚；重绘同一相位随波形传播示意"
+  },
+  {
+   "src": "assets/images/ch10/fig10_11_redraw.png",
+   "fig": "图 10-11 棒中的纵波",
+   "note": "原图错锚；按正文体积元 dm=ρSdx 推导图重绘"
+  },
+  {
+   "src": "assets/images/ch10/fig10_12_redraw.png",
+   "fig": "图 10-12 平均能流",
+   "note": "原图错锚；重绘 dt 内流过截面 S 的柱体能量图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_14_redraw.png",
+   "fig": "图 10-14 用惠更斯原理求波前",
+   "note": "原槽 (a)(b) 两图错锚（撤 1）；重绘子波包络作图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_15_redraw.png",
+   "fig": "图 10-15 波的衍射（惠更斯原理作图）",
+   "note": "原图错锚；重绘狭缝衍射子波图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_17_redraw.png",
+   "fig": "图 10-17 沿相反方向传播的两列波的叠加",
+   "note": "原槽 (a)(b) 错锚（撤 1）；重绘同向/反向叠加双图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_19_redraw.png",
+   "fig": "图 10-19 波的干涉",
+   "note": "原图错锚；重绘两相干波源波峰波谷圆弧干涉图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_20_redraw.png",
+   "fig": "图 10-20 两相干波源发出的平面简谐波在空间相遇",
+   "note": "OCR 未提取（仅残存题注行）；按正文 r₁/r₂ 波程描述补绘"
+  },
+  {
+   "src": "assets/images/ch10/fig10_22_redraw.png",
+   "fig": "图 10-22 弦线驻波实验示意图",
+   "note": "原图错锚；重绘音叉-弦线-劈尖-砝码装置"
+  },
+  {
+   "src": "assets/images/ch10/fig10_23_redraw.png",
+   "fig": "图 10-23 弦线驻波的四种情况",
+   "note": "原图错锚；重绘 l=λ/2…2λ 四种模式"
+  },
+  {
+   "src": "assets/images/ch10/fig10_24_redraw.png",
+   "fig": "图 10-24 驻波的形成",
+   "note": "原槽 5 张全错锚（撤 4）；重绘 t=0…T/2 驻波形成序列"
+  },
+  {
+   "src": "assets/images/ch10/fig10_26_redraw.png",
+   "fig": "图 10-26 一端开口一端封闭管内空气柱振动的简正模式",
+   "note": "原图错锚；重绘 ν₁/ν₃/ν₅ 三模式（闭端波节、开端波腹）"
+  },
+  {
+   "src": "assets/images/ch10/fig10_29_redraw.png",
+   "fig": "图 10-29 观察者运动时的多普勒效应",
+   "note": "原图错锚；重绘波源静止、观察者迎波图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_31_redraw.png",
+   "fig": "图 10-31 波源运动的前方波长变短",
+   "note": "原图错锚；重绘运动波源偏心波面图（初版标注重叠，已重画）"
+  },
+  {
+   "src": "assets/images/ch10/fig10_34_redraw.png",
+   "fig": "图 10-34 冲击波的产生",
+   "note": "原图错锚；重绘马赫锥 sinα=u/vₛ"
+  },
+  {
+   "src": "assets/images/ch10/fig10_36_redraw.png",
+   "fig": "图 10-36 LC 振荡电路敞开演变为振荡电偶极子",
+   "note": "原图错锚；按正文 (a)~(d) 演化序列重绘"
+  },
+  {
+   "src": "assets/images/ch10/fig10_37_redraw.png",
+   "fig": "图 10-37 发射无线电短波的电路示意图",
+   "note": "原图错锚；重绘 LC 耦合馈电天线电路"
+  },
+  {
+   "src": "assets/images/ch10/fig10_38_redraw.png",
+   "fig": "图 10-38 不同时刻振荡电偶极子附近的电场线",
+   "note": "原槽 (a)~(e) 错锚；重绘电场线形成与闭合脱离过程"
+  },
+  {
+   "src": "assets/images/ch10/fig10_39_redraw.png",
+   "fig": "图 10-39 振荡电偶极子周围的电磁场",
+   "note": "原图错锚；重绘电场线与磁感线分布"
+  },
+  {
+   "src": "assets/images/ch10/fig10_40_redraw.png",
+   "fig": "图 10-40 远离振荡电偶极子处的 E 和 H 的方向",
+   "note": "原图错锚；重绘球坐标下 E/H/r 右手关系"
+  },
+  {
+   "src": "assets/images/ch10/fig10_41_redraw.png",
+   "fig": "图 10-41 平面电磁波",
+   "note": "原图错锚；重绘 E×H 沿传播方向的波形"
+  },
+  {
+   "src": "assets/images/ch10/fig10_42_redraw.png",
+   "fig": "图 10-42 E、H 和 S 构成右手螺旋系",
+   "note": "原图错锚；重绘右手螺旋关系图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_43_redraw.png",
+   "fig": "图 10-43 电磁波谱",
+   "note": "原槽 5 张全错锚（撤 4）；重绘电磁波谱分段图"
+  },
+  {
+   "src": "assets/images/ch10/fig10_45_redraw.png",
+   "fig": "图 10-45 超声波探伤仪显示的脉冲波形",
+   "note": "原图错锚；重绘 T/F/B 三脉冲幅度-时间图"
+  }
+ ],
+ "ch11": [
+  {
+   "src": "assets/images/ch11/pages_100_150_3fc9a0db2e4134ac2096f18370ed23603426bb8063f1f8f9dd01a59898f2362f.png",
+   "fig": "11-5",
+   "note": "重绘：原图 S₁S₂ 标注叠字、光线在右缘被裁，中文化重绘并留足边距"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_8111229985bbbf97139cd0264090da298a9dbdbea4e3fb7961e6ede6959f93de.png",
+   "fig": "11-6",
+   "note": "重绘：去除残留乱码字符，规范中文标注，Δr=d sinθ 几何关系正确"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_85b8ba22de1ebfe199df5bb257f3724739779aeaaa461c393bd6034ac3393215.png",
+   "fig": "11-8",
+   "note": "重绘：原图右侧波峰被裁断，坐标范围完整收入画布"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_afe193d09f8732b6cc40d64f3bae10d5ce67b3ff158bb074dc3257b2b2eef24e.png",
+   "fig": "11-11",
+   "note": "重绘：原图左右两侧标注与会聚点被裁，中文化重绘"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_f56426070d47be50a170d61b05d9f3259680687981736a4aea82527c3cd7d7ad.png",
+   "fig": "11-15",
+   "note": "重绘：原图说明文字截断（focal plane→focal pl），中文化重绘并注明等光程结论"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_dd6675a6feff124794afd00e418ee986add506b09bb8a24cc342027ff72450c6.png",
+   "fig": "11-17",
+   "note": "重绘：原图底部与右侧说明文字截断、标签叠压，中文化重绘"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_85fc38d7eaa5a8dd79be10e255af618aea6cd4a634b0aa2acb906c130b19298f.png",
+   "fig": "11-19",
+   "note": "重绘：原图条纹间距公式混用局部厚度 d 与端厚 D，统一为 b=λL/(2nD)"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_1226288ed6bbe13a3481aa13a6b3a5ae75a74cae254c915cb39be1ea55e25115.png",
+   "fig": "11-22",
+   "note": "重绘：原图环纹等间距错误，改为 r_k∝√k 向外变密并补中心暗斑"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_408856cd3dabd58c8411d919924ab9ef6b97056f521411f8bb12330a89d55f9f.png",
+   "fig": "11-27",
+   "note": "重绘：多边形孔衍射为垂直各边的芒线，原同心圆环系圆孔图样误用"
+  },
+  {
+   "src": "assets/images/ch11/pages_100_150_001031d27d0909547bb9b64904927088b8976406d41cae3c1da1c129e51b2eed.png",
+   "fig": "11-39",
+   "note": "重绘：原图为无信息黑白条块，改为计算光强曲线 N=1,2,3,5,6,20（含包络）"
+  },
+  {
+   "src": "assets/images/ch11/pages_150_200_7972a9bda7d75c3f4ee8e7ec0760478110e5c2976e4880f10cf0128b02ab9f7c.png",
+   "fig": "11-51",
+   "note": "重绘：原图 v 标注在右缘被裁，中文化重绘"
+  },
+  {
+   "src": "assets/images/ch11/pages_150_200_51f4f523a2b404383f478fe212e9e1aa6ae1460027190be0f6df9198291ed7f2.png",
+   "fig": "11-53",
+   "note": "重绘：原图 v 标注在右缘被裁，中文化重绘"
+  },
+  {
+   "src": "assets/images/ch11/pages_150_200_3aa46a99a59e2fb222d1d96bce8e8d915a8e4fc10017477eff18bf60354dfff3.png",
+   "fig": "11-61",
+   "note": "重绘：删除无依据的 109°/71° 晶面角，规范 o/e 光偏振方向标注"
+  }
+ ],
+ "ch12": [
+  {
+   "src": "assets/images/ch12/pages_150_200_3ea5aaa08b7d72120f914379207c2fe9ce552a2975f1a009264a0d5c0c2e70b7.png",
+   "fig": "12-1",
+   "note": "重绘：B 点参数标注在右缘被裁，补 V 轴标签与说明"
+  },
+  {
+   "src": "assets/images/ch12/pages_150_200_44ee60d0ba809a9ba46296068276c998ff6dba3f92620e65ab164bdcac0b9917.png",
+   "fig": "12-4",
+   "note": "重绘：原图只有散点无轨迹折线，补无规行走连线"
+  },
+  {
+   "src": "assets/images/ch12/pages_200_250_c72ac5675ef4efdc1ddd9da418aa0a5f77f6d6f6df3ee6614e279a90adad282c.png",
+   "fig": "12-10",
+   "note": "重绘：x 轴 v 与区间标注叠字并在右缘被裁"
+  }
+ ],
+ "ch13": [
+  {
+   "src": "assets/images/ch13/pages_200_250_201707d9de60e2fc1795eb7f8fb43f33a479ac11e13a1de6d917673489ec0669.png",
+   "fig": "13-4(a)",
+   "note": "重绘：末态误标为 I，改为 B 并补说明"
+  },
+  {
+   "src": "assets/images/ch13/pages_200_250_05508db3a679cbd0931d7ff59b1432e2eba02ad52e30470a894b63dfba2a8970.png",
+   "fig": "13-10",
+   "note": "重绘：p₁/p₂ 标注叠字、B 点参数右缘被裁、ΔV 标注混乱"
+  },
+  {
+   "src": "assets/images/ch13/pages_200_250_758af759696da75d6b6f79a3eea6831bb38ceb73e67e64cccf69d3d78b597951.png",
+   "fig": "13-15(a)",
+   "note": "重绘：V 轴标签在右缘被裁"
+  },
+  {
+   "src": "assets/images/ch13/pages_200_250_fe9549497ae796852e60b04f952be46d9b9a4fd21d0954f1e76bd4b7caddbccd.png",
+   "fig": "13-15(b)",
+   "note": "重绘：V 轴标签在右缘被裁"
+  },
+  {
+   "src": "assets/images/ch13/pages_250_300_cec964dcfc7c25ae87263fd1c6855e80d8d1359e63741e6c909d2bbd95c08540.png",
+   "fig": "13-16",
+   "note": "重绘：V 轴标签在右缘被裁"
+  },
+  {
+   "src": "assets/images/ch13/pages_250_300_4c346fa59af9f8c93a03023e6323100d2b2291ff72916a1878a05ef09256f7b4.png",
+   "fig": "13-24",
+   "note": "重绘：原图残缺（线条过淡、结构不可辨），改为小卡诺循环分割示意"
+  },
+  {
+   "src": "assets/images/ch13/pages_250_300_2bce4663b1c8e0896ffe05a7be5b2a0784f19c9579ec471a515d2bfa8d9285df.png",
+   "fig": "13-31",
+   "note": "重绘：原图分子散到容器外（物理错误），改为分子限于容器内并快慢分侧"
+  }
+ ],
+ "ch14": [
+  {
+   "src": "assets/images/ch14/fig14_01_redraw.png",
+   "fig": "图 14-1 S′ 系相对 S 系沿 xx′ 轴运动（重绘：原图右缘裁切）",
+   "note": "原图右缘 x 轴标签裁切；按教材重绘两惯性系 S/S′（vt 间距 + 点 P）"
+  },
+  {
+   "src": "assets/images/ch14/fig14_03_redraw.png",
+   "fig": "图 14-3 洛伦兹变换用图（重绘：原图右缘裁切）",
+   "note": "原图 P 点两套坐标标注与右缘裁切；重绘两惯性系 + P(x,y,z)/(x′,y′,z′)"
+  },
+  {
+   "src": "assets/images/ch14/fig14_05_redraw.png",
+   "fig": "图 14-5 同时的相对性思想实验（之二）（重绘：原图 (b) 右半裁切）",
+   "note": "原图 (b) 右半（B′ 端与 v 箭头）裁切；按教材重绘两联图：(a) 闪电同时击中两端 (b) O 同时收到、O′ 先收到 B′ 端信号"
+  },
+  {
+   "src": "assets/images/ch14/fig14_06_redraw.png",
+   "fig": "图 14-6 长度收缩（重绘：原图右缘裁切）",
+   "note": "原图棒右端点 x′₂ 裁切；重绘 S′ 系中静止棒 x′₁→x′₂ 与固有长度 l₀"
+  },
+  {
+   "src": "assets/images/ch14/fig14_08_redraw.png",
+   "fig": "图 14-8 光的多普勒效应（重绘：原图底缘裁切）",
+   "note": "原图底缘 z/z′ 轴裁切；重绘钟 W/W′、A、B 与间距 x"
+  },
+  {
+   "src": "assets/images/ch14/fig14_09_redraw.png",
+   "fig": "图 14-9 不沿 A、B 连线运动的多普勒效应（OCR 未提取，按教材重绘）",
+   "note": "OCR 未提取；按教材补绘卫星 B、地面站 A 与夹角 θ"
+  },
+  {
+   "src": "assets/images/ch14/fig14_10_redraw.png",
+   "fig": "图 14-10 质量随速度的变化（重绘：原图为空白碎片）",
+   "note": "原图为几乎空白的碎片；按 m=m₀/√(1−β²) 重绘质量-速度曲线"
+  },
+  {
+   "src": "assets/images/ch14/fig14_12_redraw.png",
+   "fig": "图 14-12 相对论性动量、静能量和总能量间的关系（OCR 未提取，按教材重绘）",
+   "note": "OCR 未提取；按 E²=E₀²+(pc)² 补绘直角三角形"
+  },
+  {
+   "src": "assets/images/ch14/fig14_13_redraw.png",
+   "fig": "图 14-13 等离子体的磁场冻结效应（重绘：原图内容存疑）",
+   "note": "原图稀疏圆点无法确认为磁场冻结图景；重绘磁力线随等离子体拖曳示意"
+  },
+  {
+   "src": "assets/images/ch14/fig14_14_redraw.png",
+   "fig": "图 14-14 带电粒子在磁场中的螺旋运动（重绘：原图未见螺旋线）",
+   "note": "原图仅为会聚磁力线、未见螺旋运动；重绘带电粒子螺旋线运动"
+  },
+  {
+   "src": "assets/images/ch14/fig14_19_redraw.png",
+   "fig": "图 14-19 光线在引力场中的弯曲（OCR 未提取，按教材重绘）",
+   "note": "OCR 未提取；按教材补绘 (a) 加速实验室中光直线传播 (b) 室内观测抛物线"
+  },
+  {
+   "src": "assets/images/ch14/fig14_21_redraw.png",
+   "fig": "图 14-21 引力红移（重绘：原图箭头方向含糊）",
+   "note": "原图双向箭头方向含糊；重绘光由星体表面 r₁ 传至远处 r₂ 的红移图景"
+  }
+ ],
+ "ch15": [
+  {
+   "src": "assets/images/ch15/fig15_2b_redraw.png",
+   "fig": "图 15-2(b) 单色辐出度按频率的分布曲线（重绘）",
+   "note": "原图横轴数字叠印乱；按维恩位移律重绘两温度 M_ν–ν 曲线"
+  },
+  {
+   "src": "assets/images/ch15/fig15_3_redraw.png",
+   "fig": "图 15-3 黑体辐射实验曲线与瑞利-金斯公式的比较（重绘）",
+   "note": "原图瑞利-金斯虚线被截、标签叠印；重绘普朗克曲线与 RJ 紫外灾难对比"
+  },
+  {
+   "src": "assets/images/ch15/fig15_5_redraw.png",
+   "fig": "图 15-5 普朗克公式理论曲线与实验值（圆点）的比较（重绘）",
+   "note": "原图 Planck/experiment 标签叠印；重绘理论曲线+实验圆点"
+  },
+  {
+   "src": "assets/images/ch15/fig15_9_redraw.png",
+   "fig": "图 15-9 光控继电器示意图（重绘）",
+   "note": "原图 relay 线圈标签乱码；重绘为光电管-放大器-电磁铁衔铁方框流程"
+  },
+  {
+   "src": "assets/images/ch15/fig15_13d_redraw.png",
+   "fig": "图 15-13（之四）散射光强度按波长的分布：λ₀ 不变峰与 λ 偏移峰（重绘）",
+   "note": "原图 original/scattered 标签叠印；重绘 I–λ 双峰（λ₀ 不变峰 + λ 偏移峰）"
+  },
+  {
+   "src": "assets/images/ch15/fig15_14_redraw.png",
+   "fig": "图 15-14 氢原子光谱的巴耳末系（重绘：谱线波长已按正确值标定）",
+   "note": "原图物理错误（Hβ/Hγ/Hδ 全画在 600 nm 以上）；按 656.3/486.1/434.0/410.2 nm 正确波长重绘并配 n→2 跃迁示意"
+  },
+  {
+   "src": "assets/images/ch15/fig15_17_redraw.png",
+   "fig": "图 15-17 氢原子（重绘）",
+   "note": "原图 n=1n=2n=3 标签叠印；重绘核+三同心圆轨道"
+  },
+  {
+   "src": "assets/images/ch15/fig15_19_redraw.png",
+   "fig": "图 15-19 氢原子电子轨道的尺寸（重绘）",
+   "note": "原图 a₀/4a₀/9a₀ 标签被右缘裁掉；重绘 r_n=n²a₀ 四同心圆"
+  },
+  {
+   "src": "assets/images/ch15/fig15_20_redraw.png",
+   "fig": "图 15-20 氢原子的能级跃迁与谱线系（OCR 未提取，按教材重绘）",
+   "note": "OCR 未提取；按教材正文补绘氢原子能级与莱曼/巴耳末/帕邢系跃迁"
+  },
+  {
+   "src": "assets/images/ch15/fig15_33_redraw.png",
+   "fig": "图 15-33 一维方势垒（OCR 未提取，按教材重绘）",
+   "note": "OCR 未提取；按教材正文补绘一维方势垒（高 E_p0、宽 a）"
+  },
+  {
+   "src": "assets/images/ch15/fig15_48_redraw.png",
+   "fig": "图 15-48 受激辐射的光放大示意图（重绘）",
+   "note": "原图 active medium 文字与箭头叠印；重绘 1→2→4→8 光子雪崩光放大树"
+  },
+  {
+   "src": "assets/images/ch15/fig15_52_redraw.png",
+   "fig": "图 15-52 光学谐振腔示意图（重绘）",
+   "note": "原图 active medium 文字与箭头叠印；重绘 M1 全反/M2 部分反射镜谐振腔"
+  },
+  {
+   "src": "assets/images/ch15/fig15_69_redraw.png",
+   "fig": "图 15-69 临界磁场的磁感强度与温度的关系（OCR 未提取，按教材重绘）",
+   "note": "OCR 未提取；按 B_c=B₀[1−(T/Tc)²] 公式补绘临界磁场-温度抛物线"
+  },
+  {
+   "src": "assets/images/ch15/fig15_70b_redraw.png",
+   "fig": "图 15-70(b) T < Tc 时磁感线被排斥出超导体（迈斯纳效应）",
+   "note": "原图扫描失败（空白件）；按教材「磁感线被排斥出去」描述补绘，与 (a) 同风格"
+  }
+ ]
+}

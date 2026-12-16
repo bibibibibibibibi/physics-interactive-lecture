@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-38: Electric dipole in uniform E field
+  % Dipole
+  \fill[pt] (-0.5,-1.0) circle (1.5pt) node[left]{$-q$};
+  \fill[pt] (0.5,1.0) circle (1.5pt) node[right]{$+q$};
+  % p vector (from -q to +q)
+  \draw[vec,thick] (-0.5,-1.0)--(0.5,1.0) node[midway,below right]{$\mathbf{p}=q\mathbf{r}_0$};
+  % Forces
+  \draw[vec,thick] (0.5,1.0)--(1.5,1.0) node[right]{$\mathbf{F}_+ = q\mathbf{E}$};
+  \draw[vec,thick] (-0.5,-1.0)--(-1.5,-1.0) node[left]{$\mathbf{F}_- = -q\mathbf{E}$};
+  % E field (horizontal to right)
+  \foreach \y in {-1.5,-0.5,0.5,1.5}
+    \draw[vec,thick] (-2.2,\y)--(-1.6,\y);
+  \node at (-2.2,2.0){$\mathbf{E}$};
+  % Angle theta
+  \draw[vec] (0,0) arc[start angle=63,end angle=0,radius=0.6];
+  \node at (0.5,0.3){$\theta$};
+  % Rotation arrow
+  \draw[vec] (0.8,0.8) arc[start angle=45,end angle=-30,radius=0.8];
+  \node at (1.5,0.5){$\mathbf{M}$};
+  % r0
+  \draw[<->] (-0.3,-0.7)--(0.3,0.7) node[midway,left]{$\mathbf{r}_0$};
+\end{tikzpicture}
+\end{document}

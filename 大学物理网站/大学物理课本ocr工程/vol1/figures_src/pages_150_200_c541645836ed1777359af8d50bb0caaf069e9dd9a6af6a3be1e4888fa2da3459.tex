@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \draw[axis] (-0.5,0)--(5,0) node[below]{$x$};
+  \draw[axis] (0,-0.5)--(0,3.5) node[left]{$y$};
+  \fill[pt] (0,0) circle(1.2pt) node[below left]{$O$};
+  \coordinate (P) at (3,2);
+  \fill[pt] (P) circle(1.2pt) node[above right]{$P$};
+  \draw[vec,thick] (0,0)--(P) node[midway,above left]{$\mathbf{r}$};
+  \draw[vec,thick] (P)--++(0.3,0.8) node[right]{$\mathrm{d}\mathbf{r}$};
+  \draw[vec] (0.7,0) arc[start angle=0,end angle=33.7,radius=0.7];
+  \node at (0.9,0.3){$\theta$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% 图3-3 — 钢球与钢板碰撞
+% hash: 08b815985ee91b59
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.6
+]
+
+% ---- Parameters ----
+\pgfmathsetmacro{\arrlen}{2.0}     % arrow length for velocity vectors
+\pgfmathsetmacro{\plateht}{2.6}    % half-height of plate
+\pgfmathsetmacro{\arcr}{0.65}      % radius for angle arcs
+
+% ---- Coordinate origin (collision point on plate surface) ----
+\coordinate (O) at (0,0);
+
+% ---- Steel plate (vertical line through O) ----
+\draw[very thick] (0, -\plateht) -- (0, \plateht);
+% Hatching on the right side (interior of the plate)
+\foreach \yy in {-2.4, -2.0, ..., 2.4} {
+  \draw (0, \yy) -- (0.35, \yy + 0.25);
+}
+
+% ---- Coordinate axes ----
+\draw[axis] (O) -- (1.6, 0) node[right] {$x$};
+\draw[axis] (O) -- (0, 2.3) node[above] {$y$};
+
+% ---- Normal line (horizontal dashed, extending left from O) ----
+\draw[cons] (-2.8, 0) -- (0, 0);
+\node[above] at (-2.0, 0.15) {$\mathbf{n}$};
+
+% ---- Ball at collision point ----
+\filldraw[fill=gray!15, thick] (O) circle (2.5pt);
+
+% ---- v1: incoming velocity (45 deg above +x normal, approaching from left) ----
+\draw[vec, very thick]
+  ($(O) + ({-\arrlen*cos(45)}, {-\arrlen*sin(45)})$)
+  -- (O);
+\node at ($(O) + ({-0.55*\arrlen}, {-0.33*\arrlen})$)
+      {$\mathbf{v}_{1}$};
+
+% ---- v2: outgoing velocity (45 deg above -x normal, leaving to left) ----
+\draw[vec, very thick]
+  (O) -- ($(O) + ({-\arrlen*cos(45)}, {\arrlen*sin(45)})$);
+\node at ($(O) + ({-0.55*\arrlen}, {0.43*\arrlen})$)
+      {$\mathbf{v}_{2}$};
+
+% ---- Angle α between +x normal and v1 (arc from 0 to 45 deg) ----
+\draw[vec] ($(O)+({\arcr}, 0)$) arc (0:45:{\arcr});
+\node at ($(O)+(0.82, 0.24)$) {$\alpha$};
+
+% ---- Angle α between v2 and -x normal (arc from 135 to 180 deg) ----
+\draw[vec] ($(O)+(135:{\arcr})$)
+  arc (135:180:{\arcr});
+\node at ($(O)+(-0.82, 0.24)$) {$\alpha$};
+
+\end{tikzpicture}
+\end{document}

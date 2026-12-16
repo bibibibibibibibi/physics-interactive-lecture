@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>课程工作台 · 物含妙理</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./classroom.css">
+  <link rel="stylesheet" href="/assets/site-header.css">
+  <link rel="stylesheet" href="./teacher-workspace.css">
+  <link rel="stylesheet" href="./teacher-overview.css">
+  <link rel="stylesheet" href="./teacher-publish.css">
+  <link rel="stylesheet" href="./teacher-grading.css">
+  <script type="module" src="./classroom.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-bar">
+      <a class="site-brand" href="/" aria-label="物含妙理首页">
+        <span class="site-brand-caption">
+          <span class="site-brand-name">物含妙理</span>
+          <span class="site-brand-department">暨南大学物理学系</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="课程板块" data-site-course-nav hidden>
+        <a href="/?menu=physics" data-site-board="physics" aria-current="page">大学物理课程</a>
+        <a href="/?menu=analysis" data-site-board="analysis">分析力学</a>
+        <a href="/?menu=special" data-site-board="special">教学节段专题</a>
+      </nav>
+      <span class="site-account" data-site-account>账号</span>
+    </div>
+  </header>
+  <main id="app" aria-label="课程工作台">
+    <p class="loading" role="status">正在连接课程后台…</p>
+  </main>
+  <noscript>课程工作台需要启用 JavaScript。</noscript>
+</body>
+</html>

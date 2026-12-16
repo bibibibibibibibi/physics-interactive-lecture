@@ -25,6 +25,7 @@ export default defineConfig({
   },
   build: {
     emptyOutDir: false,
+    copyPublicDir: false,
     outDir: 'dist-slides',
     assetsInlineLimit: 100 * 1024 * 1024,
     rollupOptions: {

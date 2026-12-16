@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % === In-phase: two vectors overlapping ===
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \def\R{1.3}
+    \coordinate (O) at (0,0);
+    \draw[axis] (-\R-0.3,0) -- (\R+0.3,0) node[right] {$x$};
+    \draw[axis] (0,-\R-0.3) -- (0,\R+0.3) node[above] {$y$};
+    \def\th{40}
+    \coordinate (M) at ({\R*cos(\th)},{\R*sin(\th)});
+    \draw[vec, thick, blue] (O) -- (M);
+    \draw[vec, thick, red] (O) -- (M);  % in phase -> overlap
+    \node at (0,-1.9) {in phase};
+  \end{scope}
+
+  % === Out-of-phase: two vectors opposite ===
+  \begin{scope}[xshift=3.2cm, yshift=0cm]
+    \def\R{1.3}
+    \coordinate (O) at (0,0);
+    \draw[axis] (-\R-0.3,0) -- (\R+0.3,0) node[right] {$x$};
+    \draw[axis] (0,-\R-0.3) -- (0,\R+0.3) node[above] {$y$};
+    \def\th{40}
+    \coordinate (M1) at ({\R*cos(\th)},{\R*sin(\th)});
+    \coordinate (M2) at ({-\R*cos(\th)},{-\R*sin(\th)});
+    \draw[vec, thick, blue] (O) -- (M1);
+    \draw[vec, thick, red] (O) -- (M2);
+    \node at (0,-1.9) {anti phase};
+  \end{scope}
+
+  % === x-t curves for the two cases ===
+  \begin{scope}[xshift=6.2cm, yshift=0cm]
+    \def\A{0.9}
+    \def\T{3.2}
+    \draw[vec] (-0.3,0) -- (\T+0.3,0) node[right] {$t$};
+    \draw[vec] (0,-1.3) -- (0,1.3);
+    % in-phase: two identical curves overlap
+    \draw[thick, domain=0:\T, samples=100]
+      plot (\x, {\A*cos(360*\x/\T)});
+    % anti-phase: inverted
+    \draw[thick, dashed, red, domain=0:\T, samples=100]
+      plot (\x, {-\A*cos(360*\x/\T)});
+    \node[blue, right] at (\T-0.2,0.6) {in};
+    \node[red, right] at (\T-0.2,-0.6) {anti};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-13: Circular current loop, magnetic field on axis
+  \draw[thick] (0,0) ellipse (1.5 and 0.5);
+  \draw[axis,thick] (0,0)--(2.5,0) node[right]{$x$};
+  \fill[pt] (0,0) circle (1pt) node[below]{$O$};
+  \fill[pt] (2,0) circle (1pt) node[above]{$P$};
+  \node at (2.0,-0.3){$\mathbf{B}$};
+  \draw[vec] (1.8,0.2)--(1.8,-0.2);
+  \draw[<->] (0,-0.7)--(2,-0.7) node[midway,below]{$x$};
+  \node at (0,0.7){$R$};
+  \node at (0,1.2){$I$};
+  \draw[vec] (0.5,0.3) arc (30:60:1.2);
+  \draw[vec] (-0.2,0.35) arc (160:200:1.2);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-29: RC charging circuit
+  \draw[thick] (0,0)--(3,0)--(3,2)--(1.5,2);
+  \draw[thick] (1.5,2)--(0,2)--(0,1);
+  % Resistor
+  \draw[thick] (1.5,2)--(1.5,2.8)--(1.2,3.2)--(1.8,3.2)--(1.5,2.8);
+  \node at (2.3,2.5){$R$};
+  % Capacitor
+  \draw[thick] (0,0.5)--(0,1);
+  \draw[thick] (-0.5,0.5)--(0.5,0.5);
+  \draw[thick] (-0.5,0)--(0.5,0);
+  \node at (-1.0,0.25){$C$};
+  % Switch
+  \draw[thick] (3,0)--(3.5,0);
+  \draw[thick] (3.2,-0.3)--(3.2,0.3);
+  % Battery
+  \draw[thick] (3.5,0)--(3.5,-0.5);
+  \draw[thick] (3.2,-0.5)--(3.8,-0.5);
+  \draw[thick] (3.5,-1.5)--(3.5,-0.5);
+  \draw[thick] (3.2,-1.5)--(3.8,-1.5);
+  \draw[thick] (0,0)--(0,-0.5)--(3.5,-0.5);
+  \node at (4.0,-0.8){$\mathcal{E}$};
+  \node at (4.0,-1.2){$S$};
+\end{tikzpicture}
+\end{document}

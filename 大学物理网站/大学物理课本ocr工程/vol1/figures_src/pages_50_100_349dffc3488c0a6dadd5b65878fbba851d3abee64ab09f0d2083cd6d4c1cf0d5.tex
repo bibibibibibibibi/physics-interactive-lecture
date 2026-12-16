@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Points A and B
+  \fill[pt] (0,0) circle (1.5pt) node[below left] {$A$};
+  \fill[pt] (5,3) circle (1.5pt) node[above right] {$B$};
+
+  % Path ACB (upper curve)
+  \draw[thick, ->] (0,0) .. controls (1.5,2.5) and (3.5,1.8) .. (5,3)
+    node[pos=0.5, above] at (3,2.5) {$C$};
+
+  % Path BDA (return path, lower curve, opposite direction)
+  \draw[thick, ->] (5,3) .. controls (3.5,2.0) and (1.5,0.3) .. (0,0)
+    node[pos=0.5, below] at (3,0.8) {$D$};
+
+  % Closed loop arrow indicator
+  \node at (5.8,1.5) {$\oint$};
+
+\end{tikzpicture}
+\end{document}

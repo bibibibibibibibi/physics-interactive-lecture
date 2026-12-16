@@ -1,0 +1,131 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, patterns, decorations.pathreplacing}
+
+% 图2-3 (a)(b)(c)(d) —— 绳中张力的计算
+% hash: ca09fb84cd78ec
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=0.95,
+  every node/.style={font=\small}
+]
+
+% ============================================================
+% (a) 物理装置示意图：光滑桌面上的物体 m' 和绳 m，受力 F
+% ============================================================
+\begin{scope}[xshift=0cm, yshift=0cm]
+  % 桌面
+  \draw[line width=1.2pt] (-0.5,0) -- (7.5,0);
+  \foreach \x in {-0.3,0.1,...,7.3} {
+    \draw[thin] (\x,0) -- ++(-0.1,-0.12);
+  }
+
+  % 物体 m'（方块）
+  \draw[thick, fill=gray!20] (0,0) rectangle (1.8,1.2);
+  \node at (0.9,0.6) {$m'$};
+
+  % 绳（粗线）
+  \draw[line width=2.5pt] (1.8,0.6) -- (6.5,0.6);
+
+  % 绳上方的标注
+  \draw[<->, thin] (1.8,1.35) -- (6.5,1.35);
+  \node at (4.15,1.55) {$m,\ l$};
+
+  % 力 F 箭头
+  \draw[vec, thick] (6.5,0.6) -- (7.5,0.6) node[above] {$\mathbf{F}$};
+
+  % 标签
+  \node[anchor=north west] at (-0.5, -0.8) {(\mbox{a})};
+\end{scope}
+
+% ============================================================
+% (b) 绳在点 P 处的张力
+% ============================================================
+\begin{scope}[xshift=8.5cm, yshift=0cm]
+  % 绳的左段
+  \draw[line width=2.5pt] (0,0.6) -- (3.0,0.6);
+  % 绳的右段
+  \draw[line width=2.5pt] (3.2,0.6) -- (6.5,0.6);
+
+  % 点 P
+  \fill[pt] (3.1,0.6) circle (0.08);
+  \node at (3.1,0.2) {$P$};
+
+  % F_T (左段对右段的拉力，向右)
+  \draw[vec, thick] (3.1,0.6) -- (5.0,0.6) node[below, pos=0.5] {$\mathbf{F}_{\mathrm{T}}$};
+  % F_T' (右段对左段的拉力，向左)
+  \draw[vec, thick] (3.0,0.6) -- (1.5,0.6) node[below, pos=0.5] {$\mathbf{F}_{\mathrm{T}}'$};
+
+  % 标签
+  \node[anchor=north west] at (0, -0.8) {(\mbox{b})};
+\end{scope}
+
+% ============================================================
+% (c) 隔离体受力分析：m' 和 m 在 Ox 轴上
+% ============================================================
+\begin{scope}[xshift=0cm, yshift=-4.5cm]
+  % Ox 轴
+  \draw[axis, thick] (-0.3,0) -- (8.5,0) node[below] {$x$};
+  \node at (0,-0.3) {$O$};
+
+  % 物体 m'（方块，位于原点附近）
+  \draw[thick, fill=gray!20] (0,0) rectangle (1.6,1.0);
+  \node at (0.8,0.5) {$m'$};
+
+  % 绳 m（线，接着物体向右）
+  \draw[line width=2.5pt] (1.6,0.5) -- (5.5,0.5);
+  \node at (3.55,1.0) {$m$};
+
+  % m' 的受力：F_T0 向右
+  \draw[vec, very thick] (1.6,0.5) -- (2.8,0.5) node[above, pos=0.6] {$\mathbf{F}_{\mathrm{T0}}$};
+
+  % 绳的受力：F_T0' 向左（物体对绳端的反作用力）
+  \draw[vec, very thick] (1.6,0.5) -- (0.6,0.5) node[above, pos=0.4] {$\mathbf{F}_{\mathrm{T0}}'$};
+
+  % 绳的受力：F 向右（外力作用在绳的右端）
+  \draw[vec, very thick] (5.5,0.5) -- (6.8,0.5) node[above] {$\mathbf{F}$};
+
+  % 标签
+  \node[anchor=north west] at (-0.3, -1.5) {(\mbox{c})};
+\end{scope}
+
+% ============================================================
+% (d) 绳上线元 dx 的受力分析
+% ============================================================
+\begin{scope}[xshift=8.5cm, yshift=-4.5cm]
+  % Ox 轴
+  \draw[axis, thick] (-1.0,0) -- (7.5,0) node[below] {$x$};
+  \node at (-1.0,-0.3) {$O$};
+
+  % 某处 x 的标记
+  \draw[cons, thin] (0,0.5) -- (0,-0.8);
+  \node at (0,-1.05) {$x$};
+
+  % 线元 dx（加粗的一小段绳子）
+  \draw[line width=3pt] (0,0.5) -- (3.5,0.5);
+  \node at (1.75,1.0) {$\mathrm{d}x$};
+
+  % 绳的整体外轮廓（细线扩展到两端）
+  \draw[line width=2.5pt, lightgray] (-1.0,0.5) -- (0,0.5);
+  \draw[line width=2.5pt, lightgray] (3.5,0.5) -- (6.0,0.5);
+
+  % F_T（作用在线元左端，向右）
+  \draw[vec, very thick] (0,0.5) -- (1.5,0.5) node[above, pos=0.4] {$\mathbf{F}_{\mathrm{T}}$};
+  % F_T + dF_T（作用在线元右端，向右）
+  \draw[vec, very thick] (3.5,0.5) -- (5.5,0.5) node[above, pos=0.4] {$\mathbf{F}_{\mathrm{T}} \!+\! \mathrm{d}\mathbf{F}_{\mathrm{T}}$};
+
+  % 标签
+  \node[anchor=north west] at (-1.0, -1.5) {(\mbox{d})};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

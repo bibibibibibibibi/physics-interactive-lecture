@@ -1,0 +1,76 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.65,line cap=round,line join=round, color=ink]
+  % === (a) Ground frame view ===
+  \begin{scope}[xshift=0cm]
+    % Ground
+    \draw[thick] (0,0) -- (7.5,0);
+    \foreach \x in {0.3,0.7,...,7.3} {
+      \draw[thin] (\x,0) -- (\x,-0.2);
+    }
+    % Train moving right at v
+    \draw[thick,rounded corners=2pt] (1,0.5) rectangle (6.5,2.8);
+    \draw[thick,fill=gray!20] (0.85,2.8) -- (6.65,2.8) -- (6.5,3.1) -- (1.0,3.1) -- cycle;
+    \foreach \wx in {1.5,2.5,5.5,6.3} {
+      \draw[thick,fill=gray!50] (\wx,0.3) circle (0.2);
+    }
+    % Points A', B' on train; O' midpoint
+    \filldraw (1.0,0.5) circle (2pt) node[above left] {$A'$};
+    \filldraw (6.5,0.5) circle (2pt) node[above right] {$B'$};
+    \filldraw (3.75,0.5) circle (2pt) node[above] {$O'$};
+
+    % Ground points A, O, B
+    \filldraw (1.0,0) circle (2pt) node[below] {$A$};
+    \filldraw (3.75,0) circle (2pt) node[below] {$O$};
+    \filldraw (6.5,0) circle (2pt) node[below] {$B$};
+
+    % Lightning bolts at A and B (simultaneous in ground frame)
+    \draw[thick,gray] (0.8,2.8) .. controls (0.5,3.5) and (0.2,3.8) .. (0.3,4.3);
+    \draw[thick,gray] (6.2,2.8) .. controls (6.5,3.5) and (6.8,3.8) .. (6.7,4.3);
+
+    % Velocity
+    \draw[vec,very thick] (3.5,3.4) -- (5.5,3.4) node[midway,above] {$v$};
+
+    \node at (3.75,-0.8) {(a)};
+  \end{scope}
+
+  % === (b) Train frame view ===
+  \begin{scope}[xshift=8cm]
+    % Ground (moving left relative to train)
+    \draw[thick] (0,0) -- (7.5,0);
+    \foreach \x in {0.3,0.7,...,7.3} {
+      \draw[thin] (\x,0) -- (\x,-0.2);
+    }
+    % Train (at rest in this frame)
+    \draw[thick,rounded corners=2pt] (1,0.5) rectangle (6.5,2.8);
+    \draw[thick,fill=gray!20] (0.85,2.8) -- (6.65,2.8) -- (6.5,3.1) -- (1.0,3.1) -- cycle;
+    \foreach \wx in {1.5,2.5,5.5,6.3} {
+      \draw[thick,fill=gray!50] (\wx,0.3) circle (0.2);
+    }
+    % Points A', B', O' on train
+    \filldraw (1.0,0.5) circle (2pt) node[above left] {$A'$};
+    \filldraw (6.5,0.5) circle (2pt) node[above right] {$B'$};
+    \filldraw (3.75,0.5) circle (2pt) node[above] {$O'$};
+
+    % Ground points A, O, B (moved due to relativity of simultaneity)
+    \filldraw (2.5,0) circle (2pt) node[below] {$A$};
+    \filldraw (3.75,0) circle (2pt) node[below] {$O$};
+    \filldraw (5.0,0) circle (2pt) node[below] {$B$};
+
+    % Light wave fronts arriving at O' at different times
+    \draw[vec,decorate,decoration={snake,amplitude=1pt,segment length=4pt},gray] (2.0,-0.6) -- (3.5,-0.6);
+    \draw[vec,decorate,decoration={snake,amplitude=1pt,segment length=4pt},gray] (4.5,-0.6) -- (3.9,-0.6);
+
+    % Velocity of ground relative to train
+    \draw[vec,very thick] (3.5,3.4) -- (5.5,3.4) node[midway,above] {$v$};
+
+    \node at (3.75,-0.8) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

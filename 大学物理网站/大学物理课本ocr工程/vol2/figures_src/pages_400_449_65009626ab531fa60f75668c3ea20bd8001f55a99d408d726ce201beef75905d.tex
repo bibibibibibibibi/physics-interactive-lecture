@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % cantilever
+  \draw[thick,fill=gray!40] (0,2.5) -- (3.0,2.5) -- (3.0,2.8) -- (0.3,2.8) -- cycle;
+  % tip
+  \draw[thick,fill=gray!60] (3.0,2.5) -- (3.2,1.8) -- (3.4,2.5) -- cycle;
+  % sample
+  \draw[thick,fill=blue!10] (0.5,0.5) rectangle (5.0,1.0);
+  \fill[blue] (3.3,1.0) circle (2pt);
+  % laser and detector
+  \draw[vec,red,thick] (0,3.8) -- (1.5,2.8);
+  \draw[vec,red,thick] (1.5,2.8) -- (0.2,3.0);
+  \draw[thick,fill=black] (-0.2,2.9) rectangle (0.2,3.5);
+  \node[right] at (0.3,3.3) {\small detector};
+
+\end{tikzpicture}
+\end{document}

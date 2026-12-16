@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-1: Charged conductor - charge on surface
+  % Irregular conductor shape
+  \draw[thick] plot[smooth cycle] coordinates{(0,0)(3,-0.5)(4,1.5)(2.5,3)(0.5,2.5)(-0.5,1)};
+  % Plus signs on surface
+  \foreach \ang in {0,30,60,90,120,150,180,210,240,270,300,330}
+    \node at ({2+1.5*cos(\ang)},{1.5+1.2*sin(\ang)}){\small $+$};
+  % Gaussian surface inside (dashed)
+  \draw[cons] plot[smooth cycle] coordinates{(0.8,0.5)(2.5,0.3)(3.0,1.5)(2.0,2.3)(0.8,2.0)(0.5,1.2)};
+  \node at (1.8,1.4){$S$};
+  \node at (1.8,-0.2){$\oint_S \mathbf{E}\cdot\mathrm{d}\mathbf{S}=0$};
+\end{tikzpicture}
+\end{document}

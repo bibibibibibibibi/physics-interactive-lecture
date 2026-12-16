@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Two particles in an isolated system
+  \fill[pt] (0,0) circle (2pt) node[below] {$m_{1}$};
+  \fill[pt] (4,2) circle (2pt) node[above] {$m_{2}$};
+  % Position vectors from some origin
+  \fill[pt] (-1,-1) circle (1pt) node[below left] {$O$};
+  \draw[vec, dashed] (-1,-1) -- (0,0) node[midway, below] {$\mathbf{r}_{1}$};
+  \draw[vec, dashed] (-1,-1) -- (4,2) node[midway, above] {$\mathbf{r}_{2}$};
+  % Interaction forces (equal and opposite)
+  \draw[vec, thick] (0,0) -- (2,1) node[midway, left] {$\mathbf{F}_{12}$};
+  \draw[vec, thick] (4,2) -- (2,1) node[midway, right] {$\mathbf{F}_{21}$};
+  % Angular momentum vectors
+  \draw[vec, thick] (0,0) -- (-1,1) node[left] {$\mathbf{L}_{1}$};
+  \draw[vec, thick] (4,2) -- (5.5,3) node[right] {$\mathbf{L}_{2}$};
+\end{tikzpicture}
+\end{document}

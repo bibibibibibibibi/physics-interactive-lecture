@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % Frame S (stationary)
+  \draw[axis,thick] (0,0) -- (4.5,0) node[right] {$x$};
+  \draw[axis,thick] (0,0) -- (0,4) node[above] {$y$};
+  \draw[axis,thick] (0,0) -- (-1.2,-1) node[left] {$z$};
+  \node[below left] at (0,0) {$O$};
+  \node at (0.25,3.5) {S};
+
+  % Frame S' (moving)
+  \begin{scope}[xshift=1.8cm]
+    \draw[axis,thick] (0,0) -- (3.8,0) node[right] {$x'$};
+    \draw[axis,thick] (0,0) -- (0,4) node[above] {$y'$};
+    \draw[axis,thick] (0,0) -- (-1.2,-1) node[left] {$z'$};
+    \node[below left] at (0,0) {$O'$};
+    \node at (0.25,3.5) {S'};
+  \end{scope}
+
+  % Velocity vector v
+  \draw[vec,thick,gray] (2.0,3.7) -- (3.2,3.7) node[midway,above] {$v$};
+
+  % Point P with dashed lines to both frames
+  \coordinate (P) at (3.8,2.8);
+  \filldraw (P) circle (1.5pt) node[above] {$P$};
+
+  % Dashed projection lines
+  \draw[cons,gray] (P) -- (3.8,0);
+  \draw[cons,gray] (P) -- (0,2.8);
+  \draw[cons,gray] (P) -- (1.8,2.8);
+
+  % Displacement O'O = vt
+  \draw[<->,thick] (0,0.35) -- (1.8,0.35) node[midway,above] {$vt$};
+  \draw[<->,thick] (1.8,-0.25) -- (3.8,-0.25) node[midway,below] {$x'$};
+  \draw[<->,thick] (0,-0.55) -- (3.8,-0.55) node[midway,below] {$x$};
+\end{tikzpicture}
+\end{document}

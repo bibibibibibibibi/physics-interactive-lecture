@@ -1,0 +1,182 @@
+% ch02 图2-7 圆锥摆 (a)圆锥摆示意图 (b)受力分析 (c)瓦特调速器
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,patterns,arrows.meta}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  force/.style={->, thick},
+  dashline/.style={densely dashed, gray, thin},
+  ball/.style={fill=gray!50},
+]
+
+% ==================== (a) Conical Pendulum ====================
+\begin{scope}
+  \pgfmathsetmacro{\mytheta}{30}
+  \pgfmathsetmacro{\myl}{3.2}
+  \pgfmathsetmacro{\myr}{\myl*sin(\mytheta)}
+  \pgfmathsetmacro{\myh}{\myl*cos(\mytheta)}
+
+  % Ceiling
+  \fill[pattern=north east lines] (-2.8,3.0) rectangle (2.8,3.3);
+  \draw[thick] (-2.8,3.0) -- (2.8,3.0);
+  \node[above] at (1.2,3.3) {\small 天花板};
+
+  % Fixed point
+  \coordinate (A) at (0,3.0);
+  \fill[pt] (A) circle (1.5pt);
+
+  % Mass and center
+  \coordinate (M) at ({\myl*sin(\mytheta)},{3.0-\myl*cos(\mytheta)});
+  \coordinate (O) at (0,{3.0-\myl*cos(\mytheta)});
+
+  % Vertical axis (dashed)
+  \draw[dashline] (A) -- (0,-1.4);
+
+  % String
+  \draw[thick] (A) -- (M);
+
+  % Mass (gray ball)
+  \fill[ball] (M) circle (3pt) node[right=3pt] {$m$};
+
+  % Circular path (ellipse in perspective)
+  \draw[dashline] (O) ellipse ({\myr} and {0.22*\myr});
+
+  % Radius r
+  \draw[dashline] (O) -- (M) node[midway,below=2pt] {$r$};
+
+  % Angle theta
+  \draw[vec] (0,{3.0-0.9}) arc[start angle=270, end angle={270+\mytheta}, radius=0.9];
+  \node at (0.35,{3.0-0.65}) {$\theta$};
+
+  % Length l
+  \node at ({\myr/2+0.3},{3.0-\myh/2}) {$l$};
+
+  % Center O
+  \node[below left=3pt] at (O) {$O$};
+
+  % Angular velocity omega
+  \draw[vec] ($(O)+(-0.5,0.5)$) arc[start angle=180, end angle=0, radius=0.5];
+  \node at ($(O)+(0,0.8)$) {$\omega$};
+
+  % Subfigure label
+  \node at (0,-1.9) {(a)};
+\end{scope}
+
+% ==================== (b) Force Analysis ====================
+\begin{scope}[xshift=6.5cm]
+  \pgfmathsetmacro{\ftheta}{30}
+  \pgfmathsetmacro{\ft}{2.2}
+  \pgfmathsetmacro{\fp}{1.6}
+
+  % Mass point
+  \coordinate (Mb) at (0,1.0);
+  \fill[pt] (Mb) circle (2.5pt);
+
+  % Key points for force resolution
+  \coordinate (Ft)   at ({-\ft*sin(\ftheta)},{1.0+\ft*cos(\ftheta)});
+  \coordinate (Fth)  at ({-\ft*sin(\ftheta)},1.0);
+  \coordinate (Ftv)  at (0,{1.0+\ft*cos(\ftheta)});
+  \coordinate (Ptip) at (0,{1.0-\fp});
+
+  % Tension vector F_T
+  \draw[force] (Mb) -- (Ft) node[midway,above left] {$\mathbf{F}_{\mathrm{T}}$};
+
+  % Weight vector P
+  \draw[force] (Mb) -- (Ptip) node[midway,right] {$\mathbf{P}$};
+
+  % Dashed construction lines (rectangle completion)
+  \draw[dashline] (Fth) -- (Ft);
+  \draw[dashline] (Ftv) -- (Ft);
+
+  % Component vectors
+  \draw[force, red!50!black] (Mb) -- (Fth) node[midway,below] {$F_{\mathrm{T}}\sin\theta$};
+  \draw[force, red!50!black] (Mb) -- (Ftv) node[midway,left]  {$F_{\mathrm{T}}\cos\theta$};
+
+  % Angle theta (between vertical upward and tension)
+  \draw[vec] ($(Mb)+(0,0.7)$) arc[start angle=90, end angle={90+\ftheta}, radius=0.7];
+  \node at (-0.18,{1.0+0.85}) {$\theta$};
+
+  % Natural coordinate: e_n (toward center, horizontal left)
+  \draw[force, blue!50!black] (Mb) -- (-1.6,1.0) node[below] {$\mathbf{e}_{\mathrm{n}}$};
+
+  % Natural coordinate: e_t (out of page, circled dot)
+  \draw[fill=white] ($(Mb)+(0.5,-0.5)$) circle (3.5pt);
+  \fill ($(Mb)+(0.5,-0.5)$) circle (1.5pt);
+  \node[right=3pt] at ($(Mb)+(0.65,-0.5)$) {$\mathbf{e}_{\mathrm{t}}$};
+
+  % Subfigure label
+  \node at (0,-1.3) {(b)};
+\end{scope}
+
+% ==================== (c) Watt Governor ====================
+\begin{scope}[xshift=13cm]
+  \pgfmathsetmacro{\gtheta}{25}
+  \pgfmathsetmacro{\armlen}{2.3}
+  \pgfmathsetmacro{\latch}{1.4}
+
+  % Vertical shaft
+  \draw[thick] (0,-1.5) -- (0,3.8);
+
+  % Top hinge
+  \coordinate (hinge) at (0,3.2);
+  \fill[pt] (hinge) circle (2pt);
+  \draw[thick] (-0.4,3.2) -- (0.4,3.2);
+
+  % Arm endpoints
+  \coordinate (Larm) at ({-\armlen*sin(\gtheta)},{3.2-\armlen*cos(\gtheta)});
+  \coordinate (Rarm) at ({ \armlen*sin(\gtheta)},{3.2-\armlen*cos(\gtheta)});
+
+  % Link attachment points on arms
+  \coordinate (Llk) at ({-\latch*sin(\gtheta)},{3.2-\latch*cos(\gtheta)});
+  \coordinate (Rlk) at ({ \latch*sin(\gtheta)},{3.2-\latch*cos(\gtheta)});
+
+  % Collar position
+  \coordinate (collar) at (0,0.5);
+
+  % Arms
+  \draw[thick] (hinge) -- (Larm);
+  \draw[thick] (hinge) -- (Rarm);
+
+  % Masses (balls)
+  \fill[ball] (Larm) circle (3.5pt) node[left=3pt] {$m$};
+  \fill[ball] (Rarm) circle (3.5pt) node[right=3pt] {$m$};
+
+  % Links from arms to collar
+  \draw[thick] (Llk) -- (collar);
+  \draw[thick] (Rlk) -- (collar);
+
+  % Collar block
+  \draw[thick, fill=gray!25] (-0.4,0.35) rectangle (0.4,0.65);
+
+  % Slide arrows on shaft
+  \draw[<->, thin] (0.65,0.15) -- (0.65,0.85);
+
+  % Valve indicator
+  \draw[thick] (0.4,0.5) -- (1.6,0.5);
+  \draw[thick] (1.6,0.3) -- (1.6,0.7);
+  \node[right=3pt] at (1.7,0.5) {\small 阀门};
+
+  % Angle theta (left side)
+  \draw[vec] ($(hinge)+({0.8*cos(245)},{0.8*sin(245)})$) arc[start angle=245, end angle=270, radius=0.8];
+  \node at (-0.28,{3.2-0.95}) {$\theta$};
+
+  % Angle theta (right side)
+  \draw[vec] ($(hinge)+({0.8*cos(270)},{0.8*sin(270)})$) arc[start angle=270, end angle=295, radius=0.8];
+  \node at (0.28,{3.2-0.95}) {$\theta$};
+
+  % Rotation indicator omega
+  \draw[vec] ($(0,3.8)+(0.35,0)$) arc[start angle=0, end angle=180, radius=0.35];
+  \node at (0,4.15) {$\omega$};
+
+  % Subfigure label
+  \node at (0,-2.1) {(c)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,4.5) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Carnot cycle: A->B isothermal(T1), B->C adiabatic, C->D isothermal(T2), D->A adiabatic
+  \coordinate (A) at (3.5,0.6);
+  \coordinate (B) at (1.2,0.6);
+  \coordinate (C) at (0.6,3.5);
+  \coordinate (D) at (3.5,3.5);
+
+  % Isothermal expansion A -> B (at T1, lower)
+  \draw[thick] (A) -- (B);
+  % Adiabatic expansion B -> C
+  \draw[thick,smooth] plot coordinates {(1.2,0.6)(0.95,1.5)(0.7,2.5)(0.6,3.5)};
+  % Isothermal compression C -> D (at T2, upper)
+  \draw[thick] (C) -- (D);
+  % Adiabatic compression D -> A
+  \draw[thick,smooth] plot coordinates {(3.5,3.5)(3.3,2.5)(3.58,1.5)(3.5,0.6)};
+
+  % Points
+  \filldraw (A) circle (1.5pt) node[below right] {$A$};
+  \filldraw (B) circle (1.5pt) node[below left] {$B$};
+  \filldraw (C) circle (1.5pt) node[above left] {$C$};
+  \filldraw (D) circle (1.5pt) node[above right] {$D$};
+
+  % V labels
+  \draw[cons] (3.5,0) -- (A) node[below] {$V_1$};
+  \draw[cons] (1.2,0) -- (B) node[below] {$V_2$};
+
+  % Arrows on cycle
+  \draw[vec,thick] (2.35,0.6) -- (1.8,0.6);
+  \draw[vec,thick] (0.82,2.2) -- (0.68,2.8);
+  \draw[vec,thick] (2.05,3.5) -- (2.8,3.5);
+  \draw[vec,thick] (3.48,2.2) -- (3.52,1.5);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (-0.2,0) -- (5,0) node[right] {$t$};
+  \draw[vec] (0,-0.2) -- (0,3.2) node[above] {$\ln N$};
+  \draw[thick,blue] (0.3,2.8) -- (4.5,0.3);
+  \draw[cons] (0.3,2.8) -- (0.3,-0.15);
+  \draw[cons] (2.5,1.5) -- (2.5,-0.15);
+  \node[below] at (0.3,-0.25) {$t=0$};
+  \node[below] at (2.5,-0.25) {$T_{1/2}$};
+  \node[right] at (4.5,0.3) {slope $-\lambda$};
+
+\end{tikzpicture}
+\end{document}

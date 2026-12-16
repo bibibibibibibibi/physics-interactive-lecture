@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=12cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Optical axis
+  \draw[thick] (-1.0,0) -- (5.5,0);
+
+  % Object Q at left (small arrow)
+  \draw[thick] (-0.8,0) -- (-0.8,0.6);
+  \draw[vec, very thick] (-0.8,0.6) -- (-0.8,0.0);
+  \node[below] at (-0.8,0) {\small $Q$};
+  \node[above] at (-0.8,0.6) {\small };
+
+  % Thin lens (vertical biconvex shape at O)
+  \draw[thick, fill=gray!20] (-0.15,-1.0) .. controls (0.05,0) and (0.15,0) .. (0.05,1.0) -- (-0.05,1.0) .. controls (-0.15,0) and (-0.05,0) .. (-0.15,-1.0) -- cycle;
+  % Arrow tips on top and bottom
+  \draw[thick, fill=gray!20] (-0.15,1.0) .. controls (0.05,1.05) and (0.05,1.05) .. (0.15,1.0);
+  \draw[thick, fill=gray!20] (-0.15,-1.0) .. controls (0.05,-1.05) and (0.05,-1.05) .. (0.15,-1.0);
+  \node[below right] at (0.0,-1.0) {\small $O$};
+  % n_L label inside
+  \node at (0.0,0.2) {\small $n_L$};
+
+  % Image Q_1 (further)
+  \draw[thick] (4.6,0) -- (4.6,-0.5);
+  \draw[vec, very thick] (4.6,-0.5) -- (4.6,0.0);
+  \node[below] at (4.6,0) {\small $Q_1$};
+
+  % Image Q_2 (closer)
+  \draw[thick] (2.6,0) -- (2.6,-0.4);
+  \draw[vec, very thick] (2.6,-0.4) -- (2.6,0.0);
+  \node[below] at (2.6,0) {\small $Q_2$};
+
+  % Principal rays
+  \draw[vec, thick] (-0.8,0.6) -- (0.0,0.6) -- (4.6,-0.5);
+  \draw[vec, thick] (-0.8,0.6) -- (0.0,0.6) -- (2.6,-0.4);
+
+  % Index labels
+  \node at (-0.5,0.9) {\small $n_o$};
+  \node at (3.0,1.0) {\small $n_i$};
+
+  % Distance p (object to lens)
+  \draw[<->] (-0.8,-1.4) -- (0,-1.4);
+  \node[below] at (-0.4,-1.4) {\small $p$};
+
+  % Distance p'_1 (image Q_1)
+  \draw[<->] (0,-1.4) -- (4.6,-1.4);
+  \node[below] at (2.3,-1.4) {\small $p'_1$};
+
+  % Distance p'_2 (image Q_2)
+  \draw[<->] (0,-1.6) -- (2.6,-1.6);
+  \node[below] at (1.3,-1.6) {\small $p'_2$};
+
+  % Lens thickness d (small)
+  \draw[<->] (-0.05,-1.2) -- (0.05,-1.2);
+  \node[below] at (0.0,-1.2) {\small $d$};
+
+\end{tikzpicture}
+\end{document}

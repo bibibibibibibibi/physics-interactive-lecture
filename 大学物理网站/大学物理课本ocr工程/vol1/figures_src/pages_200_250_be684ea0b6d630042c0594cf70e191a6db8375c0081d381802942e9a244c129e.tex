@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,3d}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-8: CsCl cubic crystal structure
+  % Cube (3D-like)
+  \draw[thick] (0,0)--(2,0)--(2.8,0.6)--(0.8,0.6)--cycle;
+  \draw[thick] (0,0)--(0.3,2)--(2.3,2)--(2,0);
+  \draw[thick] (0.8,0.6)--(1.1,2.6)--(2.8,0.6);
+  \draw[thick] (1.1,2.6)--(3.1,2.6)--(2.8,0.6);
+  \draw[thick] (2.3,2)--(3.1,2.6);
+  % Center Cl- ion
+  \fill[pt] (1.55,1.3) circle (3pt) node[below]{$\mathrm{Cl}^-$};
+  % Corner Cs+ ions
+  \foreach \p in {(0,0),(2,0),(2.8,0.6),(0.8,0.6),(0.3,2),(2.3,2),(1.1,2.6),(3.1,2.6)}
+    \fill \p circle (1.8pt);
+  \node at (0.3,2.3){$\mathrm{Cs}^+$};
+  % Missing ion arrow
+  \draw[vec,dashed] (0.8,1.0)--(1.9,0.3) node[right]{缺位};
+\end{tikzpicture}
+\end{document}

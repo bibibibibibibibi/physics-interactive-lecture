@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=14cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Optical axis
+  \draw[thick] (-7.0,0) -- (5.5,0);
+
+  % Object arrow up (left)
+  \draw[thick] (-6.5,0) -- (-6.5,0.7);
+  \draw[vec, very thick] (-6.5,0.7) -- (-6.5,0.0);
+  \node[above] at (-6.5,0.7) {\small obj};
+
+  % h_o label
+  \node[below] at (-6.5,-0.1) {\small $h_o$};
+
+  % F_o (object focal point of objective)
+  \fill[pt] (-4.5,0) circle (0.05);
+  \node[below] at (-4.5,0) {\small $F_o$};
+
+  % F'_o (image focal point of objective) = also F_e
+  \fill[pt] (-2.0,0) circle (0.05);
+  \node[below] at (-2.0,0) {\small $F'_o$};
+
+  % Objective lens (left lens)
+  \draw[thick, fill=gray!20] (-3.5,-0.7) ellipse (0.15 and 0.7);
+
+  % Real image h'_o (between objective and eyepiece, inverted)
+  \draw[thick] (-1.0,0) -- (-1.0,-0.7);
+  \draw[vec, very thick] (-1.0,-0.7) -- (-1.0,0.0);
+  \node[below] at (-1.0,-0.7) {\small $h'_o$};
+
+  % F_e (object focal point of eyepiece)
+  \fill[pt] (-0.5,0) circle (0.05);
+  \node[below] at (-0.5,0) {\small $F_e$};
+
+  % F'_e (image focal point of eyepiece)
+  \fill[pt] (2.0,0) circle (0.05);
+  \node[below] at (2.0,0) {\small $F'_e$};
+
+  % Eyepiece lens
+  \draw[thick, fill=gray!20] (1.0,-0.7) ellipse (0.15 and 0.7);
+
+  % Virtual image h_i (far right)
+  \draw[thick] (4.5,0) -- (4.5,-1.5);
+  \draw[vec, very thick] (4.5,-1.5) -- (4.5,0.0);
+  \node[below] at (4.5,-1.5) {\small $h_i$};
+
+  % Principal rays from objective
+  \draw[vec, thick] (-6.5,0.7) -- (-3.5,0.7);
+  \draw[vec, thick] (-3.5,0.7) -- (-1.0,-0.7);
+  \draw[vec, thick] (-6.5,0.7) -- (-4.5,0);
+  \draw[vec, thick] (-4.5,0) -- (-1.0,-0.5);
+
+  % A distance marker between objective focal and image
+  \draw[<->] (-2.0,-1.0) -- (-1.0,-1.0);
+  \node[below] at (-1.5,-1.0) {\small $A$};
+
+  % Principal rays from eyepiece
+  \draw[vec, thick] (-1.0,-0.7) -- (1.0,0.5);
+  \draw[vec, dashed, thick] (1.0,0.5) -- (4.5,-1.5);
+  \draw[vec, thick] (-1.0,-0.7) -- (-0.5,0);
+  \draw[vec, thick] (-0.5,0) -- (1.0,-0.3);
+  \draw[vec, dashed, thick] (1.0,-0.3) -- (4.5,-1.0);
+
+  % Eye at far right
+  \draw[thick, fill=gray!20] (5.2,-0.5) ellipse (0.4 and 0.5);
+  \draw (5.2,-0.3) circle (0.15);
+
+  % ω and ω' angle labels
+  \draw[<->, thick] (-6.5,0.3) .. controls (-6.0,0.5) and (-5.5,0.3) .. (-5.0,0.0);
+  \node at (-5.7,0.6) {\small $\omega$};
+  \draw[<->, thick] (4.5,-0.5) .. controls (4.8,-0.7) and (5.0,-0.7) .. (5.3,-0.9);
+  \node at (5.0,-0.4) {\small $\omega'$};
+
+\end{tikzpicture}
+\end{document}

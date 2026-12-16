@@ -1,0 +1,97 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+% 图 1-20(a): 车上观察者看到钢球竖直上升、竖直下落
+% hash: 66280cce9b5104a55667a09ea6b1f9df739a58fc209a4a36432b3a63a26cdb80
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1
+]
+
+% 地面
+\draw[line width=1.5pt] (-1,0) -- (12,0);
+\foreach \x in {-0.7,-0.2,...,11.7} {
+  \draw[thin] (\x,0) -- ++(-0.14,-0.14);
+}
+
+% 小车装置（复用 pic）
+\tikzset{
+  cart/.pic={
+    % 运动方向速度线（车尾左侧，长短交错）
+    \draw[thick] (-1.15,0.42) -- ++(0.30,0);
+    \draw[thick] (-1.25,0.55) -- ++(0.50,0);
+    \draw[thick] (-1.10,0.68) -- ++(0.25,0);
+    \draw[thick] (-1.25,0.81) -- ++(0.50,0);
+    \draw[thick] (-1.15,0.94) -- ++(0.30,0);
+    \draw[thick] (-1.20,1.07) -- ++(0.40,0);
+    \draw[thick] (-1.10,1.20) -- ++(0.25,0);
+
+    % 车轮
+    \draw[thick,fill=white] (0.6,0.3) circle (0.25);
+    \draw[thick,fill=white] (2.1,0.3) circle (0.25);
+    % 车轴
+    \draw[thick] (0.6,0.3) -- (2.1,0.3);
+
+    % 车厢底板
+    \draw[thick,fill=white] (0.2,0.5) rectangle (2.5,0.6);
+    % 前后栏板（独立竖直矩形）
+    \draw[thick,fill=white] (0.15,0.6) rectangle (0.40,1.25);
+    \draw[thick,fill=white] (2.30,0.6) rectangle (2.55,1.25);
+
+    % 车上的人（简笔）
+    \draw[thick,fill=white] (0.45,1.35) circle (0.12);
+    \draw[thick] (0.45,1.23) -- (0.45,1.00);
+    \draw[thick] (0.45,1.12) -- (0.62,1.02);
+    \draw[thick] (0.45,1.12) -- (0.28,1.02);
+
+    % 发射筒/支架（下宽座 + 中颈 + 上沿 collar）
+    % 下宽座
+    \draw[thick] (1.10,0.6) -- (1.60,0.6);
+    \draw[thick] (1.10,0.6) -- (1.22,1.00);
+    \draw[thick] (1.60,0.6) -- (1.48,1.00);
+    \draw[thick] (1.22,1.00) -- (1.48,1.00);
+    % 内部弹簧线
+    \draw[thick] (1.25,0.72) -- (1.45,0.72);
+    \draw[thick] (1.25,0.85) -- (1.45,0.85);
+    % 中颈
+    \draw[thick] (1.25,1.00) -- (1.25,1.42);
+    \draw[thick] (1.45,1.00) -- (1.45,1.42);
+    % 上沿 collar
+    \draw[thick] (1.25,1.42) -- (1.15,1.68);
+    \draw[thick] (1.45,1.42) -- (1.55,1.68);
+    \draw[thick] (1.15,1.68) -- (1.55,1.68);
+    \coordinate (B) at (1.35,2.05);
+
+    % 小球运动轨迹尾迹（渐变小点）
+    \foreach \k in {0,...,35} {
+      \pgfmathsetmacro{\yy}{2.05+\k*0.09}
+      \pgfmathsetmacro{\rr}{0.05-\k*0.001}
+      \fill[black] (1.35,\yy) circle (\rr);
+    }
+
+    % 等时位置点（实心点，共 8 个，含起点）
+    \foreach \k in {0,...,7} {
+      \fill[black] (1.35,2.05+\k*0.45) circle (0.14);
+    }
+
+    % 速度 v
+    \draw[vec,thick] (2.8,0.9) -- (3.6,0.9) node[above] {$v$};
+  }
+}
+
+% 两个完全相同的小车视图
+\path (0,0) pic {cart};
+\path (6.6,0) pic {cart};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % axes
+  \draw[axis] (0,0) -- (6.2,0) node[below] {$x$};
+  \draw[axis] (0,0) -- (0,4.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % trajectory curve y = 1.65*sqrt(x)
+  \draw[thick, domain=0.15:5, samples=100] plot (\x, {1.65*sqrt(\x)});
+
+  % points A and B
+  \coordinate (A) at (1.00, {1.65*sqrt(1.00)});
+  \coordinate (B) at (3.50, {1.65*sqrt(3.50)});
+  \fill[pt] (A) circle (1.4pt) node[below left] {$A$};
+  \fill[pt] (B) circle (1.4pt) node[below] {$B$};
+
+  % tangent vectors v1 and v2
+  % slope at A: 1.65/(2*sqrt(1)) = 0.825
+  % slope at B: 1.65/(2*sqrt(3.5)) = 0.441
+  \draw[vec, thick] (A) -- ($(A) + (0.771,0.636)$) node[above left] {$\boldsymbol{v}_{1}$};
+  \draw[vec, thick] (B) -- ($(B) + (1.142,0.504)$) node[above] {$\boldsymbol{v}_{2}$};
+
+  % vector diagram for Delta v
+  \coordinate (P) at (4.80, 1.30);
+  \coordinate (V1tip) at ($(P) + (1.157,0.954)$);
+  \coordinate (V2tip) at ($(P) + (1.645,0.725)$);
+  \draw[vec, thick] (P) -- (V1tip) node[above left] {$\boldsymbol{v}_{1}$};
+  \draw[vec, thick] (P) -- (V2tip) node[below] {$\boldsymbol{v}_{2}$};
+  \draw[vec, thick] (V1tip) -- (V2tip) node[midway, right] {$\Delta \boldsymbol{v}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth,
+  x={(1cm,0cm)}, y={(0cm,1cm)}, z={(-0.55cm,-0.5cm)}]
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at (3.3,2.7,1.3);
+  \coordinate (F) at (3.3,0,1.3);   % foot on xOz plane
+  \coordinate (X) at (3.3,0,0);     % foot on x axis
+  \coordinate (Z) at (0,0,1.3);     % foot on z axis
+
+  % axes
+  \draw[axis] (O) -- (4.8,0,0) node[below right] {$x$};
+  \draw[axis] (O) -- (0,3.9,0) node[above left] {$y$};
+  \draw[axis] (O) -- (0,0,3.4) node[below left] {$z$};
+
+  % trajectory curve through P, B upper left, A right and lower
+  \draw (2.05,3.35,1.15) node[above left] {$B$}
+        .. controls (2.35,2.95,1.2) and (2.75,2.75,1.25) .. (P)
+        .. controls (3.75,2.6,1.35) and (4.15,2.4,1.4) .. (4.55,2.15,1.45) node[right] {$A$};
+
+  % position vector
+  \draw[vec, thick] (O) -- (P) node[midway, above left] {$\mathbf{r}(t)$};
+  \fill[pt] (P) circle (1.2pt) node[above right=1pt] {$P$};
+  % small tick across the curve at P (as in original)
+  \draw ([shift={(-0.18,0.06)}]P) -- ([shift={(0.18,-0.06)}]P);
+
+  % dashed projections
+  \draw[cons] (P) -- (F);
+  \draw[cons] (F) -- (X);
+  \draw[cons] (Z) -- (F);
+
+  % y(t): vertical dimension right of PF, with end ticks
+  \draw[<->] ([xshift=14pt]P) -- ([xshift=14pt]F) node[midway, right] {$y(t)$};
+
+  % z(t): dimension along z axis from O to Z, offset outward
+  \draw[<->] ([shift={(-4pt,6pt)}]O) -- ([shift={(-4pt,6pt)}]Z) node[midway, above left] {$z(t)$};
+  \draw ([shift={(-2pt,-4pt)}]Z) -- ([shift={(2pt,4pt)}]Z);
+
+  % x(t): bottom dimension, extension lines from Z and F
+  \draw ([yshift=-8pt]Z) -- ([yshift=-26pt]Z);
+  \draw ([yshift=-8pt]F) -- ([yshift=-26pt]F);
+  \draw[<->] ([yshift=-22pt]Z) -- ([yshift=-22pt]F) node[midway, below] {$x(t)$};
+
+  \node[below right=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

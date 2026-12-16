@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % pn junction
+  \draw[pattern=north east lines,pattern color=gray] (2.0,0.5) rectangle (3.0,3.0);
+  \node at (1.0,2.8) {\small p};
+  \node at (4.0,2.8) {\small n};
+  % light arrows
+  \draw[vec,red,very thick] (0.5,3.5) -- (1.5,2.0);
+  \draw[vec,red,very thick] (1.0,3.5) -- (2.0,2.0);
+  \draw[vec,red,very thick] (1.5,3.5) -- (2.5,2.0);
+  \node[above] at (1.0,3.6) {\small light};
+  % electron-hole generation and separation
+  \fill[blue] (1.7,1.5) circle (2pt);
+  \draw[vec,blue,thick] (1.7,1.5) -- (3.8,1.5);
+  \draw circle (3pt) (2.3,1.5);
+  \draw[vec,red,thick] (2.3,1.5) -- (0.2,1.5);
+  \draw[thick] (0.2,1.5) -- (0.2,0.5) -- (4.5,0.5) -- (4.5,1.5) -- (3.8,1.5);
+  \draw[thick] (0.2,1.5) -- (0.2,1.5);
+
+\end{tikzpicture}
+\end{document}

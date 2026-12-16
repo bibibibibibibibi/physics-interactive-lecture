@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2,3} {
+      \fill[blue] (\x*1.2,\y*1.0) circle (3pt);
+    }
+  }
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2} {
+      \draw[thick] (\x*1.2,\y*1.0) -- (\x*1.2,\y*1.0+1.0);
+    }
+  }
+  \foreach \x in {0,1,2} {
+    \foreach \y in {0,1,2,3} {
+      \draw[thick] (\x*1.2,\y*1.0) -- (\x*1.2+1.2,\y*1.0);
+    }
+  }
+  % B impurity
+  \fill[orange] (2.4,1.0) circle (5pt);
+  \node[above] at (2.4,1.15) {\small B$^{-}$};
+  % hole nearby
+  \draw[thick,green!60!black] (3.3,1.6) circle (5pt);
+  \node[right] at (3.5,1.6) {$h^+$};
+
+\end{tikzpicture}
+\end{document}

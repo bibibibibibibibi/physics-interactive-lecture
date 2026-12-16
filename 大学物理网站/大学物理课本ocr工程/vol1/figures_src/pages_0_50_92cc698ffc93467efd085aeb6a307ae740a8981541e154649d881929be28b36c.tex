@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, color=ink]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.45,2.3);
+  \coordinate (B) at (3.9,3.4);
+
+  % axes
+  \draw[axis] (O) -- (5.8,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,4.4) node[below left] {$y$};
+
+  % dashed projection lines
+  \draw[cons] (0,2.3) node[left] {$y_A$} -- (5.15,2.3);
+  \draw[cons] (0,3.4) node[left] {$y_B$} -- (5.15,3.4);
+  \draw[cons] (A) -- (1.45,0);
+  \draw[cons] (B) -- (3.9,0);
+  \node[above right=0pt] at (1.45,0) {$x_A$};
+  \node[above left=0pt] at (3.9,0) {$x_B$};
+
+  % vectors
+  \draw[vec, thick] (O) -- (A) node[midway, below left] {$\mathbf{r}_A$};
+  \draw[vec, thick] (O) -- (B);
+  \node at (1.95,1.9) {$\mathbf{r}_B$};
+  \draw[vec, thick] (A) -- (B) node[midway, above right] {$\Delta \mathbf{r}$};
+
+  \fill[pt] (A) circle (1.2pt) node[above left=1pt] {$A$};
+  \fill[pt] (B) circle (1.2pt) node[above right=1pt] {$B$};
+
+  % right-side y_B - y_A dimension
+  \draw[<->] (5.15,2.3) -- (5.15,3.4) node[midway, left] {$y_B - y_A$};
+
+  % bottom dimensions
+  \draw (1.45,-0.08) -- (1.45,-0.72);
+  \draw (3.9,-0.08) -- (3.9,-1.32);
+  \draw[<->] (0,-0.55) -- (1.45,-0.55) node[midway, below] {$x_A$};
+  \draw[<->] (1.45,-0.55) -- (3.9,-0.55) node[midway, below] {$x_B - x_A$};
+  \draw[<->] (0,-1.15) -- (3.9,-1.15) node[midway, below] {$x_B$};
+
+  \node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

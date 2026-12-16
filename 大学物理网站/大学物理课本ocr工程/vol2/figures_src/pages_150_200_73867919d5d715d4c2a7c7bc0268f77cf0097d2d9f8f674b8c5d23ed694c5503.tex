@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % left symbol: stronger out-of-plane (large dot) vs weaker in-plane (short arrow)
+  \draw[vec,thick] (-3.2,-0.2) -- (-3.2,0.2);
+  \draw[vec,thick] (-3.2,0.2) -- (-3.2,-0.2);
+  \draw[fill=white,thick] (-3.6,0) circle (5pt);
+  \fill[pt] (-3.6,0) circle (2pt);
+
+  % propagation direction
+  \draw[vec,thick] (-2.0,0) -- (3.5,0) node[right] {$v$};
+
+  % points along ray
+  \foreach \x in {-1.2,-0.4,0.4,1.2,2.0,2.8} {
+    \fill[pt] (\x,0) circle (1.2pt);
+  }
+
+  % out-of-plane symbols (dominant)
+  \foreach \x in {-1.2,0.4,1.2,2.8} {
+    \draw[fill=white,thick] (\x,0) circle (4pt);
+    \fill[pt] (\x,0) circle (1.5pt);
+  }
+
+  % in-plane arrows (weaker)
+  \foreach \x in {-0.4,2.0} {
+    \draw[vec,thick] (\x,-0.2) -- (\x,0.2);
+    \draw[vec,thick] (\x,0.2) -- (\x,-0.2);
+  }
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5.5,0) node[right] {$v$};
+  \draw[vec] (0,0) -- (0,4.2);
+  \node[below left] at (0,0) {$O$};
+
+  % T1 = 300 K curve (taller, narrower)
+  \draw[thick,smooth] plot coordinates {
+    (0.05,0.01)(0.2,0.3)(0.4,1.0)(0.6,2.0)(0.8,3.0)
+    (1.0,3.6)(1.2,3.75)(1.4,3.5)(1.7,2.9)(2.1,2.1)
+    (2.6,1.35)(3.2,0.78)(4.0,0.38)(5.0,0.16)
+  };
+  \node at (1.0,4.0) {$T_1{=}300~{\rm K}$};
+
+  % T2 = 1200 K curve (shorter, wider)
+  \draw[thick,smooth,gray] plot coordinates {
+    (0.05,0.005)(0.3,0.15)(0.6,0.5)(1.0,1.1)(1.5,1.85)
+    (2.0,2.35)(2.5,2.45)(3.0,2.3)(3.6,1.95)(4.3,1.48)
+    (5.0,1.05)
+  };
+  \node at (3.8,2.8) {$T_2{=}1200~{\rm K}$};
+\end{tikzpicture}
+\end{document}

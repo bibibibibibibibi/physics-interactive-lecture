@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Frame
+  \draw[thick] (-3.5,-3.5) rectangle (3.5,3.5);
+
+  % Faint dot pattern (different distribution - more concentrated in lower portion)
+  \foreach \pt in {(-3.2,2.7), (-2.5,1.7), (-2.7,0.5), (-3.0,-1.0), (-2.0,-2.5),
+                   (-1.7,2.3), (-1.5,0.7), (-1.0,-0.5), (-1.7,-1.7), (-0.5,-2.8),
+                   (-0.3,2.0), (0.0,0.5), (-0.3,-1.5), (-0.2,-2.7),
+                   (1.0,2.7), (0.7,1.2), (1.0,-0.7), (0.5,-2.0),
+                   (1.7,2.0), (2.0,0.7), (1.5,-0.5), (1.7,-1.7),
+                   (2.7,1.5), (2.5,0.0), (2.2,-1.5), (2.7,-2.5),
+                   (3.2,2.5), (3.0,0.5), (3.2,-1.0), (3.0,-2.3)} {
+    \fill[gray!70] \pt circle (0.04);
+  }
+
+\end{tikzpicture}
+\end{document}

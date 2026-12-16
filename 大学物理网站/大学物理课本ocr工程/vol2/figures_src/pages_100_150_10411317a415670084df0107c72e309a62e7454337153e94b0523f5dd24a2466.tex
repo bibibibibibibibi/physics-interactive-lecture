@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\fill[blue!8] (2,1) rectangle (8,4);
+\draw[thick] (2,1) -- (8,1);
+\draw[thick] (2,4) -- (8,4);
+\node[right] at (8.1,2.5) {glass $n_3$};
+\fill[red!8] (2,4) rectangle (8,4.6);
+\draw[thick] (2,4.6) -- (8,4.6);
+\node[right] at (8.1,4.3) {coating $n_2$};
+\node[right] at (8.1,4.8) {air $n_1$};
+\draw[vec,red,thick] (4,6) -- (4,4.6) node[midway,right]{incident};
+\draw[vec,blue,thick] (4,4.6) -- (3,5.6) node[midway,above]{2};
+\draw[vec,red,thick] (4,4.6) -- (4,4.0);
+\draw[vec,blue,thick] (4,4.0) -- (3,4.9) node[midway,above]{3};
+\node at (5,0.4) {reflections 2,3 interfere (AR coating)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % x-axis with points A, B and temperatures
+  \draw[axis] (-0.3,0) -- (5.5,0) node[right] {$x$};
+
+  \filldraw (0.5,0) circle (1.2pt) node[below] {$A$};
+  \node[above] at (0.5,0) {$T_1$};
+  \filldraw (4.5,0) circle (1.2pt) node[below] {$B$};
+  \node[above] at (4.5,0) {$T_2$};
+
+  % Tilted plane ΔS
+  \draw[thick,fill=gray!10] (2.5,-1.0) -- (3.0,1.5) -- (2.6,1.65) -- (2.1,-0.85) -- cycle;
+  \node at (2.55,0.35) {$\Delta S$};
+  \filldraw (2.55,0.25) circle (1.2pt);
+
+  % Heat flow arrow ΔQ (wavy)
+  \draw[vec,thick,decorate,decoration={snake,amplitude=1.5pt,segment length=5pt}]
+    (3.3,0.8) to[bend right=20] node[above] {$\Delta Q$} (1.7,0.5);
+
+  % Distance label
+  \draw[<->] (0.5,-0.8) -- (4.5,-0.8) node[midway,below] {$\Delta x$};
+
+  % Temperature relation
+  \node at (4.0,1.8) {$T_2>T_1$};
+\end{tikzpicture}
+\end{document}

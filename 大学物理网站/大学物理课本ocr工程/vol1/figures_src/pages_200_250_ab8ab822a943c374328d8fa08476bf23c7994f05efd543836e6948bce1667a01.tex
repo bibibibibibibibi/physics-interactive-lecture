@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-9: Charged ring with q at center
+  % Ring
+  \draw[thick] (0,0) ellipse (2.5 and 1.0);
+  % Center point charge q
+  \fill[pt] (0,0) circle (2pt) node[below]{$q$};
+  % Ring charge Q
+  \node at (2.8,0.8){$Q$};
+  % Radius R
+  \draw[vec] (0,0)--(1.5,0.6) node[midway,above]{$R$};
+  % Ring segment dl
+  \draw[thick,->] (2.0,0.55)--(2.3,0.7) node[right]{$\mathrm{d}l$};
+  % Tension arrows on ring
+  \draw[vec,thick] (0.8,0.9)--(0.8,1.5);
+  \draw[vec,thick] (-0.8,-0.9)--(-0.8,-1.5);
+  \node at (1.0,1.7){$F_T$};
+  \node at (-1.0,-1.7){$F_T$};
+\end{tikzpicture}
+\end{document}

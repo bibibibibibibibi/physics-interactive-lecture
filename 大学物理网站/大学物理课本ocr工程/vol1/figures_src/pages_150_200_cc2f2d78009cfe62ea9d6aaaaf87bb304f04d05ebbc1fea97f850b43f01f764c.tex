@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \draw[thick] (0,-0.5)--(0,3);
+  \draw[thick] (5,-0.5)--(5,3);
+  \draw[vec,thick] (0,0.5)--(5,0.5) node[midway,below]{$p_{1},S_{1}$};
+  \draw[vec,thick] (0,2)--(5,2) node[midway,above]{$p_{2},S_{2}$};
+  \draw[vec,thick] (1,0.5)--(1,2) node[midway,left]{$\Delta l_{1}$};
+  \draw[vec,thick] (4,0.5)--(4,2) node[midway,right]{$\Delta l_{2}$};
+\end{tikzpicture}
+\end{document}

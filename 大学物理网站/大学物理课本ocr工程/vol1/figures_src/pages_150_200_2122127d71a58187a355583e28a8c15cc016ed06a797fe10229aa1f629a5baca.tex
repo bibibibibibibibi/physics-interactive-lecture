@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-15(b): Flux = E·S, plane at angle
+  \draw[axis] (-0.5,0)--(4,0) node[right]{$x$};
+  \draw[axis] (0,-0.5)--(0,3) node[left]{$y$};
+  % Plane S tilted
+  \draw[thick] (1,0.3)--(2.5,2.8);
+  \draw[thick] (0.7,0.5)--(2.2,3.0);
+  \node at (2.1,2.1){$S$};
+  % Normal vector
+  \draw[vec,thick] (1.5,1.55)--(2.2,2.5) node[right]{$\mathbf{e}_{\mathrm{n}}$};
+  % E field arrows horizontal
+  \foreach \y in {0.8,1.4,2.0,2.6}
+    \draw[vec,thick] (0.2,\y)--(1.0,\y);
+  \node at (0.5,3.0){$\mathbf{E}$};
+  % Angle theta
+  \draw[vec] (1.5,1.55)++(0.2,0.3) arc[start angle=56,end angle=0,radius=0.5];
+  \node at (2.0,1.2){$\theta$};
+  \node at (2,-0.3){$\Phi_{\mathrm{e}} = \mathbf{E} \cdot \mathbf{S}$};
+\end{tikzpicture}
+\end{document}

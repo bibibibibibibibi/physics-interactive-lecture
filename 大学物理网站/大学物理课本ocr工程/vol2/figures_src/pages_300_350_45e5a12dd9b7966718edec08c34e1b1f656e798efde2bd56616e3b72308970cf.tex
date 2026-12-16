@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  % Magnetic field lines B (horizontal, slightly curved)
+  \foreach \yoff in {-1.2,-0.6,0,0.6,1.2} {
+    \draw[vec,thick] (-0.5,\yoff+0.15) .. controls (2,\yoff+0.25) .. (5,\yoff+0.1);
+    \node[right] at (5.1,1.3) {$B$};
+  }
+
+  % Helical particle trajectories
+  % Upper helix
+  \foreach \i in {0,...,8} {
+    \pgfmathsetmacro{\cx}{0.5+\i*0.45}
+    \pgfmathsetmacro{\cy}{0.9+0.12*sin(\i*60)}
+    \draw[thin] (\cx,\cy) circle (2pt);
+  }
+  \draw[vec,gray] (3.5,1.05) -- (4.0,1.2);
+
+  % Lower helix
+  \foreach \i in {0,...,8} {
+    \pgfmathsetmacro{\cx}{1.0+\i*0.45}
+    \pgfmathsetmacro{\cy}{-0.7+0.10*sin(\i*60+30)}
+    \draw[thin] (\cx,\cy) circle (2pt);
+  }
+  \draw[vec,gray] (3.0,-0.65) -- (3.5,-0.55);
+\end{tikzpicture}
+\end{document}

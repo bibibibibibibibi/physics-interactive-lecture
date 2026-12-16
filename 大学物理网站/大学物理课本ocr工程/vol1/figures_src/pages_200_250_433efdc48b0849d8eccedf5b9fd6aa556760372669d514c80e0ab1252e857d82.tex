@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-14: Electric quadrupole
+  \draw[axis] (-3,0)--(3,0) node[right]{$z$};
+  \node[below left] at (0,0){$O$};
+  % Charges: +q, -2q, +q along z axis
+  \fill[pt] (0,0) circle (2pt) node[below]{$-2q$};
+  \fill[pt] (-1.5,0) circle (1.5pt) node[above]{$+q$};
+  \fill[pt] (1.5,0) circle (1.5pt) node[above]{$+q$};
+  % Distance d
+  \draw[<->] (-1.5,-0.4)--(0,-0.4) node[midway,below]{$d$};
+  \draw[<->] (0,-0.4)--(1.5,-0.4) node[midway,below]{$d$};
+  % Point P at distance z
+  \fill[pt] (2.8,1.0) circle (1.2pt) node[above]{$P$};
+  \draw[axis,dashed] (0,0)--(2.8,1.0) node[midway,above]{$z$};
+  % Labels
+  \node at (0,0.5){$\mathbf{p}_1 = qd$};
+  \node at (1.5,0.5){$\mathbf{p}_2 = qd$};
+\end{tikzpicture}
+\end{document}

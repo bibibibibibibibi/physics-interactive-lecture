@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % Incoming proton ^1H
+  \shade[ball color=gray!30] (-0.3,1.5) circle (0.35);
+  \node at (-0.3,2.1) {$^1_{\rm H}$};
+  \draw[vec,thick] (0.2,1.5) -- (1.2,1.5);
+
+  % Target lithium nucleus ^7Li
+  \shade[ball color=gray!50] (2.0,1.5) circle (0.28);
+  \node at (2.0,1.0) {$^7_{\rm 3}{\rm Li}$};
+
+  % Outgoing alpha particle 1: ^4He (up-right)
+  \shade[ball color=gray!60] (4.0,2.8) circle (0.38);
+  \node at (4.5,3.1) {$^4_{\rm 2}{\rm He}$};
+  \draw[vec,thick] (4.3,2.95) -- (4.9,3.5);
+
+  % Outgoing alpha particle 2: ^4He (down-right)
+  \shade[ball color=gray!60] (4.0,0.3) circle (0.38);
+  \node at (4.5,0.0) {$^4_{\rm 2}{\rm He}$};
+  \draw[vec,thick] (4.3,0.15) -- (4.9,-0.4);
+\end{tikzpicture}
+\end{document}

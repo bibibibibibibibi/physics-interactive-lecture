@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[vec,red,thick] (0,0) -- (0,1.6) node[above] {E};
+\draw[vec,blue,thick] (0,0) -- (1.6,0) node[right] {H};
+\draw (0,0) circle (0.35);
+\fill[pt] (0,0) circle (1.5pt);
+\node[below] at (0,-0.6) {S (propagation)};
+\node at (1.0,1.0) {E $\perp$ H $\perp$ S};
+\end{tikzpicture}
+\end{document}

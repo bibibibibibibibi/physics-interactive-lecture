@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  % High temperature reservoir T1 (top)
+  \fill[gray!30] (-0.5,2.8) rectangle (6.0,3.4);
+  \node at (2.75,3.1) {$T_1$ high-T reservoir};
+
+  % Low temperature reservoir T2 (bottom)
+  \fill[gray!30] (-0.5,-0.2) rectangle (6.0,0.4);
+  \node at (2.75,0.1) {$T_2$ low-T reservoir};
+
+  % Left: heat engine device
+  \draw[cons,thick] (0.5,0.4) rectangle (1.8,2.8);
+  % Q1 down from hot to engine
+  \draw[vec,very thick] (1.15,2.8) -- (1.15,2.0) node[midway,right] {$Q_1$};
+  % Q2 down from engine to cold
+  \draw[vec,very thick] (1.15,1.2) -- (1.15,0.4) node[midway,right] {$Q_2$};
+
+  % Right: combined / equivalent device
+  \draw[cons,thick] (3.2,0.8) rectangle (5.0,2.4);
+  % Q1 down from hot
+  \draw[vec,very thick] (4.1,2.4) -- (4.1,1.9) node[midway,right] {$Q_1$};
+  % Q2 down to cold
+  \draw[vec,very thick] (4.1,1.3) -- (4.1,0.8) node[midway,right] {$Q_2$};
+  % Work W out
+  \draw[vec,very thick] (5.0,1.6) -- (5.8,1.6) node[midway,above] {$W$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.75,line cap=round,line join=round, color=ink]
+
+  % z axis vertical (optical axis up)
+  \draw[vec] (0,1.0) -- (0,3.2) node[right] {\small $z$};
+  % y axis into page left
+  \draw[vec] (-3.4,0) -- (-3.6,0) node[left] {\small $y$};
+  % x axis to right
+  \draw[vec] (3.4,0) -- (3.6,0) node[right] {\small $x$};
+
+  % outer o-sphere (radius 3)
+  \draw (0,0) circle (3);
+
+  % e-ellipsoid (oblate - shorter along z), filled black on front face
+  \draw[fill=black] (0,0) ellipse (1.5 and 2.3);
+
+  % optical axis label
+  \node at (-0.8,2.4) {\small Optical axis};
+
+  % arrow showing e direction
+  \draw[vec] (1.2,1.6) -- (2.3,2.4);
+  \node[right] at (2.3,2.4) {\small $e$};
+
+  % arrow showing o direction
+  \draw[vec] (1.5,0.6) -- (2.4,0.9);
+  \node[right] at (2.4,0.9) {\small $o$};
+
+  % (b) tag
+  \node at (0,-3.7) {$(b)$};
+
+\end{tikzpicture}
+\end{document}

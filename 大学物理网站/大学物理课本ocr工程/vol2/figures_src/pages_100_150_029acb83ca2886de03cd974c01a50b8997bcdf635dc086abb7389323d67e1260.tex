@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\tikzset{wave/.style={decorate,decoration={snake,amplitude=0.18cm,segment length=0.45cm}}}
+\draw[wave,gray,thick] (0.3,2.4) -- (2.6,2.4);
+\draw[wave,gray,thick] (3.5,2.4) -- (5.8,2.4);
+\draw[wave,gray,thick] (6.7,2.4) -- (9.0,2.4);
+\node[above] at (1.4,2.9) {atom 1};
+\draw[wave,gray,thick] (0.8,1.0) -- (3.1,1.0);
+\draw[wave,gray,thick] (4.0,1.0) -- (6.3,1.0);
+\draw[wave,gray,thick] (7.2,1.0) -- (9.5,1.0);
+\node[below] at (1.9,0.5) {atom 2};
+\draw[vec,thick,blue] (9.0,2.4) .. controls (10.3,2.0) .. (10.7,1.6);
+\draw[vec,thick,blue] (9.5,1.0) .. controls (10.4,1.2) .. (10.7,1.55);
+\node[right] at (10.7,1.55) {$P$};
+\node at (5,-0.1) {independent wave trains $\to$ no interference};
+\end{tikzpicture}
+\end{document}

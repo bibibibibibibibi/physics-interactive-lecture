@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=3.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % Vibrating diatomic molecule (spring between masses)
+  % Spring coil
+  \draw[thick,decorate,decoration={coil,aspect=0.4,segment length=3pt,amplitude=3pt}]
+    (0.6,1.0) -- (4.4,2.0);
+  \filldraw[fill=white] (0.6,1.0) circle (5pt) node[below left] {$m_1$};
+  \filldraw[fill=white] (4.4,2.0) circle (5pt) node[above right] {$m_2$};
+  \filldraw (2.5,1.5) circle (1.5pt) node[above] {$C$};
+
+  % Vibration double-arrow
+  \draw[<->,gray,thick] (1.8,0.6) -- (3.2,1.1);
+\end{tikzpicture}
+\end{document}

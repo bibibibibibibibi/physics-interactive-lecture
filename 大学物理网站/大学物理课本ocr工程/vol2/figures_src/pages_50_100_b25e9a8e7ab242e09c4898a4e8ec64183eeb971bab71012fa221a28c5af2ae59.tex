@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[axis,gray] (-0.3,0) -- (9.3,0) node[right] {$x$};
+\fill[blue] (1.5,0) circle (3pt) node[below] {source};
+\draw[blue,thin] (1.5,0) circle (0.8);
+\draw[blue,thin] (1.5,0) circle (1.6);
+\draw[blue,thin] (1.5,0) circle (2.4);
+\draw[blue,thin] (1.5,0) circle (3.2);
+\fill[red] (7.0,0.0) circle (3pt) node[above] {observer};
+\draw[vec,red,thick] (7.0,0.0) -- (6.0,0.0) node[above] {$v_o$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,79 @@
+// LMS 数据层（B+ 方案：Prisma + SQLite 起步，数据源切 PostgreSQL 即完成迁移）
+// 口径（规划书第四十九章）：一切学习行为数据按 学生 × 章 × 课次 归档
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../data/lms.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  studentId    String       @unique // 学号；教师账号用约定学号 teacher
+  name         String
+  className    String?
+  role         String       @default("student") // student | teacher
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  submissions  Submission[]
+  socraticLogs SocraticLog[]
+  askLogs      AskLog[]
+}
+
+model Submission {
+  id            Int      @id @default(autoincrement())
+  user          User     @relation(fields: [userId], references: [id])
+  userId        Int
+  chapter       String // ch01 ~ ch15
+  unit          Int // 第 N 次课（1 起；导学 unit=0 无作业）
+  batchTitle    String // 「第 N 次作业（…）」原标题，便于人读
+  answers       String // JSON：逐题作答明细
+  processImages String   @default("[]") // JSON：过程图片 dataURL 数组
+  grading       String // JSON：逐题判分 + AI 批改意见
+  score         Float? // 本次总分
+  version       Int      @default(1) // 同一学生同批次多次提交递增
+  createdAt     DateTime @default(now())
+
+  @@index([userId, chapter, unit])
+  @@index([chapter, unit])
+}
+
+// 苏格拉底式讨论：每次课一场追问对话；sessionKey 由前端生成，按 (userId, sessionKey) 幂等更新
+model SocraticLog {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  sessionKey String
+  chapter    String // ch01 ~ ch15
+  unit       Int      @default(0) // 第 N 次课
+  topic      String   @default("")
+  messages   String   @default("[]") // JSON：[{role, content}]
+  msgCount   Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, sessionKey])
+  @@index([chapter, unit])
+}
+
+// 划词问 AI（段落展开讲解）：一次选中问答一条；同样按 sessionKey 幂等
+model AskLog {
+  id           Int      @id @default(autoincrement())
+  user         User     @relation(fields: [userId], references: [id])
+  userId       Int
+  sessionKey   String
+  chapter      String // ch01 ~ ch15
+  unit         Int      @default(0)
+  section      String   @default("") // 小节号，如 13.1
+  selectedText String   @default("") // 选中的原文片段（截断 300 字）
+  messages     String   @default("[]") // JSON：[{role, content}]
+  msgCount     Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([userId, sessionKey])
+  @@index([chapter, unit])
+}

@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % X-ray tube T (bulb)
+  \draw[thick] (-0.3,0) circle (0.8);
+  % target inside tube
+  \draw[fill=gray!40] (-0.7,-0.3) -- (-0.2,0.5) -- (0.0,0.4) -- (-0.5,-0.4) -- cycle;
+  \node at (-0.6,0.35) {$T$};
+  % X-rays from target
+  \foreach \a in {15,30,45,60} {
+    \draw[vec,dashed] (-0.3,-0.1) -- ++(\a:1.0);
+  }
+
+  % collimating slits L
+  \draw[line width=2pt] (1.5,0.8) -- (1.5,0.3);
+  \draw[line width=2pt] (1.5,-0.3) -- (1.5,-0.8);
+  \node[below] at (1.5,-1.0) {$L$};
+
+  % main beam to crystal
+  \draw[vec,thick] (-0.3,-0.1) -- (3.5,-0.1);
+
+  % crystal sample C (tilted rectangle)
+  \begin{scope}[shift={(4.0,-0.1)},rotate=-30]
+    \draw[fill=gray!30] (-0.3,-0.15) rectangle (0.3,0.15);
+    \draw[pattern=north east lines] (-0.3,-0.15) rectangle (0.3,0.15);
+  \end{scope}
+  \node at (4.0,-0.6) {$C$};
+
+  % reflected beam to detector
+  \draw[vec,thick] (4.2,-0.1) -- (6.5,1.8);
+
+  % detector D on circular arm
+  \draw[fill=gray!40] (6.5,1.8) circle (0.25);
+  \draw[thick] (6.2,1.8) -- (6.8,1.8);
+  \draw[thick] (6.5,1.55) -- (6.5,2.05);
+  \node[above] at (6.5,2.1) {$D$};
+
+  % circular dashed path of detector
+  \draw[cons] (4.0,-0.1) circle (2.6);
+
+  % theta angle
+  \draw[cons] (4.0,-0.1) -- (4.0,1.5);
+  \draw (4.0,0.3) arc[start angle=90, end angle=55, radius=0.4];
+  \node at (4.35,0.55) {$\theta$};
+  \draw (4.0,0.0) arc[start angle=0, end angle=35, radius=0.3];
+  \node at (4.35,0.15) {$\theta$};
+\end{tikzpicture}
+\end{document}

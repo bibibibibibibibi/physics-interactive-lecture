@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[thick] (0,0) rectangle (6,3.2);
+  \draw[thick] (0.4,0.4) -- (0.4,2.8);
+  \node[left] at (0.3,2.8) {\small K};
+  \foreach \i/\y in {1/2.5,2/2.0,3/1.5,4/1.0,5/0.6,6/1.2,7/1.8} {
+    \draw[thick] (\i*0.75+0.3,\y) -- (\i*0.75+0.8,\y+0.3);
+    \node[below] at (\i*0.75+0.55,\y-0.05) {\tiny D\i};
+  }
+  \draw[vec,blue] (0.6,2.0) -- (1.1,2.3);
+  \draw[vec,blue] (1.1,2.3) -- (1.8,1.8);
+  \draw[vec,blue] (1.8,1.8) -- (2.55,1.5);
+  \draw[vec,blue] (2.55,1.5) -- (3.3,1.1);
+  \draw[vec,blue] (3.3,1.1) -- (4.05,1.0);
+  \draw[vec,blue] (4.05,1.0) -- (4.8,1.4);
+  \draw[vec,blue] (4.8,1.4) -- (5.55,1.9);
+  \draw[vec,red,very thick] (-1.2,2.6) -- (0.2,2.6);
+  \draw[thick] (5.8,0.4) -- (5.8,2.8);
+  \node[right] at (5.9,2.8) {\small A};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % Frame S
+  \draw[axis,thick] (0,0) -- (5,0) node[right] {$x$};
+  \draw[axis,thick] (0,0) -- (0,4) node[above] {$y$};
+  \draw[axis,thick] (0,0) -- (-1,-0.8) node[left] {$z$};
+  \node[below left] at (0,0) {$O$};
+  \node at (0.25,3.5) {S};
+
+  % Frame S' moving at v
+  \begin{scope}[xshift=2cm]
+    \draw[axis,thick] (0,0) -- (4,0) node[right] {$x'$};
+    \draw[axis,thick] (0,0) -- (0,4) node[above] {$y'$};
+    \draw[axis,thick] (0,0) -- (-1,-0.8) node[left] {$z'$};
+    \node[below left] at (0,0) {$O'$};
+    \node at (0.25,3.5) {S'};
+  \end{scope}
+
+  % Velocity arrow
+  \draw[vec,thick,gray] (2.2,3.7) -- (3.2,3.7) node[midway,above] {$v$};
+
+  % Clock W in frame S (at position A)
+  \draw[thick] (0.6,2.2) circle (0.35);
+  \draw[thick] (0.6,2.2) -- (0.85,2.45);
+  \node at (0.6,1.7) {$W$};
+  \node[below left] at (0.6,1.85) {$A$};
+
+  % Clock W' in frame S'
+  \draw[thick] (3.4,2.2) circle (0.35);
+  \draw[thick] (3.4,2.2) -- (3.65,2.45);
+  \node at (3.4,1.7) {$W'$};
+  \node[below right] at (3.4,1.85) {$B$};
+
+  % Distance x between frames
+  \draw[<->,thick] (0.6,1.4) -- (3.4,1.4) node[midway,below] {$x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Origin O
+  \coordinate (O) at (0,0);
+  \fill[pt] (O) circle (1.2pt);
+
+  % pe: horizontal to the right
+  \draw[vec, thick] (O) -- (3.6,0) node[right] {$\mathbf{p}_{\mathrm{e}}$};
+
+  % pnu: vertical upward
+  \draw[vec, thick] (O) -- (0,1.92) node[above] {$\mathbf{p}_{\nu}$};
+
+  % pN: closing the triangle (to lower-left)
+  \draw[vec, thick] (O) -- (-3.6,-1.92) node[below left] {$\mathbf{p}_{\mathrm{N}}$};
+
+  % Right angle symbol between pe and pnu
+  \draw (0.4,0) -- (0.4,0.4) -- (0,0.4);
+
+  % Dashed lines for the triangle
+  \draw[cons] (3.6,0) -- (-3.6,-1.92);
+  \draw[cons] (0,1.92) -- (-3.6,-1.92);
+
+\end{tikzpicture}
+\end{document}

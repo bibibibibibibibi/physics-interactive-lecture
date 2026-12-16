@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Disk/cylinder
+  \draw[thick] (0,0) circle (1.5);
+  \fill[pt] (0,0) circle (1.2pt) node[above] {$O$};
+  % Force F at edge (tangential)
+  \draw[vec, thick] (0,1.5) -- (2,1.5) node[midway, above] {$\mathbf{F}$};
+  % Angular displacement dtheta
+  \draw[vec] (0.6,0) arc [start angle=0, end angle=60, radius=0.6];
+  \node at (0.8,0.4) {$\mathrm{d}\theta$};
+  % Radius R
+  \draw[vec] (0,0) -- (0,1.5) node[midway, left] {$R$};
+  % Formula
+  \node at (0,-2) {$\mathrm{d}W = M\mathrm{d}\theta$};
+\end{tikzpicture}
+\end{document}

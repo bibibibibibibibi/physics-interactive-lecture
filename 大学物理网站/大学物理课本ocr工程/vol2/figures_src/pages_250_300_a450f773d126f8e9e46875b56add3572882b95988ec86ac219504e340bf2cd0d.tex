@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.7,line cap=round,line join=round, color=ink]
+  % Ground line
+  \draw[thick] (0,0) -- (7.5,0);
+  % Rail ties
+  \foreach \x in {0.3,0.7,...,7.3} {
+    \draw[thin] (\x,0) -- (\x,-0.2);
+  }
+
+  % Train car (rectangle)
+  \draw[thick,rounded corners=2pt] (1,0.5) rectangle (6.5,2.8);
+  % Roof
+  \draw[thick,fill=gray!20] (0.85,2.8) -- (6.65,2.8) -- (6.5,3.1) -- (1.0,3.1) -- cycle;
+  % Wheels
+  \foreach \wx in {1.5,2.5,5.5,6.3} {
+    \draw[thick,fill=gray!50] (\wx,0.3) circle (0.22);
+    \draw[thick] (\wx-0.15,0.1) -- (\wx+0.15,0.1);
+  }
+
+  % Points A and B (ends of train)
+  \filldraw (1.0,0.5) circle (2pt) node[above left] {$A$};
+  \filldraw (6.5,0.5) circle (2pt) node[above right] {$B$};
+
+  % Observer P at midpoint of train
+  \filldraw (3.75,1.2) circle (1.5pt) node[above right] {$P$};
+  % Small stick figure for P
+  \draw (3.75,1.2) -- (3.75,0.65);  % body
+  \draw (3.75,0.9) -- (3.55,0.75);      % arm L
+  \draw (3.75,0.9) -- (3.95,0.75);      % arm R
+  \draw (3.75,0.65) -- (3.65,0.45);     % leg L
+  \draw (3.75,0.65) -- (3.85,0.45);     % leg R
+  \filldraw (3.75,1.35) circle (2pt);   % head
+
+  % Ground observer (left side)
+  \draw (0.3,0.5) -- (0.3,1.6);         % body
+  \draw (0.3,1.3) -- (0.1,1.45);        % arm holding camera
+  \draw (0.3,1.3) -- (0.5,1.45);
+  \filldraw (0.3,1.72) circle (3pt);    % head
+  \draw[fill=gray!30] (0.1,1.35) rectangle (0.5,1.5); % camera
+
+  % Velocity arrow above train
+  \draw[vec,very thick] (3.0,3.4) -- (5.0,3.4) node[midway,above] {$v$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % atom A and B far apart
+  \fill[red] (0.5,1.5) circle (4pt);
+  \node[below] at (0.5,1.35) {\small H$_A$};
+  \draw[thick] (0.2,2.5) -- (0.8,2.5);
+  \draw[thick] (0.2,0.5) -- (0.8,0.5);
+  \fill[red] (4.5,1.5) circle (4pt);
+  \node[below] at (4.5,1.35) {\small H$_B$};
+  \draw[thick] (4.2,2.5) -- (4.8,2.5);
+  \draw[thick] (4.2,0.5) -- (4.8,0.5);
+  \draw[<->] (2.0,2.5) -- (3.0,2.5);
+  \node[above] at (2.5,2.5) {large $R$};
+  % same energy labels
+  \node[right] at (0.85,2.5) {$E$};
+  \node[right] at (0.85,0.5) {$E'$};
+  \node[right] at (4.85,2.5) {$E$};
+  \node[right] at (4.85,0.5) {$E'$};
+
+\end{tikzpicture}
+\end{document}

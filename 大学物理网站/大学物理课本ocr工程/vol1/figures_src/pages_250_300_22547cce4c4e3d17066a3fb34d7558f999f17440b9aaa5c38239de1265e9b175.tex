@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-10(a): Charge moving parallel to B, zero force
+  \draw[vec,thick] (-2,0)--(2,0) node[right]{$\mathbf{B}$};
+  \draw[vec,thick] (0,0.8)--(1.2,0.8) node[midway,above]{$\mathbf{v}$};
+  \fill[pt] (0,0.8) circle (2pt) node[left]{$+q$};
+  \node at (0,-1){(a) $\mathbf{v}\parallel\mathbf{B}, F=0$};
+\end{tikzpicture}
+\end{document}

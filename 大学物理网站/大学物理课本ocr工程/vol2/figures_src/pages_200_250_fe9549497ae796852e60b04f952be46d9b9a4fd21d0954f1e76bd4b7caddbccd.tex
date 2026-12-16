@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=5.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (4.8,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,3.8) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Compression curve B -> A (same path, reverse direction)
+  \draw[thick,smooth] plot coordinates {
+    (0.6,3.2)(1.2,2.4)(2.0,1.65)(3.0,1.1)(4.0,0.75)
+  };
+  \draw[vec,thick] (2.4,1.35) -- (1.6,1.9);
+
+  % Shaded area W_BA < 0
+  \fill[gray!20] plot coordinates {
+    (0.6,3.2)(1.2,2.4)(2.0,1.65)(3.0,1.1)(4.0,0.75)
+  } -- (4.0,0) -- (0.6,0) -- cycle;
+
+  % Points
+  \filldraw (0.6,3.2) circle (1.5pt) node[above] {$A$};
+  \filldraw (4.0,0.75) circle (1.5pt) node[above right] {$B$};
+
+  % Dashed lines
+  \draw[cons] (0.6,0) -- (0.6,3.2);
+  \draw[cons] (4.0,0) -- (4.0,0.75);
+
+  % Work label
+  \node at (2.2,1.8) {$W_{BA}{<}0$};
+
+  % Subfigure label
+  \node at (2.4,-0.6) {(b)};
+\end{tikzpicture}
+\end{document}

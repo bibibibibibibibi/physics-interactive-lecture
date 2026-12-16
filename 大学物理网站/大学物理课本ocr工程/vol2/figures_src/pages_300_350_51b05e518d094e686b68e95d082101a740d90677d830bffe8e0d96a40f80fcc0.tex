@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % incident photon
+  \draw[vec,red,very thick] (0,0) -- (2.5,0) node[midway,above] {$h\nu_0$};
+  % electron (bound weakly)
+  \fill[blue] (3,0) circle (5pt);
+  \node[below] at (3,-0.25) {$e^-$};
+  % scattered photon
+  \draw[vec,red,very thick] (3,0) -- (5,1.5) node[midway,above,sloped] {$h\nu$};
+  % recoil electron
+  \draw[vec,blue,very thick] (3,0) -- (5,-1.0) node[midway,below,sloped] {$\vec p_e$};
+  % momentum-change vector
+  \draw[vec,green!60!black,thick,dashed] (2.5,0) -- (5,1.5) node[midway,above,sloped] {$\Delta\vec p$};
+  \draw (3.4,0) arc (0:35:0.4);
+  \node at (3.7,0.22) {$\theta$};
+
+\end{tikzpicture}
+\end{document}

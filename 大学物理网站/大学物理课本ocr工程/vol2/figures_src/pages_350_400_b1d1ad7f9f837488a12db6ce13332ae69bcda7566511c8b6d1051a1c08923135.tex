@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (0,0) -- (0,3) node[above] {$E$};
+  \draw[thick] (0.5,2.5) -- (2.0,2.5) node[right] {$E_2$};
+  \draw[thick] (0.5,0.5) -- (2.0,0.5) node[right] {$E_1$};
+  % population dots
+  \foreach \x in {0.6,0.9,1.2,1.5,1.8} \fill[blue] (\x,0.4) circle (2pt);
+  \foreach \x in {1.0,1.5} \fill[blue] (\x,2.6) circle (2pt);
+  \node[right] at (2.2,1.5) {$N_1>N_2$};
+
+\end{tikzpicture}
+\end{document}

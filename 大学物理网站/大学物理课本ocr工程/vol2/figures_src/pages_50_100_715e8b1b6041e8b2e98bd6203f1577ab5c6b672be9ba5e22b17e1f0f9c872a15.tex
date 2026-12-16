@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9.5cm, paperheight=6.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[axis,gray] (-2.5,0) -- (6.0,0) node[right] {$x$};
+\draw[blue,thin] (-2.0,0) circle (3.6);
+\draw[blue,thin] (-1.0,0) circle (3.0);
+\draw[blue,thin] (0.0,0) circle (2.4);
+\draw[blue,thin] (1.0,0) circle (1.8);
+\draw[blue,thin] (2.0,0) circle (1.2);
+\draw[blue,thin] (3.0,0) circle (0.6);
+\fill[red] (4.0,0) circle (3pt) node[above] {source};
+\draw[vec,red,thick] (3.2,0) -- (4.6,0) node[above] {motion};
+\draw[thick,red,dashed] (4.0,0) -- (-2.0,-4.50);
+\draw[thick,red,dashed] (4.0,0) -- (-2.0,4.50);
+\node at (2.0,3.4) {shock wave (Mach cone)};
+\end{tikzpicture}
+\end{document}

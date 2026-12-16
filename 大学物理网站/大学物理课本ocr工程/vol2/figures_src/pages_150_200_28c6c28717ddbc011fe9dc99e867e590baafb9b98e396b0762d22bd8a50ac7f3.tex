@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % N,N' axis (vertical, both overlap)
+  \draw[cons] (0,-3.0) -- (0,3.2);
+  \node[above] at (0,3.2) {\small $N,N'$};
+  % Z axis (horizontal solid line)
+  \draw[thick] (-2.5,0) -- (3.0,0);
+  \node[right] at (3.0,0) {\small $Z$ (horizontal)};
+  % Z' axis (optical axis, dashed, tilted)
+  \draw[cons] (-2.0,-2.8) -- (2.8,2.4);
+  \node[right] at (2.8,2.4) {\small $Z'$ (optical axis)};
+
+  % Origin
+  \fill[pt] (0,0) circle (0.05);
+
+  % A vector (along N direction)
+  \draw[vec, thick] (0,0) -- (0,2.3);
+  \node[above] at (0,2.3) {\small $A$};
+
+  % A_e vector (perpendicular to Z', on Z side)
+  \draw[vec, thick] (0,0) -- (-1.5,1.6);
+  \node[above left] at (-1.5,1.6) {\small $A_e$};
+
+  % A_o vector (perpendicular to Z', on other side)
+  \draw[vec, thick] (0,0) -- (1.9,-1.2);
+  \node[right] at (1.9,-1.2) {\small $A_o$};
+
+  % A_2e vector (along N direction, projection of A_e)
+  \draw[vec, thick] (0,0) -- (0,1.6);
+  \node[right] at (0.05,0.8) {\small $A_{2e}$};
+
+  % A_2o vector (along N direction, projection of A_o)
+  \draw[vec, thick] (0,0) -- (0,-0.8);
+  \node[right] at (0.05,-0.4) {\small $A_{2o}$};
+
+  % dashed lines showing parallelogram
+  \draw[cons] (0,2.3) -- (-1.5,1.6);
+  \draw[cons] (-1.5,1.6) -- (-1.5,0);
+  \draw[cons] (0,2.3) -- (1.9,-1.2);
+  \draw[cons] (1.9,-1.2) -- (1.9,0);
+
+  % angle theta between Z' and Z
+  \draw (0.5,0.5) arc (45:55:0.7);
+  \node at (0.75,0.4) {\small $\theta$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
-  Atom, Axis3d, BookOpenText, ChevronDown, Clock3, Compass, FlaskConical, Magnet,
+  Atom, Axis3d, BookOpenText, ChevronDown, ClipboardList, Clock3, Compass, FlaskConical, Magnet,
   Orbit, Pause, Play, Presentation, Thermometer, Triangle, Waves,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { lectureHref, type LecturePosition } from '@/lib/lecture-progress'
 import OrbitPlate from './OrbitPlate'
 import './subject-card.css'
 
@@ -43,6 +44,9 @@ interface SubjectCardProps {
   index: number
   name: string
   chapters: RenderedChapter[]
+  positions: ReadonlyMap<string, LecturePosition>
+  chapterPicker?: boolean
+  groupMaterials?: boolean
   open: boolean
   onToggle: () => void
   isChapterOpen: (ci: number) => boolean
@@ -70,75 +74,133 @@ function PendulumDemo() {
 }
 
 export default function SubjectCard({
-  index, name, chapters, open, onToggle, isChapterOpen, onToggleChapter,
+  index, name, chapters, positions, chapterPicker = false, groupMaterials = false,
+  open, onToggle, isChapterOpen, onToggleChapter,
 }: SubjectCardProps) {
   const Icon = subjectIcons[name] ?? Orbit
+  const title = name || '课程目录'
+  const summaryId = useId()
+  const lessonCount = chapters.reduce((count, chapter) => count + chapter.courses.length, 0)
+  const namedChapters = chapters.filter(chapter => chapter.title).length
+  const summary = [namedChapters ? `${namedChapters} 章` : '', `${lessonCount} 节课`].filter(Boolean).join(' · ')
+  function chapterButton(chapter: RenderedChapter) {
+    if (!chapter.title) return null
+    const empty = chapter.courses.length === 0
+    const selected = empty ? undefined : isChapterOpen(chapter.index)
+    const prefix = chapter.title.match(/^(第\S+?章)\s*/)?.[0] ?? ''
+    const label = <>
+      {prefix && <span className="chapter-number">{prefix.trim()}</span>}
+      <span className="chapter-name">{chapter.title.slice(prefix.length)}</span>
+      <span className="chapter-count">{empty ? '未制作' : `${chapter.courses.length} 节`}</span>
+    </>
+    if (chapterPicker && namedChapters === 1) {
+      return <h2 key={chapter.index} className="chapter-toggle chapter-current">{label}</h2>
+    }
+    return <button key={chapter.index} type="button" className="chapter-toggle" disabled={empty}
+      aria-pressed={chapterPicker ? selected : undefined} aria-expanded={chapterPicker ? undefined : selected}
+      onClick={() => onToggleChapter(chapter.index)}>
+      {label}
+      {!empty && !chapterPicker && <ChevronDown className="chapter-chevron" size={15} aria-hidden="true" />}
+    </button>
+  }
+
+  function chapterContent(chapter: RenderedChapter) {
+    const empty = chapter.courses.length === 0
+    const chapterTitle = chapter.title?.replace(/\s+/g, ' ')
+    return <>
+      {empty && <p className="chapter-note">{chapter.note ?? '课节尚未制作'}</p>}
+      {!!chapter.labs?.length && (
+        <div className="chapter-labs">
+          {chapter.labs.map(lab => <a key={lab.href} href={lab.href}><FlaskConical size={13} aria-hidden="true" />{lab.label}</a>)}
+        </div>
+      )}
+      {!empty && (!chapter.title || isChapterOpen(chapter.index)) && (
+        <ul className="course-list">
+          {chapter.courses.map(course => {
+            const position = positions.get(course.id)
+            const prefix = `${chapterTitle} · `
+            const description = chapterTitle && course.desc?.startsWith(prefix) ? course.desc.slice(prefix.length) : course.desc
+            const slides = <a href={course.slidesUrl ?? `/slides.html?course=${encodeURIComponent(course.id)}`} className="course-slides"
+              aria-label={`${course.title} · 静态幻灯片`}>
+              <Presentation size={14} aria-hidden="true" />静态幻灯片
+            </a>
+            const textbook = course.textbookUrl && (
+              <a href={course.textbookUrl} className="course-textbook" aria-label={`${course.title} · 课本内容`}>
+                <BookOpenText size={13} aria-hidden="true" />课本内容
+              </a>
+            )
+            const homework = <a href={`/classroom/?lesson=${encodeURIComponent(course.id)}`} className="course-homework"
+              aria-label={`${course.title} · 作业`}>
+              <ClipboardList size={14} aria-hidden="true" />作业
+            </a>
+            return (
+              <li key={course.id} className="course-row">
+                <div className="course-copy">
+                  <h4 className="course-title">{course.title}</h4>
+                  {description && <p className="course-desc">{description}</p>}
+                  {position && <p className="course-desc course-position">上次停在第 {position.page} / {position.total} 页</p>}
+                </div>
+                <div className={groupMaterials ? 'course-links course-links-compact' : 'course-links'}>
+                  {course.lectureAvailable !== false && (
+                    <a href={lectureHref(course.id, Boolean(position))} className="course-lecture"
+                      aria-label={`${course.title} · ${position ? '继续学习' : '交互课堂'}`}>
+                      <Play size={13} aria-hidden="true" />{position ? '继续学习' : '交互课堂'}
+                    </a>
+                  )}
+                  {groupMaterials ? <>
+                    {homework}
+                    <details className="course-materials" name="physics-course-materials" onKeyDown={event => {
+                      const menu = event.currentTarget
+                      if (event.key === 'Escape' && menu.open) {
+                        menu.open = false
+                        menu.querySelector('summary')?.focus()
+                      }
+                    }}>
+                      <summary aria-label={`${course.title} · 资料`}>资料 <ChevronDown size={14} aria-hidden="true" /></summary>
+                      <div className="course-materials-panel">
+                        <div className="course-materials-links">{textbook}{slides}</div>
+                      </div>
+                    </details>
+                  </> : <>{slides}{textbook}{homework}</>}
+                </div>
+                {course.id === 'pendulum' && <PendulumDemo />}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </>
+  }
+
+  if (chapterPicker) {
+    const activeChapter = chapters.find(chapter => !chapter.title || isChapterOpen(chapter.index))
+    return <section className="subject-card subject-chapter-picker" data-subject={index + 1} aria-label={title}>
+      {namedChapters > 0 && <div className="subject-chapter-options" role={namedChapters > 1 ? 'group' : undefined}
+        aria-label={namedChapters > 1 ? '章节' : undefined}>{chapters.map(chapterButton)}</div>}
+      {activeChapter ? <div className="subject-chapter-content" key={activeChapter.index}>{chapterContent(activeChapter)}</div>
+        : chapters.map(chapter => <div key={chapter.index} className="chapter-row">{chapterContent(chapter)}</div>)}
+    </section>
+  }
 
   return (
     <section className="subject-card" data-subject={index + 1}>
       <h3 className="subject-heading">
-        <button type="button" className="subject-toggle" onClick={onToggle} aria-expanded={open}>
-          <span className="subject-icon" aria-hidden="true"><Icon size={27} strokeWidth={1.5} /></span>
-          <span className="subject-name">{name || '课程目录'}</span>
-          <span className="subject-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <ChevronDown className="subject-chevron" size={16} aria-hidden="true" />
+        <button type="button" className="subject-toggle" onClick={onToggle} aria-expanded={open}
+          aria-label={title} aria-describedby={summaryId}>
+          <span className="subject-icon" aria-hidden="true"><Icon size={29} strokeWidth={1.65} /></span>
+          <span className="subject-label">
+            <span className="subject-name">{title}</span>
+            <span className="subject-summary" id={summaryId}>{summary}</span>
+          </span>
+          <span className="subject-chevron-well" aria-hidden="true"><ChevronDown className="subject-chevron" size={17} /></span>
         </button>
       </h3>
       {open && (
         <div className="subject-body">
-          {chapters.map(ch => {
-            const empty = ch.courses.length === 0
-            const expanded = !ch.title || isChapterOpen(ch.index)
-            const prefix = ch.title?.match(/^(第\S+?章)\s*/)?.[0] ?? ''
-            return (
-              <div key={ch.index} className="chapter-row">
-                {ch.title && (
-                  <button type="button" className="chapter-toggle" disabled={empty}
-                    aria-expanded={empty ? undefined : expanded} onClick={() => onToggleChapter(ch.index)}>
-                    {prefix && <span className="chapter-number">{prefix.trim()}</span>}
-                    <span className="chapter-name">{ch.title.slice(prefix.length)}</span>
-                    <span className="chapter-count">{empty ? '未制作' : `${ch.courses.length} 节`}</span>
-                    {!empty && <ChevronDown className="chapter-chevron" size={15} aria-hidden="true" />}
-                  </button>
-                )}
-                {empty && <p className="chapter-note">{ch.note ?? '课节尚未制作'}</p>}
-                {!!ch.labs?.length && (
-                  <div className="chapter-labs">
-                    {ch.labs.map(l => <a key={l.href} href={l.href}><FlaskConical size={13} aria-hidden="true" />{l.label}</a>)}
-                  </div>
-                )}
-                {!empty && expanded && (
-                  <ul className="course-list">
-                    {ch.courses.map(c => (
-                      <li key={c.id} className="course-row">
-                        <div className="course-copy">
-                          <h4 className="course-title">{c.title}</h4>
-                          {c.desc && <p className="course-desc">{c.desc}</p>}
-                        </div>
-                        <div className="course-links">
-                          {c.lectureAvailable !== false && (
-                            <a href={`/?course=${c.id}`} className="course-lecture" aria-label={`${c.title} · 交互课堂`}>
-                              <Play size={13} aria-hidden="true" />交互课堂
-                            </a>
-                          )}
-                          <a href={c.slidesUrl ?? `/slides.html?course=${c.id}`} className="course-slides"
-                            aria-label={`${c.title} · 静态幻灯片`}>
-                            <Presentation size={14} aria-hidden="true" />静态幻灯片
-                          </a>
-                          {c.textbookUrl && (
-                            <a href={c.textbookUrl} className="course-textbook" aria-label={`${c.title} · 课本内容`}>
-                              <BookOpenText size={13} aria-hidden="true" />课本内容
-                            </a>
-                          )}
-                        </div>
-                        {c.id === 'pendulum' && <PendulumDemo />}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )
-          })}
+          {chapters.map(chapter => <div key={chapter.index} className="chapter-row">
+            {chapterButton(chapter)}
+            {chapterContent(chapter)}
+          </div>)}
         </div>
       )}
     </section>

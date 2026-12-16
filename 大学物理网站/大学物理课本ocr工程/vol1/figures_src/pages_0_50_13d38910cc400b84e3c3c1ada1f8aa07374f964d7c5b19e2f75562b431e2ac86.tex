@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.3, color=ink]
+
+  % ---- Cartesian coordinate axes ----
+  \draw[axis] (-0.5,0) -- (6.5,0) node[below] {$x$};
+  \draw[axis] (0,-0.5) -- (0,5.5) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % ---- Curved trajectory ----
+  % Parabola y = (x-2)^2/2 + 0.5, concave upward
+  \draw[thick, domain=0.2:5.0, samples=100]
+    plot (\x, {(\x-2)*(\x-2)/2.0 + 0.5});
+
+  % ---- Point A on the curve ----
+  % At x=3: y = (3-2)^2/2 + 0.5 = 1.0
+  \coordinate (A) at (3,1);
+  \fill[pt] (A) circle (1.2pt) node[below right=1pt] {$A$};
+
+  % ---- Natural coordinate frame at A ----
+  % Tangent at A: dy/dx = x-2 = 1 -> slope 45 deg
+  % e_t = (1/sqrt(2), 1/sqrt(2)),  e_n = (-1/sqrt(2), 1/sqrt(2))
+
+  % Reference tangent line (thin dashed)
+  \draw[thin, dashed] ($(A)+(-0.85,-0.85)$) -- ($(A)+(1.6,1.6)$);
+
+  % e_t: tangential unit vector (direction of increasing arc length)
+  \draw[vec, thick] (A) -- ++(0.9,0.9)
+    node[right] {$\mathbf{e}_{\mathrm{t}}$};
+
+  % e_n: normal unit vector (toward center of curvature)
+  \draw[vec, thick] (A) -- ++(-0.9,0.9)
+    node[above] {$\mathbf{e}_{\mathrm{n}}$};
+
+  % ---- Center of curvature C and radius rho ----
+  % For this parabola at x=3:
+  %   rho = (1+1^2)^(3/2) / 1 = 2*sqrt(2) ≈ 2.828
+  %   C = (3-2, 1+2) = (1, 3)
+  \coordinate (C) at (1,3);
+  \fill[pt] (C) circle (1.2pt) node[left] {$C$};
+  \draw[cons] (A) -- (C);
+  \node at ($(A)!0.5!(C)$) [above left=2pt] {$\rho$};
+
+  % ---- Acceleration decomposition ----
+  % a_t: tangential component, along e_t
+  \draw[vec, thick] (A) -- ++(1.2,1.2)
+    node[below right] {$\mathbf{a}_{\mathrm{t}}$};
+
+  % a_n: normal component, along e_n
+  \draw[vec, thick] (A) -- ++(-0.7,0.7)
+    node[left] {$\mathbf{a}_{\mathrm{n}}$};
+
+  % Total acceleration a = a_t + a_n = (1.2-0.7, 1.2+0.7) = (0.5, 1.9)
+  \coordinate (aTip) at ($(A)+(1.2,1.2)$);
+  \coordinate (anTip) at ($(A)+(-0.7,0.7)$);
+  \coordinate (aTotal) at ($(A)+(0.5,1.9)$);
+
+  \draw[vec, thick] (A) -- (aTotal)
+    node[above right] {$\mathbf{a}$};
+
+  % Parallelogram construction (dashed)
+  \draw[cons, thin] (aTip) -- (aTotal);
+  \draw[cons, thin] (anTip) -- (aTotal);
+
+\end{tikzpicture}
+\end{document}

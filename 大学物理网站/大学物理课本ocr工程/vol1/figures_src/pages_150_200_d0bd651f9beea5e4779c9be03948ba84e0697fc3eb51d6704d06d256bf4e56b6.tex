@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-18: Gauss's law - sphere with point charge at center
+  % Sphere
+  \draw[thick] (0,0) circle (2);
+  \draw[cons] (0,0) circle (0.05);
+  % Point charge at center
+  \fill[pt] (0,0) circle (2pt) node[below right]{$+q$};
+  % Area element dS on sphere surface
+  \draw[thick] (1.6,1.15)--(1.8,1.45)--(2.05,1.2)--(1.9,0.9)--cycle;
+  \node at (2.15,1.2){$\mathrm{d}S$};
+  % E field vector at dS
+  \draw[vec,thick] (1.85,1.18)--(2.5,1.6) node[right]{$\mathbf{E}$};
+  % Normal vector
+  \draw[vec,thick] (1.85,1.18)--(2.35,1.45) node[above right]{$\mathbf{e}_{\mathrm{n}}$};
+  % Radius R
+  \draw[vec] (0,0)--(1.2,0.9) node[midway,above left]{$R$};
+  % Some other field lines
+  \foreach \ang in {30,150,210,330}
+    \draw[vec,thick] ({0.3*cos(\ang)},{0.3*sin(\ang)})--({1.6*cos(\ang)},{1.6*sin(\ang)});
+\end{tikzpicture}
+\end{document}

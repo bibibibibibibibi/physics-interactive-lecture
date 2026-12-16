@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Optical axis
+  \draw[thick] (-1.0,0) -- (5.5,0);
+
+  % Spherical surface
+  \draw[thick] (1.6,1.5) .. controls (2.2,0.7) and (2.2,-0.7) .. (1.6,-1.5);
+
+  % F (left focal point)
+  \fill[pt] (-0.5,0) circle (0.05);
+  \node[above] at (-0.5,0) {\small $F$};
+
+  % F' (right focal point)
+  \fill[pt] (3.4,0) circle (0.05);
+  \node[above] at (3.4,0) {\small $F'$};
+
+  % Object arrow up
+  \draw[thick] (-1.0,0) -- (-1.0,1.0);
+  \draw[vec, very thick] (-1.0,1.0) -- (-1.0,0.0);
+  \node[above] at (-1.0,1.0) {\small obj};
+
+  % Image arrow down (inverted)
+  \draw[thick] (4.5,0) -- (4.5,-0.8);
+  \draw[vec, very thick] (4.5,-0.8) -- (4.5,0.0);
+
+  % Three principal rays
+  % Ray 1: parallel to axis, then refracts through F'
+  \draw[vec, thick] (-1.0,1.0) -- (1.6,1.0);
+  \draw[vec, thick] (1.6,1.0) -- (4.5,-0.8);
+  \node[above] at (0.5,1.1) {\small $1$};
+
+  % Ray 2: through F, then parallel
+  \draw[vec, thick] (-1.0,1.0) -- (-0.5,0);
+  \draw[vec, thick] (-0.5,0) -- (1.6,-0.5);
+  \draw[vec, thick] (1.6,-0.5) -- (4.5,-0.5);
+  \node[above] at (0.2,0.5) {\small $2$};
+
+  % Ray 3: along axis (no refraction)
+  \draw[vec, thick] (-1.0,0) -- (4.5,0);
+  \node[above] at (2.0,0.1) {\small $3$};
+
+\end{tikzpicture}
+\end{document}

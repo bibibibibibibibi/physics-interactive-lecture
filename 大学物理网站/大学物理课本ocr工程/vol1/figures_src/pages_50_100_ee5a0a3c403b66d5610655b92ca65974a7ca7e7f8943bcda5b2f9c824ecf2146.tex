@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Curved path from A to B
+  \draw[thick] (0,0) .. controls (1.5,2) and (3.5,2.5) .. (6,3)
+    node[pos=0, below left] {$A$}
+    node[pos=1, above right] {$B$};
+
+  % Point P on path (midpoint)
+  \coordinate (P) at (2.8,2.2);
+  \fill[pt] (P) circle (1.3pt);
+
+  % Velocity labels at A and B
+  \node[below] at (0,0) {$v_{1}$};
+  \node[above] at (6,3) {$v_{2}$};
+
+  % dr vector (tangent at P)
+  \draw[vec, thick] (P) -- ++(0.9,0.4) node[right] {$\mathrm{d}\mathbf{r}$};
+
+  % Force F at angle theta to dr
+  \pgfmathsetmacro{\arcStart}{24}
+  \pgfmathsetmacro{\arcEnd}{70}
+  \draw[vec, thick] (P) -- ++(\arcEnd:2.0) node[above] {$\mathbf{F}$};
+
+  % Angle arc
+  \draw[vec] ($(P)+({\arcStart}:0.7)$) arc [start angle=\arcStart, end angle=\arcEnd, radius=0.7];
+  \node at ($(P)+(47:1.0)$) {$\theta$};
+
+  % Mass label
+  \node at (0.8,1.2) {$m$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig: RC time constant formula
+  \node at (0,1.5){$q = C\mathcal{E}(1-\mathrm{e}^{-t/RC})$};
+  \node at (0,0.5){$i = \frac{\mathcal{E}}{R}\mathrm{e}^{-t/RC}$};
+  \node at (0,-0.5){$\tau = RC$ (时间常数)};
+\end{tikzpicture}
+\end{document}

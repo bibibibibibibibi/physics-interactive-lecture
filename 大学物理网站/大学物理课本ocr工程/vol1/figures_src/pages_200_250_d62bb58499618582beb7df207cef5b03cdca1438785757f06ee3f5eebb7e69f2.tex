@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-11(e): Polarized dielectric showing surface charges
+  \draw[thick] (-2,-1.5)--(2,-1.5);
+  \draw[thick] (-2,1.5)--(2,1.5);
+  \node at (-2.5,0){$\varepsilon_{\mathrm{r}}$};
+  % E field arrows
+  \foreach \x in {-1.5,-0.5,0.5,1.5}
+    \draw[vec,thick] (\x,1.0)--(\x,-1.0);
+  \draw[vec,thick] (2.8,0.5)--(2.8,-0.5) node[right]{$\mathbf{E}$};
+  % Surface charges
+  \foreach \x in {-1.5,-1,-0.5,0,0.5,1,1.5}
+    \node at (\x,1.7){\small $-$};
+  \foreach \x in {-1.5,-1,-0.5,0,0.5,1,1.5}
+    \node at (\x,-1.7){\small $+$};
+  \node at (0,2.2){$-\sigma'$};
+  \node at (0,-2.2){$+\sigma'$};
+  \node at (3.5,0.5){$\sigma_0$ (极板)};
+\end{tikzpicture}
+\end{document}

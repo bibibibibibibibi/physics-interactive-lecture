@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % N phasors tip-to-tail forming a polygon; resultant from O to last tip
+  \coordinate (O) at (0,0);
+  \draw[axis] (-0.4,0) -- (4.4,0) node[right] {$x$};
+  \draw[axis] (0,-0.4) -- (0,3.0) node[above] {$y$};
+  \node[below left] at (O) {$O$};
+
+  \def\len{1.1}
+  \def\step{35}
+  \def\N{6}
+  \coordinate (cur) at (O);
+  \foreach \i in {1,...,\N} {
+    \pgfmathsetmacro{\ang}{(\i-1)*\step}
+    \coordinate (nxt) at ($(cur)+({\len*cos(\ang)},{\len*sin(\ang)})$);
+    \draw[vec, thick, blue] (cur) -- (nxt);
+    \coordinate (cur) at (nxt);
+  }
+  % resultant
+  \draw[vec, thick, red] (O) -- (cur) node[midway, above] {$\boldsymbol{A}$};
+
+  \node at (2.0,-1.2) {$N$ vectors, equal amplitude, phase step $\Delta\varphi$};
+
+\end{tikzpicture}
+\end{document}

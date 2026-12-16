@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-22: Infinite line charge - cylindrical Gaussian surface
+  % Central axis (z-axis going up)
+  \draw[axis,thick] (0,-1.5)--(0,2.5) node[right]{$z$};
+  % Cylindrical Gaussian surface
+  \draw[thick] (-1.5,-1.2)--(-1.5,2);
+  \draw[thick] (1.5,-1.2)--(1.5,2);
+  \draw[thick] (0,-1.2) ellipse (1.5 and 0.4);
+  \draw[thick] (0,2) ellipse (1.5 and 0.4);
+  % Point P at distance r
+  \fill[pt] (1.5,0.5) circle (1.5pt) node[right]{$P$};
+  % r vector
+  \draw[vec,dashed] (0,0.5)--(1.5,0.5) node[midway,below]{$r$};
+  % E vector at P
+  \draw[vec,thick] (1.5,0.5)--(2.3,0.5) node[right]{$\mathbf{E}$};
+  % Height h
+  \draw[<->] (-2, -1.2)--(-2,2) node[midway,left]{$h$};
+  % Line charge
+  \draw[thick] (0,-1.5)--(0,2.5);
+  \node at (0.3,2.7){$\lambda$};
+  % Bottom radius label
+  \draw[vec] (0,-1.2)--(0.8,-1.0) node[midway,below]{$r$};
+\end{tikzpicture}
+\end{document}

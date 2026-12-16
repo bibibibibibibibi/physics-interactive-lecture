@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % Lissajous: x = A cos(omega t), y = B sin(omega t + phi)
+  \draw[axis] (-2.3,0) -- (2.3,0) node[right] {$x$};
+  \draw[axis] (0,-2.3) -- (0,2.3) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % parametric ellipse (phase pi/2)
+  \draw[thick, blue, domain=0:360, samples=200]
+    plot ({1.8*cos(\x)}, {1.4*sin(\x)});
+
+  % component axes hints
+  \draw[cons, gray] (-1.8,0) -- (1.8,0);
+  \draw[cons, gray] (0,-1.4) -- (0,1.4);
+
+  \node at (0,-2.7) {$x=A\cos\omega t,\; y=B\sin\omega t$};
+
+\end{tikzpicture}
+\end{document}

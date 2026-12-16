@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-6: Ohm's law differential form
+  \draw[thick] (-0.5,-1)--(-0.5,1);
+  \draw[thick] (1.5,-1)--(1.5,1);
+  \draw[cons] (-0.5,-1)--(1.5,-1);
+  \draw[cons] (-0.5,1)--(1.5,1);
+  \node at (0.5,0.3){$\mathrm{d}S$};
+  \draw[vec,thick] (0.2,-0.2)--(1.0,-0.2) node[midway,above]{$\mathbf{j}$};
+  \draw[vec,thick] (0.2,0.3)--(1.0,0.3) node[midway,above]{$\mathbf{E}$};
+  \draw[<->] (1.8,-0.5)--(1.8,0.5) node[midway,right]{$\mathrm{d}l$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (0,-1.2) -- (0,2) node[above] {$U_0/\mathrm{V}$};
+  \draw[vec] (-0.2,0) -- (5.5,0) node[right] {$\nu/10^{14}\,\mathrm{Hz}$};
+  \draw[thick,blue] (1.4,-1) -- (5,1.6);
+  \foreach \x/\y in {2.0/-0.7,2.6/-0.35,3.2/0.05,3.8/0.45,4.4/0.85,5.0/1.25} {
+    \fill[red] (\x,\y) circle (1.5pt);
+  }
+  \draw[cons] (1.4,-1) -- (1.4,-1.3);
+  \node[below] at (1.4,-1.3) {$\nu_0$};
+  \node[blue] at (4.5,1.7) {\small Na};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % circle
+  \def\R{2.6}
+  \def\angA{45}
+  \coordinate (O) at (0,0);
+  \pgfmathsetmacro{\Ax}{\R*cos(\angA)}
+  \pgfmathsetmacro{\Ay}{\R*sin(\angA)}
+  \pgfmathsetmacro{\cx}{cos(\angA)}
+  \pgfmathsetmacro{\sx}{sin(\angA)}
+  \coordinate (A) at (\Ax,\Ay);
+
+  \draw[thick] (O) circle (\R);
+
+  % radius r
+  \draw[vec, thick] (O) -- (A) node[midway, below right] {$r$};
+  \node[below left] at (O) {$O$};
+  \node[right] at (A) {$A$};
+
+  % normal unit vector e_n (inward toward O)
+  \draw[vec, thick]
+    ($(A)+(-0.05*\cx,-0.05*\sx)$) -- ($(A)+(-0.9*\cx,-0.9*\sx)$)
+    node[midway, above left] {$\boldsymbol{e}_{\mathrm{n}}$};
+
+  % tangential unit vector e_t (perpendicular to r, up-left)
+  \draw[vec, thick]
+    ($(A)+(-0.05*\sx,0.05*\cx)$) -- ($(A)+(-1.1*\sx,1.1*\cx)$)
+    node[midway, below right] {$\boldsymbol{e}_{\mathrm{t}}$};
+
+  % velocity v (parallel to e_t, longer, shifted inward)
+  \draw[vec, thick]
+    ($(A)+(-0.22*\cx,-0.22*\sx)$) -- ($(A)+(-0.22*\cx-1.9*\sx,-0.22*\sx+1.9*\cx)$)
+    node[right, pos=0.95] {$\boldsymbol{v}$};
+\end{tikzpicture}
+\end{document}

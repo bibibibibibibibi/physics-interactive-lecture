@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Calcite rhomb (skewed parallelogram) showing o/e split
+  % Top edge
+  \draw[thick] (-0.2,1.4) -- (4.0,1.4);
+  % Bottom edge
+  \draw[thick] (0.0,-1.4) -- (4.2,-1.4);
+  % Left edge (skew)
+  \draw[thick] (-0.2,1.4) -- (0.0,-1.4);
+  % Right edge (skew)
+  \draw[thick] (4.0,1.4) -- (4.2,-1.4);
+
+  % Optical axis label
+  \node at (-0.3,1.7) {\small Optical axis};
+
+  % Angle 109 deg arc (top-left interior)
+  \draw (0.05,0.6) arc (240:265:1.0);
+  \node at (0.4,0.95) {\small $109^{\circ}$};
+
+  % Angle 71 deg arc (bottom-left interior)
+  \draw (0.05,-0.7) arc (-80:-55:1.0);
+  \node at (0.35,-0.3) {\small $71^{\circ}$};
+
+  % Incident ray entering from left (arrow)
+  \draw[vec, thick] (-1.6,0.2) -- (0.0,0.2);
+  % o ray exiting right (dots)
+  \foreach \x in {4.4,4.7,5.0,5.3,5.6,5.9,6.2}
+    \fill[pt] (\x,0.2) circle (0.05);
+  % e ray exiting right (hashed line)
+  \foreach \x in {4.4,4.7,5.0,5.3,5.6,5.9,6.2}
+    \draw (\x,0.85) -- (\x,0.95);
+  \draw[vec, thick] (4.4,0.9) -- (6.2,0.9);
+
+  % labels
+  \node at (5.4,1.2) {\small $e$};
+  \node at (5.4,0.2) {\small $o$};
+
+  % bottom: (b) tag
+  \node at (3.0,-2.0) {$(b)$};
+
+\end{tikzpicture}
+\end{document}

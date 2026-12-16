@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % Axes
+  \draw[axis] (-2.3,0) -- (2.3,0) node[right] {$x$};
+  \draw[axis] (0,-2.3) -- (0,2.3) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % Ellipse: x = A cos(t), y = B sin(t + delta), delta = pi/3
+  % Use rotated ellipse approximation: draw as tilted ellipse
+  \draw[thick, blue, rotate around={-25:(0,0)}] (0,0) ellipse (1.85cm and 1.45cm);
+
+  % Label
+  \node at (0,-2.7) {$(b)\ \Delta\varphi=\frac{\pi}{3}$};
+
+\end{tikzpicture}
+\end{document}

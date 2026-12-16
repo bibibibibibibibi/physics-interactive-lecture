@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, color=ink]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.85,0.9);
+  \coordinate (B) at (3.75,4.65);
+
+  % axes
+  \draw[axis] (O) -- (5.4,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,5.3) node[below left] {$y$};
+
+  % dashed projections
+  \draw[cons] (0,0.9) node[left] {$y_1$} -- (A);
+  \draw[cons] (0,4.65) node[left] {$y_2$} -- (B);
+  \draw[cons] (A) -- (2.85,0) node[below] {$x_1$};
+  \draw[cons] (B) -- (3.75,0) node[below] {$x_2$};
+
+  % vectors
+  \draw[vec, thick] (O) -- (A) node[midway, below] {$\mathbf{r}_1$};
+  \draw[vec, thick] (O) -- (B) node[midway, above left] {$\mathbf{r}_2$};
+  \draw[vec, thick] (A) -- (B) node[midway, right] {$\Delta \mathbf{r}$};
+
+  \node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

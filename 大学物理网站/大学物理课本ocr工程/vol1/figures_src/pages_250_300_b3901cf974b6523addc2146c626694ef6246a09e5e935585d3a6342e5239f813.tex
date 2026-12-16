@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Ex 6-6: Neutral conductor sphere A with two cavities containing q_b, q_c
+  \draw[thick] (0,0) circle (2);
+  % Cavity 1
+  \draw[thick] (-0.7,0.3) circle (0.5);
+  \fill[pt] (-0.7,0.3) circle (1.5pt) node[above]{$q_b$};
+  % Cavity 2
+  \draw[thick] (0.5,-0.6) circle (0.45);
+  \fill[pt] (0.5,-0.6) circle (1.5pt) node[right]{$q_c$};
+  % External charge
+  \fill[pt] (4.5,0) circle (2pt) node[above]{$q_d$};
+  \draw[<->] (0,0)--(4.5,0) node[midway,below]{$r$};
+  \node at (0,2.3){$A$};
+\end{tikzpicture}
+\end{document}

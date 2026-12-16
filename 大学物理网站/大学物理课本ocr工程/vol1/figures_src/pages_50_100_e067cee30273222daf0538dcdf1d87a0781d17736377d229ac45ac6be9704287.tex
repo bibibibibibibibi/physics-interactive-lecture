@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% 问题2-4图: 轻绳与定滑轮，m1=2m2，绕竖直轴转动
+% hash: e067cee30273222daf0538dcdf1d87a0781d17736377d229ac45ac6be9704287
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.15,
+  every node/.style={font=\small}
+]
+
+% ---- Parameters ----
+\pgfmathsetmacro{\pR}{0.5}       % pulley radius
+\pgfmathsetmacro{\pivotX}{\pR}   % pivot x = right rope x
+\pgfmathsetmacro{\pivotY}{1.8}   % pivot y
+\pgfmathsetmacro{\mLx}{-\pR}     % left rope x
+\pgfmathsetmacro{\mOneTop}{2.4}  % top of m1 block
+\pgfmathsetmacro{\mOneBot}{1.2}  % bottom of m1 block
+\pgfmathsetmacro{\mOneHW}{0.48}  % m1 half-width
+\pgfmathsetmacro{\rodH}{1.8}     % rod half-length
+\pgfmathsetmacro{\bs}{0.33}      % m2 half-size
+\pgfmathsetmacro{\rotR}{\rodH+0.5}
+
+% ---- Ceiling / support beam ----
+\draw[thick] (-3.0, 6.2) -- (3.0, 6.2);
+\foreach \x in {-2.8, -2.0, -1.2, -0.4, 0.4, 1.2, 2.0, 2.8} {
+  \draw[thin] (\x, 6.2) -- ++(0.13, 0.28);
+}
+
+% ---- Pulley bracket ----
+\draw[thick] (0, 6.2) -- (0, 5.5);
+
+% ---- Pulley wheel (center at (0, 5.1)) ----
+\coordinate (P) at (0, 5.1);
+\draw[thick, fill=white] (P) circle (\pR);
+\filldraw (P) circle (0.06);
+
+% ---- Rope ----
+% Left vertical rope: from m1 top up to the left pulley tangent
+\draw[very thick] ({-\pR}, {\mOneTop}) -- ({-\pR}, 5.1);
+
+% Rope arc over the pulley top (left tangent to right tangent)
+\draw[very thick] ({-\pR}, {5.1}) arc[start angle=180, end angle=0, radius=\pR];
+
+% Right vertical rope: from right pulley tangent down to pivot O
+\draw[very thick] ({\pR}, {5.1}) -- ({\pR}, {\pivotY});
+
+% ---- Left mass m1 (rectangular block) ----
+\draw[thick, fill=gray!18]
+  ({\mLx-\mOneHW}, {\mOneTop}) rectangle ({\mLx+\mOneHW}, {\mOneBot});
+\node at ({\mLx}, {(\mOneTop+\mOneBot)/2}) {$m_1$};
+% Annotation
+\node[left=6pt] at ({\mLx-\mOneHW}, {(\mOneTop+\mOneBot)/2}) {$m_1=2m_2$};
+
+% ---- Right side: pivot point O (rope attaches here) ----
+\filldraw ({\pivotX}, {\pivotY}) circle (0.07);
+\node[below=3pt] at ({\pivotX}, {\pivotY}) {$O$};
+
+% ---- Horizontal rigid rod, m2 at each end ----
+\draw[thick] ({\pivotX-\rodH}, {\pivotY}) -- ({\pivotX+\rodH}, {\pivotY});
+
+% Left m2 block
+\draw[thick, fill=gray!18]
+  ({\pivotX-\rodH-\bs}, {\pivotY+\bs}) rectangle ({\pivotX-\rodH+\bs}, {\pivotY-\bs});
+\node at ({\pivotX-\rodH}, {\pivotY}) {$m_2$};
+
+% Right m2 block
+\draw[thick, fill=gray!18]
+  ({\pivotX+\rodH-\bs}, {\pivotY+\bs}) rectangle ({\pivotX+\rodH+\bs}, {\pivotY-\bs});
+\node at ({\pivotX+\rodH}, {\pivotY}) {$m_2$};
+
+% ---- Vertical dashed line: rotation axis ----
+\draw[cons, thin] ({\pivotX}, 5.8) -- ({\pivotX}, {\pivotY});
+
+% ---- Curved arrow indicating rotation around vertical axis ----
+% Semi-circle below the assembly, seen in perspective
+\draw[vec, thick]
+  ({\pivotX + \rotR}, {\pivotY - 0.5})
+  arc[start angle=0, end angle=180, radius=\rotR];
+
+% \omega label below the rotation arc
+\node at ({\pivotX}, {\pivotY - \rotR - 0.6}) {$\omega$};
+
+\end{tikzpicture}
+\end{document}

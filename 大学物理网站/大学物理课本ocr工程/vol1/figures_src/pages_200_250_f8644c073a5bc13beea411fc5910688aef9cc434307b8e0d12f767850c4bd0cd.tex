@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-11(d): Dielectric with surface polarization charges
+  \draw[thick] (-2,-1)--(2,-1);
+  \draw[thick] (-2,1)--(2,1);
+  \node at (-2.3,0){电介质};
+  % Aligned dipoles inside
+  \foreach \y in {-0.5,0,0.5} {
+    \foreach \x in {-1.5,-0.5,0.5,1.5} {
+      \draw[vec,thick] ({\x-0.2},{\y}) -- ({\x+0.2},{\y});
+      \fill[pt] (\x,\y) circle (0.5pt);
+    }
+  }
+  % Negative charges on top surface
+  \foreach \x in {-1.5,-1,-0.5,0,0.5,1,1.5}
+    \node at (\x,1.2){\small $-$};
+  % Positive charges on bottom surface
+  \foreach \x in {-1.5,-1,-0.5,0,0.5,1,1.5}
+    \node at (\x,-1.2){\small $+$};
+  \node at (0,-1.8){(d) 表面出现极化电荷};
+\end{tikzpicture}
+\end{document}

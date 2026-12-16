@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Axes
+  \draw[vec] (-0.5,0) -- (5.5,0) node[below] {$r$};
+  \draw[vec] (0,-2.5) -- (0,1) node[left] {$E_{\mathrm{p}}$};
+
+  % Hyperbola E_p = -Gm'm/r (negative, approaching 0 as r → ∞)
+  \draw[thick, domain=0.8:5.0, samples=80] plot (\x, {-2.0/\x});
+
+  % Horizontal asymptote (E_p = 0)
+  \draw[cons, gray] (0,0) -- (5.2,0);
+  \node[gray, above] at (2.5,0) {$E_{\mathrm{p}}=0$};
+
+  \node[below left] at (0,0) {$O$};
+
+\end{tikzpicture}
+\end{document}

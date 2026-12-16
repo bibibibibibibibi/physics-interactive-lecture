@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % Two molecules of diameter d touching each other
+  % Left molecule center + collision radius circle
+  \coordinate (C1) at (1.2,1.8);
+  \coordinate (C2) at (3.0,1.8);
+  \def\d{0.9}  % molecular diameter
+
+  % Large circle of radius d around C1 (collision cross-section)
+  \draw (C1) circle (\d);
+
+  % Two molecules (filled circles of diameter d)
+  \filldraw[fill=gray!50] (C1) circle (\d/2);
+  \filldraw[fill=gray!50] (C2) circle (\d/2);
+
+  % Center dots
+  \fill[pt] (C1) circle (1pt);
+  \fill[pt] (C2) circle (1pt);
+
+  % Diameter labels
+  \draw[<->] (1.2,2.85) -- (1.2,3.55) node[midway,right] {$d$};
+  \draw[<->] (3.0,2.85) -- (3.0,3.55) node[midway,right] {$d$};
+\end{tikzpicture}
+\end{document}

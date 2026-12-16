@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \draw[thick] (-1,-0.5) -- (5,-0.5);
+  \draw[thick] (2.5,0) circle (0.8);
+  \node at (2.5,-1.5) {$m,R$};
+  \fill[pt] (2.5,0) circle (1.2pt);
+  \draw[vec,thick] (2.5,0.3)--(4.5,0.3) node[midway,above]{$\mathbf{v}$};
+  \draw[vec] (3.0,0.5) arc[start angle=30,end angle=330,radius=0.4];
+  \node at (3.8,0){$\omega$};
+\end{tikzpicture}
+\end{document}

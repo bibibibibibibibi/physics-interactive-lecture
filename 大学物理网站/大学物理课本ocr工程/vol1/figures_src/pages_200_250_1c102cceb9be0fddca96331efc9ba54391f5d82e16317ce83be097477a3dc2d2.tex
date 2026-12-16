@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-9: Nonpolar molecule (methane-like)
+  \fill[pt] (0,0) circle (2pt) node[below]{$C$};
+  \foreach \ang in {60,180,300}
+    \fill ({1.0*cos(\ang)},{1.0*sin(\ang)}) circle (1.5pt);
+  \fill[pt] (0,1.0) circle (1.5pt);
+  \foreach \ang in {60,180,300}
+    \draw[thick] (0,0)--({1.0*cos(\ang)},{1.0*sin(\ang)});
+  \draw[thick] (0,0)--(0,1.0);
+  \node at (0,1.4){$H$};
+  \node at (1.0,0.6){$H$};
+  \node at (-0.7,-0.5){$H$};
+  \node at (0.7,-0.5){$H$};
+  \node at (0,-1.5){正负电荷中心重合};
+\end{tikzpicture}
+\end{document}

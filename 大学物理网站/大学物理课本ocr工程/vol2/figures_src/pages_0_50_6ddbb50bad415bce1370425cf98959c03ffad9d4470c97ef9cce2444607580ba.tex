@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Resonance curve: amplitude vs frequency
+  \draw[vec] (-0.3,0) -- (3.0,0) node[right] {\small $\omega/\omega_{0}$};
+  \draw[vec] (0,-0.3) -- (0,2.2) node[above] {\small $A$};
+
+  % Resonance peak
+  \draw[thick, blue, smooth] plot coordinates {
+    (0.1,0.2) (0.3,0.3) (0.6,0.5) (0.9,0.9)
+    (1.0,1.8) (1.1,1.0) (1.4,0.5) (1.8,0.35)
+    (2.3,0.25) (2.8,0.2)
+  };
+
+  % Mark resonance point
+  \draw[cons, gray] (1.0,0) -- (1.0,1.8);
+  \draw[cons, gray] (0,1.8) -- (1.0,1.8);
+  \node[below] at (1.0,0) {\small $1$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, decorations.pathmorphing}
+
+% 图2-13 惯性离心力
+% hash: 9a88fdd77af74d3a
+% 水平转台俯视图：中心O，轻弹簧沿径向系于细绳中间，
+% 细绳一端在O，另一端系小球m。标注 ω, F(向心力), F_i(惯性离心力)
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.0,
+  every node/.style={font=\small}
+]
+  % Radius of the turntable
+  \pgfmathsetmacro{\Rtable}{4.0}
+
+  % ============================================================
+  % Turntable — light gray fill + thick border circle
+  % ============================================================
+  \fill[gray!8] (0,0) circle (\Rtable);
+  \draw[thick] (0,0) circle (\Rtable);
+
+  % ============================================================
+  % Center O
+  % ============================================================
+  \fill[pt] (0,0) circle (0.07);
+  \node[below left, xshift=-1pt, yshift=-1pt] at (0,0) {$O$};
+
+  % ============================================================
+  % Radial assembly along +x axis:
+  %   thin string from O → spring (zigzag) → string → ball at rim
+  % ============================================================
+
+  % String segment: center to spring
+  \draw[thick] (0,0) -- (1.0,0);
+
+  % Spring (stretched, zigzag decoration)
+  \draw[thick,
+        decoration={zigzag, segment length=5, amplitude=3,
+                    pre length=1, post length=1},
+        decorate] (1.0,0) -- (2.4,0);
+
+  % String segment: spring to ball
+  \draw[thick] (2.4,0) -- (3.65,0);
+
+  % Ball m at the rim
+  \filldraw[thick, fill=gray!15] (\Rtable-0.15,0) circle (0.22);
+  \node at (\Rtable-0.15,0) {$m$};
+
+  % ============================================================
+  % Angular velocity ω — curved arrow outside the rim
+  % ============================================================
+  \pgfmathsetmacro{\Romega}{\Rtable+0.25}
+  \draw[vec, thick] (70:\Romega) arc (70:15:\Romega);
+  \node at (42:\Romega+0.45) {$\omega$};
+
+  % ============================================================
+  % Forces acting on the ball m
+  % ============================================================
+  % F — centripetal force (real force by string, toward center O)
+  \draw[vec, very thick]
+    (\Rtable-0.35, 0.25) -- (2.0, 0.25)
+    node[midway, above] {$\mathbf{F}$};
+
+  % F_i — inertial centrifugal force (fictitious, away from center)
+  \draw[vec, very thick]
+    (\Rtable-0.35, -0.25) -- (\Rtable+0.55, -0.25)
+    node[midway, above] {$\mathbf{F}_{\mathrm{i}}$};
+
+\end{tikzpicture}
+\end{document}

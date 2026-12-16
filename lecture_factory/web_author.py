@@ -86,7 +86,7 @@ def table(step, x, y, w, rows, rowh=90, size=40, fill=GREEN_FILL, **kw):
 
 def quiz(at, q, options=None, answer=None, explain=None):
     """随堂互动题：讲稿播到 [[at]] 步揭示时刻自动暂停并弹出答题卡。
-    给 options 是选择题（answer=正确项下标，从 0 数）；
+    给 options 是选择题，answer 为从 0 起的正确项下标，多选用下标列表；
     不给 options 是开放题（answer=参考解答文字）。explain 为可选解析。
     放进 page 的 "interactions" 列表里。"""
     it = {"at": at, "q": q, "answer": answer}

@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  % Left coil (magnetic mirror)
+  \draw[thick,fill=gray!20] (0.5,0) ellipse (0.5 and 1.4);
+  \draw[thick,fill=gray!20] (0.3,0) ellipse (0.5 and 1.4);
+  \draw[thick,fill=gray!20] (0.7,0) ellipse (0.5 and 1.4);
+  \node[below] at (0.5,-0.3) {coil};
+
+  % Right coil
+  \draw[thick,fill=gray!20] (5.5,0) ellipse (0.5 and 1.4);
+  \draw[thick,fill=gray!20] (5.3,0) ellipse (0.5 and 1.4);
+  \draw[thick,fill=gray!20] (5.7,0) ellipse (0.5 and 1.4);
+  \node[below] at (5.5,-0.3) {coil};
+
+  % Magnetic field lines between coils (converging at ends)
+  \foreach \y in {-1.0,-0.5,0,0.5,1.0} {
+    \draw[vec,thin,gray] (1.0,\y*0.95) .. controls (3,\y*0.6) .. (5.0,\y*0.95);
+  }
+  % Extra lines near coils showing convergence
+  \foreach \y in {-1.2,-0.8,-0.3,0.2,0.7,1.2} {
+    \draw[vec,thin,gray] (0.9,\y*0.92) .. controls (1.5,\y*0.5) .. (2.0,\y*0.3);
+    \draw[vec,thin,gray] (5.1,\y*0.92) .. controls (4.5,\y*0.5) .. (4.0,\y*0.3);
+  }
+
+  % Plasma label in center
+  \node at (3.0,0) {plasma};
+\end{tikzpicture}
+\end{document}

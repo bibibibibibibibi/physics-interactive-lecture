@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5.8,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,4.2) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Adiabatic curve from A to B
+  \draw[thick,smooth] plot coordinates {
+    (0.8,3.6)(1.3,2.8)(1.9,2.2)(2.6,1.65)(3.4,1.2)(4.3,0.82)
+  };
+  \draw[vec,thick] (1.5,2.45) -- (2.2,1.85);
+
+  % Shaded area under curve (work)
+  \fill[gray!20] plot coordinates {
+    (0.8,3.6)(1.3,2.8)(1.9,2.2)(2.6,1.65)(3.4,1.2)(4.3,0.82)
+  } -- (4.3,0) -- (0.8,0) -- cycle;
+
+  % Points A and B
+  \filldraw (0.8,3.6) circle (1.5pt) node[above] {$A(p_1,V_1,T_1)$};
+  \filldraw (4.3,0.82) circle (1.5pt) node[below right] {$B(p_2,V_2,T_2)$};
+
+  % Axis markers
+  \draw[cons] (0.8,0) -- (0.8,3.6) node[below] {$V_1$};
+  \draw[cons] (4.3,0) -- (4.3,0.82) node[below] {$V_2$};
+  \draw[cons] (0,3.6) -- (0.8,3.6) node[left] {$p_1$};
+  \draw[cons] (0,0.82) -- (4.3,0.82) node[left] {$p_2$};
+
+  % dV strip
+  \draw[thick] (2.8,0) rectangle ++(0.4,1.42);
+  \node at (3.2,1.7) {\small $pdV$};
+  \draw[<->] (2.8,-0.35) -- (3.2,-0.35) node[midway,below] {${\rm d}V$};
+\end{tikzpicture}
+\end{document}

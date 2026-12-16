@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \draw[thick] plot[smooth] coordinates{(0,1.5)(0.5,2)(1,1.2)(1.5,0.5)(2,1.8)(2.5,0.8)(3,1.5)};
+  \draw[thick] plot[smooth] coordinates{(0,0.5)(0.5,1.0)(1,0.2)(1.5,-0.5)(2,0.8)(2.5,-0.2)(3,0.5)};
+  \node at (1.5,2.5){紊流};
+\end{tikzpicture}
+\end{document}

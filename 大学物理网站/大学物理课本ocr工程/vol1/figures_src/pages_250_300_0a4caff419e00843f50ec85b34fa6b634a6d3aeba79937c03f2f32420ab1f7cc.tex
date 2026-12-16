@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-5(b): Constant current condition
+  \draw[thick] (0,0) ellipse (1.5 and 1);
+  \node at (1.8,0){$S$};
+  \draw[vec,thick] (-1.2,0)--(-0.3,0);
+  \draw[vec,thick] (0.3,0)--(1.2,0);
+  \node at (-0.8,0.3){$I$};
+  \node at (0.8,0.3){$I$};
+  \node at (0,-1.5){(b)};
+\end{tikzpicture}
+\end{document}

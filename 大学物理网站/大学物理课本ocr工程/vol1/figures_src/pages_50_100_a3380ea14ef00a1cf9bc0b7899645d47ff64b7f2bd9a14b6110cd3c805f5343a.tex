@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, color=ink]
+  % Axes
+  \draw[vec] (0,0) -- (5.5,0) node[below] {$t$};
+  \draw[vec] (0,0) -- (0,4.2) node[left] {$v$};
+
+  % Origin
+  \node[below left] at (0,0) {$O$};
+
+  % Dashed asymptote at v = v_L
+  \draw[cons] (0,3) -- (5.3,3);
+  \node[left] at (0,3) {$v_{\mathrm{L}}$};
+
+  % v-t curve: v = v_L * (1 - exp(-(b/m)t))
+  \draw[thick, domain=0:5, samples=100, smooth]
+    plot (\x, {3*(1 - exp(-\x))});
+\end{tikzpicture}
+\end{document}

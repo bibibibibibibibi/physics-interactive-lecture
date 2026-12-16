@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % axes
+  \draw[vec] (-0.3,0) -- (7.5,0) node[below] {$t/\mathrm{s}$};
+  \draw[vec] (0,-0.3) -- (0,5.5) node[left] {$v/(\mathrm{m}\cdot\mathrm{s}^{-1})$};
+  \node[below left] at (0,0) {$O$};
+
+  % tick marks on t axis
+  \foreach \tx in {1,2,...,7} {
+    \draw (\tx,0.10) -- (\tx,-0.10);
+    \node[below] at (\tx,-0.10) {$\tx$};
+  }
+  % tick marks on v axis
+  \foreach \ty in {1,2,...,5} {
+    \draw (0.10,\ty) -- (-0.10,\ty);
+    \node[left] at (-0.10,\ty) {$\ty$};
+  }
+
+  % v-t broken line: O(0,0) -> A(2,4) -> B(5,4) -> C(7,0)
+  \draw[thick]
+    (0,0) -- (2,4)
+    (2,4) -- (5,4)
+    (5,4) -- (7,0);
+
+  % key points
+  \fill[pt] (0,0) circle (1.2pt);
+  \fill[pt] (2,4) circle (1.4pt) node[above left] {$A$};
+  \fill[pt] (5,4) circle (1.4pt) node[above right] {$B$};
+  \fill[pt] (7,0) circle (1.4pt) node[below] {$C$};
+\end{tikzpicture}
+\end{document}

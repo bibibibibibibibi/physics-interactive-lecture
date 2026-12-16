@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-26: Closed loop in electrostatic field
+  % Closed path ABCD
+  \coordinate (A) at (0.5,2.5);
+  \coordinate (B) at (3.5,2.5);
+  \coordinate (C) at (3.5,0.5);
+  \coordinate (D) at (0.5,0.5);
+  \draw[thick,->] (A)--(B) node[midway,above]{$A \to B$};
+  \draw[thick,->] (B)--(C) node[midway,right]{$B \to C$};
+  \draw[thick,->] (C)--(D) node[midway,below]{$C \to D$};
+  \draw[thick,->] (D)--(A) node[midway,left]{$D \to A$};
+  \node at (0.2,2.5){$A$};
+  \node at (3.8,2.5){$B$};
+  \node at (3.8,0.2){$C$};
+  \node at (0.2,0.2){$D$};
+  % Some E vectors along path
+  \draw[vec,thick] (1.5,2.5)--(2.0,2.5) node[above]{$\mathbf{E}$};
+  \draw[vec,thick] (3.5,1.5)--(3.5,2.0);
+  \draw[vec,thick] (2.0,0.5)--(1.5,0.5);
+  \draw[vec,thick] (0.5,1.5)--(0.5,1.0);
+  % Equation
+  \node at (2,-0.5){$\oint_l \mathbf{E} \cdot \mathrm{d}\mathbf{l} = 0$};
+\end{tikzpicture}
+\end{document}

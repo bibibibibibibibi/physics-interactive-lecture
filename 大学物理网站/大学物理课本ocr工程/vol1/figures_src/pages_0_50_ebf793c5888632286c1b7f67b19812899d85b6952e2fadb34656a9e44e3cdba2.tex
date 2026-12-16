@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, color=ink]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.9,1.6);
+  \coordinate (V) at (4.15,3.75);
+  \coordinate (VX) at (5.05,1.6);
+  \coordinate (VY) at (1.9,3.45);
+
+  % axes
+  \draw[axis] (O) -- (5.8,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,4.3) node[below left] {$y$};
+
+  % dashed construction
+  \draw[cons] (0,3.45) -- (VY);            % y axis to v_y tip
+  \draw[cons] (0,1.6) -- (0.55,1.6);       % short tick at P height
+  \draw[cons] (P) -- (1.9,-0.4);           % P down
+  \draw[cons] (1.9,-0.4) -- (5.05,-0.4);   % bottom horizontal
+  \draw[cons] (5.05,-0.4) -- (VX);         % up to v_x tip
+
+  % dimensions
+  \draw[<->] (0.5,1.6) -- (0.5,3.45) node[midway, left] {$v_y$};
+  \draw[<->] (1.9,-0.75) -- (5.05,-0.75) node[midway, below] {$v_x$};
+
+  % component and velocity arrows
+  \draw[vec, thick] (P) -- (VY) node[right] {$\mathbf{v}_y$};
+  \draw[vec, thick] (P) -- (VX) node[above right] {$\mathbf{v}_x$};
+  \draw[vec, thick] (P) -- (V) node[above right] {$\mathbf{v}$};
+
+  \node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

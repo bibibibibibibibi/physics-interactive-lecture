@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-10: Polar molecule (water-like)
+  \fill[pt] (-0.3,0) circle (2pt) node[below]{$O$};
+  \fill[pt] (0.8,0.6) circle (1.2pt) node[right]{$H$};
+  \fill[pt] (0.8,-0.6) circle (1.2pt) node[right]{$H$};
+  \draw[thick] (-0.3,0)--(0.8,0.6);
+  \draw[thick] (-0.3,0)--(0.8,-0.6);
+  % p vector
+  \draw[vec,thick] (-0.5,0)--(0.8,0) node[midway,below]{$\mathbf{p}$};
+  \node at (0,-1.5){正负电荷中心不重合};
+  % Angle
+  \draw (0,0) arc[start angle=36,end angle=-36,radius=0.5];
+  \node at (0.4,0){$\theta$};
+\end{tikzpicture}
+\end{document}

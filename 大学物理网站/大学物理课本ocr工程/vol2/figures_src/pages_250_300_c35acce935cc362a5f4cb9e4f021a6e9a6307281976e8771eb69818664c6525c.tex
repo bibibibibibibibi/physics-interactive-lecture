@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.95,line cap=round,line join=round, color=ink]
+  % Frame S (stationary)
+  \draw[axis,thick] (0,0) -- (4.5,0) node[right] {$x$};
+  \draw[axis,thick] (0,0) -- (0,3.8) node[above] {$y$};
+  \draw[axis,thick] (0,0) -- (-1,-0.8) node[left] {$z$};
+  \node[below left] at (0,0) {$O$};
+  \node at (0.2,3.3) {S};
+
+  % Frame S' (moving at v along x)
+  \begin{scope}[xshift=1.8cm]
+    \draw[axis,thick] (0,0) -- (3.8,0) node[right] {$x'$};
+    \draw[axis,thick] (0,0) -- (0,3.8) node[above] {$y'$};
+    \draw[axis,thick] (0,0) -- (-1,-0.8) node[left] {$z'$};
+    \node[below left] at (0,0) {$O'$};
+    \node at (0.2,3.3) {S'};
+  \end{scope}
+
+  % Velocity vector v
+  \draw[vec,thick,gray] (2.0,3.3) -- (3.0,3.3) node[midway,above] {$v$};
+
+  % Point P with coordinates in both frames
+  \filldraw (3.5,2.2) circle (1.5pt) node[right] {$P(x,y,z,t)$};
+  \node at (3.5,1.6) {$(x',y',z',t')$};
+\end{tikzpicture}
+\end{document}

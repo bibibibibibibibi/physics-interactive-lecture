@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-5(a): Current continuity equation
+  \draw[thick] (0,0) ellipse (1.5 and 1);
+  \node at (1.8,0){$S$};
+  \draw[vec,thick] (0.8,0.5)--(1.8,0.8) node[right]{$\mathbf{j}$};
+  \draw[vec,thick] (1.0,0)--(2.0,0.2);
+  \draw[vec,thick] (-0.8,-0.3)--(-1.8,-0.6) node[left]{$\mathbf{j}$};
+  \draw[vec,thick] (-1.0,0.2)--(-2.0,0.0);
+  \node at (0,-1.5){(a)};
+\end{tikzpicture}
+\end{document}

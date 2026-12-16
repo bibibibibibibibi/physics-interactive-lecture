@@ -147,7 +147,7 @@ add_page(7, "02", "矢量的加法与减法",
            hotspot=True, label="矢量首尾相接求和",
            qa=[{"q": "多段矢量首尾相接后，总和从哪里指向哪里？", "a": "从第一段的起点指向最后一段的终点。"}]),
         eq(2, 565, r"\vec A-\vec B=\vec A+(-\vec B)", x=145, w=790, size=48),
-        html(1, 1010, 235, 790, 690, "sim_vectors.html?mode=add&embed=1", label="拖动矢量观察和与差"),
+        html(1, 1010, 235, 790, 690, "sim_vectors.html?mode=add&embed=1&focus=add", label="拖动矢量观察和与差"),
     ])
 
 add_page(8, "02", "矢量分解",
@@ -158,7 +158,7 @@ add_page(8, "02", "矢量分解",
         eq(2, 560, r"\vec A=A_x\hat{\imath}+A_y\hat{\jmath}", x=150, w=800, size=50,
            hotspot=True, label="直角坐标分解",
            qa=[{"q": "为什么正交分量是确定的？", "a": "坐标轴方向一旦指定，投影 Ax 和 Ay 都唯一确定。"}]),
-        html(2, 1010, 235, 790, 690, "sim_vectors.html?mode=components&embed=1",
+        html(2, 1010, 235, 790, 690, "sim_vectors.html?mode=components&embed=1&focus=components",
              label="拖动矢量观察正交分量"),
     ])
 
@@ -243,8 +243,8 @@ add_page(13, "03", "标积：得到一个数",
         eq(2, 685, r"\vec A\cdot\vec A=A^2", x=140, w=820, h=90, size=45),
         eq(2, 790, r"\vec A\cdot(\vec B+\vec C)=\vec A\cdot\vec B+\vec A\cdot\vec C",
            x=120, w=860, h=100, size=37),
-        html(1, 1010, 235, 790, 690, "sim_vectors.html?mode=products&embed=1",
-             label="拖动矢量比较点积与叉积"),
+        html(1, 1010, 235, 790, 690, "sim_vectors.html?mode=products&embed=1&focus=dot",
+             label="拖动矢量比较夹角与点积"),
     ])
 
 add_page(14, "03", "矢积：得到垂直矢量",
@@ -259,8 +259,8 @@ add_page(14, "03", "矢积：得到垂直矢量",
         eq(2, 620, r"\vec A\times\vec B=\begin{vmatrix}\hat{\imath}&\hat{\jmath}&\hat{k}\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}",
            x=125, w=860, h=195, size=40),
         body(2, 845, "模长 = 平行四边形面积；非零结果有方向。", w=850, h=75, size=31),
-        html(1, 1010, 235, 790, 690, "sim_vectors.html?mode=products&embed=1",
-             label="拖动矢量比较点积与叉积"),
+        html(1, 1010, 235, 790, 690, "sim_vectors.html?mode=products&embed=1&focus=cross",
+             label="拖动矢量观察面积与叉积方向"),
     ])
 
 add_page(15, "03", "检验叉积运算",

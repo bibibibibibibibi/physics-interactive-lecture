@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % irregular grains
+  \draw[thick] (0,0) -- (2,0.2) -- (2.5,1.5) -- (1.0,2.0) -- (-0.3,1.2) -- cycle;
+  \draw[thick] (2,0.2) -- (4.5,0) -- (5.0,1.8) -- (2.5,1.5);
+  \draw[thick] (2.5,1.5) -- (5.0,1.8) -- (4.8,3.5) -- (1.0,2.0);
+  \draw[thick] (-0.3,1.2) -- (1.0,2.0) -- (0.5,3.5) -- (-0.5,2.5) -- cycle;
+  \node at (1.0,1.0) {\small grain};
+  \node at (3.8,1.2) {\small grain};
+  \node at (2.8,2.6) {\small grain};
+  \node at (0.2,2.3) {\small grain};
+
+\end{tikzpicture}
+\end{document}

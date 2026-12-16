@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-14: Free charges and polarization charges
+  \draw[thick] (-2.5,-1.5)--(2.5,-1.5);
+  \draw[thick] (-2.5,1.5)--(2.5,1.5);
+  \node at (-3.0,1.5){$+$};
+  \node at (-3.0,1.0){$\sigma_0$};
+  \node at (-3.0,-1.5){$-$};
+  \node at (-3.0,-1.0){$-\sigma_0$};
+  % Dielectric between plates
+  \node at (0,0){$\varepsilon_{\mathrm{r}}$};
+  % E0 from free charges
+  \draw[vec,thick] (0,1.2)--(0,0.1) node[midway,right]{$\mathbf{E}_0$};
+  % E' from polarization (opposite)
+  \draw[vec,thick] (0.5,-0.1)--(0.5,-1.2) node[midway,right]{$\mathbf{E}'$};
+  % Net E
+  \draw[vec,thick] (2.0,0.3)--(2.0,-0.3) node[right]{$\mathbf{E}$};
+  % Polarization charges on dielectric surfaces
+  \node at (0,1.8){$-\sigma'$};
+  \node at (0,-1.8){$+\sigma'$};
+  % Equation
+  \node at (0,-2.5){$\mathbf{E}=\mathbf{E}_0+\mathbf{E}'$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.25,line cap=round,line join=round, color=ink]
+
+  % Parameters
+  \def\R{1.6}          % circle radius
+  \def\phi{28}         % initial phase angle (degrees)
+  \def\wtphi{58}       % ωt + φ total angle
+
+  % Origin and axes
+  \coordinate (O) at (0,0);
+  \draw[cons,gray] (-\R-0.5,0) -- (\R+0.9,0) node[right] {$x$};
+  \draw[cons,gray] (0,-\R-0.5) -- (0,\R+0.7) node[above] {$y$};
+
+  % Reference circle (dashed)
+  \draw[cons] (O) circle (\R);
+
+  % Point M₀ on positive x-axis (reference position, φ=0)
+  \coordinate (M0) at (\R,0);
+  \fill[pt] (M0) circle (1pt);
+  \node[above right] at (M0) {$M_{0}$};
+
+  % Rotating vector OM at angle ωt+φ
+  \pgfmathsetmacro{\angrad}{\wtphi}
+  \coordinate (M) at ({\R*cos(\angrad)}, {\R*sin(\angrad)});
+  \draw[vec,thick] (O) -- (M) node[above right] {$M$};
+  \fill[pt] (M) circle (1.2pt);
+
+  % Projection P of M onto x-axis
+  \coordinate (P) at ({\R*cos(\angrad)}, 0);
+  \draw[cons] (M) -- (P);
+  \fill[pt] (P) circle (1.2pt);
+  \node[below right] at (P) {$P$};
+
+  % Displacement x = OP
+  \draw[<->] (0,-0.35) -- (P |- 0,-0.35) node[midway,below] {$x$};
+
+  % Angle φ (between OM₀ and OP)
+  \draw (0.55,0) arc[start angle=0, end angle=\phi, radius=0.55];
+  \node at (0.72,0.22) {$\varphi$};
+
+  % Angle ωt+φ (between OM₀ and OM)
+  \draw (0.85,0) arc[start angle=0, end angle=\wtphi, radius=0.85];
+  \node at (1.12,0.52) {$\omega t+\varphi$};
+
+  % Point A on the arc between M₀ and M
+  \pgfmathsetmacro{\aang}{(\phi+\wtphi)/2}
+  \coordinate (A) at ({\R*cos(\aang)}, {\R*sin(\aang)});
+  \fill[pt] (A) circle (1pt);
+  \node[above left] at (A) {$A$};
+
+  % Rotation direction arrow (curved arrow near top-right of circle)
+  \draw[vec,gray] ({1.15*\R*cos(65)}, {1.15*\R*sin(65)}) 
+        arc[start angle=65, end angle=80, radius={1.15*\R}];
+  \node at ({1.32*\R*cos(72)}, {1.32*\R*sin(72)}) {$\omega$};
+
+  % Origin label
+  \node[below left] at (O) {$O$};
+
+\end{tikzpicture}
+\end{document}

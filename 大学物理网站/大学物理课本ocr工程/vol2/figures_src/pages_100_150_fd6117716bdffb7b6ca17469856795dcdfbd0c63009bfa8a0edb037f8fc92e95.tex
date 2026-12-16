@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\draw[thick] (0.5,2.5) -- (0.5,4.5);
+\node[left] at (0.5,3.5) {laser};
+\draw[vec,thick,red] (0.5,3.5) -- (3.5,3.5);
+\draw[thick] (3.5,1.5) -- (3.5,5.5);
+\fill[white] (3.3,2.8) rectangle (3.7,3.2);
+\fill[white] (3.3,3.8) rectangle (3.7,4.2);
+\node[left] at (3.3,3.0) {$A$}; \node[left] at (3.3,4.0) {$B$};
+\draw[vec,red,thick] (3.7,3.0) -- (8,2.0);
+\draw[vec,red,thick] (3.7,3.0) -- (8,3.0);
+\draw[vec,red,thick] (3.7,3.0) -- (8,4.0);
+\draw[vec,red,thick] (3.7,4.0) -- (8,2.0);
+\draw[vec,red,thick] (3.7,4.0) -- (8,3.0);
+\draw[vec,red,thick] (3.7,4.0) -- (8,4.0);
+\draw[thick] (8,1) -- (8,5);
+\foreach \y in {1.3,1.7,2.1,2.5,2.9,3.3,3.7,4.1,4.5} {\draw[blue!60!black] (8.05,\y) -- (8.25,\y);}
+\node[right] at (8.3,3) {screen $P$};
+\end{tikzpicture}
+\end{document}

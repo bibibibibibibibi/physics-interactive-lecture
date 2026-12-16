@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\draw[thick] (2,1) -- (2,2.6);
+\draw[thick] (2.2,1) -- (2.2,2.6);
+\fill[black] (1.8,1.8) rectangle (2.4,2.2);
+\node[below] at (2.1,0.8){$K$};
+\draw[vec,red,thick] (0.5,1.9) -- (1.8,1.9);
+\draw[vec,red,thick] (2.2,1.9) -- (8,1.0);
+\draw[vec,red,thick] (2.2,1.9) -- (8,1.9);
+\draw[vec,red,thick] (2.2,1.9) -- (8,2.8);
+\draw[vec,red,thick] (2.2,1.9) -- (8,3.6);
+\draw[thick] (8,0.5) -- (8,4);
+\fill[blue!30] (8.05,1.5) rectangle (8.25,2.3);
+\fill[blue!15] (8.3,1.0) rectangle (8.4,1.4);
+\fill[blue!15] (8.3,2.4) rectangle (8.4,2.8);
+\fill[blue!8] (8.45,0.7) rectangle (8.52,1.0);
+\fill[blue!8] (8.45,2.8) rectangle (8.52,3.1);
+\node[right] at (8.6,2) {screen $P$};
+\node at (4,4.3) {narrow slit $\to$ diffraction fringes};
+\end{tikzpicture}
+\end{document}

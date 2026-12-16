@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % ruby rod
+  \draw[thick,fill=red!20] (2.5,1.0) rectangle (4.5,2.5);
+  \node at (3.5,1.75) {\small ruby rod};
+  % flash lamp helix around rod
+  \draw[thick,decorate,decoration={coil,aspect=0.5,segment length=4pt,amplitude=5pt}] (1.8,1.0) -- (1.8,2.5);
+  \draw[thick,decorate,decoration={coil,aspect=0.5,segment length=4pt,amplitude=5pt}] (5.2,1.0) -- (5.2,2.5);
+  % mirrors
+  \draw[thick,fill=gray!50] (2.3,1.0) -- (2.3,2.5) arc (90:270:0.15) -- cycle;
+  \draw[thick,fill=gray!50] (4.7,1.0) -- (4.7,2.5) arc (90:-90:0.15) -- cycle;
+  \draw[vec,red,very thick] (4.8,1.75) -- (6.0,1.75);
+
+\end{tikzpicture}
+\end{document}

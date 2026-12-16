@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.8,line cap=round,line join=round, color=ink]
+  % === (a) Convection cells side view ===
+  \begin{scope}[xshift=0cm]
+    % Top plate T1
+    \draw[thick] (-0.2,2.2) -- (4.0,2.2);
+    \node at (1.9,2.5) {$T_1$};
+
+    % Bottom plate T2
+    \draw[thick] (-0.2,0) -- (4.0,0);
+    \node at (1.9,-0.3) {$T_2$};
+    \node at (3.2,-0.3) {$T_2>T_1$};
+
+    % Convection rolls (flow lines)
+    \foreach \xoff in {0.4,1.2,2.0,2.8} {
+      \draw[vec,gray] (\xoff+0.1,0.2) .. controls (\xoff+0.6,1.1) .. (\xoff+0.1,2.0);
+      \draw[vec,gray] (\xoff+0.7,2.0) .. controls (\xoff+0.2,1.1) .. (\xoff+0.7,0.2);
+    }
+    % Horizontal flow arrows between rolls
+    \foreach \y in {0.5,1.1,1.7} {
+      \draw[vec,thin,gray] (0.6,\y) -- (1.0,\y);
+      \draw[vec,thin,gray] (1.4,\y) -- (1.8,\y);
+      \draw[vec,thin,gray] (2.2,\y) -- (2.6,\y);
+      \draw[vec,thin,gray] (3.0,\y) -- (3.4,\y);
+    }
+
+    \node at (1.9,-0.8) {(a)};
+  \end{scope}
+
+  % === (b) Top-down hexagonal cells ===
+  \begin{scope}[xshift=5cm,yshift=0.2cm]
+    % Outer circle boundary
+    \draw[thick] (0,0) circle (2.0);
+
+    % Hexagonal grid pattern (Benard cells)
+    \foreach \row in {-3,...,3} {
+      \foreach \col in {-2,...,2} {
+        \pgfmathsetmacro{\cx}{\col*0.45 + mod(abs(\row),2)*0.225}
+        \pgfmathsetmacro{\cy}{\row*0.39}
+        \pgfmathsetmacro{\rsqrt}{sqrt(\cx*\cx+\cy*\cy)}
+        \ifdim\rsqrt pt<2.0pt
+          \draw[thin,gray] (\cx,\cy) ++(30:0.22) -- ++(150:0.22) -- ++(270:0.22) -- ++(390:0.22) -- cycle;
+        \fi
+      }
+    }
+
+    \node at (0,-2.6) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

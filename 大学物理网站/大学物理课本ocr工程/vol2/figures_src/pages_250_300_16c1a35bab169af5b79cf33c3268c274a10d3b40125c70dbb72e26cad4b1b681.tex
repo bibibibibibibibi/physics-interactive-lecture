@@ -1,0 +1,73 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.7,line cap=round,line join=round, color=ink]
+  % === (a) Michelson-Morley apparatus ===
+  \begin{scope}[xshift=0cm]
+    % Light source S
+    \draw[thick,fill=black] (-2.5,0) circle (3pt) node[left] {S};
+
+    % Beam splitter G (diagonal)
+    \draw[thick] (0,-0.4) -- (0.4,0) -- (0,0.4) -- (-0.4,0) -- cycle;
+    \node[below] at (0,-0.5) {G};
+
+    % Mirrors M1 (right) and M2 (top)
+    \draw[thick,fill=gray!30] (2.8,-0.5) rectangle (3.0,0.5);
+    \node[right] at (3.0,0) {$M_1$};
+    \draw[thick,fill=gray!30] (-0.5,2.8) rectangle (0.5,3.0);
+    \node[above] at (0,3.0) {$M_2$};
+
+    % Detector T (bottom)
+    \draw[thick,fill=gray!20] (-0.3,-2.5) rectangle (0.3,-2.2);
+    \draw[thick] (-0.15,-2.2) -- (-0.15,-2.0);
+    \draw[thick] (0.15,-2.2) -- (0.15,-2.0);
+    \node[below] at (0,-2.5) {T};
+
+    % Light paths
+    % S -> G
+    \draw[vec,thick] (-2.3,0) -- (-0.4,0);
+    % G -> M1 (path ①)
+    \draw[vec,thick] (0.4,0) -- (2.7,0) node[midway,above]{\small $l$};
+    \node at (1.4,0.25) {\footnotesize \textcircled{1}};
+    % M1 -> G
+    \draw[vec,thick] (2.8,0.05) -- (0.4,0.05);
+    % G -> M2 (path ②)
+    \draw[vec,thick] (0,0.4) -- (0,2.75) node[midway,right]{\small $l$};
+    \node at (0.2,1.5) {\footnotesize \textcircled{2}};
+    % M2 -> G
+    \draw[vec,thick] (0.05,2.8) -- (0.05,0.4);
+    % G -> T
+    \draw[vec,thick] (0,-0.4) -- (0,-2.2);
+
+    % Velocity v arrow
+    \draw[vec,very thick] (1.2,-1.5) -- (2.3,-1.5) node[midway,below] {$v$};
+
+    \node at (0.5,-3.0) {(a)};
+  \end{scope}
+
+  % === (b) Vector diagrams ===
+  \begin{scope}[xshift=5.5cm,yshift=0.5cm]
+    % Left triangle: G -> M2 as seen from S'
+    \draw[vec,thick] (0,0) -- (2,0) node[below,midway] {$-v$};
+    \draw[vec,thick] (0,0) -- (1.2,2.2) node[left,midway] {$c$};
+    \draw[vec,dashed,thick] (2,0) -- (1.2,2.2) node[right,midway] {$(c^2{-}v^2)^{1/2}$};
+    \node at (1,-0.8) {G$\to M_2$};
+
+    % Right triangle: M2 -> G
+    \begin{scope}[xshift=3.5cm]
+      \draw[vec,thick] (0,2.2) -- (2,0) node[below,midway] {$-v$};
+      \draw[vec,thick] (1.2,2.2) -- (0,0) node[left,midway] {$c$};
+      \draw[vec,dashed,thick] (0,0) -- (2,0) node[right,midway] {$(c^2{-}v^2)^{1/2}$};
+      \node at (1,-0.8) {$M_2\to$G};
+    \end{scope}
+
+    \node at (2.8,-1.5) {(from S')};
+    \node at (2.8,-2.0) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

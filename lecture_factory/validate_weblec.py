@@ -230,8 +230,11 @@ def validate(path):
                 rep.e(f"{qtag} 弹出时刻 t={tq} 越出页面区间 [{ts:.1f}, {te:.1f}]")
             opts = it.get("options")
             if opts is not None:
-                if not isinstance(it.get("answer"), int) or not (0 <= it["answer"] < len(opts)):
-                    rep.e(f"{qtag} 选择题 answer 下标 {it.get('answer')} 越出选项数 {len(opts)}")
+                answers = it["answer"] if isinstance(it.get("answer"), list) else [it.get("answer")]
+                if (not isinstance(opts, list) or not answers
+                        or any(type(index) is not int or not 0 <= index < len(opts) for index in answers)
+                        or len(set(answers)) != len(answers)):
+                    rep.e(f"{qtag} 选择题 answer 下标无效或重复：{it.get('answer')}")
             elif not str(it.get("answer", "")).strip():
                 rep.e(f"{qtag} 开放题缺参考解答 answer 文本")
 

@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Horizontal rod pivoted at O
+  \draw[thick] (0,0) -- (5,0);
+
+  % Pivot O
+  \fill[pt] (0,0) circle (1.5pt) node[above left] {$O$};
+
+  % Bullet approaching from left
+  \draw[vec, thick] (-1.5,0.1) -- (0.5,0.1) node[midway, above] {$m$};
+
+  % Label
+  \node at (2.5,-0.5) {$l$};
+
+  % Momentum label
+  \node at (5.5,0.3) {$M$};
+
+\end{tikzpicture}
+\end{document}

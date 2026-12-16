@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=10cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Helical liquid crystal layers (cholesteric)
+  % Each layer is a horizontal row of elongated oval molecules at slightly different angle
+  \foreach \layer in {0,1,2,3,4,5,6,7} {
+    \pgfmathsetmacro{\y}{-3.0 + \layer * 0.7}
+    \pgfmathsetmacro{\rot}{15 + \layer * 30}
+    \foreach \x in {-2.4,-2.0,-1.6,...,2.4} {
+      \begin{scope}[shift={(\x,\y)}]
+        \draw[thick, fill=gray!30, rotate=\rot] (-0.3,-0.1) rectangle (0.3,0.1);
+      \end{scope}
+    }
+  }
+
+  % Helix axis indicator (dashed line on right)
+  \draw[cons] (3.2,3.0) -- (3.2,-3.0);
+  % d label (pitch)
+  \draw[<->] (3.5,3.0) -- (3.5,-3.0);
+  \node[right] at (3.5,0.0) {\small $d$};
+
+  % e arrows (indicating electric/twist direction)
+  \draw[vec, very thick] (-3.5,1.5) -- (-3.5,2.5);
+  \node[left] at (-3.5,2.0) {\small $e$};
+  \draw[vec, very thick] (-3.5,-2.5) -- (-3.5,-1.5);
+  \node[left] at (-3.5,-2.0) {\small $e$};
+
+  % (c) tag
+  \node at (0,-3.7) {$(c)$};
+
+\end{tikzpicture}
+\end{document}

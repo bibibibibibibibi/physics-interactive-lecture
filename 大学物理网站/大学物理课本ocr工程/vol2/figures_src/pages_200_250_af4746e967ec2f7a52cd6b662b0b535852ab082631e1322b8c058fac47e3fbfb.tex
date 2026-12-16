@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  % Boiler (left) - water container
+  \draw[thick,rounded corners=3pt] (0,0) rectangle (1.8,2.8);
+  % Water level
+  \fill[gray!20] (0.1,0.3) rectangle (1.7,1.6);
+  \foreach \y in {0.5,0.8,...,1.5} {
+    \draw[gray] (0.15,\y) -- (1.65,\y);
+  }
+  % Steam (wavy top)
+  \foreach \i in {1,...,6} {
+    \pgfmathsetmacro{\cx}{0.3+0.22*\i}
+    \draw[gray] (\cx,1.7) sin ++(0.08,0.1) cos ++(0.08,-0.1);
+  }
+  % Labels
+  \node at (0.9,2.4) {steam};
+  \node at (0.9,1.0) {water};
+  \draw[vec,thick] (0.9,-0.3) -- (0.9,0.1) node[below] {heat};
+
+  % Pipe to engine
+  \draw[thick,rounded corners=2pt] (1.8,2.3) -- (3.0,2.3) -- (3.0,1.8);
+
+  % Heat engine box
+  \draw[thick] (2.6,0.8) rectangle (4.6,2.0);
+  \node at (3.6,1.6) {engine};
+  \fill[gray!30] (2.8,1.0) rectangle (3.6,1.8);
+  % Piston/crank
+  \draw[thick] (3.8,1.4) circle (0.35);
+  \draw[thick] (3.8,1.4) -- (4.5,1.8);
+  \draw[thick] (4.3,1.73) -- (4.5,1.95) -- (4.55,1.7);
+
+  % Pipe to condenser
+  \draw[thick,rounded corners=2pt] (4.6,1.4) -- (5.5,1.4) -- (5.5,0.5);
+
+  % Condenser coils (right side)
+  \foreach \y in {0.3,0.6,...,2.4} {
+    \draw[thick] (5.5,\y) .. controls (6.2,\y+0.2) and (6.8,\y-0.2) .. (7.3,\y);
+  }
+  \node[right,rotate=-90] at (7.0,1.35) {condenser};
+
+  % Return pipe
+  \draw[thick,rounded corners=2pt] (7.3,0.3) -- (7.8,0.3) -- (7.8,-0.5) -- (0.9,-0.5) -- (0.9,0);
+\end{tikzpicture}
+\end{document}

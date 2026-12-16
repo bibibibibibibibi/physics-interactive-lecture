@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=6.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\tikzset{wave/.style={decorate,decoration={snake,amplitude=0.15cm,segment length=0.4cm}}}
+\fill[black] (0.5,4) circle(0.1) node[above]{$S$};
+\fill[gray!12] (3,2) rectangle (8,3);
+\draw[thick] (3,3) -- (8,3) node[above]{$M_1$};
+\draw[thick] (3,2) -- (8,2) node[below]{$M_2$};
+\draw[vec,thick] (0.5,4) -- (4,3);
+\fill[black] (4,3) circle(0.08) node[above]{$A$};
+\draw[vec,wave,red,thick] (4,3) -- (8.5,4.2) node[midway,above]{ray 2};
+\draw[vec,thick,dashed] (4,3) -- (5.2,2);
+\fill[black] (5.2,2) circle(0.08) node[below]{$B$};
+\draw[vec,thick,dashed] (5.2,2) -- (6.4,3);
+\draw[vec,wave,red,thick] (6.4,3) -- (9,4.2) node[midway,above]{ray 3};
+\draw[thick] (8.5,1) -- (8.5,5.5);
+\draw[thick] (8.7,1) -- (8.7,5.5);
+\draw[thick] (9.5,1.2) -- (9.5,5);
+\node[right] at (9.6,3) {$P$};
+\node at (5.5,0.4) {rays 2 and 3 coherent $\to$ interference};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% 图2-12 — 动力摆
+% hash: 90bd46d4daf052c3ad35819720b68b0cee4eeedfa2a83b3642de4b1ea92e5ca7
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.3
+]
+
+% pendulum angle from vertical (degrees)
+\pgfmathsetmacro{\pang}{22}
+
+% pivot point on ceiling
+\coordinate (O) at (0, 4.8);
+
+% ball position (rod length = 3.2)
+\coordinate (ball) at ($(O)+({-3.2*sin(\pang)}, {-3.2*cos(\pang)})$);
+
+% ---- rail ----
+\draw[thick] (-4.2, -0.4) -- (4.2, -0.4);
+% rail ties
+\foreach \x in {-3.4, -1.8, -0.2, 1.4, 3.0} {
+  \draw[thick] (\x, -0.4) -- (\x, -0.75);
+  \draw[thick] (\x+0.6, -0.4) -- (\x+0.6, -0.75);
+  \draw[thick] (\x-0.05, -0.75) -- (\x+0.65, -0.75);
+}
+
+% ---- train car body ----
+\draw[thick] (-3.6, 0.0) rectangle (3.6, 5.5);
+% inner frame
+\draw[thick] (-3.3, 0.3) -- (3.3, 0.3);
+\draw[thick] (-3.3, 0.3) -- (-3.3, 5.2);
+\draw[thick] (3.3, 0.3) -- (3.3, 5.2);
+
+% ---- wheels ----
+\foreach \x in {-2.6, -1.0, 1.0, 2.6} {
+  \draw[thick, fill=white] (\x, 0.0) circle (0.32);
+  \filldraw (\x, 0.0) circle (1.0pt);
+}
+
+% ---- acceleration arrow on car ----
+\draw[vec, very thick] (1.3, 5.9) -- (2.8, 5.9) node[above] {$\mathbf{a}$};
+
+% ---- pivot ----
+\filldraw (O) circle (1.3pt);
+
+% ---- vertical dashed reference line ----
+\draw[cons, thin] (O) -- ($(O)+(0, -4.0)$);
+
+% ---- rod (thin but visible) ----
+\draw[very thick] (O) -- (ball);
+
+% ---- ball (small, hollow) ----
+\filldraw[fill=white, very thick] (ball) circle (4.0pt);
+
+% ---- angle arc α ----
+\pgfmathsetmacro{\arcr}{1.0}
+\draw[vec] ($(O)+(0, -\arcr)$) arc(-90:{-90-\pang}:\arcr);
+\node at ($(O)+(-0.85, -1.5)$) {$\alpha$};
+
+% ---- forces at the ball ----
+% Tension F_T: along the rod, pointing from ball toward pivot
+\pgfmathsetmacro{\fl}{1.9}
+\draw[vec, very thick] (ball) -- ($(ball)+({\fl*sin(\pang)}, {\fl*cos(\pang)})$);
+\node[above right=1pt] at ($(ball)+({\fl*sin(\pang)}, {\fl*cos(\pang)})$) {$\mathbf{F}_{\mathrm{T}}$};
+
+% Gravity mg: straight down
+\draw[vec, very thick] (ball) -- ($(ball)+(0, -1.9)$);
+\node[right=3pt] at ($(ball)+(0, -1.0)$) {$m\mathbf{g}$};
+
+% Inertial force: horizontally left (non-inertial frame, opposite to a)
+\draw[vec, very thick] (ball) -- ($(ball)+(-1.9, 0)$);
+\node[below=3pt] at ($(ball)+(-1.1, 0.1)$) {$m\mathbf{a}$};
+
+\end{tikzpicture}
+\end{document}

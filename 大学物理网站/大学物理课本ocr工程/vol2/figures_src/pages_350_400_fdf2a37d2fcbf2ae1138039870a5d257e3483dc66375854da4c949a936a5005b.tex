@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2,3} {
+      \fill[blue] (\x*1.2,\y*1.0) circle (3pt);
+    }
+  }
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2} {
+      \draw[thick] (\x*1.2,\y*1.0) -- (\x*1.2,\y*1.0+1.0);
+    }
+  }
+  \foreach \x in {0,1,2} {
+    \foreach \y in {0,1,2,3} {
+      \draw[thick] (\x*1.2,\y*1.0) -- (\x*1.2+1.2,\y*1.0);
+    }
+  }
+  % As impurity
+  \fill[red] (1.2,2.0) circle (5pt);
+  \node[above] at (1.2,2.15) {\small As$^{+}$};
+  % extra electron loosely bound
+  \fill[green!60!black] (2.0,2.6) circle (3pt);
+  \node[right] at (2.1,2.6) {$e^-$};
+  \draw[cons] (1.2,2.0) circle (0.6);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+
+  % Potential energy curve U = (1/2)kx^2 with total energy E line
+  \draw[axis] (-2.5,0) -- (2.5,0) node[right] {$x$};
+  \draw[vec] (0,-0.3) -- (0,3) node[above] {$E$};
+
+  % Parabola U = (1/2)kx^2
+  \draw[thick, blue, domain=-2.1:2.1, samples=50] plot (\x, {0.5*\x*\x});
+
+  % Total energy horizontal line
+  \draw[thick, red, dashed] (-2.2,2.2) -- (2.2,2.2) node[right] {$E$};
+
+  % Intersection points (turning points)
+  \fill[pt] (1.48,2.2) circle (1.5pt);
+  \fill[pt] (-1.48,2.2) circle (1.5pt);
+  \draw[cons] (1.48,2.2) -- (1.48,0);
+  \draw[cons] (-1.48,2.2) -- (-1.48,0);
+  \node[below] at (1.48,0) {$A$};
+  \node[below] at (-1.48,0) {$-A$};
+
+  % Kinetic energy region (between curve and E line)
+  \draw[<->, thick, green!60!black] (0.8,0.32) -- (0.8,2.2) node[midway, right] {\small $E_{\mathrm{k}}$};
+  \draw[<->, thick, orange] (0.8,0) -- (0.8,0.32) node[midway, left] {\small $E_{\mathrm{p}}$};
+
+  % Labels
+  \node[blue] at (1.8,2.8) {$E_{\mathrm{p}}=\frac{1}{2}kx^{2}$};
+
+\end{tikzpicture}
+\end{document}

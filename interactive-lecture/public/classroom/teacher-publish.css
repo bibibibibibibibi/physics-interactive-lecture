@@ -1,0 +1,95 @@
+.assignment-composer.panel {
+  container: composer / inline-size;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.composer-heading h2 { font: 700 clamp(1.25rem, 2vw, 1.55rem)/1.4 var(--sans); }
+.composer-columns { display: grid; gap: 16px; align-items: start; }
+.composer-content, .composer-overview, .composer-columns .field { min-width: 0; }
+.composer-overview,
+.composer-content > .composer-chooser,
+.composer-content .assignment-group,
+.composer-content .composer-settings {
+  padding: clamp(14px, 2.3vw, 23px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.composer-overview {
+  gap: 10px;
+  background: linear-gradient(150deg, #f0f4ff, var(--card) 85%);
+  border-color: #cdd7ef;
+}
+.composer-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.composer-totals .assignment-draft-total {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: .9rem;
+}
+.composer-total-score { color: var(--green-dark); font-size: .88rem; }
+.composer-paper { min-width: 0; border-block: 1px solid var(--line); }
+.composer-paper summary { padding-block: 9px; font-weight: 650; color: var(--green-dark); }
+.composer-paper-list { max-height: min(38vh, 430px); overflow-y: auto; padding-bottom: 8px; }
+.composer-paper-list > li { padding: 7px 0; }
+.composer-paper-list > li + li { border-top: 1px solid var(--line); }
+.composer-paper-list button {
+  display: block; border: 0; padding: 3px 0; background: transparent; color: var(--ink); text-align: start; overflow-wrap: anywhere;
+}
+.composer-paper-list button:hover { color: var(--green-dark); text-decoration: underline; text-underline-offset: .18em; }
+.composer-paper-section { font-weight: 650; }
+.composer-paper-list ol li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px; margin-inline-start: 9px;
+  padding-inline-start: 10px; border-inline-start: 2px solid var(--line);
+}
+.composer-paper-list .composer-paper-question, .composer-paper-score,
+.composer-delivery-info, .composer-paper-list .muted { font-size: .83rem; }
+.composer-paper-score, .composer-delivery-info { color: var(--muted); overflow-wrap: anywhere; }
+.composer-paper-score.needs-attention { color: #805411; }
+.composer-delivery > .text-button { justify-self: start; }
+.composer-chooser > summary { color: var(--green-dark); font-weight: 680; }
+.composer-content .assignment-lesson-list { max-block-size: min(36vh, 22rem); }
+.composer-content .assignment-group { padding: 14px; }
+.composer-content .exercise-option.is-selected { background: var(--soft); }
+.composer-content .exercise-option-label strong { color: var(--ink); }
+.composer-content .exercise-option-meta:empty, .assignment-timing .field[hidden] { display: none; }
+.composer-content .exercise-bank-results.chapter-overview { max-block-size: none; overflow: visible; }
+.composer-content .exercise-bank-results .exercise-option:last-child { border-radius: 0 0 8px 8px; }
+.composer-cross-choice { display: flex; justify-content: flex-end; }
+.composer-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: .88rem; color: var(--muted); }
+.composer-pagination > button { min-height: 40px; }
+.composer-content .exercise-picked { grid-template-columns: minmax(0, 1fr) auto; }
+.composer-content .exercise-picked .text-button { font-size: .85rem; }
+.composer-content .exercise-option .worked-solution { margin: 0; }
+.composer-settings .assignment-timing { min-width: 0; margin: 0; }
+.composer-settings > button[type=submit] { justify-self: start; min-height: 44px; padding-inline: 24px; }
+.composer-settings > h3 { scroll-margin-top: 90px; }
+.composer-columns input, .composer-columns textarea, .composer-columns select { min-width: 0; max-width: 100%; }
+@container composer (min-width: 49rem) {
+  .composer-columns { grid-template-columns: minmax(0, 1fr) minmax(215px, 26%); gap: 17px; }
+  .composer-content { grid-area: 1 / 1; }
+  .composer-overview { grid-area: 1 / 2; position: sticky; inset-block-start: 76px; }
+}
+@container composer (max-width: 35rem) {
+  .composer-columns .grid-two { grid-template-columns: minmax(0, 1fr); }
+  .composer-content .assignment-lesson-option > .row { align-items: start; }
+  .composer-content .assignment-group-editor > summary { padding-inline-end: 70px; }
+  .composer-content .exercise-option { padding: 10px; }
+  .composer-content .exercise-picked { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .composer-content .exercise-picked > button { justify-self: end; }
+  .composer-settings > button[type=submit] { width: 100%; }
+  .composer-delivery { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+  .composer-delivery .composer-delivery-info { grid-area: 2 / 1 / 3 / -1; }
+  .composer-delivery .text-button { grid-area: 1 / 2; }
+}

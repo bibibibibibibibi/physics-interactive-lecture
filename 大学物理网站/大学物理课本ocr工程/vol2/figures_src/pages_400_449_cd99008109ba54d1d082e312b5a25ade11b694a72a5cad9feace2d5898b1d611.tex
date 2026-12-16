@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % honeycomb lattice
+  \foreach \x/\y in {0/0,1/0,2/0,0.5/0.866,1.5/0.866,2.5/0.866,0/1.732,1/1.732,2/1.732,0.5/2.598,1.5/2.598,2.5/2.598} {
+    \fill[blue] (\x+0.5,\y+0.5) circle (2pt);
+  }
+  % hexagons
+  \draw[thick] (1.0,0.5) -- (1.5,0.5) -- (1.75,0.933) -- (1.5,1.366) -- (1.0,1.366) -- (0.75,0.933) -- cycle;
+  \draw[thick] (1.5,0.5) -- (2.0,0.5) -- (2.25,0.933) -- (2.0,1.366) -- (1.5,1.366);
+  \draw[thick] (1.5,1.366) -- (2.0,1.366) -- (2.25,1.799) -- (2.0,2.232) -- (1.5,2.232) -- (1.25,1.799) -- cycle;
+  \draw[thick] (1.0,1.366) -- (1.5,1.366) -- (1.75,1.799) -- (1.5,2.232) -- (1.0,2.232) -- (0.75,1.799) -- cycle;
+  \draw[thick,blue,->] (0.8,0.2) -- (1.8,0.2);
+  \draw[thick,red,->] (0.8,0.2) -- (1.3,1.066);
+  \node[right] at (1.85,0.2) {$\vec a_1$};
+  \node[left] at (1.05,0.7) {$\vec a_2$};
+
+\end{tikzpicture}
+\end{document}

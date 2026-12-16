@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-25: Capacitors in series
+  \draw[thick] (-2,1.5)--(2,1.5);
+  \draw[thick] (-2,-1.5)--(2,-1.5);
+  % Series connection
+  \draw[thick] (-1.5,1.5)--(-1.5,0.8);
+  \draw[thick] (-1.5,-0.8)--(-1.5,-1.5);
+  \draw[thick] (1.5,1.5)--(1.5,0.8);
+  \draw[thick] (1.5,-0.8)--(1.5,-1.5);
+  % C1
+  \draw[thick] (-1.8,0.8)--(-1.2,0.8);
+  \draw[thick] (-1.8,0.4)--(-1.2,0.4);
+  % C2
+  \draw[thick] (1.2,0.8)--(1.8,0.8);
+  \draw[thick] (1.2,0.4)--(1.8,0.4);
+  % Wire connecting them
+  \draw[thick] (-1.5,0.4)--(1.5,0.4);
+  \node at (-1.5,1.2){$C_1$};
+  \node at (1.5,1.2){$C_2$};
+  \node at (0,0.6){$+Q$ \quad $-Q$ \quad $+Q$ \quad $-Q$};
+  \node at (0,-2.2){$\frac{1}{C}=\frac{1}{C_1}+\frac{1}{C_2}$};
+  \draw[thick] (-2.5,1.5)--(-2,1.5);
+  \draw[thick] (-2.5,-1.5)--(-2,-1.5);
+  \node at (-2.8,0){$U$};
+\end{tikzpicture}
+\end{document}

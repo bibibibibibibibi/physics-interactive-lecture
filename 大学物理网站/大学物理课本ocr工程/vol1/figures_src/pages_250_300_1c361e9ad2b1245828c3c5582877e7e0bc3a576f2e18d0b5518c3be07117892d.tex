@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Table 6-3: RC decay values
+  \node at (0,2){$t$ \quad $0$ \quad $\tau$ \quad $2\tau$ \quad $3\tau$ \quad $4\tau$ \quad $5\tau$};
+  \node at (0,1){$\mathrm{e}^{-t/RC}$ \quad $1$ \quad $0.368$ \quad $0.135$ \quad $0.050$ \quad $0.018$ \quad $0.007$};
+  \node at (0,-0.5){$t=3\tau$ 时，$\mathrm{e}^{-t/RC}\approx 0.05$，已放完95\%};
+\end{tikzpicture}
+\end{document}

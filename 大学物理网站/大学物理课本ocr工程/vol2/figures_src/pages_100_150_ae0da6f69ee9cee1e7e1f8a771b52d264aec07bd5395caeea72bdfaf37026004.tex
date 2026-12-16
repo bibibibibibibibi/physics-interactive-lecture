@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  \def\slitx{0.8} \def\lensx{3.5} \def\screenx{9.5}
+  \def\O{0.0} \def\Q{-1.4}
+
+  % grating: five vertical slits
+  \foreach \y in {1.6,0.8,0.0,-0.8,-1.6} {
+    \draw[line width=2pt] (\slitx,\y+0.2) -- (\slitx,\y-0.2);
+  }
+
+  % lens
+  \draw[fill=gray!20] (\lensx,1.8) arc[start angle=90, end angle=-90, x radius=0.35, y radius=1.8]
+    -- (\lensx,-1.8) arc[start angle=-90, end angle=90, x radius=-0.35, y radius=1.8] -- cycle;
+  \node[above] at (\lensx,2.0) {$L$};
+
+  % screen
+  \draw[line width=3pt,gray] (\screenx,-2.2) -- (\screenx,2.2);
+  \node[right] at (\screenx,1.9) {$P$};
+
+  % incoming parallel rays
+  \foreach \y in {1.6,0.8,0.0,-0.8,-1.6} {
+    \draw[vec] (-0.5,\y) -- (\slitx-0.15,\y);
+  }
+
+  % central rays to O
+  \foreach \y in {1.6,0.8,0.0,-0.8,-1.6} {
+    \draw[vec,thin,gray] (\slitx,\y) -- (\lensx,\y*0.05) -- (\screenx,\O);
+  }
+
+  % diffracted rays to Q
+  \foreach \y in {1.6,0.8,0.0,-0.8,-1.6} {
+    \draw[vec,thin,gray] (\slitx,\y) -- (\lensx,\y*0.35) -- (\screenx,\Q);
+  }
+
+  % width labels
+  \draw[<->] (\slitx-0.5,0.2) -- (\slitx-0.5,-0.2) node[midway,left] {$b$};
+  \draw[<->] (\slitx-0.5,-0.2) -- (\slitx-0.5,-0.6) node[midway,left] {$b'$};
+  \draw[<->] (\slitx-0.9,0.2) -- (\slitx-0.9,-0.6) node[midway,left] {$b+b'$};
+
+  % focal length f
+  \draw[<->] (\lensx,-2.0) -- (\screenx,-2.0) node[midway,below] {$f$};
+
+  % points O, Q
+  \node[right] at (\screenx,\O+0.2) {$O$};
+  \node[right] at (\screenx,\Q-0.2) {$Q$};
+\end{tikzpicture}
+\end{document}

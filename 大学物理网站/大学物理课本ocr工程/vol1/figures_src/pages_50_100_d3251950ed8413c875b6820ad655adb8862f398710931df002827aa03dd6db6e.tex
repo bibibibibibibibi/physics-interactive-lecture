@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+% 习题2-1图 — 光滑斜面上的物体用平行于斜面的细线连接，斜面水平向左加速
+% hash: d3251950ed8413c875b6820ad655adb8862f398710931df002827aa03dd6db6e
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.0,
+  every node/.style={font=\footnotesize}
+]
+
+% Incline angle = 30 degrees
+\pgfmathsetmacro{\ang}{30}
+\pgfmathsetmacro{\prismBase}{6}
+\pgfmathsetmacro{\prismH}{\prismBase * tan(\ang)}
+\pgfmathsetmacro{\blockT}{0.48}                     % block position fraction
+\pgfmathsetmacro{\bx}{\blockT * \prismBase}          % block x on incline
+\pgfmathsetmacro{\by}{\blockT * \prismH}             % block y on incline
+
+% ---- Ground line ----
+\draw[line width=0.8pt] (-1.0, 0) -- (\prismBase + 1.0, 0);
+
+% ---- Wedge (right triangle, vertical back on right, incline from (0,0) to top-right) ----
+\fill[gray!18] (0,0) -- (\prismBase, 0) -- (\prismBase, \prismH) -- cycle;
+\draw[thick] (0,0) -- (\prismBase, 0) -- (\prismBase, \prismH) -- cycle;
+
+% ---- Block m on the incline ----
+\begin{scope}[shift={(\bx, \by)}, rotate=\ang]
+  \fill[gray!42] (-0.55, 0) rectangle (0.55, 0.50);
+  \draw[thick] (-0.55, 0) rectangle (0.55, 0.50);
+  \node at (0, 0.25) {$m$};
+\end{scope}
+
+% ---- String: parallel to incline, from block center up to top-right corner ----
+\draw[thick] (\bx, \by) -- (\prismBase, \prismH);
+
+% ---- Angle theta at the tip (between horizontal base and incline) ----
+\draw (0.75, 0) arc (0:\ang:0.75);
+\node at (1.00, 0.23) {$\theta$};
+
+% ---- Acceleration vector a: pointing LEFT below ground ----
+\draw[vec, very thick] (\prismBase - 1.6, -0.8)
+  -- (\prismBase - 4.0, -0.8)
+  node[below, pos=0.45] {$\mathbf{a}$};
+
+\end{tikzpicture}
+\end{document}

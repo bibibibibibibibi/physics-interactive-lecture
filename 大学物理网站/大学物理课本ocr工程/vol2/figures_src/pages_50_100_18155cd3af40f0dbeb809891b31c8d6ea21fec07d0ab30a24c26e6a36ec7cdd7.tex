@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9.5cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[vec] (-0.3,0) -- (9.3,0) node[right] {$\log f$};
+\draw[fill=blue!15,draw=blue] (0.0,-0.4) rectangle (1.4,0.4);
+\node at (0.7,0) {radio};
+\draw[fill=blue!15,draw=blue] (1.4,-0.4) rectangle (2.2,0.4);
+\node at (1.8,0) {micro};
+\draw[fill=blue!15,draw=blue] (2.2,-0.4) rectangle (3.3,0.4);
+\node at (2.8,0) {IR};
+\draw[fill=blue!15,draw=blue] (3.3,-0.4) rectangle (4.0,0.4);
+\node at (3.6,0) {vis};
+\draw[fill=blue!15,draw=blue] (4.0,-0.4) rectangle (5.2,0.4);
+\node at (4.6,0) {UV};
+\draw[fill=blue!15,draw=blue] (5.2,-0.4) rectangle (7.0,0.4);
+\node at (6.1,0) {X};
+\draw[fill=blue!15,draw=blue] (7.0,-0.4) rectangle (8.6,0.4);
+\node at (7.8,0) {$\gamma$};
+\node[below] at (0,-0.9) {$10^3$};
+\node[below] at (3.0,-0.9) {$10^{10}$};
+\node[below] at (6.0,-0.9) {$10^{17}$};
+\node[below] at (8.6,-0.9) {$10^{21}$ Hz};
+\node at (4.5,1.0) {electromagnetic spectrum};
+\end{tikzpicture}
+\end{document}

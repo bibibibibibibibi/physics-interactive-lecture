@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5.5,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,4.5) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Isothermal curve connecting A and B
+  \draw[thick,gray] (1.2,3.2) .. controls (1.8,2.4) and (3.0,1.2) .. (4.2,0.9);
+
+  \filldraw (1.2,3.2) circle (1.5pt) node[above left] {$A(p_1,V_1,T_1)$};
+  \filldraw (4.2,0.9) circle (1.5pt) node[above right] {$B(p_2,V_2,T_2)$};
+\end{tikzpicture}
+\end{document}

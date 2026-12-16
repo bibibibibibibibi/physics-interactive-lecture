@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% 问题2-5图 — 旋转木桶，人贴壁不掉
+% hash: f939c42eaa4192ba4
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.2, color=ink]
+
+  % Parameters
+  \pgfmathsetmacro{\myR}{3.0}   % barrel radius
+
+  % Center of barrel
+  \coordinate (O) at (0,0);
+
+  % ---- Barrel wall (thick circle) ----
+  \draw[very thick] (O) circle (\myR);
+
+  % ---- Center dot ----
+  \fill[pt] (O) circle (0.07) node[below left=2pt] {$O$};
+
+  % ---- Angular velocity ω: curved arrow just inside the barrel wall ----
+  \draw[vec, very thick]
+    ({\myR*0.88*cos(30)}, {\myR*0.88*sin(30)})
+    arc[start angle=30, delta angle=300, radius={\myR*0.88}];
+  \node at (0, {\myR*1.05}) {$\omega$};
+
+  % ---- Radius line R (dashed) from center to person ----
+  \draw[cons, thin] (O) -- (\myR, 0);
+
+  % ---- R label ----
+  \node at ({\myR*0.55}, -0.25) {$R$};
+
+  % ---- Person (filled block on inner wall, right side) ----
+  \filldraw[fill=gray!20, draw=black, thick]
+    ({\myR - 0.75}, -0.38) rectangle ({\myR}, 0.38);
+  \node at ({\myR - 0.38}, 0) {$m$};
+
+  % ---- Forces on the person ----
+
+  % Normal force F_N: from wall toward center (left)
+  \draw[vec, very thick]
+    ({\myR - 0.75}, 0.05) -- ++(-2.0, 0)
+    node[above, xshift=-4pt] {$\mathbf{F}_{\mathrm{N}}$};
+
+  % Gravity mg: downward
+  \draw[vec, very thick]
+    ({\myR - 0.38}, -0.38) -- ++(0, -1.6)
+    node[below] {$m\mathbf{g}$};
+
+  % Static friction F_f: upward along the wall, opposing gravity
+  \draw[vec, very thick]
+    ({\myR - 0.38}, 0.38) -- ++(0, 1.6)
+    node[above] {$\mathbf{F}_{\mathrm{f}}$};
+
+\end{tikzpicture}
+\end{document}

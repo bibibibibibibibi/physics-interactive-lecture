@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-7: Grounded cavity shielding internal field
+  % Grounded outer conductor
+  \draw[thick] (0,0) circle (2.2);
+  \draw[thick] (0,0) circle (1.2);
+  % Ground symbol
+  \draw[thick] (0,-2.2)--(0,-2.8);
+  \draw[thick] (-0.5,-2.8)--(0.5,-2.8);
+  \draw[thick] (-0.3,-3.1)--(0.3,-3.1);
+  \draw[thick] (-0.15,-3.4)--(0.15,-3.4);
+  % Charge inside
+  \fill[pt] (0,0) circle (2pt) node[right]{$+q$};
+  % Field lines inside cavity
+  \foreach \ang in {0,45,90,135,180,225,270,315}
+    \draw[vec,thick] ({0.3*cos(\ang)},{0.3*sin(\ang)})--({0.9*cos(\ang)},{0.9*sin(\ang)});
+  % NO field lines outside (grounded)
+  \node at (0,1.7){$E=0$};
+  \node at (0,-1.7){接地};
+\end{tikzpicture}
+\end{document}

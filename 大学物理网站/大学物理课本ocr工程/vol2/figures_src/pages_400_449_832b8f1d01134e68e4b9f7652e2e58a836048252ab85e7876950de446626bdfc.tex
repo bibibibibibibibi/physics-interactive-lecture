@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % armchair edge
+  \foreach \x/\y in {0/0,1/0,2/0,0.5/0.866,1.5/0.866,2.5/0.866} {
+    \fill[blue] (\x,\y) circle (2pt);
+  }
+  \draw[thick] (0,0) -- (1,0) -- (1.5,0.866) -- (2.5,0.866);
+  \draw[thick] (0.5,0.866) -- (1.5,0.866) -- (2,0) -- (3,0);
+  \node[below] at (1.5,-0.2) {armchair};
+
+\end{tikzpicture}
+\end{document}

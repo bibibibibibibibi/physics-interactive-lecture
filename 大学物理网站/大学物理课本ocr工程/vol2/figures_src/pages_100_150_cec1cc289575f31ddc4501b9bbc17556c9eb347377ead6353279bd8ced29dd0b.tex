@@ -1,0 +1,93 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=13cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % --- panel (a): slit divided into k=3 half-wave zones ---
+  \begin{scope}[xshift=0cm]
+    \def\w{3.6} \def\h{2.4}
+    \draw[thick] (0,\h/2) -- (0,-\h/2) -- (\w,-\h/2) -- (\w,\h/2) -- cycle;
+    % horizontal dividing lines for 3 zones
+    \foreach \y in {0.8,-0.8} {
+      \draw[thick] (0,\y) -- (\w,\y);
+    }
+    % alternating hatching
+    \fill[pattern=north east lines] (0,1.2) rectangle (\w,0.8);
+    \fill[pattern=north west lines] (0,-0.8) rectangle (\w,-1.2);
+    % labels
+    \node[left] at (0,1.2) {$A$};
+    \node[left] at (0,0.8) {$A_1$};
+    \node[left] at (0,-0.8) {$A_2$};
+    \node[left] at (0,-1.2) {$B$};
+    % width b
+    \draw[<->] (-0.6,1.2) -- (-0.6,-1.2) node[midway,left] {$b$};
+    % length l
+    \draw[<->] (0,-\h/2-0.5) -- (\w,-\h/2-0.5) node[midway,below] {$\ell$};
+  \end{scope}
+
+  % --- panel (b): ray diagram with AC = 3 * lambda/2 ---
+  \begin{scope}[xshift=6.8cm]
+    \def\slitx{0.5} \def\lensx{3.0} \def\screenx{9.0}
+    \def\top{1.2} \def\bot{-1.2}
+    \def\O{0.0} \def\Q{-1.4}
+
+    % three slits
+    \foreach \y in {0.9,0.0,-0.9} {
+      \draw[line width=2pt] (\slitx,\y+0.15) -- (\slitx,\y-0.15);
+    }
+
+    % lens
+    \draw[fill=gray!20] (\lensx,1.6) arc[start angle=90, end angle=-90, x radius=0.35, y radius=1.6]
+      -- (\lensx,-1.6) arc[start angle=-90, end angle=90, x radius=-0.35, y radius=1.6] -- cycle;
+    \node[above] at (\lensx,1.8) {$L$};
+
+    % screen
+    \draw[line width=3pt,gray] (\screenx,-2.0) -- (\screenx,2.0);
+    \node[right] at (\screenx,1.7) {$P$};
+
+    % incoming rays
+    \foreach \y in {0.9,0.0,-0.9} {
+      \draw[vec] (-0.8,\y) -- (\slitx-0.15,\y);
+    }
+
+    % rays to Q
+    \draw[vec,thin,gray] (\slitx,0.9) -- (\lensx,0.6) -- (\screenx,\Q);
+    \draw[vec,thin,gray] (\slitx,0.0) -- (\lensx,0.2) -- (\screenx,\Q);
+    \draw[vec,thin,gray] (\slitx,-0.9) -- (\lensx,-0.3) -- (\screenx,\Q);
+
+    % central ray to O
+    \draw[vec,thin,gray,dashed] (\slitx,0.0) -- (\lensx,0.0) -- (\screenx,\O);
+
+    % path difference AC
+    \draw[cons] (\slitx,0.9) -- (\slitx+0.8,0.9) -- (\slitx+0.8,0.0) -- (\slitx,0.0);
+    \node at (\slitx+1.2,0.45) {$\tfrac{\lambda}{2}$};
+
+    % grating constant / slit widths
+    \draw[<->] (\slitx-0.5,0.15) -- (\slitx-0.5,-0.15) node[midway,left] {$b$};
+    \draw[<->] (\slitx-0.5,-0.15) -- (\slitx-0.5,-0.75) node[midway,left] {$b'$};
+    \draw[<->] (\slitx-0.9,0.15) -- (\slitx-0.9,-0.75) node[midway,left] {$b+b'$};
+
+    % focal length f
+    \draw[<->] (\lensx,-1.8) -- (\screenx,-1.8) node[midway,below] {$f$};
+    % x
+    \draw[<->] (\screenx+0.4,\O) -- (\screenx+0.4,\Q) node[midway,right] {$x$};
+    \node[right] at (\screenx,\O+0.2) {$O$};
+    \node[right] at (\screenx,\Q-0.2) {$Q$};
+
+    % theta
+    \draw[cons] (\slitx,0.0) -- (\lensx+1.5,0.0);
+    \draw (\lensx+0.2,0.0) arc[start angle=0, end angle=-20, radius=0.6];
+    \node at (\lensx+0.9,-0.15) {$\theta$};
+
+    % AC label
+    \node at (\slitx+1.0,-1.0) {$AC=3\tfrac{\lambda}{2}$};
+  \end{scope}
+
+  \node at (1.8,-2.2) {(b) $k=3$};
+\end{tikzpicture}
+\end{document}

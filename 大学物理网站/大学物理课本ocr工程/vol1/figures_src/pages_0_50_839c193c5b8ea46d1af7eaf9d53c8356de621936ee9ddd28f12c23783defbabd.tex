@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, color=ink]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.9,0.85);
+  \coordinate (B) at (3.25,4.55);
+  \coordinate (D) at (1.6,4.75);
+
+  % axes
+  \draw[axis] (O) -- (5.6,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,5.4) node[below left] {$y$};
+
+  % trajectory: D -> B -> arc right and down -> A -> tail to C
+  \draw (D) .. controls (2.3,4.72) and (2.8,4.64) .. (B)
+        .. controls (4.15,4.35) and (4.55,3.3) .. (4.25,2.2)
+        .. controls (4.05,1.35) and (3.5,1.0) .. (A)
+        .. controls (2.3,0.68) and (1.5,0.5) .. (1.0,0.35);
+  \node[above left=1pt] at (D) {$D$};
+  \node[below=1pt] at (0.95,0.3) {$C$};
+
+  % position vectors and displacement
+  \draw[vec, thick] (O) -- (A) node[midway, above] {$\mathbf{r}_1$};
+  \draw[vec, thick] (O) -- (B) node[midway, above left] {$\mathbf{r}_2$};
+  \draw[vec, thick] (A) -- (B) node[midway, right] {$\Delta \mathbf{r}$};
+
+  % velocity tangent at A
+  \draw[vec, thick] (A) -- (4.35,1.95) node[right] {$\mathbf{v}$};
+
+  \fill[pt] (A) circle (1.2pt) node[right=2pt] {$A$};
+  \fill[pt] (B) circle (1.2pt) node[above right=1pt] {$B$};
+
+  \node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

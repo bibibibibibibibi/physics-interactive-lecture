@@ -1,0 +1,84 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.2, color=ink]
+
+  % ---- Cylinder cross-section (large circle, center O) ----
+  \coordinate (O) at (0,0);
+  \pgfmathsetmacro{\RR}{2.5}
+  \draw[thick] (O) circle (\RR);
+
+  % ---- Angular positions for the small rope segment ds ----
+  % Element centered at -30 deg, span = 16 deg
+  \pgfmathsetmacro{\phistart}{-38}
+  \pgfmathsetmacro{\phiend}{-22}
+  \pgfmathsetmacro{\phimid}{-30}
+
+  % ---- Radiation lines showing the rope wrap region ----
+  \draw[dotted] (-40:\RR) arc [start angle=-40, end angle=-90, radius=\RR];
+  \draw[dotted] (-20:\RR) arc [start angle=-20, end angle=50, radius=\RR];
+
+  % ---- Radii from O to ds endpoints (dashed) ----
+  \draw[cons] (O) -- (\phistart:\RR);
+  \draw[cons] (O) -- (\phiend:\RR);
+
+  % ---- Rope segment ds (thick highlight) ----
+  \draw[line width=2.2pt] (\phistart:\RR) arc [start angle=\phistart, end angle=\phiend, radius=\RR];
+
+  % ---- Center O ----
+  \fill[pt] (O) circle (1.2pt);
+  \node[below left=2pt] at (O) {$O$};
+
+  % ---- d(theta) angle arc at center, between the two endpoint radii ----
+  \draw[vec] (\phistart:0.55*\RR) arc [start angle=\phistart, end angle=\phiend, radius=0.55*\RR];
+  \node at ({\phimid+4}:0.78*\RR) {$\mathrm{d}\theta$};
+
+  % ---- Midpoint M of ds (force application point) ----
+  \coordinate (M) at (\phimid:\RR);
+
+  % ---- Tangent and outward-normal directions at M ----
+  % Radius vector: (cos(phi), sin(phi))
+  % Tangent (counter-clockwise): (-sin(phi), cos(phi))
+  % Normal (outward): (cos(phi), sin(phi))
+  \coordinate (tHat) at ({-sin(\phimid)}, {cos(\phimid)});
+  \coordinate (nHat) at ({cos(\phimid)}, {sin(\phimid)});
+
+  % ---- Coordinate axes Ox (tangent) and Oy (normal) at M ----
+  \draw[axis, gray, thin] (M) -- ($(M) + 1.8*(tHat)$) node[right] {$x$};
+  \draw[axis, gray, thin] (M) -- ($(M) + 1.8*(nHat)$) node[above] {$y$};
+  \node[gray, below=1pt] at (M) {$O'$};
+
+  % ---- Force vectors on ds (all act at M in this schematic) ----
+
+  % F_T(theta + dtheta): tension from the higher-angle side,
+  % acts counter-clockwise tangent (+x direction)
+  \draw[vec, very thick, blue!60!black] (M) -- ($(M) + 1.9*(tHat)$)
+    node[above right] {$\mathbf{F}_{\mathrm{T}}(\theta+\mathrm{d}\theta)$};
+
+  % F_T(theta): tension from the lower-angle side,
+  % acts clockwise tangent (-x direction)
+  \draw[vec, very thick, blue!60!black] (M) -- ($(M) - 1.9*(tHat)$)
+    node[below left] {$\mathbf{F}_{\mathrm{T}}(\theta)$};
+
+  % F_N: normal force from cylinder, radially outward (+y direction)
+  \draw[vec, very thick, red!60!black] (M) -- ($(M) + 1.6*(nHat)$)
+    node[above left] {$\mathbf{F}_{\mathrm{N}}$};
+
+  % F_f: friction force from cylinder on ds,
+  % opposes net tension tendency, acts clockwise tangent (-x direction)
+  \draw[vec, very thick, red!60!black] (M) -- ($(M) - 1.3*(tHat)$)
+    node[below right] {$\mathbf{F}_{\mathrm{f}}$};
+
+  % ---- ds label beside the thick arc ----
+  \node at (\phimid:{1.18*\RR}) {$\mathrm{d}s$};
+
+  % ---- Cylinder rotation direction hint (clockwise) ----
+  \draw[vec] (70:1.05) arc [start angle=70, end angle=20, radius=1.05];
+
+\end{tikzpicture}
+\end{document}

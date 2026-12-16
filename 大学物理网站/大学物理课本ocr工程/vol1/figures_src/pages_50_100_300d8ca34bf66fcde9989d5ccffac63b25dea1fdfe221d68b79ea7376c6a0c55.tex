@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Coordinate axes
+  \draw[axis] (-0.5,0) -- (7,0) node[below] {$x$};
+  \draw[axis] (0,-0.5) -- (0,4.5) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % Curved path from A to B, shown as several segments
+  \coordinate (A) at (0.5,0.8);
+  \coordinate (P1) at (1.8,2.2);
+  \coordinate (P2) at (3.2,3.0);
+  \coordinate (P3) at (4.5,3.5);
+  \coordinate (P4) at (5.8,3.8);
+  \coordinate (B) at (6.5,4.0);
+
+  % Draw the smooth curve (light) and the segmented approximation (bold)
+  \draw[gray, thin] (A) .. controls (1.8,2.5) and (3.5,3.5) .. (B);
+  \draw[thick] (A) -- (P1) -- (P2) -- (P3) -- (P4) -- (B);
+
+  % Points on path
+  \fill[pt] (A) circle (1.2pt) node[below left] {$A$};
+  \fill[pt] (B) circle (1.2pt) node[above right] {$B$};
+
+  % Displacement segments Δri
+  \node at (1.15,1.5) {$\Delta\mathbf{r}_{1}$};
+  \node at (2.5,2.6) {$\Delta\mathbf{r}_{2}$};
+  \node at (3.85,3.25) {$\Delta\mathbf{r}_{3}$};
+  \node at (5.15,3.65) {$\Delta\mathbf{r}_{4}$};
+
+  % Force vectors at each segment (example at a couple of points)
+  \coordinate (mid1) at (1.15,1.5);
+  \coordinate (mid2) at (2.5,2.6);
+  \coordinate (mid3) at (3.85,3.25);
+
+  \draw[vec, thick] (mid1) -- ++(0.8,0.3) node[right] {$\mathbf{F}_{1}$};
+  \draw[vec, thick] (mid2) -- ++(0.5,1.0) node[above] {$\mathbf{F}_{2}$};
+  \draw[vec, thick] (mid3) -- ++(-0.3,1.0) node[above] {$\mathbf{F}_{3}$};
+
+\end{tikzpicture}
+\end{document}

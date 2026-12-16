@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % crystal rhombus
+  \draw[thick,fill=gray!10] (0,2.2) -- (2.0,0.0) -- (0,-2.2) -- (-2.0,0.0) -- cycle;
+
+  % optic axis (vertical dashed line)
+  \draw[cons] (0,2.8) -- (0,-2.8);
+  \node[above] at (0,2.9) {$\mathrm{OA}$};
+  \node[below] at (0,-2.9) {$\mathrm{OA}$};
+
+  % light ray along optic axis
+  \draw[vec,thick] (0,2.5) -- (0,0.3);
+  \draw[vec,thick] (0,0.2) -- (0,-2.3);
+
+  % entry/exit dashed horizontal marks
+  \draw[cons] (-0.7,1.4) -- (0.7,1.4);
+  \draw[cons] (-0.7,-1.4) -- (0.7,-1.4);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\coordinate (S) at (1.2,2.5);
+\foreach \r in {0.5,1.0,1.5,2.0,2.5} {
+  \draw[blue,thin] (S) circle (\r);
+}
+\foreach \a in {30,90,150,210,270,330} {
+  \draw[vec,gray,thin] (S) -- +(\a:2.7);
+}
+\fill[pt] (S) circle (2pt) node[above left] {$S$};
+\node at (1.2,-0.4) {(a) spherical wave};
+\end{tikzpicture}
+\end{document}

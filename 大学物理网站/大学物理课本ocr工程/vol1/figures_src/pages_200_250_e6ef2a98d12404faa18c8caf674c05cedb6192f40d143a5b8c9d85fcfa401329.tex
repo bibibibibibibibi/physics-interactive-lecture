@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-19: Infinite plane with circular hole
+  \draw[axis] (-0.5,0)--(5,0) node[right]{$x$};
+  \draw[axis] (0,-1.5)--(0,2) node[left]{$y$};
+  \node[below left] at (0,0){$O$};
+  % Infinite plane (vertical line) with hole
+  \draw[thick] (2,-1.5)--(2,-0.3);
+  \draw[thick] (2,0.3)--(2,1.8);
+  % Hole center
+  \draw[cons] (2,-0.3) arc[start angle=-90,end angle=90,radius=0.3];
+  \draw[cons] (2,0.3) arc[start angle=90,end angle=270,radius=0.3];
+  \node at (2.6,0){$r$};
+  % Point P at distance x
+  \fill[pt] (4,0) circle (1.5pt) node[below]{$P$};
+  \draw[<->] (2,-0.4)--(4,-0.4) node[midway,below]{$x$};
+  % Sigma label
+  \node at (2.5,1.5){$\sigma$};
+  % Plus signs on plane
+  \foreach \y in {-1.2,-0.9,0.9,1.2,1.5}
+    \node at (2,\y){\small $+$};
+\end{tikzpicture}
+\end{document}

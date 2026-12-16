@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+
+  % LC oscillation circuit: capacitor + inductor in loop
+  \def\R{1.4}
+
+  % Inductor (top) - coil symbol
+  \draw[thick] (-\R,1.5) -- (-\R*0.6,1.5);
+  \draw[thick, decorate, decoration={coil, aspect=0.5, segment length=3mm, amplitude=2mm}]
+    (-\R*0.6,1.5) -- (\R*0.6,1.5);
+  \draw[thick] (\R*0.6,1.5) -- (\R,1.5);
+  \node[above] at (0,2.0) {$L$};
+
+  % Right wire down
+  \draw[thick] (\R,1.5) -- (\R,0);
+
+  % Capacitor (bottom) - two parallel plates
+  \draw[thick] (\R,0) -- (0.35,0);
+  \draw[thick, fill=gray!10] (0.25,-0.5) rectangle (0.35,0.5);
+  \draw[thick, fill=gray!10] (-0.25,-0.5) rectangle (-0.35,0.5);
+  \node[below] at (0,-0.7) {$C$};
+  \draw[thick] (0.35,0) -- (-0.25,0);
+  \draw[thick] (-0.35,0) -- (-\R,0);
+
+  % Left wire up
+  \draw[thick] (-\R,0) -- (-\R,1.5);
+
+  % Current direction arrows
+  \draw[vec, very thick, blue] (\R+0.3,1.0) -- (\R+0.3,0.5) node[right] {$i$};
+
+  % Charge indicators on capacitor
+  \node at (0.55,0.3) {$+q$};
+  \node at (-0.55,0.3) {$-q$};
+
+  % Oscillation equations
+  \node at (0,-1.5) {$q=q_{0}\cos(\omega t+\varphi)$};
+  \node at (0,-2.0) {$\omega=\frac{1}{\sqrt{LC}}$};
+
+\end{tikzpicture}
+\end{document}

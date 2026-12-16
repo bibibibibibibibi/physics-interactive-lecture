@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\tikzset{wave/.style={decorate,decoration={snake,amplitude=0.15cm,segment length=0.4cm}}}
+\fill[gray!12] (2,2) rectangle (8,3.2);
+\draw[thick] (2,3.2) -- (8,3.2) node[above]{$M_1$};
+\draw[thick] (2,2) -- (8,2) node[below]{$M_2$};
+\draw[vec,thick] (0.5,3.2) -- (3,3.2);
+\draw[vec,wave,red,thick] (3,3.2) -- (4.2,2);
+\draw[vec,wave,red,thick] (4.2,2) -- (8.5,2) node[midway,below]{ray 4};
+\draw[vec,thick,dashed] (3,3.2) -- (4.2,2);
+\draw[vec,thick,dashed] (4.2,2) -- (5.2,3.2);
+\draw[vec,thick,dashed] (5.2,3.2) -- (6.4,2);
+\draw[vec,wave,red,thick] (6.4,2) -- (8.5,2) node[midway,below]{ray 5};
+\node at (5,0.5) {transmitted rays 4,5 also interfere};
+\end{tikzpicture}
+\end{document}

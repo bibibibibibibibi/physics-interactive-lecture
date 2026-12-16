@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Seesaw (horizontal bar with pivot triangle)
+  \draw[thick] (-3,0) -- (3,0);
+  \draw[thick, fill=gray!30] (0,0) -- (0.3,-0.8) -- (-0.3,-0.8) -- cycle;
+  \fill[pt] (0,0) circle (1.2pt);
+  % Person M falling from height h
+  \fill[pt] (1.5,2.5) circle (2pt) node[above] {$M$};
+  \draw[vec, dashed] (1.5,2.5) -- (1.5,0.2);
+  \node[right] at (1.5,1.2) {$h$};
+  % Other person on seesaw
+  \fill[pt] (-2,0) circle (2pt) node[below] {$m$};
+  % Height label
+  \draw[<->] (1.8,0) -- (1.8,2.5) node[midway, right] {$h$};
+\end{tikzpicture}
+\end{document}

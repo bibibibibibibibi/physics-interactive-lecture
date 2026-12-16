@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Sprayer
+  \draw[thick] (0,1.5) rectangle (4,2.5);
+  \draw[thick] (0.5,1.8) rectangle (1,2.2); % piston
+  \draw[vec,thick] (1,2) -- (2.5,2);
+  \draw[thick] (3.5,1.0) -- (3.5,2.5);
+  \draw[thick] (1,1.5) -- (1,0.8);
+  \node at (2,3){喷雾器};
+  \draw[vec,thick] (3.8,2) -- (5,1.2) node[right]{雾滴};
+\end{tikzpicture}
+\end{document}

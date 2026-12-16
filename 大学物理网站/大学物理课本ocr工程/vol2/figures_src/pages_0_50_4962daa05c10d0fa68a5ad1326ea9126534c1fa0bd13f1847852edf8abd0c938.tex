@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Complex plane / phasor diagram
+  \draw[vec] (-1.6,0) -- (1.6,0) node[right] {Re};
+  \draw[vec] (0,-1.4) -- (0,1.4) node[above] {Im};
+
+  % Phasor vector
+  \draw[vec, very thick, blue] (0,0) -- (50:1.3) node[above right] {$\tilde{A}$};
+
+  % Projection on real axis
+  \draw[cons, gray] (50:1.3) -- (0.83,0);
+  \fill[pt] (0.83,0) circle (1.2pt);
+
+  % Angle
+  \draw[vec] (0.4,0) arc (0:50:0.4);
+  \node at (0.52,0.18) {\small $\varphi$};
+
+\end{tikzpicture}
+\end{document}

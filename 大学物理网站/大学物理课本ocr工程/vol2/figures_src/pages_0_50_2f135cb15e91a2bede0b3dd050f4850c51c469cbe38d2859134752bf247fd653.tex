@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Phase space diagram (phase portrait of SHM): dx/dt vs x
+  \draw[axis] (-2.2,0) -- (2.2,0) node[right] {$x$};
+  \draw[vec] (0,-2.0) -- (0,2.0) node[above] {$\dot{x}$};
+
+  % Origin
+  \node[below left] at (0,0) {$O$};
+
+  % Closed elliptical orbit (conservative system)
+  \draw[thick, blue] (0,0) ellipse (1.6cm and 1.3cm);
+
+  % Direction arrow (clockwise)
+  \draw[vec, blue, thick] (1.5,0.5) -- (1.3,0.9);
+
+  % Second smaller orbit (different energy)
+  \draw[thick, red, dashed] (0,0) ellipse (1.0cm and 0.8cm);
+
+  % Equilibrium point at center (center/focus type)
+  \fill[pt] (0,0) circle (1.5pt);
+
+  % Labels
+  \node[blue] at (1.8,1.5) {\small $E_{1}$};
+  \node[red] at (1.1,1.0) {\small $E_{2}$};
+
+  % Title
+  \node at (0,-2.5) {\small Phase Portrait};
+
+\end{tikzpicture}
+\end{document}

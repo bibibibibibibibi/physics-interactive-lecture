@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.1, color=ink]
+  % === 图1-21(a): t=0 时两系重合 ===
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (2.2,1.6);
+  % S 系坐标轴
+  \draw[axis, ->] (-0.3,0) -- (4,0) node[right] {$x$};
+  \draw[axis, ->] (0,-0.3) -- (0,2.5) node[above] {$y$};
+  \node[below left] at (O) {$O$};
+  % P 点 (t=0 时 P 与 P' 重合)
+  \fill[pt] (P) circle (2pt);
+  \node[above right] at (P) {$P,\;P'$};
+  \node[below left] at (0.5,-0.5) {(a)\ $t=0$};
+
+  % === 分隔线 ===
+  \draw[cons, dashed] (5,-0.5) -- (5,2.8);
+
+  % === 图1-21(b): Δt 后 S' 系右移 ===
+  \begin{scope}[xshift=6cm]
+    \coordinate (Op) at (0,0);       % S 系原点 O
+    \coordinate (Os) at (2.8,0);     % S' 系原点 O'
+    \coordinate (Pp) at (2.2,1.6);   % P' 在 S' 中位置
+    \coordinate (Q)  at (5.0,1.6);   % 质点 Q 的最终位置
+    % S 系坐标轴
+    \draw[axis, ->] (-0.3,0) -- (5.8,0) node[right] {$x$};
+    \draw[axis, ->] (0,-0.3) -- (0,2.5) node[above] {$y$};
+    \node[below left] at (Op) {$O$};
+    % S' 系坐标轴 (虚线，表示运动参考系)
+    \draw[cons, ->] (Os) -- ++(2.8,0) node[right] {$x'$};
+    \draw[cons, ->] (Os) -- ++(0,1.8) node[above] {$y'$};
+    \node[below] at (Os) {$O'$};
+    % 牵连位移 D = u Δt (S' 相对 S)
+    \draw[force, very thick, ->] (Op) -- (Os)
+      node[midway, below] {$\Delta\mathbf{D}=\mathbf{u}\Delta t$};
+    % P' 在 S' 中的位置
+    \fill[pt] (Pp) circle (2pt);
+    \node[above] at (Pp) {$P'$};
+    % Q 点 (质点最终位置)
+    \fill[pt] (Q) circle (2pt);
+    \node[above right] at (Q) {$Q$};
+    % 相对位移 r' (P' → Q, 在 S' 系中)
+    \draw[vec, thick, ->] (Pp) -- (Q)
+      node[midway, above] {$\Delta\mathbf{r}'$};
+    % 绝对位移 r (P → Q, 在 S 系中)
+    \draw[obj, thick, ->] ($(Op)+(P)$) -- (Q)
+      node[midway, left] {$\Delta\mathbf{r}$};
+    \node[below left] at (0.5,-0.5) {(b)\ $\Delta t$ 后};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

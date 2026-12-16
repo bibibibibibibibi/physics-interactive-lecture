@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\draw[thick] (0.5,2.5) -- (0.5,4.5);
+\fill[black] (0.5,3.0) circle(0.08) node[left]{$S'$};
+\fill[black] (0.5,4.0) circle(0.08) node[left]{$S''$};
+\node[left] at (0.3,3.5) {$S$};
+\draw[thick] (4,1) -- (4,5);
+\fill[white] (3.85,2.6) rectangle (4.15,2.9) node[below]{$S_1$};
+\fill[white] (3.85,3.6) rectangle (4.15,3.9) node[above]{$S_2$};
+\draw[vec,red,thick] (0.5,3.0) -- (4,2.75);
+\draw[vec,red,thick] (0.5,3.0) -- (4,3.75);
+\draw[vec,blue,thick] (0.5,4.0) -- (4,2.75);
+\draw[vec,blue,thick] (0.5,4.0) -- (4,3.75);
+\draw[thick] (8,0.5) -- (8,5.5);
+\foreach \y in {1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0} {\draw[red!70!black] (8.05,\y) -- (8.25,\y);}
+\foreach \y in {0.8,1.5,2.2,2.9,3.6,4.3,5.0} {\draw[blue!70!black,dashed] (8.05,\y) -- (8.25,\y);}
+\node[right] at (8.3,3) {$P$ (blurred)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9.5cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\coordinate (S1) at (2.0,3.2);
+\coordinate (S2) at (2.0,0.8);
+\fill[pt] (S1) circle (2.5pt) node[above left] {$S_1$};
+\fill[pt] (S2) circle (2.5pt) node[below left] {$S_2$};
+\begin{scope}
+  \clip (-0.2,-1.8) rectangle (9.2,5.0);
+  \draw[blue,thin] (S1) circle (0.5);
+  \draw[red,thin] (S2) circle (0.5);
+  \draw[blue,thin] (S1) circle (1.0);
+  \draw[red,thin] (S2) circle (1.0);
+  \draw[blue,thin] (S1) circle (1.5);
+  \draw[red,thin] (S2) circle (1.5);
+  \draw[blue,thin] (S1) circle (2.0);
+  \draw[red,thin] (S2) circle (2.0);
+  \draw[blue,thin] (S1) circle (2.5);
+  \draw[red,thin] (S2) circle (2.5);
+  \draw[blue,thin] (S1) circle (3.0);
+  \draw[red,thin] (S2) circle (3.0);
+  \draw[blue,thin] (S1) circle (3.5);
+  \draw[red,thin] (S2) circle (3.5);
+  \draw[blue,thin] (S1) circle (4.0);
+  \draw[red,thin] (S2) circle (4.0);
+\end{scope}
+\fill[pt] (7.0,2.0) circle (2.5pt) node[right] {$P$};
+\draw[cons] (S1) -- (7.0,2.0);
+\draw[cons] (S2) -- (7.0,2.0);
+\node at (4.5,4.7) {$\Delta r = r_2-r_1$};
+\end{tikzpicture}
+\end{document}

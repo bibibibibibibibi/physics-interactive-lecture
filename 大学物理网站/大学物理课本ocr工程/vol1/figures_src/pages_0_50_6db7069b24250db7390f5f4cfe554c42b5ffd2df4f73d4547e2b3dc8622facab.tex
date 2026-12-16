@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Center of the circle: C = (0, 3), radius R = 3
+  % The circle passes through origin O = (0, 0) — the starting point at t = 0
+  \coordinate (C) at (0,3);
+
+  % Axes Oxy
+  \draw[axis] (-1.5,0) -- (4.5,0) node[below] {$x$};
+  \draw[axis] (0,-0.8) -- (0,6.8) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % Circle radius R = 3
+  \draw[thick] (C) circle (3);
+
+  % Point P at omega*t = 90 deg (t = 5 s)
+  \coordinate (P) at ({3*sin(90)}, {3*(1-cos(90))});
+  \fill[pt] (P) circle (1.4pt) node[above right] {$P$};
+
+  % Position vector r from O to P
+  \draw[vec, thick] (0,0) -- (P) node[midway, above left] {$\boldsymbol{r}$};
+
+  % Dashed radii: center to O and center to P
+  \draw[cons] (C) -- (0,0);
+  \draw[cons] (C) -- (P) node[midway, above] {$R$};
+
+  % Center dot
+  \fill[pt] (C) circle (1.4pt);
+
+  % Angle arc at center: omega*t from CO (downward) to CP (rightward)
+  \draw[vec] ({0.8*cos(-90)}, {3+0.8*sin(-90)}) arc [start angle=-90, end angle=0, radius=0.8];
+  \node at ({1.15*cos(-45)}, {3+1.15*sin(-45)}) {$\omega t$};
+\end{tikzpicture}
+\end{document}

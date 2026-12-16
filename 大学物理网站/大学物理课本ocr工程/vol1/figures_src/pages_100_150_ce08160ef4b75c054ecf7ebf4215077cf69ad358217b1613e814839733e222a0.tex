@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Central axis Oz
+  \draw[axis, thick] (0,-0.5) -- (0,5) node[above] {$z$};
+
+  % Two particles 1 and 2 at different heights
+  \fill[pt] (1.5,1.5) circle (2pt) node[right] {$1$};
+  \fill[pt] (-1.5,3.5) circle (2pt) node[left] {$2$};
+
+  % Force pair F12' and F21' (equal, opposite, same line)
+  \draw[vec, thick] (1.5,1.5) -- (-0.3,2.5) node[midway, above] {$\mathbf{F}_{12}'$};
+  \draw[vec, thick] (-1.5,3.5) -- (0.3,2.5) node[midway, above] {$\mathbf{F}_{21}'$};
+
+  % Distance d to axis
+  \draw[cons] (0,1.5) -- (1.5,1.5) node[midway, below] {$r_{1}$};
+  \draw[cons] (0,3.5) -- (-1.5,3.5) node[midway, below] {$r_{2}$};
+
+  % Angle labels
+  \node at (2.0,1.2) {$\theta_{1}$};
+  \node at (-2.0,3.2) {$\theta_{2}$};
+
+  % d common lever arm
+  \draw[dotted] (0,2.5) -- (0.3,2.5);
+  \node[below] at (0,2.3) {$d$};
+
+\end{tikzpicture}
+\end{document}

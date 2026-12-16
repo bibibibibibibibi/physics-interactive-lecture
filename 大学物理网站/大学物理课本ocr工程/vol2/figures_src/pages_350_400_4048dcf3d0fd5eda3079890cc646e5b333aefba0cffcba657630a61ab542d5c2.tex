@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % nucleus
+  \fill[red] (3,1.5) circle (8pt);
+  \node[below] at (3,1.35) {$+e$};
+  % orbits
+  \draw[thick,blue] (3,1.5) circle (1.0);
+  \draw[thick,blue] (3,1.5) circle (1.8);
+  \draw[thick,blue] (3,1.5) circle (2.6);
+  \node[right] at (4.05,1.5) {$n=1$};
+  \node[right] at (4.85,1.5) {$n=2$};
+  \node[right] at (5.65,1.5) {$n=3$};
+  % electron on n=3
+  \fill[green!60!black] (3,4.1) circle (3pt);
+  \node[above] at (3,4.1) {$e^-$};
+  % transition arrow
+  \draw[vec,red,thick] (3,3.9) -- (3,2.7);
+
+\end{tikzpicture}
+\end{document}

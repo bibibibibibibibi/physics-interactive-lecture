@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (6.5,0) node[right] {$T/{\rm K}$};
+  \draw[vec] (0,0) -- (0,4.2) node[above] {$C_{V,{\rm m}}$};
+
+  % Step-like curve for hydrogen molar heat capacity
+  \draw[thick,smooth] plot coordinates {
+    (0.2,0.55)(0.5,0.55)(0.8,0.56)(1.2,0.62)(1.6,0.78)
+    (2.0,1.05)(2.4,1.35)(2.8,1.58)(3.2,1.72)(3.6,1.78)
+    (4.0,1.79)(4.5,1.95)(5.0,2.35)(5.4,2.75)(5.8,3.15)(6.2,3.45)
+  };
+
+  % Horizontal dashed reference lines
+  \draw[cons,gray] (0,0.55) -- (6.3,0.55) node[left,pos=0] {$\frac32R$};
+  \draw[cons,gray] (0,1.79) -- (6.3,1.79) node[left,pos=0] {$\frac52R$};
+  \draw[cons,gray] (0,3.45) -- (6.3,3.45) node[left,pos=0] {$\frac72R$};
+
+  % x-axis labels (logarithmic-ish)
+  \foreach \x/\lab in {0.3/10,0.8/50,1.3/100,2.3/500,3.3/1000,4.8/2500} {
+    \node[below,font=\tiny] at (\x,0) {\lab};
+  }
+\end{tikzpicture}
+\end{document}

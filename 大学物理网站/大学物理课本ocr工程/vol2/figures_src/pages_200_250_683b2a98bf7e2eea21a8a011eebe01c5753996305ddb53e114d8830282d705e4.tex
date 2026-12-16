@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % Background molecules (filled circles)
+  \foreach \pos in {
+    (0.3,4.5),(1.2,4.8),(2.0,4.2),(3.0,4.6),(3.8,4.3),
+    (0.2,3.4),(1.0,3.7),(1.9,3.1),(2.8,3.5),(3.7,3.0),(4.5,3.4),
+    (0.4,2.3),(1.3,2.6),(2.2,2.0),(3.1,2.4),(4.0,1.9),(4.8,2.3),
+    (0.3,1.2),(1.2,1.5),(2.1,0.9),(3.0,1.3),(3.9,0.8),(4.7,1.2),
+    (0.5,0.1),(1.4,0.4),(2.3,-0.2),(3.2,0.2),(4.1,-0.3)
+  }{
+    \fill[gray!70] \pos circle (4pt);
+  }
+
+  % Zigzag path through molecules (showing collisions)
+  \draw[thick] (0.6,3.8) -- (1.5,2.9) -- (2.4,3.5) -- (3.3,2.6) -- (4.2,3.2);
+
+  % Dashed cylinder / collision cross-section around path segment
+  \draw[cons] (1.5,2.9) -- (1.2,2.4);
+  \draw[cons] (1.5,2.9) -- (1.8,2.4);
+  \draw[cons] (2.4,3.5) -- (2.1,3.0);
+  \draw[cons] (2.4,3.5) -- (2.7,3.0);
+  \draw[cons] (3.3,2.6) -- (3.0,2.1);
+  \draw[cons] (3.3,2.6) -- (3.6,2.1);
+
+  % Molecule alpha (moving one)
+  \fill[pt] (0.6,3.8) circle (4pt) node[left] {$\alpha$};
+
+  % Collision diameter d labels
+  \draw[<->] (1.5,2.9) ++(0.3,0.35) -- ++(0,0.55) node[midway,right] {\small $d$};
+  \draw[<->] (2.4,3.5) ++(0.3,0.35) -- ++(0,0.55) node[midway,right] {\small $d$};
+
+  % d label at bottom
+  \draw[<->] (1.2,-0.1) -- (1.8,-0.1) node[midway,below] {$d$};
+
+  % Relative motion arrows
+  \draw[vec,gray] (1.0,3.3) -- (1.35,3.05);
+  \draw[vec,gray] (1.9,3.7) -- (1.6,3.4);
+  \draw[vec,gray] (2.8,3.1) -- (3.1,2.8);
+  \draw[vec,gray] (3.7,3.6) -- (3.4,3.3);
+\end{tikzpicture}
+\end{document}

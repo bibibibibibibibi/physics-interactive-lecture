@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.8,line cap=round,line join=round, color=ink]
+  % 3D box for gas layers (viscosity setup)
+  \def\bx{5} \def\by{2.2} \def\bz{1.6}
+
+  % Back edges (dashed)
+  \draw[cons,gray] (0,\by) -- (\bx,\by) -- (\bx+\bz*0.5,\by+0.6) -- (\bz*0.5,\by+0.6) -- cycle;
+  \draw[cons,gray] (\bx,0) -- (\bx,\by);
+  \draw[cons,gray] (\bz*0.5,0.6) -- (\bz*0.5,\by+0.6);
+
+  % Front face
+  \draw[thick] (0,0) rectangle (\bx,\by);
+  % Top
+  \draw[thick] (0,\by) -- (\bz*0.5,\by+0.6) -- (\bx+\bz*0.5,\by+0.6) -- (\bx,\by);
+  % Right side
+  \draw[thick] (\bx,0) -- (\bx+\bz*0.5,0.6) -- (\bx+\bz*0.5,\by+0.6);
+
+  % Vertical layer divisions
+  \foreach \x in {0.6,1.2,...,4.8} {
+    \draw[thin,gray] (\x,0) -- (\x+\bz*0.5*0.15,0.6*\x/\bx) -- (\x+\bz*0.5*0.15,\by+0.6*\x/\bx) -- (\x,\by);
+  }
+  % Horizontal divisions on front face
+  \foreach \y in {0.55,1.1,1.65} {
+    \draw[thin,gray] (0,\y) -- (\bx,\y);
+  }
+
+  % Coordinate axes
+  \draw[axis,thick] (-0.2,-0.2) -- (1.0,-0.6) node[below] {$z$};
+  \draw[axis,thick] (-0.2,0) -- (-0.2,3.0) node[above] {$y$};
+  \draw[axis,thick] (0,-0.3) -- (\bx+0.5,-0.3) node[right] {$x$};
+  \node[below left] at (0,0) {$O$};
+
+  % Velocity arrows (increasing with y)
+  \draw[vec,thick,gray] (1.0,1.1) -- (1.0,2.0) node[above] {$v_1$};
+  \draw[vec,thick,gray] (1.8,1.1) -- (1.8,2.5);
+  \draw[vec,thick,gray] (2.6,1.1) -- (2.6,3.0);
+  \draw[vec,thick,gray] (3.4,1.1) -- (3.4,3.5);
+  \draw[vec,thick,gray] (4.2,1.1) -- (4.2,4.0) node[above] {$v_2$};
+\end{tikzpicture}
+\end{document}

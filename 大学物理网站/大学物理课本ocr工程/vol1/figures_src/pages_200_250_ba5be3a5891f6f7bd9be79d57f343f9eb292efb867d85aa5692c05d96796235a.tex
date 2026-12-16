@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-24: Millikan oil drop experiment
+  % Two parallel plates
+  \draw[thick] (-2,1.5)--(2,1.5);
+  \draw[thick] (-2,-1.5)--(2,-1.5);
+  % Plus/minus on plates
+  \foreach \x in {-1.5,-0.5,0.5,1.5} \node at (\x,1.8){$+$};
+  \foreach \x in {-1.5,-0.5,0.5,1.5} \node at (\x,-1.8){$-$};
+  % Oil drop between plates
+  \fill[pt] (0,0) circle (2.5pt) node[right]{$-q$};
+  % Forces
+  \draw[vec,thick] (0,0)--(0,-1.0) node[right]{$\mathbf{P}$};
+  \draw[vec,thick] (0,0)--(0,0.8) node[right]{$\mathbf{F}_{\mathrm{e}}$};
+  % Sprayer
+  \draw[thick] (-0.3,2.3) ellipse (0.3 and 0.15);
+  \draw[thick] (-0.3,2.45)--(-0.3,2.8);
+  \draw[vec] (-0.3,2.3)--(-0.3,1.6);
+  \node at (-0.8,2.3){喷雾器};
+  % E field direction
+  \draw[vec] (2.5,1.0)--(2.5,0.2) node[midway,right]{$\mathbf{E}$};
+  % Voltage
+  \draw[thick] (-2.5,1.5)--(-2.5,2.5);
+  \draw[thick] (-2.5,-1.5)--(-2.5,-2.5);
+  \node at (-2.5,2.8){$+$};
+  \node at (-2.5,-2.8){$-$};
+  \node at (-3.0,0){$U$};
+  % Microscope
+  \draw[thick] (3,0) rectangle (3.8,0.8);
+  \node at (3.4,-0.3){显微镜};
+\end{tikzpicture}
+\end{document}

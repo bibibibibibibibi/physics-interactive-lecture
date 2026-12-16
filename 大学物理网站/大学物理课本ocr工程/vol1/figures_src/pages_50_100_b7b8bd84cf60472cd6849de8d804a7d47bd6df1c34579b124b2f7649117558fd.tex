@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Origin O (m' fixed mass)
+  \fill[pt] (0,0) circle (1.5pt) node[below left] {$O$};
+  \node at (-0.2,0.3) {$m'$};
+
+  % Curved path from A to B
+  \draw[thick] (2.5,3.5) .. controls (4,2.5) and (3,1.5) .. (5,0.8)
+    node[pos=0, above left] {$A$}
+    node[pos=1, right] {$B$};
+
+  % Position vectors r_A and r_B from O
+  \draw[cons,->] (0,0) -- (2.5,3.5) node[midway, left] {$\mathbf{r}_{A}$};
+  \draw[cons,->] (0,0) -- (5,0.8) node[midway, below right] {$\mathbf{r}_{B}$};
+
+  % Some point P along path
+  \coordinate (P) at (3.5,2.2);
+  \fill[pt] (P) circle (1.2pt);
+
+  % Position vector r to P
+  \draw[cons,->] (0,0) -- (P) node[midway, above left] {$\mathbf{r}$};
+
+  % Unit vector e_r
+  \draw[vec, thick] (P) -- ($(P)!0.8!(0,0)$) node[left] {$\mathbf{e}_{r}$};
+
+  % dr vector along path at P
+  \draw[vec, thick] (P) -- ++(0.9,-0.3) node[right] {$\mathrm{d}\mathbf{r}$};
+
+  % Angle theta between e_r and dr
+  \pgfmathsetmacro{\angA}{atan2(-0.3,0.9)}
+  \pgfmathsetmacro{\angB}{atan2(-2.2,-3.5)}
+  \draw[vec] ($(P)+({\angB}:0.6)$) arc [start angle={\angB}, end angle={\angA}, radius=0.6];
+  \node at ($(P)+(-30:0.95)$) {$\theta$};
+
+\end{tikzpicture}
+\end{document}

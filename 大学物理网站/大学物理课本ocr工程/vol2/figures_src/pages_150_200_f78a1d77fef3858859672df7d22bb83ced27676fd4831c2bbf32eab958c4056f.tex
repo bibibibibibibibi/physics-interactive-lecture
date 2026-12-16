@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % outer disk
+  \draw[thick, fill=white] (0,0) circle (3);
+  % inner hole
+  \draw[thick, fill=white] (0,0) circle (1.1);
+
+  % photoelastic fringe pattern: many isochromatic closed curves
+  % Vertical symmetric fringes
+  \draw[thick] (-2.4,-1.6) .. controls (-2.6,0) and (-2.6,0) .. (-2.4,1.6);
+  \draw[thick] (-1.9,-2.3) .. controls (-2.1,-0.5) and (-2.1,0.5) .. (-1.9,2.3);
+  \draw[thick] (-1.5,-2.6) .. controls (-1.7,-0.5) and (-1.7,0.5) .. (-1.5,2.6);
+  \draw[thick] (-1.0,-2.8) .. controls (-1.2,-0.5) and (-1.2,0.5) .. (-1.0,2.8);
+  \draw[thick] (1.0,-2.8) .. controls (1.2,-0.5) and (1.2,0.5) .. (1.0,2.8);
+  \draw[thick] (1.5,-2.6) .. controls (1.7,-0.5) and (1.7,0.5) .. (1.5,2.6);
+  \draw[thick] (1.9,-2.3) .. controls (2.1,-0.5) and (2.1,0.5) .. (1.9,2.3);
+  \draw[thick] (2.4,-1.6) .. controls (2.6,0) and (2.6,0) .. (2.4,1.6);
+
+  % Horizontal fringes
+  \draw[thick] (-2.3,-1.7) .. controls (0,-1.9) and (0,-1.9) .. (2.3,-1.7);
+  \draw[thick] (-2.7,-1.2) .. controls (0,-1.4) and (0,-1.4) .. (2.7,-1.2);
+  \draw[thick] (-2.8,-0.6) .. controls (0,-0.8) and (0,-0.8) .. (2.8,-0.6);
+  \draw[thick] (-2.8,0.6) .. controls (0,0.8) and (0,0.8) .. (2.8,0.6);
+  \draw[thick] (-2.7,1.2) .. controls (0,1.4) and (0,1.4) .. (2.7,1.2);
+  \draw[thick] (-2.3,1.7) .. controls (0,1.9) and (0,1.9) .. (2.3,1.7);
+
+  % Inner ring fringes
+  \draw[thick] (-1.5,-1.7) .. controls (-1.6,-0.6) and (-1.6,0.6) .. (-1.5,1.7);
+  \draw[thick] (1.5,-1.7) .. controls (1.6,-0.6) and (1.6,0.6) .. (1.5,1.7);
+
+  % Top compressive clamp (small filled rectangle)
+  \draw[thick, fill=black] (-0.5,3.0) rectangle (0.5,3.3);
+
+  % Bottom compressive clamp
+  \draw[thick, fill=black] (-0.5,-3.3) rectangle (0.5,-3.0);
+
+  % arrow showing applied force direction
+  \draw[vec, very thick] (3.5,1.0) -- (2.6,0.4);
+  \node[right] at (3.5,1.0) {\small $\sigma$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+.wave-field {
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.wave-field-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 83%, transparent 100%);
+}
+
+.wave-field-motion {
+  position: absolute;
+  inset-inline-end: clamp(14px, 3vw, 48px);
+  inset-block-end: clamp(14px, 3vw, 36px);
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d8e3f4;
+  border-radius: 50%;
+  background: #ffffffd6;
+  color: #2458dc;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.wave-field-motion:hover { background: #eff5ff; }
+.wave-field-motion:focus-visible { outline: 2px solid #2458dc; outline-offset: 3px; }

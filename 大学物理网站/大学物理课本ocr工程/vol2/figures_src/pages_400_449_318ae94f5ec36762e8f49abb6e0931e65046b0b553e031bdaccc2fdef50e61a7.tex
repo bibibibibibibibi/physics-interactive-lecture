@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % surface with atoms
+  \foreach \x in {0,0.6,1.2,1.8,2.4,3.0,3.6} {
+    \fill[blue] (\x,0.3) circle (3pt);
+  }
+  % tip at fixed height
+  \draw[thick,fill=gray!50] (1.5,2.0) -- (1.8,2.5) -- (2.2,2.5) -- (2.5,2.0) -- cycle;
+  \draw[cons] (1.75,2.0) -- (1.75,0.45);
+  \draw[cons] (2.25,2.0) -- (2.25,0.45);
+  \node[right] at (2.6,2.25) {\small tip};
+  \node[right] at (2.6,1.2) {\small $z=\mathrm{const}$};
+  \draw[vec,red,thick] (2.5,1.5) -- (3.5,1.5);
+  \node[right] at (3.5,1.5) {$I$ varies};
+
+\end{tikzpicture}
+\end{document}

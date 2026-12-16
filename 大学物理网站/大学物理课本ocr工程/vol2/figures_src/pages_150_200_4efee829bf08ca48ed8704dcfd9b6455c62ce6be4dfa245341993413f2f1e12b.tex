@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=13cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % === LEFT PANEL (a) U=0 ===
+  % Analyzer at top
+  \draw[thick, fill=gray!10] (-6.0,2.5) rectangle (-1.5,2.8);
+  \draw[<->, thick] (-3.8,2.9) -- (-3.8,3.3);
+  \node[right] at (-3.8,3.1) {\small Analyzer};
+
+  % Label absorbed (above)
+  \node[above] at (-3.8,3.5) {\small Absorbed};
+
+  % LC cell box
+  \draw[thick] (-6.0,-1.0) rectangle (-1.5,2.0);
+  % liquid crystal molecules (all vertical ellipses)
+  \foreach \row in {0,1,2,3,4} {
+    \foreach \col in {0,1,2,3,4,5,6,7,8,9} {
+      \pgfmathsetmacro{\xx}{-5.8 + \col*0.46}
+      \pgfmathsetmacro{\yy}{-0.7 + \row*0.4}
+      \draw[thick] (\xx-0.12,\yy-0.16) .. controls (\xx-0.12,\yy+0.05) and (\xx+0.12,\yy+0.05) .. (\xx+0.12,\yy-0.16);
+    }
+  }
+
+  % Polarizer at bottom
+  \draw[thick, fill=gray!10] (-6.0,-1.6) rectangle (-1.5,-1.3);
+  \draw[<->, thick] (-3.8,-1.2) -- (-3.8,-0.8);
+  \node[right] at (-3.8,-1.0) {\small Polarizer};
+
+  % Bottom incident label
+  \draw[vec, thick] (-3.8,-2.2) -- (-3.8,-1.7);
+  \node[below] at (-3.8,-2.3) {\small Incident};
+  % Linear pol light arrow
+  \draw[<->, thick] (-3.8,-0.6) -- (-3.8,-0.3);
+  \node[right] at (-3.8,-0.45) {\small Linear pol.};
+
+  % (a) tag
+  \node at (-3.8,-3.5) {$(a)$ $U=0$};
+
+  % === RIGHT PANEL (b) U>U_th ===
+  % Analyzer at top
+  \draw[thick, fill=gray!10] (1.5,2.5) rectangle (6.0,2.8);
+  \draw[<->, thick] (3.7,2.9) -- (3.7,3.3);
+  \node[right] at (3.7,3.1) {\small Analyzer};
+
+  % Above: partial transmittance
+  \draw[vec, thick] (3.7,3.5) -- (3.7,4.2);
+  \node[above] at (3.7,3.7) {\small Partial};
+  \node[above] at (3.7,3.95) {\small transparent};
+
+  % LC cell box
+  \draw[thick] (1.5,-1.0) rectangle (6.0,2.0);
+  % liquid crystal molecules at various tilts (showing tilt with applied field)
+  \foreach \row in {0,1,2,3,4} {
+    \foreach \col in {0,1,2,3,4,5,6,7,8,9} {
+      \pgfmathsetmacro{\xx}{1.7 + \col*0.46}
+      \pgfmathsetmacro{\yy}{-0.7 + \row*0.4}
+      \begin{scope}[shift={(\xx,\yy)}]
+        \draw[thick, rotate=20] (-0.12,-0.16) .. controls (-0.12,0.05) and (0.12,0.05) .. (0.12,-0.16);
+      \end{scope}
+    }
+  }
+
+  % Polarizer at bottom
+  \draw[thick, fill=gray!10] (1.5,-1.6) rectangle (6.0,-1.3);
+  \draw[<->, thick] (3.7,-1.2) -- (3.7,-0.8);
+  \node[right] at (3.7,-1.0) {\small Polarizer};
+
+  % Incident
+  \draw[vec, thick] (3.7,-2.2) -- (3.7,-1.7);
+  \node[below] at (3.7,-2.3) {\small Incident};
+  % Linear pol light arrow
+  \draw[<->, thick] (3.7,-0.6) -- (3.7,-0.3);
+  \node[right] at (3.7,-0.45) {\small Linear pol.};
+
+  % E field, phi angle label
+  \draw[vec, thick] (5.4,1.4) -- (5.4,2.4);
+  \node[right] at (5.4,1.9) {\small $E$};
+  \draw (5.0,0.5) arc (200:240:0.7);
+  \node at (5.0,0.8) {\small $\varphi$};
+
+  % Elliptical polarization label between cell and analyzer
+  \node[right] at (6.0,1.4) {\small Elliptical};
+  \node[right] at (6.0,1.0) {\small pol.};
+
+  % (b) tag
+  \node at (3.7,-3.5) {$(b)$ $U>U_{\mathrm{th}}$};
+
+\end{tikzpicture}
+\end{document}

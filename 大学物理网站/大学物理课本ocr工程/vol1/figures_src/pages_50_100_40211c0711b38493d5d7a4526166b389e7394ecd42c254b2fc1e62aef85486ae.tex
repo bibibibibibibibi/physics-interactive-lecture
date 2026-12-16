@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+% 习题2-6图 —— 斜面，底边AB=l，倾角α，物体m从顶端下滑
+% hash: 40211c0711b38493d5d7a4526166b389e7394ecd42c254b2fc1e62aef85486ae
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.0,
+  every node/.style={font=\small}
+]
+
+% ---- Parameters ----
+\pgfmathsetmacro{\baseLen}{5.5}         % horizontal base length (AB)
+\pgfmathsetmacro{\ang}{32}              % incline angle (degrees)
+\pgfmathsetmacro{\height}{\baseLen * tan(\ang)} % vertical height
+\pgfmathsetmacro{\blockT}{0.62}         % block position along incline (fraction from bottom)
+\pgfmathsetmacro{\bx}{\blockT * \baseLen}
+\pgfmathsetmacro{\by}{\blockT * \height}
+\pgfmathsetmacro{\bhw}{0.55}             % block half-width
+\pgfmathsetmacro{\bhh}{0.40}             % block half-height
+
+% ---- Ground line ----
+\draw[line width=0.8pt] (-0.6, 0) -- (\baseLen + 0.5, 0);
+
+% ---- Right triangle (right angle at B) ----
+% A = (0,0), B = (\baseLen,0), C = (\baseLen,\height)
+\fill[gray!16] (0,0) -- (\baseLen, 0) -- (\baseLen, \height) -- cycle;
+\draw[thick] (0,0) -- (\baseLen, 0) -- (\baseLen, \height) -- cycle;
+
+% ---- Right-angle mark at B ----
+\draw[thin] (\baseLen - 0.35, 0) -- (\baseLen - 0.35, 0.35) -- (\baseLen, 0.35);
+
+% ---- Angle arc α at A ----
+\draw (0.85, 0) arc (0:\ang:0.85);
+\node at (1.05, 0.26) {$\alpha$};
+
+% ---- Point labels A, B ----
+\fill[pt] (0,0) circle (0.06) node[below left=1pt] {$A$};
+\fill[pt] (\baseLen, 0) circle (0.06) node[below right=1pt] {$B$};
+
+% ---- Base length dimension ----
+\draw[thin] (0, -0.55) -- (\baseLen, -0.55);
+\draw[thin] (0, -0.40) -- (0, -0.70);
+\draw[thin] (\baseLen, -0.40) -- (\baseLen, -0.70);
+\node at (\baseLen/2, -0.55) [below=2pt] {$l$};
+
+% ---- Block m on the incline ----
+\begin{scope}[shift={(\bx, \by)}, rotate=\ang]
+  \fill[gray!38] (-\bhw, 0) rectangle (\bhw, 2*\bhh);
+  \draw[thick] (-\bhw, 0) rectangle (\bhw, 2*\bhh);
+  \node at (0, \bhh) {$m$};
+\end{scope}
+
+% ---- Velocity arrow (sliding down along incline) ----
+\coordinate (Vbase) at ({\bx + 0.25*\baseLen}, {\by + 0.25*\height});
+\pgfmathsetmacro{\vdx}{-0.28 * \baseLen}
+\pgfmathsetmacro{\vdy}{-0.28 * \height}
+\draw[vec, very thick] (Vbase) -- ++(\vdx, \vdy) node[below left=2pt] {$\mathbf{v}$};
+
+\end{tikzpicture}
+\end{document}

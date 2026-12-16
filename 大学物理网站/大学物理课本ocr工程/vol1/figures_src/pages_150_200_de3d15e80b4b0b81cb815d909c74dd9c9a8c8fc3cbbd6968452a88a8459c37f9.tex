@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-21(a): Gauss surface inside charged spherical shell
+  % Outer spherical shell
+  \draw[thick] (0,0) circle (2.5);
+  % Inner Gaussian surface (dashed)
+  \draw[cons] (0,0) circle (1.5);
+  % Radius labels
+  \draw[vec] (0,0)--(2.2,1.2) node[midway,above]{$R$};
+  \draw[vec] (0,0)--(1.1,1.0) node[midway,below]{$r$};
+  % Point P
+  \fill[pt] (0.8,1.27) circle (1pt) node[right]{$P$};
+  % Center
+  \fill[pt] (0,0) circle (1pt) node[below left]{$O$};
+  % Sum q = 0
+  \node at (0,-3){$\sum q = 0$};
+  % Plus signs on shell
+  \foreach \ang in {0,30,60,90,120,150,180,210,240,270,300,330}
+    \node at ({2.5*cos(\ang)},{2.5*sin(\ang)}){\small $+$};
+\end{tikzpicture}
+\end{document}

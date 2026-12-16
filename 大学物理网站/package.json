@@ -1,0 +1,24 @@
+{
+  "name": "university-physics-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "大学物理学习平台 — 纯静态站（积木式内容框架）",
+  "scripts": {
+    "dev": "node server.js",
+    "check": "node tools/check.js",
+    "check:live": "node tools/check_live.js",
+    "check:all": "node tools/check.js ch01 && node tools/check.js ch02 && node tools/check.js ch03 && node tools/check.js ch04 && node tools/check.js ch05 && node tools/check.js ch06 && node tools/check.js ch07 && node tools/check.js ch08 && node tools/check.js ch09 && node tools/check.js ch10 && node tools/check.js ch11 && node tools/check.js ch12 && node tools/check.js ch13 && node tools/check.js ch14 && node tools/check.js ch15"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "jsdom": "^24.1.3",
+    "jsonwebtoken": "^9.0.3",
+    "katex": "^0.18.4",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "prisma": "^6.19.3"
+  }
+}

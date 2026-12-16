@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-13(b): Negative point charge field lines
+  \fill[pt] (0,0) circle (2.5pt) node[below right]{$-$};
+  % Radial field lines inward
+  \foreach \ang in {0,22.5,45,67.5,90,112.5,135,157.5,180,202.5,225,247.5,270,292.5,315,337.5}
+    \draw[vec,thick] ({2.8*cos(\ang)},{2.8*sin(\ang)})--({0.5*cos(\ang)},{0.5*sin(\ang)});
+  \node at (0,-3.5){(b) 负电荷};
+\end{tikzpicture}
+\end{document}

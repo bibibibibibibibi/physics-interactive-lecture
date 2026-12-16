@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Grid
+  \draw[thin, gray!50, step=0.5] (-2.5,-2.5) grid (2.5,2.5);
+
+  % Axes
+  \draw[thick, ->] (-2.7,0) -- (2.7,0) node[right] {\small $p$};
+  \draw[thick, ->] (0,-2.7) -- (0,2.7) node[above] {\small $p'$};
+
+  % Labels at ±a, ±2a on both axes
+  \foreach \v/\lbl in {1/a, 2/2a} {
+    \draw (\v,0.05) -- (\v,-0.05) node[below] {\small $\lbl$};
+    \draw (-\v,0.05) -- (-\v,-0.05) node[below] {\small $-\lbl$};
+    \draw (0.05,\v) -- (-0.05,\v) node[left] {\small $\lbl$};
+    \draw (0.05,-\v) -- (-0.05,-\v) node[left] {\small $-\lbl$};
+  }
+
+  % Hyperbola curve (real object -> real image: 1/p + 1/p' = 1/a > 0)
+  % Use explicit coordinates for one branch
+  \draw[thick, smooth] plot coordinates {
+    (-2.2,-2.0) (-1.7,-1.7) (-1.4,-1.4) (-1.2,-1.0) (-1.1,-0.6) (-1.05,0.0)
+  };
+  % other branch (lower right - virtual image)
+  \draw[thick, smooth] plot coordinates {
+    (1.05,-2.4) (1.2,-1.8) (1.4,-1.4) (1.7,-1.0) (2.0,-0.7) (2.2,-0.4) (2.4,-0.3)
+  };
+
+  % Region labels
+  \node at (-1.5,1.5) {\small Real};
+  \node at (-1.5,1.2) {\small image};
+  \node[above] at (-1.5,1.85) {\small $\uparrow$};
+  \node at (1.5,1.5) {\small Real};
+  \node at (1.5,1.2) {\small image};
+  \node[above] at (1.5,1.85) {\small $\uparrow$};
+
+  \node at (-1.5,-1.5) {\small Virtual};
+  \node at (-1.5,-1.2) {\small object};
+
+  \node at (1.5,-1.7) {\small Virtual};
+  \node at (1.5,-1.4) {\small image};
+
+\end{tikzpicture}
+\end{document}

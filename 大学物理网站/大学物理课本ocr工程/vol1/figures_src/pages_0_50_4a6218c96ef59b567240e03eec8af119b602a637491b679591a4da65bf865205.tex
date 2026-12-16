@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth,
+  x={(1cm,0cm)}, y={(0cm,1cm)}, z={(-0.55cm,-0.5cm)}]
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at (3.2,2.6,2.2);
+  \coordinate (Px) at (3.2,0,0);
+  \coordinate (Py) at (0,2.6,0);
+  \coordinate (Pz) at (0,0,2.2);
+  \coordinate (Pxz) at (3.2,0,2.2);
+  \coordinate (Pyz) at (0,2.6,2.2);
+
+  % axes
+  \draw[axis] (O) -- (4.6,0,0) node[below right] {$x$};
+  \draw[axis] (O) -- (0,3.6,0) node[above left] {$y$};
+  \draw[axis] (O) -- (0,0,3.4) node[below left] {$z$};
+  % negative z hint (as in original, axis extends behind O)
+  \draw[vec] (O) -- (0,0,4.2);
+
+  % unit vectors
+  \draw[vec, thick] (O) -- (0.65,0,0) node[midway, above] {$\mathbf{i}$};
+  \draw[vec, thick] (O) -- (0,0.65,0) node[midway, right] {$\mathbf{j}$};
+  \draw[vec, thick] (O) -- (0,0,0.8) node[midway, left] {$\mathbf{k}$};
+
+  % position vector
+  \draw[vec, thick] (O) -- (P) node[midway, above right] {$\mathbf{r}$};
+  \fill[pt] (P) circle (1.2pt) node[right=2pt] {$P$};
+
+  % dashed projection box
+  \draw[cons] (P) -- (Pxz);
+  \draw[cons] (P) -- (Pyz);
+  \draw[cons] (Pyz) -- (Py);
+  \draw[cons] (Pyz) -- (Pz);
+  \draw[cons] (Pxz) -- (Px);
+  \draw[cons] (Pxz) -- (Pz);
+
+  % component arrows
+  \draw[<->] ([yshift=-6pt]O) -- ([yshift=-6pt]Px) node[midway, below] {$x$};
+  \draw[<->] ([xshift=-14pt]O) -- ([xshift=-14pt]Py) node[midway, left] {$y$};
+  \draw[<->] ([xshift=6pt,yshift=8pt]O) -- ([xshift=6pt,yshift=8pt]Pz) node[midway, above left] {$z$};
+
+  \node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.95,line cap=round,line join=round, color=ink]
+  % Frame S (stationary)
+  \draw[axis,thick] (0,0) -- (5.5,0) node[right] {$x$};
+  \draw[axis,thick] (0,0) -- (0,3.8) node[above] {$y$};
+  \draw[axis,thick] (0,0) -- (-1,-0.8) node[left] {$z$};
+  \node[below left] at (0,0) {$O$};
+  \node at (0.25,3.3) {S};
+
+  % Frame S' (moving at v)
+  \begin{scope}[xshift=1.8cm]
+    \draw[axis,thick] (0,0) -- (4.5,0) node[right] {$x'$};
+    \draw[axis,thick] (0,0) -- (0,3.8) node[above] {$y'$};
+    \draw[axis,thick] (0,0) -- (-1,-0.8) node[left] {$z'$};
+    \node[below left] at (0,0) {$O'$};
+    \node at (0.25,3.3) {S'};
+  \end{scope}
+
+  % Velocity v
+  \draw[vec,thick,gray] (2.0,3.5) -- (3.0,3.5) node[midway,above] {$v$};
+
+  % Rod of proper length l₀ in S' frame
+  \draw[thick,|<->|] (3.6,0.7) -- (4.9,0.7) node[midway,above] {$l_0$};
+  \draw[thick] (3.6,0.55) -- (3.6,0.85);
+  \draw[thick] (4.9,0.55) -- (4.9,0.85);
+  \node[below,font=\small] at (3.6,0.5) {$x'_1$};
+  \node[below,font=\small] at (4.9,0.5) {$x'_2$};
+
+  % Points A and B marking rod ends in S frame
+  \node[left] at (1.8,0.7) {$A$};
+  \node[right] at (4.9,0.7) {$B$};
+\end{tikzpicture}
+\end{document}

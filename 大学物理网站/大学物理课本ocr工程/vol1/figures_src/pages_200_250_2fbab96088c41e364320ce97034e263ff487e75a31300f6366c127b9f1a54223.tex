@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-25: Work done in non-uniform electric field
+  \fill[pt] (0,0) circle (2pt) node[below right]{$O$};
+  \node at (0.3,-0.3){$q$};
+  % Curved path from A to B
+  \draw[thick] (0.8,2.5) node[left]{$A$}
+    .. controls (1.5,2.0) and (2.5,1.5) .. (3.5,2.8) node[right]{$B$};
+  % Point C on path with dl
+  \coordinate (C) at (2.0,2.0);
+  \fill[pt] (C) circle (1pt) node[below]{$C$};
+  % Vector r from O to C
+  \draw[vec,thick] (0,0)--(C) node[midway,above left]{$\mathbf{r}$};
+  % dl at C
+  \draw[vec,thick] (C)--++(0.6,0.4) node[right]{$\mathrm{d}\mathbf{l}$};
+  % E at C (radial from O)
+  \draw[vec,thick] (C)--++(0.5,0.5) node[above]{$\mathbf{E}$};
+  % Angle theta
+  \draw[vec] (2.0,2.0)++(0.15,0.15) arc[start angle=45,end angle=34,radius=0.5];
+  \node at (2.5,2.35){$\theta$};
+  % r_A and r_B
+  \draw[cons] (0,0)--(0.8,2.5);
+  \draw[cons] (0,0)--(3.5,2.8);
+  \node at (0.5,1.5){$r_A$};
+  \node at (2.3,1.5){$r_B$};
+\end{tikzpicture}
+\end{document}

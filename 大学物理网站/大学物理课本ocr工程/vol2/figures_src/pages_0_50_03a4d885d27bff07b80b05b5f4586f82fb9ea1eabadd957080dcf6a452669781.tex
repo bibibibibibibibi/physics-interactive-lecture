@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % Damped oscillation: x = A e^{-beta t} cos(omega t)
+  \def\T{7.0}
+  \def\beta{0.28}
+  \draw[vec] (-0.3,0) -- (\T+0.3,0) node[right] {$t$};
+  \draw[vec] (0,-1.6) -- (0,1.6);
+
+  % envelope
+  \draw[cons, red, domain=0:\T, samples=100]
+    plot (\x, {1.4*exp(-\beta*\x)});
+  \draw[cons, red, domain=0:\T, samples=100]
+    plot (\x, {-1.4*exp(-\beta*\x)});
+
+  % damped cosine
+  \draw[thick, blue, domain=0:\T, samples=300]
+    plot (\x, {1.4*exp(-\beta*\x)*cos(360*1.4*\x/\T)});
+
+  \node[blue, right] at (\T-1.5,1.0) {damped};
+
+\end{tikzpicture}
+\end{document}

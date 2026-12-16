@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Phase trajectories with different initial conditions
+  \draw[axis] (-2.3,0) -- (2.3,0) node[right] {$x$};
+  \draw[vec] (0,-2.2) -- (0,2.2) node[above] {$\dot{x}$};
+  \node[below left] at (0,0) {$O$};
+
+  % Multiple closed orbits (different energies = different initial conditions)
+  \draw[thick, blue] (0,0) ellipse (1.8cm and 1.5cm);
+  \draw[thick, red] (0,0) ellipse (1.3cm and 1.05cm);
+  \draw[thick, green!60!black] (0,0) ellipse (0.8cm and 0.65cm);
+
+  % Direction arrows (all clockwise)
+  \draw[vec, blue, thick] (1.7,0.6) -- (1.45,1.1);
+  \draw[vec, red, thick] (1.2,0.5) -- (1.0,0.85);
+  \draw[vec, green!60!black, thick] (0.72,0.3) -- (0.6,0.53);
+
+  % Center equilibrium point
+  \fill[pt] (0,0) circle (1.5pt);
+
+  % Energy labels
+  \node[blue] at (2.0,1.7) {\small $E_{1}$};
+  \node[red] at (1.5,1.2) {\small $E_{2}$};
+  \node[green!60!black] at (1.0,0.75) {\small $E_{3}$};
+
+\end{tikzpicture}
+\end{document}

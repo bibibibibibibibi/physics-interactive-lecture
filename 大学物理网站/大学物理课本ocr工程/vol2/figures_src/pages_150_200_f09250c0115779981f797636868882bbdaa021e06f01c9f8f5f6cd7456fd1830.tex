@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % crystal lattice planes (horizontal lines with dots)
+  \foreach \y in {-1.5,-0.5,0.5,1.5} {
+    \draw[thick] (-3,\y) -- (3,\y);
+    \foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5} {
+      \fill[pt] (\x,\y) circle (2pt);
+    }
+  }
+
+  % normal dashed line
+  \draw[cons] (0,-2.5) -- (0,2.5);
+
+  % incident wave ray
+  \draw[vec,thick] (-2.5,2.0) -- (-0.1,0.05);
+  % reflected wave ray
+  \draw[vec,thick] (0.1,0.05) -- (2.5,2.0);
+
+  % points A, B, E
+  \fill[pt] (0,0) circle (2pt) node[below left] {$E$};
+  \fill[pt] (-1.0,0.5) circle (2pt) node[above left] {$A$};
+  \fill[pt] (0,0.5) circle (2pt) node[above right] {$B$};
+
+  % path between A and B
+  \draw[cons] (-1.0,0.5) -- (0,0.5);
+
+  % angle labels
+  \draw (0,0.3) arc[start angle=90, end angle=55, radius=0.3];
+  \node at (-0.25,0.55) {$\theta$};
+  \draw (0,0.3) arc[start angle=90, end angle=125, radius=0.3];
+  \node at (0.25,0.55) {$\theta$};
+
+  % lattice spacing d
+  \draw[<->] (2.2,-0.5) -- (2.2,0.5) node[midway,right] {$d$};
+\end{tikzpicture}
+\end{document}

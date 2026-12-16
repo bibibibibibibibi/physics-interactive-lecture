@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\fill[black] (0.5,3) circle(0.1) node[above]{$S$};
+\draw[vec,red,thick] (0.5,3) -- (6,4.2);
+\draw[vec,red,thick] (0.5,3) -- (6,1.8);
+\draw[vec,red,thick] (0.5,3) -- (6,3.0);
+\draw[vec,blue,thick] (6,4.2) -- (9,3.5);
+\draw[vec,blue,thick] (6,1.8) -- (9,2.5);
+\draw[vec,blue,thick] (6,3.0) -- (9,3.0);
+\fill[gray!12] (6,1.6) rectangle (6.1,4.4);
+\draw[thick] (6,1.6) -- (6,4.4);
+\draw[thick,blue] (9.5,3) circle(0.6);
+\node at (3,0.4) {rays at same angle $i$ form a cone $\to$ one ring};
+\end{tikzpicture}
+\end{document}

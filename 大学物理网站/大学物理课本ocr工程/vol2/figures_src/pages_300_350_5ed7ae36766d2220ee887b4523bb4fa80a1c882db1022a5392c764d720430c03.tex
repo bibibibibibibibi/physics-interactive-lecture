@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[thick] (0,1) rectangle (5,3);
+  \node at (2.5,2) {$\bigcirc$};
+  \draw[thick] (1.5,1.8) -- (1.5,2.6) node[above] {\small cathode $K$};
+  \draw[thick] (3.5,1.8) -- (3.5,2.6) node[above] {\small anode $A$};
+  \draw[vec,red,very thick] (-1.2,2.5) -- (1.2,2.5);
+  \node[above] at (0,2.5) {\small light};
+  \draw[thick] (0,1.5) -- (0,2.5);
+  \draw[thick] (3.5,1.8) -- (5.5,1.8) -- (5.5,0.5) -- (4.2,0.5);
+  \draw[thick] (1.5,1.8) -- (-0.5,1.8) -- (-0.5,0.5) -- (0.8,0.5);
+  \draw[thick] (2.0,0.3) rectangle (3.0,0.7) node[midway] {\small A};
+  \draw[thick] (3.3,0.3) rectangle (4.3,0.7) node[midway] {\small V};
+  \draw[thick] (2.5,0.5) -- (2.5,0.0) -- (5.5,0.0) -- (5.5,0.5);
+  \draw[thick] (4.7,-0.2) circle (0.2);
+  \draw (4.7,-0.2) -- (4.55,-0.35);
+
+\end{tikzpicture}
+\end{document}

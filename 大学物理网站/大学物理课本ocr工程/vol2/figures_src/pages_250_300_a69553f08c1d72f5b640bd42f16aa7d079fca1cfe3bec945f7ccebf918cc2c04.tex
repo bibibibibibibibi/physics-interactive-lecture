@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=5.5cm, paperheight=4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,3.8) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Simple two-path cycle: A to B via c1, back via c2
+  \coordinate (A) at (0.6,0.5);
+  \coordinate (B) at (4.4,3.2);
+
+  % Path c1 (upper curve)
+  \draw[thick,smooth,->] plot coordinates {
+    (0.6,0.5)(1.3,1.4)(2.2,2.4)(3.2,2.95)(4.4,3.2)
+  };
+  \node at (2.4,2.6) {$c_1$};
+
+  % Path c2 (lower curve)
+  \draw[thick,smooth,->] plot coordinates {
+    (4.4,3.2)(3.4,2.0)(2.4,1.2)(1.4,0.65)(0.6,0.5)
+  };
+  \node at (2.6,1.5) {$c_2$};
+
+  % Points
+  \filldraw (A) circle (1.5pt) node[below left] {$A$};
+  \filldraw (B) circle (1.5pt) node[above right] {$B$};
+\end{tikzpicture}
+\end{document}

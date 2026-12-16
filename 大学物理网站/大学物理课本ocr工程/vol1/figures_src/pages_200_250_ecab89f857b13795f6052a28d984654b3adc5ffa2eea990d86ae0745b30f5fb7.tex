@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-29(b): V-x curve for charged ring
+  \draw[axis] (-2.5,0)--(2.5,0) node[right]{$x$};
+  \draw[vec] (0,-0.5)--(0,3) node[left]{$V$};
+  \node[below left] at (0,0){$O$};
+  % V curve symmetric bell shape, max at x=0
+  \draw[thick] plot[smooth,domain=-2.3:2.3,samples=50] (\x,{2.5/(1+(\x/1.2)^2)^0.5});
+  % Mark R
+  \node at (1.2,-0.3){$R$};
+  \node at (-1.2,-0.3){$-R$};
+  \draw[cons] (1.2,0)--(1.2,{2.5/(1+(1)^2)^0.5});
+  \draw[cons] (-1.2,0)--(-1.2,{2.5/(1+(1)^2)^0.5});
+  % Vmax
+  \node[above] at (0,2.5){$V_{\max}$};
+\end{tikzpicture}
+\end{document}

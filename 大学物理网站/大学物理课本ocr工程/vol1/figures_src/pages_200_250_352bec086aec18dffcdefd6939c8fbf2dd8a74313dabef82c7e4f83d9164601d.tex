@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-4: Dipole near negatively charged rod
+  % Charged rod (left)
+  \draw[thick] (-2,-1.5)--(-2,1.5);
+  \foreach \y in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2}
+    \node at (-2,\y){\small $-$};
+  \node at (-2.5,0){带电棒};
+  % Dipole
+  \fill[pt] (0.3,0.3) circle (1.5pt) node[above]{$+q$};
+  \fill[pt] (-0.3,-0.3) circle (1.5pt) node[below]{$-q$};
+  % p vector
+  \draw[vec,thick] (-0.3,-0.3)--(0.3,0.3) node[midway,below right]{$\mathbf{p}$};
+  % Some field lines from rod
+  \draw[vec,thick] (-1.7, 0.5)--(-0.5,0.3);
+  \draw[vec,thick] (-1.7,-0.5)--(-0.5,-0.3);
+\end{tikzpicture}
+\end{document}

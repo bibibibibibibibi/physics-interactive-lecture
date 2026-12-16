@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (-0.2,0) -- (5,0) node[right] {$r/a_0$};
+  \draw[vec] (0,-0.2) -- (0,2.5) node[above] {$P(r)$};
+  \draw[thick,blue,smooth] plot coordinates {
+    (0,0) (0.2,0.15) (0.5,0.6) (1.0,1.3) (1.5,1.7) (2.0,1.5) (3.0,0.8) (4.0,0.3) (4.8,0.1)
+  };
+  % Bohr prediction: spike at a0
+  \draw[very thick,red] (1.5,0) -- (1.5,2.2);
+  \node[blue] at (3.5,1.8) {\small QM};
+  \node[red] at (2.0,2.0) {\small Bohr};
+
+\end{tikzpicture}
+\end{document}

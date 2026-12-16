@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Axes
+  \draw[axis] (-2.5,0) -- (2.8,0) node[below] {$x$};
+  \draw[vec] (0,-0.5) -- (0,4.5) node[left] {$E_{\mathrm{p}}$};
+
+  % Parabola E_p = 1/2 k x^2
+  \draw[thick, domain=-2.1:2.1, samples=50] plot (\x, {1.2*\x*\x});
+
+  % Origin O at minimum
+  \node[below] at (0,0) {$O$};
+
+  % Points A and B
+  \fill[pt] (-1.5,2.7) circle (1.2pt) node[above left] {$A$};
+  \fill[pt] (1.8,3.89) circle (1.2pt) node[above right] {$B$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Origin O
+  \fill[pt] (0,0) circle (1.2pt) node[below left] {$O$};
+
+  % Particle m
+  \fill[pt] (2.5,1.5) circle (2pt) node[right] {$m$};
+
+  % Position vector r
+  \draw[vec, thick] (0,0) -- (2.5,1.5) node[midway, above left] {$\mathbf{r}$};
+
+  % Velocity v (perpendicular to r for circular motion)
+  \draw[vec, thick] (2.5,1.5) -- (1.5,3.0) node[above] {$\mathbf{v}$};
+
+  % Angular momentum L
+  \draw[vec, thick] (2.5,1.5) -- (4.0,2.5) node[right] {$\mathbf{L}$};
+
+  % Formula
+  \node at (2,-1) {$L = rm v = mr^{2}\omega$};
+
+\end{tikzpicture}
+\end{document}

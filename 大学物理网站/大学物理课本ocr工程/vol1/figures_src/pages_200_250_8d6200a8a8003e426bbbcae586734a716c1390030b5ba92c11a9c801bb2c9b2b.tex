@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-2: Charged hollow conductor - charge on outer surface
+  % Hollow conductor (thick shell)
+  \draw[thick] (0,0) circle (2.5);
+  \draw[thick] (0,0) circle (1.5);
+  % Gaussian surface S inside conductor
+  \draw[cons] (0,0) circle (2.0);
+  \node at (1.0,1.8){$S$};
+  % Plus signs on outer surface only
+  \foreach \ang in {0,30,60,90,120,150,180,210,240,270,300,330}
+    \node at ({2.5*cos(\ang)},{2.5*sin(\ang)}){\small $+$};
+  \node at (0,-3){$+q$};
+\end{tikzpicture}
+\end{document}

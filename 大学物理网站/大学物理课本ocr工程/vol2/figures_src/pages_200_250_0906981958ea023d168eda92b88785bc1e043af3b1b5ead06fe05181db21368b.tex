@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.75,line cap=round,line join=round, color=ink]
+  % Oven chamber (outer box)
+  \draw[thick] (0,0) rectangle (7,3.5);
+  % Cutaway front
+  \draw[thick,rounded corners=2pt] (0.3,0.3) .. controls (1.5,0.5) and (1.5,2.8) .. (0.3,3.2)
+    -- (0.3,0.3);
+
+  % Oven A with metal vapor source TL
+  \draw[thick,fill=gray!20] (0.8,1.0) rectangle (2.2,2.2);
+  \node at (1.5,1.6) {TL};
+  \node[left] at (0.8,1.6) {metal vapor};
+  \node[below] at (1.5,1.0) {A};
+
+  % Slit S
+  \draw[thick] (2.4,1.2) rectangle (2.7,2.4);
+  \node[below] at (2.55,1.2) {S};
+
+  % Rotating disks B and C
+  \draw[thick,fill=gray!10] (3.5,0.6) ellipse (0.35 and 1.3);
+  \node[below] at (3.5,0.5) {B};
+  \draw[thick,fill=gray!10] (5.2,0.6) ellipse (0.35 and 1.3);
+  \node[below] at (5.2,0.5) {C};
+
+  % Distance l between disks
+  \draw[<->] (3.5,-0.1) -- (5.2,-0.1) node[midway,below] {$l$};
+
+  % Detector D
+  \draw[thick,fill=gray!30] (6.5,1.5) rectangle (6.9,2.1);
+  \node[right] at (6.9,1.8) {D};
+
+  % Beam path (dashed)
+  \draw[cons,thin] (2.2,1.7) -- (6.5,1.8);
+
+  % Vacuum pump connections (top cylinders)
+  \foreach \x in {4.2,5.8} {
+    \draw[thick,fill=gray!20] (\x-0.2,3.5) rectangle (\x+0.2,4.0);
+    \node[above,font=\tiny] at (\x,4.0) {pump};
+  }
+\end{tikzpicture}
+\end{document}

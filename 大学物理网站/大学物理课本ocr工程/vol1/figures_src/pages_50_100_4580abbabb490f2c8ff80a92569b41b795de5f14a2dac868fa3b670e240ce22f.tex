@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Reference line
+  \draw[axis] (-1,0) -- (8,0) node[below] {$x$};
+
+  % === Left side: time t ===
+  \node at (2,2.8) {(a) 时刻 $t$};
+
+  % Rocket body (cylinder shape)
+  \draw[thick, fill=lightgray!30] (0.5,0.8) rectangle (3.5,2.0);
+  \draw[thick] (0.5,1.4) -- (0.2,1.4);
+  \node at (2.0,1.4) {$m'$};
+
+  % Velocity v above
+  \draw[vec, thick] (2.0,2.4) -- (4.5,2.4) node[midway, above] {$\mathbf{v}$};
+
+  % === Right side: time t+Δt ===
+  \node at (5.5,2.8) {(b) 时刻 $t + \Delta t$};
+
+  % Rocket body (smaller)
+  \draw[thick, fill=lightgray!30] (4.5,0.8) rectangle (6.5,2.0);
+  \node at (5.5,1.4) {$m'{-}\Delta m$};
+
+  % Velocity v+Δv above rocket
+  \draw[vec, thick] (5.5,2.4) -- (8.0,2.4) node[midway, above] {$\mathbf{v}{+}\Delta\mathbf{v}$};
+
+  % Ejected particles (cloud/puff trailing behind)
+  \draw[thick, fill=gray!20] (2.0,1.1) rectangle (4.2,1.7);
+  \node at (3.1,1.4) {$\Delta m$};
+
+  % u arrow (leftward relative to rocket)
+  \draw[vec, thick] (3.1,0.6) -- (1.5,0.6) node[midway, below] {$\mathbf{u}$};
+
+\end{tikzpicture}
+\end{document}

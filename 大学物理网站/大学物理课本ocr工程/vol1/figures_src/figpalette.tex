@@ -1,0 +1,28 @@
+% ============================================================
+%  figpalette.tex  —  vol1 矢量图统一科学配色
+%  由 colorize_figures.py 注入到每个 figures_src/*.tex 前言区。
+%  所有图形共用此色板，改一处即可全局调整。
+% ============================================================
+\usepackage{xcolor}
+
+% ---- 色板（专业科学配色，兼顾可读性）----
+\definecolor{ink}  {RGB}{31,41,55}    % 主墨：近黑深蓝灰（替代纯黑，更柔和现代）
+\definecolor{vec}  {RGB}{37,99,235}   % 矢量/位移/速度：蓝
+\definecolor{force}{RGB}{220,38,38}   % 力/加速度：红
+\definecolor{obj}  {RGB}{13,148,136}  % 对象/关联体：青
+\definecolor{axis} {RGB}{100,116,139} % 坐标轴：灰蓝
+\definecolor{cons} {RGB}{148,163,184} % 辅助虚线：浅灰
+\definecolor{pt}   {RGB}{225,29,72}   % 质点/标记点：玫红
+\definecolor{fillA}{RGB}{219,234,254} % 区域浅蓝填充
+\definecolor{fillB}{RGB}{204,251,241} % 区域浅青填充
+\definecolor{ground}{RGB}{120,113,108}% 地面/实物：暖灰
+
+% ---- 语义化 TikZ 样式 ----
+\tikzset{
+  vec/.style   = {->, >=Stealth, color=vec,   line width=1.1pt},
+  force/.style = {->, >=Stealth, color=force, line width=1.1pt},
+  axis/.style  = {->, >=Stealth, color=axis,  line width=0.8pt},
+  cons/.style  = {color=cons, line width=0.7pt, dashed},
+  pt/.style    = {color=pt},
+  obj/.style   = {color=obj, line width=1.1pt},
+}

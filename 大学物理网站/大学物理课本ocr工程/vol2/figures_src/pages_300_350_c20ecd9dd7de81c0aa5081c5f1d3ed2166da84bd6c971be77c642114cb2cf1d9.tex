@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=5cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  % Simplified tokamak/fusion device schematic (for "appearance" photo)
+  % Toroidal shape outline
+  \draw[thick,fill=gray!10] (2.2,2.8) ellipse (1.8 and 2.0);
+
+  % Inner details - simplified coils structure
+  \foreach \angle in {0,15,...,345} {
+    \draw[thick,gray] (2.2,2.8) ++(\angle:1.0) arc (\angle:\angle+8:1.0 and 1.1);
+  }
+
+  % Central column / plasma region
+  \draw[thick,fill=white] (2.2,2.5) ellipse (0.6 and 0.8);
+
+  % Ports/openings around the device
+  \foreach \angle in {30,90,150,210,270,330} {
+    \draw[thick,fill=gray!30] (2.2,2.8) ++(\angle:1.65) circle (0.18);
+  }
+
+  % Label
+  \node at (2.2,0.5) {(b) appearance};
+\end{tikzpicture}
+\end{document}

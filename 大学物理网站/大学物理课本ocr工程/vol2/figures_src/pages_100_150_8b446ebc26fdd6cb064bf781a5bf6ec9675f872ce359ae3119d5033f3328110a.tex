@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=6.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\foreach \r in {0.4,0.8,1.2,1.6,2.0} {\draw[thick,blue!70!black] (3,3) circle(\r);}
+\fill[black] (3,3) circle(0.15);
+\node[below] at (3,0.4) {interference rings on screen};
+\end{tikzpicture}
+\end{document}

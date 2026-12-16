@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5.5,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,4.5) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Point 1 (start): V1, p1, T1
+  \coordinate (P1) at (4.5,0.7);
+  \filldraw (P1) circle (1.5pt) node[below right] {$T_1$};
+  \draw[cons] (4.5,0) -- (P1) node[below] {$V_1$};
+  \draw[cons] (0,0.7) -- (P1) node[left] {$p_1$};
+
+  % Point 2' (isothermal end): V2=V1/10, p2', T2'=T1
+  \coordinate (P2p) at (0.95,3.3);
+  \filldraw (P2p) circle (1.5pt) node[left] {$T_2'{=}T_1$};
+  \draw[cons] (0.95,0) -- (P2p) node[below] {$V_2{=}V_2'{=}\frac1{10}V_1$};
+  \draw[cons] (0,3.3) -- (P2p) node[left] {$p_2'$};
+
+  % Point 2 (adiabatic end): V2, p2, T2
+  \coordinate (P2) at (0.95,4.2);
+  \filldraw (P2) circle (1.5pt) node[above] {$T_2$};
+  \draw[cons] (0,4.2) -- (P2) node[left] {$p_2$};
+
+  % Isothermal curve (shallower)
+  \draw[thick,smooth,gray] plot coordinates {
+    (4.5,0.7)(3.8,0.83)(3.0,1.05)(2.2,1.4)(1.5,2.0)(1.0,2.8)(0.95,3.3)
+  };
+  \node[gray] at (2.2,1.6) {isothermal};
+
+  % Adiabatic curve (steeper)
+  \draw[thick,smooth] plot coordinates {
+    (4.5,0.7)(3.6,1.0)(2.6,1.55)(1.6,2.5)(1.0,3.5)(0.95,4.2)
+  };
+  \node at (2.0,2.8) {adiabatic};
+
+  % Labels for point numbers
+  \node[below] at (4.5,0.5) {\small $1$};
+  \node[left] at (0.8,3.1) {\small $2'$};
+  \node[left] at (0.8,4.0) {\small $2$};
+\end{tikzpicture}
+\end{document}

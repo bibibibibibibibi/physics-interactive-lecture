@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Axes
+  \draw[axis] (-0.5,0) -- (4,0) node[right] {$x$};
+  \draw[vec] (0,-0.5) -- (0,3.5);
+
+  % Origin O and reference direction
+  \node[below left] at (0,0) {$O$};
+
+  % Two position vectors at different times
+  \pgfmathsetmacro{\angA}{30}
+  \pgfmathsetmacro{\angB}{55}
+
+  % r at time t
+  \draw[vec, thick] (0,0) -- ({\angA}:3.0) node[midway, above] {$\mathbf{r}(t)$};
+
+  % r at time t+dt
+  \draw[vec, thick] (0,0) -- ({\angB}:3.0) node[midway, above right] {$\mathbf{r}(t{+}\mathrm{d}t)$};
+
+  % Point P on r(t+dt)
+  \fill[pt] ({\angB}:3.0) circle (1.2pt) node[right] {$P$};
+
+  % Arc for dtheta
+  \draw[vec] ({\angA}:1.2) arc [start angle=\angA, end angle=\angB, radius=1.2];
+  \node at ({(\angA+\angB)/2}:1.6) {$\mathrm{d}\theta$};
+
+  % theta label
+  \draw[vec] (0.6,0) arc [start angle=0, end angle=\angA, radius=0.6];
+  \node at (15:0.9) {$\theta$};
+
+\end{tikzpicture}
+\end{document}

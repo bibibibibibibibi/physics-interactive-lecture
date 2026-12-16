@@ -1,0 +1,124 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+% 图2-5(b) —— 电梯顶部固定滑轮装置，两物体 m1, m2 悬挂
+% hash: 4fdd669076f0560f610a1913633873543cc04bd864d8ebcc7b8c9f8129bd951e
+% 电梯以加速度 a 竖直向上运动，求两物体相对电梯的加速度和绳中张力
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.0,
+  every node/.style={font=\small}
+]
+
+  % ============================================================
+  % 参数
+  % ============================================================
+  \pgfmathsetmacro{\carL}{-3.5}    % 电梯左壁 x
+  \pgfmathsetmacro{\carR}{3.5}     % 电梯右壁 x
+  \pgfmathsetmacro{\carB}{-3.5}    % 电梯底 y
+  \pgfmathsetmacro{\carT}{3.2}     % 电梯顶(天花板) y
+  \pgfmathsetmacro{\pulleyY}{2.6}  % 滑轮中心 y
+  \pgfmathsetmacro{\pulleyRad}{0.28} % 滑轮半径
+  \pgfmathsetmacro{\blockX}{1.55}  % 物块中心 |x|
+  \pgfmathsetmacro{\blockW}{1.1}   % 物块宽度
+  \pgfmathsetmacro{\blockH}{0.9}   % 物块高度
+  \pgfmathsetmacro{\blockY}{-0.95} % 物块中心 y
+
+  % ============================================================
+  % 电梯轿厢（矩形框）
+  % ============================================================
+  % 轿厢轮廓
+  \draw[thick] (\carL, \carB) rectangle (\carR, \carT);
+  % 天花板加粗
+  \draw[line width=1.3pt] (\carL, \carT) -- (\carR, \carT);
+
+  % 墙面斜线（示意电梯厢体）
+  \foreach \yy in {-3.1,-2.6,...,2.8} {
+    \draw[thin, gray!40] (\carL, \yy) -- ++(0.18, 0);
+    \draw[thin, gray!40] (\carR, \yy) -- ++(-0.18, 0);
+  }
+
+  % ============================================================
+  % 滑轮及悬挂支架
+  % ============================================================
+  % 支架（天花板到滑轮顶部）
+  \draw[thick] (0, \carT) -- (0, {\pulleyY + \pulleyRad});
+  % 滑轮圆盘
+  \draw[thick, fill=white] (0, \pulleyY) circle (\pulleyRad);
+  % 滑轮轴心
+  \fill[pt] (0, \pulleyY) circle (0.05);
+
+  % ============================================================
+  % 左侧物体 m1
+  % ============================================================
+  \draw[thick, fill=gray!15]
+    ({-\blockX - \blockW/2}, {\blockY - \blockH/2}) rectangle
+    ({-\blockX + \blockW/2}, {\blockY + \blockH/2});
+  \node at (-\blockX, \blockY) {$m_1$};
+
+  % ============================================================
+  % 右侧物体 m2
+  % ============================================================
+  \draw[thick, fill=gray!15]
+    ({\blockX - \blockW/2}, {\blockY - \blockH/2}) rectangle
+    ({\blockX + \blockW/2}, {\blockY + \blockH/2});
+  \node at (\blockX, \blockY) {$m_2$};
+
+  % ============================================================
+  % 细绳（跨过滑轮，连接 m1 和 m2）
+  % ============================================================
+  % 滑轮左切点、右切点
+  \coordinate (LT) at ({-\pulleyRad}, \pulleyY);
+  \coordinate (RT) at ({\pulleyRad}, \pulleyY);
+  % 物块顶部中点
+  \coordinate (m1top) at (-\blockX, {\blockY + \blockH/2});
+  \coordinate (m2top) at (\blockX, {\blockY + \blockH/2});
+
+  % 左段绳
+  \draw[very thick] (m1top) -- (LT);
+  % 绳在滑轮上的包覆弧（上半圆周，从右切点逆时针到左切点）
+  \draw[very thick] (RT) arc[start angle=0, end angle=180, radius=\pulleyRad];
+  % 右段绳
+  \draw[very thick] (RT) -- (m2top);
+
+  % ============================================================
+  % 坐标轴 Oy（竖直向下为正）
+  % ============================================================
+  \draw[vec, thick] (\carL + 0.7, \carT - 0.4) -- (\carL + 0.7, \carB + 0.5)
+    node[below] {$y$};
+  \node[left] at (\carL + 0.7, \carT - 0.4) {$O$};
+
+  % ============================================================
+  % 电梯加速度 a（竖直向上，画在轿厢右侧外部）
+  % ============================================================
+  \draw[vec, very thick]
+    (\carR + 0.7, \carB + 0.6) -- (\carR + 0.7, \carT - 0.6)
+    node[midway, right] {$\mathbf{a}$};
+
+  % ============================================================
+  % 物体相对电梯的加速度 a_r
+  % ============================================================
+  % m1 的 a_r 竖直向下
+  \draw[vec, very thick]
+    (-\blockX, {\blockY - \blockH/2 - 0.5}) --
+    (-\blockX, {\blockY - \blockH/2 - 1.45})
+    node[midway, right] {$\mathbf{a}_{\mathrm{r}}$};
+
+  % m2 的 a_r 竖直向上
+  \draw[vec, very thick]
+    (\blockX, {\blockY + \blockH/2 + 0.5}) --
+    (\blockX, {\blockY + \blockH/2 + 1.45})
+    node[midway, right] {$\mathbf{a}_{\mathrm{r}}$};
+
+\end{tikzpicture}
+\end{document}

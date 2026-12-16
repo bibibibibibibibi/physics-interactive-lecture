@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.95,line cap=round,line join=round, color=ink]
+  % Container box (left side open / cutaway)
+  \draw[thick,rounded corners=1pt] (0,0) rectangle (6,3.5);
+
+  % Left: molecule near center - isotropic forces
+  \begin{scope}[xshift=1.8cm,yshift=1.75cm]
+    \draw[thick] (0,0) circle (0.8);
+    % Radial outward arrows (isotropic)
+    \foreach \angle in {0,45,90,135,180,225,270,315} {
+      \draw[vec,thin,gray] (0,0) -- (\angle:0.65);
+    }
+  \end{scope}
+
+  % Right: molecule near wall - unbalanced inward force
+  \begin{scope}[xshift=4.8cm,yshift=1.75cm]
+    % Wall line (right edge)
+    \draw[thick] (0.75,-1.0) -- (0.75,1.0);
+    % Molecule near wall
+    \draw[thick] (0.35,0) circle (0.55);
+    % Inward-pointing force F
+    \draw[vec,very thick] (0.35,0) -- (-0.5,0) node[left] {$F$};
+    % Small radial arrows on exposed side only
+    \foreach \angle in {60,90,120,150,180,210,240,270,300} {
+      \draw[vec,thin,gray] (0.35,0) -- ++(\angle:0.42);
+    }
+  \end{scope}
+
+  % Distance r from wall
+  \draw[<->] (4.8,0.5) -- (5.55,0.5) node[midway,below] {$r$};
+\end{tikzpicture}
+\end{document}

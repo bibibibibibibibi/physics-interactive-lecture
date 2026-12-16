@@ -1,0 +1,30 @@
+.teacher-art-window {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  max-height: 100%;
+  transform-origin: 50% 95%;
+}
+.teacher-art-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: opacity 140ms ease-out;
+}
+.teacher-art-layer[data-front="false"] { opacity: 0; }
+.teacher-art-still, .teacher-art-sheet { display: block; max-width: none; }
+.teacher-art-still { width: 100%; height: 100%; }
+.teacher-art-sheet {
+  width: 400%;
+  height: 300%;
+  transform: translate(var(--frame-x, 0%), var(--frame-y, 0%));
+}
+.teacher-art-enter { animation: teacher-art-enter 140ms ease-out; }
+@keyframes teacher-art-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .teacher-art-layer, .teacher-art-enter { transition: none; animation: none; }
+}

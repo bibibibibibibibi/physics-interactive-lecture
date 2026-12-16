@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % N axis (vertical dashed line)
+  \draw[cons] (1.5,-2.6) -- (1.5,2.6);
+  \node[above] at (1.5,2.6) {\small $N$};
+  % N' axis (horizontal solid line)
+  \draw[thick] (-2.0,0) -- (3.0,0);
+  \node[right] at (3.0,0) {\small $N'$};
+  % Z axis (horizontal, slightly tilted up to left)
+  \draw[cons] (-2.0,1.2) -- (3.0,1.2);
+  \node[above left] at (-2.0,1.2) {\small $Z$};
+  % Z' axis (optical axis, dashed, tilted)
+  \draw[cons] (-1.8,-2.5) -- (3.3,1.7);
+  \node[right] at (3.3,1.7) {\small $Z'$ (optical axis)};
+
+  % Origin
+  \fill[pt] (0,0) circle (0.05);
+
+  % A vector (along N)
+  \draw[vec, thick] (0,0) -- (0,2.0);
+  \node[above] at (0,2.0) {\small $A$};
+
+  % A_e vector (perpendicular to Z', on the Z side)
+  \draw[vec, thick] (0,0) -- (-1.4,1.4);
+  \node[above left] at (-1.4,1.4) {\small $A_e$};
+
+  % A_o vector (perpendicular to Z', on the Z' side, downward-right)
+  \draw[vec, thick] (0,0) -- (1.8,-1.0);
+  \node[right] at (1.8,-1.0) {\small $A_o$};
+
+  % A_2e vector (along Z direction, projection of A_e)
+  \draw[vec, thick] (0,0) -- (0,1.4);
+  \node[right] at (0,0.7) {\small $A_{2e}$};
+  % (same vertical direction as A but shorter)
+
+  % A_2o vector (along N' direction, projection of A_o)
+  \draw[vec, thick] (0,0) -- (1.8,0);
+  \node[above] at (0.9,0.05) {\small $A_{2o}$};
+
+  % dashed lines showing parallelogram (decomposition)
+  \draw[cons] (0,2.0) -- (-1.4,1.4);
+  \draw[cons] (-1.4,1.4) -- (-1.4,1.4);
+  \draw[cons] (0,2.0) -- (1.8,0);
+  \draw[cons] (1.8,0) -- (1.8,-1.0);
+  \draw[cons] (-1.4,1.4) -- (-1.4,1.4);
+
+  % angle theta between Z' and Z
+  \draw (0.7,0.7) arc (45:55:1.0);
+  \node at (0.95,0.6) {\small $\theta$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Two vectors at angle delta (phase difference)
+  \draw[vec] (-1.6,0) -- (1.6,0);
+  \draw[vec] (0,-1.4) -- (0,1.4);
+
+  \draw[vec, thick, blue] (0,0) -- (30:1.2) node[right] {$A_{1}$};
+  \draw[vec, thick, red] (0,0) -- (-10:1.2) node[right] {$A_{2}$};
+
+  % phase diff arc
+  \draw[vec] (0.5,0.29) arc (30:-10:0.5);
+  \node at (0.65,0.08) {\small $\Delta\varphi$};
+
+\end{tikzpicture}
+\end{document}

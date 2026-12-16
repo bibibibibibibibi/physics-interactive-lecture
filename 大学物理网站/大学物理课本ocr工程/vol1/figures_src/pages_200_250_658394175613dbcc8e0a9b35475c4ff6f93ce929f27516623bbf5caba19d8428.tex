@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-35: E and V relationship - two equipotential surfaces
+  % Equipotential surface I (left)
+  \draw[thick] (0.5,-0.5)--(0.5,3.5);
+  \node at (0.5,3.8){I};
+  \node at (0.5,-0.8){$V$};
+  % Equipotential surface II (right)
+  \draw[thick] (3.5,-0.5)--(3.5,3.5);
+  \node at (3.5,3.8){II};
+  \node at (3.5,-0.8){$V+\Delta V$};
+  % Points A and B
+  \fill[pt] (0.8,1.5) circle (1.2pt) node[above left]{$A$};
+  \fill[pt] (3.2,2.5) circle (1.2pt) node[above right]{$B$};
+  % Vector from A to B
+  \draw[vec,thick] (0.8,1.5)--(3.2,2.5) node[midway,above]{$\Delta\mathbf{l}$};
+  % E vector (pointing from high to low V = leftwards)
+  \draw[vec,thick] (2.0,2.0)--(1.2,1.6) node[left]{$\mathbf{E}$};
+  % Angle theta
+  \draw[vec] (1.2,1.7) arc[start angle=157,end angle=22,radius=0.5];
+  \node at (1.8,2.3){$\theta$};
+  % Normal vector en (pointing from low to high V = rightwards)
+  \draw[vec,thick] (2.0,2.0)--(2.6,2.2) node[right]{$\mathbf{e}_{\mathrm{n}}$};
+\end{tikzpicture}
+\end{document}

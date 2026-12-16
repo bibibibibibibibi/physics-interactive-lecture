@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % mirror line
+  \draw[thick,dashed] (2.5,0) -- (2.5,3.5);
+  \node[above] at (2.5,3.5) {mirror};
+  % object: rotating arrow
+  \draw[vec,blue,very thick] (1.2,1.5) arc (0:270:0.5);
+  % mirror image
+  \draw[vec,red,very thick] (3.8,1.5) arc (180:450:0.5);
+  \node at (1.2,0.5) {object};
+  \node at (3.8,0.5) {image};
+
+\end{tikzpicture}
+\end{document}

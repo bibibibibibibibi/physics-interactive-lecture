@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % (a) Translation - rectangle with parallel reference lines
+  \node at (1.5,2.5) {(a) 平动};
+
+  % Rectangle body
+  \draw[thick] (0,0) rectangle (3,1.5);
+  % Reference line inside
+  \draw[thick, ->] (0.3,0.3) -- (1.5,1.2);
+
+  % Second position (moved right)
+  \draw[thick, dashed] (3.5,0.3) rectangle (6.5,1.8);
+  \draw[thick, dashed, ->] (3.8,0.6) -- (5.0,1.5);
+
+  % Arrow showing translation
+  \draw[vec, thick] (1.5,0.75) -- (5.0,1.05);
+
+  % (b) Rotation
+  \node at (9.5,2.5) {(b) 转动};
+
+  \draw[thick] (8,1.0) ellipse (1.2 and 0.4);
+  \draw[thick] (8,0.2) ellipse (1.2 and 0.4);
+  \draw[thick] (6.8,0.2) -- (6.8,1.0);
+  \draw[thick] (9.2,0.2) -- (9.2,1.0);
+
+  % Rotation axis
+  \draw[vec, thick] (8,1.2) -- (8,2.2) node[above] {转轴};
+  \draw[thick, dotted] (8,0.0) -- (8,-0.5);
+
+  % Curved rotation arrow
+  \draw[vec] (9.8,0.75) arc [start angle=30, end angle=330, radius=0.5];
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=3cm, paperheight=4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % small vertical energy-level transition placeholder
+  \draw[vec] (0,-0.5) -- (0,2.5) node[above] {$E$};
+  \draw[thick] (-0.5,2.0) -- (0.5,2.0) node[right] {$E_2$};
+  \draw[thick] (-0.5,0.5) -- (0.5,0.5) node[right] {$E_1$};
+  \draw[vec,red,thick] (0,2.0) -- (0,0.5);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % === Ground surface ===
+  \draw[line width=1.0pt] (-0.6,0) -- (7.2,0);
+  \foreach \gx in {-0.4,-0.1,...,7.0} {
+    \draw[line width=0.3pt] (\gx,0) -- ++(-0.05,-0.10);
+  }
+
+  % === Rail (two parallel lines) ===
+  \draw[thick] (0.5,0.04) -- (5.5,0.04);
+  \draw[thick] (0.5,-0.04) -- (5.5,-0.04);
+
+  % === Ground S coordinate axes ===
+  \draw[axis] (-0.6,0) -- (5.8,0) node[below] {$x$};
+  \draw[axis] (0,-0.5) -- (0,4.5) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % === Experimenter B on ground (stick figure) ===
+  \node[above] at (0.5,0.05) {$B$};
+  \draw[thick] (0.5,0.06) circle (0.06);
+  \draw[thick] (0.5,0.06) -- ++(0,-0.28);
+  \draw[thick] ({0.5},{-0.12}) -- ++(-0.09,-0.13);
+  \draw[thick] ({0.5},{-0.12}) -- ++(0.09,-0.13);
+
+  % === Flatcar ===
+  % Body
+  \draw[thick, fill=white] (1.0,0.08) rectangle (4.6,0.78);
+  % Wheels
+  \foreach \wx in {1.5, 4.1} {
+    \draw[thick, fill=white] (\wx,0.08) circle (0.18);
+    \fill[pt] (\wx,0.08) circle (0.04);
+  }
+
+  % === S' coordinate system (flatcar frame) ===
+  \coordinate (Op) at (1.0,0.78);
+  \fill[pt] (Op) circle (1.3pt);
+  \node[above right=1pt] at (Op) {$A$};
+  \node[below=1pt] at (1.0,0.70) {$O'$};
+
+  \draw[axis] (Op) -- (5.2,{0.78}) node[below] {$x'$};
+  \draw[axis] (Op) -- (1.0,4.0) node[left] {$y'$};
+
+  % === Launcher tube on flatcar (at O') ===
+  \draw[thick] (0.82,0.78) rectangle (1.18,1.10);
+
+  % === v' vector: 60 degrees above backward horizontal ===
+  % backward = negative x' direction, 60 deg above that
+  \draw[vec, thick] (Op) -- ($(Op)+({-1.7*cos(60)},{1.7*sin(60)})$) node[above left] {$\boldsymbol{v}'$};
+
+  % Dashed horizontal reference line (backward direction from O')
+  \draw[cons] (Op) -- ($(Op)+(-1.3,0)$);
+
+  % 60 degree angle arc
+  \draw ($(Op)+(-0.70,0)$) arc [start angle=180, end angle=120, radius=0.70];
+  \node at ($(Op)+(-0.60,0.50)$) {$60^{\circ}$};
+
+  % === Flatcar velocity u ===
+  \draw[vec, thick] (2.8,0.43) -- (4.1,0.43) node[above] {$\boldsymbol{u}$};
+
+  % === Velocity composition triangle (v = v' + u) ===
+  % Placed to the right of the main figure
+  \coordinate (V0) at (6.2,1.2);
+  \coordinate (V1) at ($(V0)+({-1.6*cos(60)},{1.6*sin(60)})$);
+  \coordinate (V2) at ($(V0)+(0,{1.6*sin(60)})$);
+
+  % Dashed horizontal at V0
+  \draw[cons] ($(V0)+(-1.4,0)$) -- (V0);
+
+  % Vectors in the triangle
+  \draw[vec, thick] (V0) -- (V1) node[midway, above left] {$\boldsymbol{v}'$};
+  \draw[vec, thick] (V1) -- (V2) node[midway, above] {$\boldsymbol{u}$};
+  \draw[vec, thick] (V0) -- (V2) node[midway, right] {$\boldsymbol{v}$};
+
+  % Angle alpha in the triangle
+  \draw ($(V0)+(-0.55,0)$) arc [start angle=180, end angle=120, radius=0.55];
+  \node at ($(V0)+(-0.70,0.45)$) {$\alpha$};
+
+\end{tikzpicture}
+\end{document}

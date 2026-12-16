@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % circle center O
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (2.5);
+  \node[below left] at (O) {$O$};
+
+  % point A on the right (0 degrees)
+  \coordinate (A) at (2.5,0);
+  \fill[pt] (A) circle (1.4pt) node[right] {$A$};
+
+  % point B at ~40 degrees counterclockwise from A
+  \coordinate (B) at ({2.5*cos(40)},{2.5*sin(40)});
+  \fill[pt] (B) circle (1.4pt) node[above right] {$B$};
+
+  % radii OA and OB
+  \draw[vec, thick] (O) -- (A) node[midway, below] {$R$};
+  \draw[vec, thick] (O) -- (B);
+
+  % angle arc Δθ at center
+  \draw[vec] (0.9,0) arc [start angle=0, end angle=40, radius=0.9];
+  \node at (1.15,0.32) {$\Delta\theta$};
+\end{tikzpicture}
+\end{document}

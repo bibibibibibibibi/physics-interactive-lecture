@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % oven
+  \draw[thick,fill=gray!30] (0,1.3) rectangle (1.0,2.3);
+  \node at (0.5,1.8) {\small oven};
+  % collimating slit
+  \draw[thick] (1.5,1.4) -- (1.6,1.4);
+  \draw[thick] (1.5,2.2) -- (1.6,2.2);
+  % magnet with pole pieces
+  \draw[thick,fill=gray!50] (2.0,2.3) -- (3.5,2.3) -- (3.5,2.0) -- (2.3,2.0) -- cycle;
+  \draw[thick,fill=gray!50] (2.0,1.3) -- (3.5,1.3) -- (3.5,1.0) -- (2.3,1.0) -- cycle;
+  \node at (2.8,2.15) {\small N};
+  \node at (2.8,1.15) {\small S};
+  % beam split
+  \draw[vec,blue,thick] (1.0,1.8) -- (2.1,1.8);
+  \draw[vec,blue,thick] (3.3,1.8) -- (4.5,2.4);
+  \draw[vec,blue,thick] (3.3,1.8) -- (4.5,1.2);
+  % screen
+  \draw[thick] (4.8,0.8) -- (4.8,2.8);
+  \fill[blue] (4.8,2.4) circle (2pt);
+  \fill[blue] (4.8,1.2) circle (2pt);
+
+\end{tikzpicture}
+\end{document}

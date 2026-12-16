@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-12(d): Dielectric surface with polarization charges
+  \draw[thick] (-2,-1)--(2,-1);
+  \draw[thick] (-2,1)--(2,1);
+  \foreach \x in {-1.5,-1,-0.5,0,0.5,1,1.5}
+    \node at (\x,1.2){\small $-$};
+  \foreach \x in {-1.5,-1,-0.5,0,0.5,1,1.5}
+    \node at (\x,-1.2){\small $+$};
+  \node at (0,-1.8){(d) 电介质表面出现极化电荷};
+\end{tikzpicture}
+\end{document}

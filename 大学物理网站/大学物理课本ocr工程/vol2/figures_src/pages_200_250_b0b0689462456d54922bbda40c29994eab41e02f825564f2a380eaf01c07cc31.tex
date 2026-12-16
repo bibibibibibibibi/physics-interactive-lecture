@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % Dumbbell with rotation axes
+  \draw[thick] (0.5,1.0) -- (4.0,2.0);
+  \filldraw[fill=white] (0.5,1.0) circle (5pt) node[below left] {$m_2$};
+  \filldraw[fill=white] (4.0,2.0) circle (6pt) node[above right] {$m_1$};
+  \filldraw (2.25,1.5) circle (1.5pt) node[below right=2pt] {$C$};
+
+  % Rotation axes through C (dashed)
+  \draw[cons,->] (2.25,1.5) -- (2.25,3.2) node[above] {$y$};
+  \draw[cons,->] (2.25,1.5) -- (1.2,0.3) node[below] {$z$};
+
+  % Curved rotation arrow around y axis
+  \draw[vec,gray] (2.65,2.3) arc[start angle=-30,end angle=60,radius=0.55];
+  % Curved rotation arrow around z axis
+  \draw[vec,gray] (1.85,1.05) arc[start angle=150,end angle=270,radius=0.45];
+\end{tikzpicture}
+\end{document}

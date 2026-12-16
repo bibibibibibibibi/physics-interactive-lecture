@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-8: Concentric spheres with charges
+  \draw[thick] (0,0) circle (3);
+  \draw[thick] (0,0) circle (2.1);
+  \draw[thick] (0,0) circle (1.5);
+  \fill[pt] (0,0) circle (1pt) node[below left]{$O$};
+  \node at (0.8,1.2){$R_3$};
+  \node at (1.5,1.8){$R_2$};
+  \node at (2.5,2.5){$R_1$};
+  % Labels
+  \node at (0,-1.8){$+q$ (内球)};
+  \node at (2.8,-0.5){$-q$ (内表面)};
+  \node at (3.5,1.5){$+2q$ (外表面)};
+  % Plus/minus
+  \foreach \ang in {0,60,120,180,240,300}
+    \node at ({1.5*cos(\ang)},{1.5*sin(\ang)}){\small $+$};
+  \foreach \ang in {30,90,150,210,270,330}
+    \node at ({2.1*cos(\ang)},{2.1*sin(\ang)}){\small $-$};
+  \foreach \ang in {15,75,135,195,255,315}
+    \node at ({3.0*cos(\ang)},{3.0*sin(\ang)}){\small $+$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % Spring-mass in accelerating elevator (sub-figure b)
+  \draw[thick] (-1,-0.2) rectangle (1,2.5);
+  \node at (0,2.25) {\small $a$};
+  \draw[thick] (-0.8,2.0) -- (0.8,2.0);
+  \draw[thick, decorate, decoration={zigzag, segment length=3mm, amplitude=2mm}]
+    (0,2.0) -- (0,0.5);
+  \draw[thick, fill=gray!20] (-0.4,0.1) rectangle (0.4,0.5);
+  \draw[vec, very thick, red] (1.1,1.0) -- (1.9,1.0) node[right] {$a$};
+  \node at (0,-0.8) {$(b)$};
+
+\end{tikzpicture}
+\end{document}

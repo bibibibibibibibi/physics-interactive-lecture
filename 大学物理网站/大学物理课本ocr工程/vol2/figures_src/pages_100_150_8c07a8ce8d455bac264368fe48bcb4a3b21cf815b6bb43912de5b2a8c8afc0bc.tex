@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\tikzset{wave/.style={decorate,decoration={snake,amplitude=0.18cm,segment length=0.45cm}}}
+\fill[gray!15] (4,1.2) rectangle (9,2.4);
+\draw[thick] (4,2.4) -- (9,2.4) node[above]{$M_1$ (A)};
+\draw[thick] (4,1.2) -- (9,1.2) node[below]{$M_2$ (B)};
+\draw[wave,thick,blue] (0.3,2.4) -- (4,2.4) node[midway,above]{$I$};
+\node[above] at (2.1,2.95) {$W$};
+\draw[wave,thick,red] (4,2.4) -- (8.6,4.1) node[midway,above right]{$W_1$};
+\draw[thick,dashed] (4,2.4) -- (5.6,1.2);
+\draw[thick,dashed] (5.6,1.2) -- (7.2,2.4);
+\draw[wave,thick,red] (7.2,2.4) -- (9.5,3.6) node[midway,above right]{$W_2$};
+\node at (6.5,0.4) {one wave train $W$ split into two coherent trains $W_1,W_2$};
+\end{tikzpicture}
+\end{document}

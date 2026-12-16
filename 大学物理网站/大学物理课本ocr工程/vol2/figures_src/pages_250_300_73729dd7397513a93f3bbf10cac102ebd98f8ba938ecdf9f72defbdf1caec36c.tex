@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=4.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+  % High temperature reservoir T1 (top)
+  \fill[gray!30] (-0.5,2.8) rectangle (5.0,3.4);
+  \node at (2.25,3.1) {$T_1$ high-T reservoir};
+
+  % Low temperature reservoir T2 (bottom)
+  \fill[gray!30] (-0.5,-0.2) rectangle (5.0,0.4);
+  \node at (2.25,0.1) {$T_2$ low-T reservoir};
+
+  % Heat pump / refrigerator device (dashed box)
+  \draw[cons,thick] (1.5,0.4) rectangle (3.0,2.8);
+
+  % Q1 from hot reservoir (down arrow)
+  \draw[vec,very thick] (2.25,2.8) -- (2.25,2.0) node[midway,right] {$Q_1$};
+
+  % Q2 to cold reservoir (down arrow)
+  \draw[vec,very thick] (2.25,1.2) -- (2.25,0.4) node[midway,right] {$Q_2$};
+
+  % Work output W (right arrow out)
+  \draw[vec,very thick] (3.0,1.6) -- (4.0,1.6) node[midway,above] {$W$};
+\end{tikzpicture}
+\end{document}

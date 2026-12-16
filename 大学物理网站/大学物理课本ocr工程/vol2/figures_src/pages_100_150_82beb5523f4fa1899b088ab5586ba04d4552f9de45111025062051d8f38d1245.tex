@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=6.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\tikzset{wave/.style={decorate,decoration={snake,amplitude=0.15cm,segment length=0.4cm}}}
+\fill[black] (0.5,4.2) circle(0.1) node[above]{$S$};
+\fill[gray!12] (3,2) rectangle (9,3.4);
+\draw[thick] (3,3.4) -- (9,3.4) node[above]{$M_1$};
+\draw[thick] (3,2) -- (9,2) node[below]{$M_2$};
+\draw[cons] (4,3.4) -- (4,5);
+\draw[vec,thick] (0.5,4.2) -- (4,3.4) node[midway,above]{1};
+\fill[black] (4,3.4) circle(0.08) node[above]{$A$};
+\draw (4,3.4) ++(0,1.2) arc(90:135:1.2);
+\node at (3.2,4.4) {$i$};
+\draw[vec,wave,red,thick] (4,3.4) -- (8.5,4.6) node[midway,above]{2};
+\draw[vec,thick,dashed] (4,3.4) -- (5.6,2);
+\fill[black] (5.6,2) circle(0.08) node[below]{$B$};
+\draw[vec,thick,dashed] (5.6,2) -- (7.2,3.4);
+\draw[vec,wave,red,thick] (7.2,3.4) -- (9.5,4.6) node[midway,above]{3};
+\draw[thick] (8.7,1) -- (8.7,5.5);
+\draw[thick] (8.9,1) -- (8.9,5.5);
+\draw[thick] (9.8,1.2) -- (9.8,5);
+\node[right] at (9.9,3) {$P$};
+\end{tikzpicture}
+\end{document}

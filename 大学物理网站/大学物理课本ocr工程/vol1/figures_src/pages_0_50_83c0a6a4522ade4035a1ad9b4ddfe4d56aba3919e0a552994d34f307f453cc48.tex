@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.0, color=ink]
+  % Origins
+  \coordinate (O) at (0,0);
+  \coordinate (Op) at (2.8,0);
+
+  % Point P
+  \coordinate (P) at (4.2,3.0);
+
+  % ---- S frame axes ----
+  % x-axis (horizontal right, through both O and O')
+  \draw[axis, thick] (O) -- (6.0,0) node[below] {$x$};
+  % extend x-axis left of O
+  \draw[thick] (-0.8,0) -- (O);
+  % y-axis
+  \draw[axis, thick] (O) -- (0,4.5) node[left] {$y$};
+  % z-axis (perspective: down-left)
+  \draw[axis, thick] (O) -- (-1.0,-0.8) node[below left] {$z$};
+
+  % ---- S' frame axes ----
+  % x'-axis (coincident with x-axis)
+  \draw[axis, thick] (Op) -- (6.0,0) node[below] {$x'$};
+  % y'-axis (parallel to y)
+  \draw[axis, thick] (Op) -- ($(Op)+(0,4.5)$) node[right] {$y'$};
+  % z'-axis (parallel to z)
+  \draw[axis, thick] (Op) -- ($(Op)+(-1.0,-0.8)$) node[below right] {$z'$};
+
+  % ---- Origin labels ----
+  \fill[pt] (O) circle (1.2pt) node[below=3pt] {$O$};
+  \fill[pt] (Op) circle (1.2pt) node[below=3pt] {$O'$};
+
+  % ---- Point P ----
+  \fill[pt] (P) circle (1.2pt) node[above right=1pt] {$P$};
+
+  % ---- Position vectors ----
+  % r: O -> P
+  \draw[vec, thick] (O) -- (P) node[midway, above left=2pt] {$\mathbf{r}$};
+  % r': O' -> P
+  \draw[vec, thick] (Op) -- (P) node[midway, right=2pt] {$\mathbf{r}'$};
+
+  % ---- Displacement vector O -> O' ----
+  \draw[vec, thick] (O) -- (Op) node[midway, above] {$\mathbf{R}$};
+
+  % ---- Frame labels ----
+  \node at (-0.5,1.2) {$S$};
+  \node at (3.3,1.2) {$S'$};
+
+  % ---- Velocity u arrow near O' (indicating relative motion) ----
+  \draw[vec, thick] (0.5,3.8) -- (2.5,3.8) node[midway, above] {$\mathbf{u}$};
+\end{tikzpicture}
+\end{document}

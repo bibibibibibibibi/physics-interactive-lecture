@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Tank with orifice
+  \draw[thick] (0,0) rectangle (3,4);
+  \draw[thick,fill=blue!20] (0,0.5) rectangle (3,3.5);
+  % Small hole
+  \draw[thick] (3,1) circle (0.15);
+  \draw[vec,thick] (3.2,1) -- (4.5,0.5) node[right]{$S_{2}$};
+  \node at (1.5,2){$S_{1}$};
+  \draw[<->] (3.5,0.5)--(3.5,3.5) node[midway,right]{$h$};
+\end{tikzpicture}
+\end{document}

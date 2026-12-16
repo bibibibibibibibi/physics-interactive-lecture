@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (0,0) -- (0,4.5) node[above] {$E$};
+  \draw[thick] (0.5,0.5) -- (2.5,0.5) node[right] {$^{4}A_2$ ground};
+  \draw[thick] (0.5,3.2) -- (2.5,3.2) node[right] {$^{4}F_1$ pump band};
+  \draw[thick] (0.5,3.8) -- (2.5,3.8) node[right] {$^{4}F_2$ pump band};
+  \draw[thick] (0.5,2.2) -- (2.5,2.2) node[right] {$E$ metastable};
+  \draw[vec,red,thick] (1.5,3.2) -- (1.5,2.2);
+  \draw[vec,red,thick] (1.5,2.2) -- (1.5,0.5);
+  \node[right] at (2.6,2.7) {\small non-radiative};
+  \node[right] at (2.6,1.3) {$694.3\,\mathrm{nm}$};
+  % pump arrows from ground
+  \draw[vec,blue,thick] (0.3,0.5) -- (0.3,3.2);
+  \draw[vec,blue,thick] (0.4,0.5) -- (0.4,3.8);
+
+\end{tikzpicture}
+\end{document}

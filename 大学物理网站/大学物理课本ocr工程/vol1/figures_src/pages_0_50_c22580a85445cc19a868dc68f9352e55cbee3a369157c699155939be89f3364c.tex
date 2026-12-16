@@ -1,0 +1,113 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % ground
+  \draw[line width=1.2pt] (-0.5,0) -- (9.5,0);
+  \foreach \gx in {-0.3,-0.1,...,9.3} {
+    \draw[line width=0.4pt] (\gx,0) -- ++(-0.08,-0.12);
+  }
+
+  % observer on the ground (scaled down)
+  \coordinate (OH) at (0.5,0.42);
+  \draw[fill=white,thick] (OH) circle (0.05);
+  \draw[thick] (OH) -- ++(0,-0.22);
+  \draw[thick] (0.5,0.32) -- ++(-0.09,-0.09);
+  \draw[thick] (0.5,0.32) -- ++(0.09,-0.09);
+  \draw[thick] (0.5,0.20) -- ++(-0.07,-0.20);
+  \draw[thick] (0.5,0.20) -- ++(0.07,-0.20);
+
+  % cart style parameters
+  \def\cartW{0.7}        % half-width of cart body
+  \def\cartH{0.5}        % height of cart body
+  \def\wheelR{0.14}      % wheel radius
+  \def\tubeW{0.10}       % launcher tube half-width
+  \def\tubeH{0.55}       % launcher tube height above cart
+  \def\launchY{\cartH+0.35+\tubeH}  % spring top / launch height
+
+  % left cart at x=2
+  \coordinate (CL) at (2,0);
+  \draw[thick] ($(CL)+(-\cartW,\cartH)$) rectangle ($(CL)+(\cartW,\cartH+0.35)$);
+  % side frames
+  \draw[thick] ($(CL)+(-\cartW,\cartH+0.35)$) -- ($(CL)+(-\cartW,\cartH-0.12)$);
+  \draw[thick] ($(CL)+(\cartW,\cartH+0.35)$) -- ($(CL)+(\cartW,\cartH-0.12)$);
+  % wheels (front and rear)
+  \draw[thick,fill=white] ($(CL)+(-0.60,\cartH)$) circle (\wheelR);
+  \draw[thick,fill=white] ($(CL)+(0.60,\cartH)$) circle (\wheelR);
+  % launcher
+  \draw[thick] ($(CL)+(-\tubeW,\cartH+0.35)$) rectangle ($(CL)+(\tubeW,\cartH+0.35+\tubeH)$);
+  \draw[thick] ($(CL)+(-\tubeW-0.04,\cartH+0.35+\tubeH)$)
+    -- ($(CL)+(\tubeW+0.04,\cartH+0.35+\tubeH)$);
+  % spring coils
+  \foreach \sy in {0.08,0.20,...,0.48} {
+    \draw[thick] ($(CL)+(-\tubeW-0.06,\cartH+0.35+\sy)$)
+      -- ($(CL)+(\tubeW+0.06,\cartH+0.35+\sy+0.08)$);
+  }
+  % ball on top of spring
+  \shade[ball color=black!70] ($(CL)+(0,\launchY)$) circle (0.09);
+  \fill[white] ($(CL)+(0.03,\launchY+0.03)$) circle (0.025);
+  % speed lines behind left cart
+  \foreach \sy in {0.55,0.75,0.95} {
+    \draw[thick] ($(CL)+(-1.3,\sy)$) -- ($(CL)+(-0.7,\sy)$);
+  }
+  % velocity arrow
+  \draw[vec,thick] ($(CL)+(0.2,0.75)$) -- ($(CL)+(1.4,0.75)$) node[right] {$v$};
+
+  % right cart at x=8
+  \coordinate (CR) at (8,0);
+  \draw[thick] ($(CR)+(-\cartW,\cartH)$) rectangle ($(CR)+(\cartW,\cartH+0.35)$);
+  % side frames
+  \draw[thick] ($(CR)+(-\cartW,\cartH+0.35)$) -- ($(CR)+(-\cartW,\cartH-0.12)$);
+  \draw[thick] ($(CR)+(\cartW,\cartH+0.35)$) -- ($(CR)+(\cartW,\cartH-0.12)$);
+  % wheels (front and rear)
+  \draw[thick,fill=white] ($(CR)+(-0.60,\cartH)$) circle (\wheelR);
+  \draw[thick,fill=white] ($(CR)+(0.60,\cartH)$) circle (\wheelR);
+  % launcher
+  \draw[thick] ($(CR)+(-\tubeW,\cartH+0.35)$) rectangle ($(CR)+(\tubeW,\cartH+0.35+\tubeH)$);
+  \draw[thick] ($(CR)+(-\tubeW-0.04,\cartH+0.35+\tubeH)$)
+    -- ($(CR)+(\tubeW+0.04,\cartH+0.35+\tubeH)$);
+  \foreach \sy in {0.08,0.20,...,0.48} {
+    \draw[thick] ($(CR)+(-\tubeW-0.06,\cartH+0.35+\sy)$)
+      -- ($(CR)+(\tubeW+0.06,\cartH+0.35+\sy+0.08)$);
+  }
+  % ball on top of spring
+  \shade[ball color=black!70] ($(CR)+(0,\launchY)$) circle (0.09);
+  \fill[white] ($(CR)+(0.03,\launchY+0.03)$) circle (0.025);
+  % speed lines behind right cart
+  \foreach \sy in {0.55,0.75,0.95} {
+    \draw[thick] ($(CR)+(-1.3,\sy)$) -- ($(CR)+(-0.7,\sy)$);
+  }
+  % velocity arrow
+  \draw[vec,thick] ($(CR)+(0.2,0.75)$) -- ($(CR)+(1.4,0.75)$) node[right] {$v$};
+
+  % parabolic trajectory observed from the ground
+  % launch point above left cart, landing point above right cart
+  \coordinate (P0) at (2,\launchY);
+  \coordinate (P1) at (8,\launchY);
+  \draw[thick,domain=2:8,samples=100] plot (\x,{\launchY+(4*3/36)*(\x-2)*(8-\x)});
+
+  % ball positions at equal horizontal spacings
+  \foreach \ix in {0,1,...,10} {
+    \pgfmathsetmacro{\bx}{2+0.6*\ix}
+    \pgfmathsetmacro{\by}{\launchY+(4*3/36)*(\bx-2)*(8-\bx)}
+    \shade[ball color=black!70] (\bx,\by) circle (0.09);
+    \fill[white] (\bx+0.03,\by+0.03) circle (0.025);
+  }
+  % vertical velocity arrows (up on left half, down on right half)
+  \foreach \ix in {0,1,2,3,4} {
+    \pgfmathsetmacro{\bx}{2+0.6*\ix}
+    \pgfmathsetmacro{\by}{\launchY+(4*3/36)*(\bx-2)*(8-\bx)}
+    \draw[vec,thin] (\bx,\by) -- (\bx,\by+0.35);
+  }
+  \foreach \ix in {6,7,8,9,10} {
+    \pgfmathsetmacro{\bx}{2+0.6*\ix}
+    \pgfmathsetmacro{\by}{\launchY+(4*3/36)*(\bx-2)*(8-\bx)}
+    \draw[vec,thin] (\bx,\by) -- (\bx,\by-0.35);
+  }
+\end{tikzpicture}
+\end{document}

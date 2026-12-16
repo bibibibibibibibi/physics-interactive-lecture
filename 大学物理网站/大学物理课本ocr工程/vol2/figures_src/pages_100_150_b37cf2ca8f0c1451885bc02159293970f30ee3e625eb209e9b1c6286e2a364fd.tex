@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=5.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % Single-slit diffraction intensity distribution I vs sin theta
+  \draw[vec] (-5.2,0) -- (5.6,0) node[right] {$\sin\theta$};
+  \draw[vec] (0,-0.3) -- (0,3.6) node[above] {$I$};
+
+  % sinc^2-like curve via explicit points (left half)
+  \draw[thick,gray] plot[smooth,tension=0.7] coordinates {
+    (-5.0,0.03)
+    (-4.7,0.06)
+    (-4.5,0.10)
+    (-4.2,0.05)
+    (-4.0,0.0)
+    (-3.7,-0.06)
+    (-3.5,0.05)
+    (-3.2,0.16)
+    (-3.0,0.18)
+    (-2.8,0.10)
+    (-2.5,0.04)
+    (-2.0,0.0)
+    (-1.6,-0.04)
+    (-1.2,0.25)
+    (-0.8,0.85)
+    (-0.4,1.8)
+    (0.0,3.0)
+  };
+  % right half mirrored
+  \draw[thick,gray] plot[smooth,tension=0.7] coordinates {
+    (0.0,3.0)
+    (0.4,1.8)
+    (0.8,0.85)
+    (1.2,0.25)
+    (1.6,-0.04)
+    (2.0,0.0)
+    (2.5,0.04)
+    (2.8,0.10)
+    (3.0,0.18)
+    (3.2,0.16)
+    (3.5,0.05)
+    (3.7,-0.06)
+    (4.0,0.0)
+    (4.2,0.05)
+    (4.5,0.10)
+    (4.7,0.06)
+    (5.0,0.03)
+  };
+
+  % ticks and labels
+  \foreach \x/\lab in {-4/-\tfrac{2\lambda}{b}, -2/-\tfrac{\lambda}{b}, 0/0, 2/\tfrac{\lambda}{b}, 4/\tfrac{2\lambda}{b}} {
+    \draw (\x,0.08) -- (\x,-0.08);
+    \node[below] at (\x,-0.12) {$\lab$};
+  }
+\end{tikzpicture}
+\end{document}

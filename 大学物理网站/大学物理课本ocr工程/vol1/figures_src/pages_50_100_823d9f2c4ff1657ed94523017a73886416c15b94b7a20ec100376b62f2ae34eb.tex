@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.4, color=ink]
+  \pgfmathsetmacro{\myR}{2.5}
+
+  % Center O
+  \coordinate (O) at (0,0);
+
+  % Points on the circle (clockwise from top A)
+  \coordinate (A) at (90:\myR);    % top --- starting point
+  \coordinate (D) at (28:\myR);    % upper right
+  \coordinate (C) at (-30:\myR);   % lower right --- target point
+  \coordinate (B) at (-72:\myR);   % approaching bottom
+
+  % ---- smooth circular track ----
+  \draw[thick] (O) circle (\myR);
+
+  % ---- vertical dashed reference line through O (gravity direction) ----
+  \draw[cons, gray!60] (O) -- ++(0, 3.2);
+  \draw[cons, gray!60] (O) -- ++(0, -3.2);
+
+  % ---- center O ----
+  \fill[pt] (O) circle (0.06) node[below left] {$O$};
+
+  % ---- points on circumference ----
+  \fill[pt] (A) circle (0.05) node[above] {$A$};
+  \fill[pt] (D) circle (0.05) node[above right] {$D$};
+  \fill[pt] (C) circle (0.05) node[right] {$C$};
+  \fill[pt] (B) circle (0.05) node[below right] {$B$};
+
+  % ---- dashed radius line with label ----
+  \draw[cons] (O) -- (C) node[midway, below left=2pt] {$r$};
+
+  % ---- small ball (mass m) at initial position A ----
+  \draw[fill=gray!30, draw=black, thick] (A) circle (0.13);
+
+  % ---- direction-of-motion arrow (clockwise, just outside circle) ----
+  \draw[-{Stealth}] (80:\myR+0.18) arc[start angle=80, end angle=45, radius=\myR+0.18];
+\end{tikzpicture}
+\end{document}

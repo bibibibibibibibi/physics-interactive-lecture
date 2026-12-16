@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (0,0) -- (0,3.5) node[above] {$E$};
+  % valence band
+  \fill[blue!20] (0.5,0.5) rectangle (3.0,1.2);
+  \node at (1.75,0.85) {VB};
+  % conduction band
+  \fill[red!20] (0.5,2.3) rectangle (3.0,3.0);
+  \node at (1.75,2.65) {CB};
+  \draw[cons] (0.5,1.75) -- (3.0,1.75);
+  \node[right] at (3.1,1.75) {$E_g$};
+  % at T>0 electrons/holes
+  \draw[vec,blue,thick] (1.0,1.1) -- (1.0,2.4);
+  \fill[green!60!black] (1.0,2.4) circle (2pt);
+  \draw circle (3pt) (1.0,1.1);
+  \node[right] at (3.1,0.9) {$T>0$};
+
+\end{tikzpicture}
+\end{document}

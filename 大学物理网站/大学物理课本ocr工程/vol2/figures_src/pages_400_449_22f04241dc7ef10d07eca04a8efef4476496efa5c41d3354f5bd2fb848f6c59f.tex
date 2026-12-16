@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % rolled graphene sheet into cylinder
+  \draw[thick] (2,1.5) ellipse (0.7 and 1.6);
+  \draw[thick] (2,1.5) ellipse (0.7 and 1.6);
+  % hexagons on surface
+  \foreach \x/\y in {1.6/0.8,2.0/0.8,1.8/1.2,2.2/1.2,1.6/1.6,2.0/1.6,1.8/2.0,2.2/2.0,1.6/2.4} {
+    \fill[blue] (\x,\y) circle (1.5pt);
+  }
+  \draw[thick] (1.6,0.8) -- (2.0,0.8) -- (2.2,1.2) -- (2.0,1.6) -- (1.6,1.6) -- (1.4,1.2) -- cycle;
+  \draw[thick] (2.0,0.8) -- (2.4,0.8) -- (2.6,1.2) -- (2.4,1.6) -- (2.0,1.6);
+  \draw[vec] (2.7,2.8) -- (2.7,0.2);
+  \node[right] at (2.8,1.5) {$L$};
+
+\end{tikzpicture}
+\end{document}

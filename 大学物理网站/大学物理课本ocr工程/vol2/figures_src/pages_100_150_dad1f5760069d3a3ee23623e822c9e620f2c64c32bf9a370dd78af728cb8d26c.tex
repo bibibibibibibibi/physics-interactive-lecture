@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=10cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\fill[gray!15] (1,2) rectangle (9,2.3);
+\fill[gray!15] (1,2.3) -- (9,4.5) -- (9,4.2) -- (1,2.6) -- cycle;
+\draw[thick] (1,2) -- (9,2);
+\draw[thick] (1,2.3) -- (9,4.5);
+\draw[thick] (1,2.6) -- (9,4.2);
+\draw[thick,fill=yellow!40] (9,2.3) rectangle (9.3,4.35);
+\node[right] at (9.3,3.3) {$D$};
+\foreach \y in {2.5,2.9,3.3,3.7,4.1,4.5} {\draw[blue!70!black,thick] (1.05,\y) -- (8.9,\y);}
+\fill[black] (1,2.3) circle(0.08);
+\node[below] at (1,2) {contact (dark)};
+\node at (5,0.4) {air wedge $\to$ straight equal-thickness fringes};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1,line cap=round,line join=round, color=ink]
+
+  % Convex mirror (curved back-side facing left)
+  \draw[thick, fill=gray!30] (3.5,1.6) .. controls (3.0,1.0) and (3.0,-1.0) .. (3.5,-1.6) -- (3.7,-1.6) .. controls (3.2,-1.0) and (3.2,1.0) .. (3.7,1.6) -- cycle;
+
+  % Optical axis
+  \draw[thick] (-3.5,0) -- (4.5,0);
+
+  % Three parallel rays
+  \draw[vec, thick] (-3.0,1.0) -- (3.4,1.0);
+  \node[above] at (-3.0,1.0) {\small $1$};
+  \draw[vec, thick] (-3.0,0.0) -- (3.5,0.0);
+  \node[above] at (-3.0,0.1) {\small $2$};
+  \draw[vec, thick] (-3.0,-1.0) -- (3.4,-1.0);
+  \node[above] at (-3.0,-0.9) {\small $3$};
+
+  % Reflected rays (dashed) converging to F behind mirror
+  \fill[pt] (4.2,0) circle (0.05);
+  \node[above] at (4.2,0) {\small $F$};
+  \draw[cons, ->] (3.4,1.0) -- (4.2,0);
+  \draw[cons, ->] (3.5,0.0) -- (4.2,0);
+  \draw[cons, ->] (3.4,-1.0) -- (4.2,0);
+
+  % Focal distance f
+  \draw[<->] (3.5,-0.7) -- (4.2,-0.7);
+  \node[below] at (3.85,-0.7) {\small $f$};
+
+\end{tikzpicture}
+\end{document}

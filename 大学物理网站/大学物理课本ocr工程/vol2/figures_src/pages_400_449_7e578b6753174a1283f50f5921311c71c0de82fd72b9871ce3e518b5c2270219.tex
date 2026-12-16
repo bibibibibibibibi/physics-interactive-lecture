@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % regular lattice
+  \foreach \x in {0,1,2,3,4} {
+    \foreach \y in {0,1,2,3} {
+      \fill[blue] (\x*0.9,\y*0.8) circle (2pt);
+    }
+  }
+  % dislocation: extra half-plane
+  \foreach \y in {0,1,2} {
+    \fill[red] (2.7,\y*0.8+1.6) circle (2pt);
+  }
+  % mark dislocation core
+  \draw[vec,thick] (2.7,1.2) -- (2.7,0.5);
+  \node[right] at (2.8,0.5) {\small dislocation};
+
+\end{tikzpicture}
+\end{document}

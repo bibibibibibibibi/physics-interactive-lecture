@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-11(c): Positive and negative charge centers displace
+  \draw[cons] (0,0) circle (1.2);
+  \fill[pt] (0,0) circle (0.8pt);
+  \node at (0,0.3){$+$};
+  \fill[pt] (0.2,-0.1) circle (0.8pt);
+  \node at (0.2,-0.4){$-$};
+  \draw[vec,thick] (0.3,0)--(1.5,0) node[right]{$\mathbf{E}$};
+  \draw[vec] (0,0)--(0.2,-0.1) node[midway,right]{$\mathbf{r}_0$};
+  \node at (0,-2){$\mathbf{p}=q\mathbf{r}_0$ (诱导电偶极矩)};
+\end{tikzpicture}
+\end{document}

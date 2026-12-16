@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9.5cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[vec] (-0.3,0) -- (9.3,0) node[right] {$f$};
+\draw[vec] (0,-0.3) -- (0,3.3) node[above] {$A$};
+\draw[fill=blue!30,draw=blue] (0.82,0) rectangle (1.18,2.60);
+\node[below] at (1.00,-0.2) {1f};
+\draw[fill=blue!30,draw=blue] (2.22,0) rectangle (2.58,1.60);
+\node[below] at (2.40,-0.2) {2f};
+\draw[fill=blue!30,draw=blue] (3.62,0) rectangle (3.98,1.10);
+\node[below] at (3.80,-0.2) {3f};
+\draw[fill=blue!30,draw=blue] (5.02,0) rectangle (5.38,0.80);
+\node[below] at (5.20,-0.2) {4f};
+\draw[fill=blue!30,draw=blue] (6.42,0) rectangle (6.78,0.60);
+\node[below] at (6.60,-0.2) {5f};
+\node at (4.5,3.6) {spectrum};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  \def\RR{2.5}
+  \def\angA{30}
+  \def\angB{65}
+  \def\angC{135}
+
+  % axes
+  \draw[axis] (-0.3,0) -- (3.2,0) node[below] {$x$};
+  \draw[axis] (0,-0.3) -- (0,3.2) node[left] {$y$};
+  \node[below left] at (-0.12,-0.08) {$O$};
+
+  % circle
+  \draw[thick] (0,0) circle (\RR);
+
+  % points on circumference
+  \coordinate (A) at ({\RR*cos(\angA)},{\RR*sin(\angA)});
+  \coordinate (B) at ({\RR*cos(\angB)},{\RR*sin(\angB)});
+  \coordinate (C) at ({\RR*cos(\angC)},{\RR*sin(\angC)});
+
+  % radii with labels
+  \draw[vec, thick] (0,0) -- (A) node[pos=0.55, below right] {$r$};
+  \draw[vec, thick] (0,0) -- (B) node[pos=0.55, above left] {$r$};
+  \draw[vec, thick] (0,0) -- (C) node[pos=0.55, above left] {$r$};
+
+  % point labels
+  \node[below right] at (A) {$A$};
+  \node[above right] at (B) {$B$};
+
+  % angle theta
+  \draw (0.7,0) arc [start angle=0, end angle=\angA, radius=0.7];
+  \node at (0.9,0.25) {$\theta$};
+
+  % angle Delta theta
+  \draw ({0.95*cos(\angA)},{0.95*sin(\angA)}) arc [start angle=\angA, end angle=\angB, radius=0.95];
+  \node at ({0.7*cos((\angA+\angB)/2)},{0.7*sin((\angA+\angB)/2)}) {$\Delta\theta$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig for energy density formula
+  \draw[thick] (-2,-1)--(2,-1);
+  \draw[thick] (-2,1)--(2,1);
+  \node at (0,0){$\varepsilon_{\mathrm{r}}, S, d$};
+  \draw[<->] (2.2,1)--(2.2,-1) node[midway,right]{$d$};
+  \node at (2.8,0){$C=\frac{\varepsilon_0\varepsilon_{\mathrm{r}}S}{d}$};
+  \node at (0,-2){$w_{\mathrm{e}}=\frac{1}{2}\varepsilon E^2=\frac{1}{2}DE$};
+\end{tikzpicture}
+\end{document}

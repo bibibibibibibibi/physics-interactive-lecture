@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1.6, color=ink]
+  \def\rcyl{1.5}
+
+  % ---- cylinder cross-section ----
+  \draw[thick] (0,0) circle (\rcyl);
+  \fill[pt] (0,0) circle (0.04) node[below right] {$O$};
+
+  % ---- contact points A and B on the circle ----
+  % A at 225 deg (lower-left)
+  \coordinate (A) at ({225}:{\rcyl});
+  % B at 315 deg (lower-right)
+  \coordinate (B) at ({315}:{\rcyl});
+
+  % ---- dashed radii to show angle theta ----
+  \draw[cons] (0,0) -- (A);
+  \draw[cons] (0,0) -- (B);
+
+  % ---- rope wrapped on the cylinder (contact arc, bottom side) ----
+  \draw[very thick] (A) arc[start angle=225, end angle=315, radius=\rcyl];
+
+  % ---- free rope at A (tangent extending away, up-left) ----
+  % clockwise tangent direction at 225 deg: 225 - 90 = 135 deg
+  \draw[very thick] (A) -- ++({135}:{2.2*\rcyl});
+
+  % ---- free rope at B (tangent extending away, up-right) ----
+  % counterclockwise tangent direction at 315 deg: 315 + 90 = 45 deg
+  \draw[very thick] (B) -- ++({45}:{2.2*\rcyl});
+
+  % ---- angle theta ----
+  \draw[vec] ({0.55*cos(225)},{0.55*sin(225)})
+    arc[start angle=225, end angle=315, radius=0.55];
+  \node at (0,-0.82) {$\theta$};
+
+  % ---- point labels ----
+  \node[below left]  at (A) {$A$};
+  \node[below right] at (B) {$B$};
+
+  % ---- tension arrows (offset slightly from the rope) ----
+  % FT_A: arrow pointing away from A toward the upper-left
+  \draw[vec, thick]
+    ($(A)+({135}:{0.4})$)
+    -- ++({135}:{1.3})
+    node[above] {$F_{\mathrm{T}A}$};
+
+  % FT_B: arrow pointing away from B toward the upper-right
+  \draw[vec, thick]
+    ($(B)+({45}:{0.4})$)
+    -- ++({45}:{1.3})
+    node[above] {$F_{\mathrm{T}B}$};
+
+  % ---- direction-of-impending-motion arrow (cylinder rotation cw) ----
+  \draw[vec, thick, densely dotted]
+    ({0.85*\rcyl},0) arc[start angle=0, end angle=-160, radius={0.85*\rcyl}];
+\end{tikzpicture}
+\end{document}

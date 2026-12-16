@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-1 option (D): E-x curve
+  \draw[axis] (-3,0)--(3,0) node[right]{$x$};
+  \draw[vec] (0,-1.5)--(0,1.5) node[left]{$E$};
+  \node[below left] at (0,0){$O$};
+  \draw[cons] (-1.5,-1.5)--(-1.5,1.5);
+  \draw[cons] (1.5,-1.5)--(1.5,1.5);
+  \node at (-1.5,-0.3){$-a$};
+  \node at (1.5,-0.3){$a$};
+  % E positive between plates, zero outside
+  \draw[thick] (-3,0)--(-1.5,0);
+  \draw[thick] (-1.5,1.0)--(1.5,1.0);
+  \draw[thick] (1.5,0)--(3,0);
+  \draw[thick,dashed] (-1.5,0)--(-1.5,1.0);
+  \draw[thick,dashed] (1.5,0)--(1.5,1.0);
+  \node at (2.5,-1){$\mathrm{(D)}$};
+\end{tikzpicture}
+\end{document}

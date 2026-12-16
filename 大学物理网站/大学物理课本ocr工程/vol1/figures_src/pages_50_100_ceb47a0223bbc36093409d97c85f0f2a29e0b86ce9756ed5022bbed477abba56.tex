@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % water surface
+  \draw[thick] (-2.5,2.2) -- (2.5,2.2);
+  \foreach \i in {1,...,9} {
+    \draw ({-2.5+0.55*\i},2.28)
+      arc (180:360:0.18 and 0.08);
+  }
+  \node[below left] at (2.4,2.2) {水面};
+
+  % coordinate axis — downward positive
+  \draw[vec, thick] (0,1.6) -- (0,-3.0) node[right] {$+$};
+
+  % sphere center
+  \coordinate (C) at (0,-0.5);
+
+  % sphere
+  \draw[thick, fill=white] (C) circle (0.9);
+
+  % center point
+  \fill[pt] (C) circle (0.06);
+
+  % ------ force arrows ------
+
+  % gravity P (downward, longest arrow)
+  \draw[vec, very thick] (C) -- ++(0,-2.0)
+    node[right] {$\boldsymbol{P}$};
+  \node[right] at ($(C)+(0.15,-1.0)$) {$m\boldsymbol{g}$};
+
+  % buoyancy F_B (upward)
+  \draw[vec, very thick] (C) -- ++(0,1.4)
+    node[right] {$\boldsymbol{F}_{\!B}$};
+  \node[right] at ($(C)+(0.15,0.7)$) {$m'\boldsymbol{g}$};
+
+  % viscous resistance F_r (upward)
+  \draw[vec, very thick] ($(C)+(-0.55,0)$) -- ++(0,1.1)
+    node[left] {$\boldsymbol{F}_{r}$};
+  \node[left] at ($(C)+(-0.75,0.55)$) {$6\pi\eta r v$};
+
+  % driving force F_0 (P + F_B) shown as a separate label near P's tail base
+  \draw[vec, very thick, densely dashed] (C) -- ++(0,-0.7)
+    node[right, xshift=2pt] {$\boldsymbol{F}_{0}$};
+
+  % ---- legend / annotation ----
+  \node[align=left, anchor=north west] at (-2.5,-3.2) {%
+    $\boldsymbol{F}_{0} = \boldsymbol{P} + \boldsymbol{F}_{B}$};
+
+\end{tikzpicture}
+\end{document}

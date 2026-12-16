@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Exercise 5-30: Two parallel plates +sigma and -sigma
+  \draw[axis] (-3,0)--(3,0) node[below]{$x$};
+  \draw[axis] (0,-1.5)--(0,2) node[left]{$y$};
+  \node[below left] at (0,0){$O$};
+  % Two plates
+  \draw[thick] (-1.5,-1.2)--(-1.5,1.8);
+  \draw[thick] (1.5,-1.2)--(1.5,1.8);
+  % Plus on left, minus on right
+  \foreach \y in {-0.8,-0.3,0.2,0.7,1.2}
+    \node at (-1.5,\y){\small $+$};
+  \foreach \y in {-0.8,-0.3,0.2,0.7,1.2}
+    \node at (1.5,\y){\small $-$};
+  \node at (-1.5,-1.6){$-a$};
+  \node at (1.5,-1.6){$a$};
+  \node at (-2.0,1.5){$+\sigma$};
+  \node at (2.0,1.5){$-\sigma$};
+\end{tikzpicture}
+\end{document}

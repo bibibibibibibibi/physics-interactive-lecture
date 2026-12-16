@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+% 习题2-5图 —— 斜面
+% hash: 0b6988db622ac3cf
+
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Stealth,
+  scale=1.2,
+  every node/.style={font=\footnotesize}
+]
+
+% Geometry parameters
+\pgfmathsetmacro\b{5.5}       % base AB length in drawing units
+\pgfmathsetmacro\a{28}        % inclination angle in degrees
+\pgfmathsetmacro\h{\b * tan(\a)}  % height AC
+
+% Key points
+\coordinate (A) at (0,0);
+\coordinate (B) at (\b,0);
+\coordinate (C) at (0,\h);
+
+% ---- Triangle (slope) ----
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+
+% ---- Right angle mark at A ----
+\draw (0.35,0) -- (0.35,0.35) -- (0,0.35);
+
+% ---- Angle α at B ----
+\draw[vec] ($(B) + (180-\a:0.65)$)
+  arc[start angle=180-\a, end angle=180, radius=0.65];
+\node at ($(B) + (180-0.5*\a:0.9)$) {$\alpha$};
+
+% ---- Object m on the slope near top ----
+\coordinate (obj) at ($(C)!0.08!(B)$);
+\begin{scope}[shift={(obj)}, rotate=-\a]
+  \filldraw[fill=gray!20, draw=black, thick]
+    (-0.35,-0.25) rectangle (0.35,0.25);
+  \node at (0,0) {$m$};
+\end{scope}
+
+% ---- Motion arrow (down the slope) ----
+\draw[vec, thick]
+  ($(C)!0.28!(B)$) -- ($(C)!0.50!(B)$);
+
+% ---- Point labels ----
+\node[below left]  at (A) {$A$};
+\node[below right] at (B) {$B$};
+
+% ---- Base dimension l ----
+\draw[<->, thin] (0,-0.55) -- (\b,-0.55)
+  node[midway, below] {$l = 2.1\ \mathrm{m}$};
+
+\end{tikzpicture}
+\end{document}

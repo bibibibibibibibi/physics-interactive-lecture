@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\draw[thick] (6,0.5) -- (6,5.5);
+\draw[thick] (6.2,0.5) -- (6.2,5.5);
+\node[below] at (6.1,0.3) {$L$};
+\foreach \y in {1.2,2.2,3.2,4.2} {\draw[vec,red,thick] (0.5,\y+1.5) -- (6,\y);}
+\draw[thick,dashed] (8.5,0.5) -- (8.5,5.5);
+\node[below] at (8.5,0.3) {focal plane};
+\fill[black] (8.5,3.2) circle(0.1) node[above right]{$F'$};
+\foreach \y in {1.2,2.2,3.2,4.2} {\draw[vec,red,thick] (6,\y) -- (8.5,3.2);}
+\foreach \y/\lab in {1.2/A,2.7/B,4.2/C} {\node[left] at (5.9,\y) {$\lab$};}
+\end{tikzpicture}
+\end{document}

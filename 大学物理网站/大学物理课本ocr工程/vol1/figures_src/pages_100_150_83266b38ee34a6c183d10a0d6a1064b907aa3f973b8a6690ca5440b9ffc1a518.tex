@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Large circle (ring)
+  \draw[thick] (0,0) circle (2.5);
+
+  % Center
+  \fill[pt] (0,0) circle (1.2pt) node[below] {$O$};
+
+  % Radius R
+  \draw[vec] (0,0) -- (2.0,1.5) node[midway, above] {$R$};
+
+  % Bead at some point on the ring
+  \fill[pt] (2.0,1.5) circle (2pt) node[above right] {$m$};
+
+  % Gravity vector
+  \draw[vec, thick] (2.0,1.5) -- (2.0,0) node[midway, right] {$m\mathbf{g}$};
+
+  % Normal force
+  \draw[vec, thick] (2.0,1.5) -- (3.0,2.25) node[right] {$\mathbf{F}_{\mathrm{N}}$};
+
+\end{tikzpicture}
+\end{document}

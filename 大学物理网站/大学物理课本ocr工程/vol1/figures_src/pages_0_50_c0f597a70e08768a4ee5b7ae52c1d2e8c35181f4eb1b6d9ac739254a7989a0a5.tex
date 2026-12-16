@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % circle
+  \def\R{2.2}
+  \draw[thick] (0,0) circle (\R);
+
+  % center and representative radius r
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (225:\R);
+  \draw[thick] (O) -- (A) node[midway, below left] {$r$};
+  \node[below right] at (O) {$O$};
+
+  % moving point at the top
+  \coordinate (P) at (0,\R);
+  \fill[pt] (P) circle (1.2pt);
+
+  % vertical radius (normal direction)
+  \draw[thick] (O) -- (P);
+
+  % tangential acceleration a_t (horizontal to the right)
+  \coordinate (T) at (1.5,\R);
+  \draw[vec, thick] (P) -- (T) node[above] {$\boldsymbol{a}_{\mathrm{t}}$};
+
+  % normal acceleration a_n (downward along radius)
+  \coordinate (N) at (0,{\R-1.0});
+  \draw[vec, thick] (P) -- (N) node[left] {$\boldsymbol{a}_{\mathrm{n}}$};
+
+  % resultant acceleration a
+  \coordinate (Q) at (1.5,{\R-1.0});
+  \draw[vec, thick] (P) -- (Q) node[right] {$\boldsymbol{a}$};
+
+  % dashed projection lines
+  \draw[cons] (T) -- (Q);
+  \draw[cons] (Q) -- (N);
+
+  % angle phi
+  \draw (P) ++(0.55,0) arc [start angle=0, end angle=-33.7, radius=0.55];
+  \node at (0.72,{\R-0.28}) {$\varphi$};
+\end{tikzpicture}
+\end{document}

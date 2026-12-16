@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (0,0) -- (0,3) node[above] {$E$};
+  \draw[thick] (0.5,2.5) -- (2.0,2.5) node[right] {$E_2$};
+  \draw[thick] (0.5,0.5) -- (2.0,0.5) node[right] {$E_1$};
+  \draw[<->] (2.2,0.5) -- (2.2,2.5);
+  \node[right] at (2.3,1.5) {$h\nu$};
+
+\end{tikzpicture}
+\end{document}

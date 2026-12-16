@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % Superposition of two different-frequency SHM -> beat (same as 9-23 family)
+  \def\A{0.8}
+  \def\T{7.0}
+  \draw[vec] (-0.3,0) -- (\T+0.3,0) node[right] {$t$};
+
+  \draw[thin, gray, domain=0:\T, samples=200]
+    plot (\x, {\A*cos(360*1.5*\x/\T)});
+  \draw[thin, gray, domain=0:\T, samples=200]
+    plot (\x, {\A*cos(360*1.9*\x/\T)});
+  \draw[thick, blue, domain=0:\T, samples=300]
+    plot (\x, {2*\A*cos(360*(0.2)*\x/\T)*cos(360*(1.7)*\x/\T)});
+  \draw[cons, red, domain=0:\T, samples=200]
+    plot (\x, {2*\A*cos(360*(0.2)*\x/\T)});
+  \draw[cons, red, domain=0:\T, samples=200]
+    plot (\x, {-2*\A*cos(360*(0.2)*\x/\T)});
+
+  \node[blue, above] at (\T*0.5, 1.5) {$x=x_1+x_2$};
+
+\end{tikzpicture}
+\end{document}

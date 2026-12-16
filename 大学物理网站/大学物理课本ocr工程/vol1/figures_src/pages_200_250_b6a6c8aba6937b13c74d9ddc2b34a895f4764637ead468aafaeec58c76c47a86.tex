@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-6: Shielding external field with cavity conductor
+  \draw[vec] (-2.5,-0.5)--(-2.5,2.5) node[left]{$\mathbf{E}$};
+  \foreach \y in {0,0.6,1.2,1.8}
+    \draw[vec,thick] (-2.3,\y)--(-0.5,\y);
+  % Cavity conductor
+  \draw[thick] (0,0) ellipse (1.5 and 1.8);
+  \draw[thick] (0,0) ellipse (0.8 and 1.2);
+  \node at (0,1.0){$E=0$};
+  % Field lines outside conductor
+  \foreach \y in {0,0.6,1.2,1.8}
+    \draw[vec,thick] (1.5,\y)--(2.5,\y);
+  \node at (0,-2.3){空腔导体屏蔽外电场};
+\end{tikzpicture}
+\end{document}

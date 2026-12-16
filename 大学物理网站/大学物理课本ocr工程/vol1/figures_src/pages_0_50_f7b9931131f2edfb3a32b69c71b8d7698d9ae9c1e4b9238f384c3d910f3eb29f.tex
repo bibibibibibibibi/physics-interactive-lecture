@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % center and radius
+  \coordinate (O) at (0,0);
+  \def\r{4}
+  \def\angA{40}
+
+  % key points
+  \coordinate (A) at (0,{\r});
+  \coordinate (B) at ({\r*sin(\angA)}, {\r*cos(\angA)});
+
+  % radius lines
+  \draw[thick] (O) -- (A);
+  \draw[thick] (O) -- (B);
+
+  % circular arc from A to B (clockwise)
+  \draw[thick] (A) arc[start angle=90, end angle={90-\angA}, radius=\r];
+
+  % labels for O, A, B
+  \node[below left] at (O) {$O$};
+  \node[above left] at (A) {$A$};
+  \node[above right] at (B) {$B$};
+
+  % radius label
+  \node[left] at (0,{\r/2}) {$r$};
+
+  % angle theta at O
+  \draw (O) ++(90:0.7) arc[start angle=90, end angle={90-\angA}, radius=0.7];
+  \node at ({0.95*cos(70)}, {0.95*sin(70)}) {$\theta$};
+
+  % velocity at A
+  \draw[vec, thick] (A) -- ++(1.2,0) node[above] {$\boldsymbol{v}_{A}$};
+
+  % velocity at B (tangent, clockwise)
+  \draw[vec, thick] (B) -- ++({1.4*cos(-40)}, {1.4*sin(-40)}) node[right] {$\boldsymbol{v}_{B}$};
+
+  % acceleration components at B
+  % a_t along tangent
+  \draw[vec, thick] (B) -- ++({0.7*cos(140)}, {0.7*sin(140)}) coordinate (T) node[right] {$\boldsymbol{a}_{\mathrm{t}}$};
+  % a_n toward center (dashed)
+  \draw[vec, thick, dashed] (B) -- ++({2.5*cos(230)}, {2.5*sin(230)}) coordinate (N) node[left] {$\boldsymbol{a}_{\mathrm{n}}$};
+  % resultant a
+  \draw[vec, thick] (B) -- ++({0.7*cos(140)+2.5*cos(230)},{0.7*sin(140)+2.5*sin(230)}) coordinate (C) node[below left] {$\boldsymbol{a}$};
+
+  % parallelogram dashed auxiliary lines
+  \draw[cons] (T) -- (C);
+  \draw[cons] (N) -- (C);
+
+  % angle beta at B between a_n and a
+  \draw (B) ++(230:0.6) arc[start angle=230, end angle=170, radius=0.6];
+  \node at ($(B)+(200:0.95)$) {$\beta$};
+\end{tikzpicture}
+\end{document}

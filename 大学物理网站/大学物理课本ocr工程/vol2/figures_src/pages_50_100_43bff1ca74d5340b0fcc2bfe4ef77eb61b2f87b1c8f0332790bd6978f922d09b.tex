@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7.5cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+\draw[axis,gray] (-0.3,0) -- (7.3,0) node[right] {$x$};
+\draw[vec,red,thick] (0,0) -- (0,1.2) node[above] {E};
+\draw[vec,blue,thick] (0,0) -- (1.2,0) node[right] {H};
+\draw (0,0) circle (0.3);\fill[pt] (0,0) circle (1.5pt);\node[below] at (0,-0.5) {u};
+\node at (3.5,-1.6) {E, H, u mutually perpendicular};
+\end{tikzpicture}
+\end{document}

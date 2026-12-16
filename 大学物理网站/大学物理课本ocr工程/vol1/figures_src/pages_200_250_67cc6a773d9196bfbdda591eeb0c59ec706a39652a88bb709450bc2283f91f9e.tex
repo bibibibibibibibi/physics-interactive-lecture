@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-28: Continuous charge distribution potential
+  % Charged body outline
+  \draw[thick] plot[smooth cycle] coordinates{(0.5,0.5)(1.5,0.2)(2.5,1)(2.8,2)(1.8,2.8)(0.5,2.5)(0,1.5)};
+  \node at (1.5,1.5){$V$};
+  % Charge element dq
+  \fill[pt] (1.0,1.0) circle (1pt) node[below]{$\mathrm{d}q$};
+  % Point A
+  \fill[pt] (4.0,2.0) circle (1.5pt) node[above]{$A$};
+  % Distance r
+  \draw[vec,dashed] (1.0,1.0)--(4.0,2.0) node[midway,above]{$r$};
+  % Many charge elements
+  \fill[pt] (1.8,0.8) circle (0.8pt);
+  \fill[pt] (2.3,1.5) circle (0.8pt);
+  \fill[pt] (1.5,2.2) circle (0.8pt);
+  \fill[pt] (0.8,1.8) circle (0.8pt);
+  % Axis
+  \draw[axis] (4.5,0)--(5.5,0) node[right]{$x$};
+  \draw[axis] (4.5,0)--(4.5,1) node[above]{$y$};
+  \node[below left] at (4.5,0){$O$};
+\end{tikzpicture}
+\end{document}

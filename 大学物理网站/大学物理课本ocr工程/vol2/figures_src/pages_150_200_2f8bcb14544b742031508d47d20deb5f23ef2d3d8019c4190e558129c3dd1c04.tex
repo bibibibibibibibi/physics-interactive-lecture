@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=12cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % incoming natural light
+  \draw[vec,thick] (-3.5,0) -- (-1.5,0);
+  \foreach \x in {-3.0,-2.4,-1.8} {
+    \draw[fill=white,thick] (\x,0) circle (3pt);
+    \fill[pt] (\x,0) circle (1pt);
+  }
+
+  % polarizer I (vertical axis)
+  \draw[thick,fill=gray!10] (-1.3,-1.2) rectangle (0.3,1.2);
+  \draw[vec,thick] (-0.5,-0.5) -- (-0.5,0.5);
+  \draw[vec,thick] (-0.5,0.5) -- (-0.5,-0.5);
+  \node[above] at (-0.5,1.3) {$\mathrm{I}$};
+
+  % light between polarizers (vertical polarization)
+  \draw[vec,thick] (0.5,0) -- (2.5,0);
+  \foreach \x in {0.9,1.5,2.1} {
+    \draw[vec,thick] (\x,-0.25) -- (\x,0.25);
+    \draw[vec,thick] (\x,0.25) -- (\x,-0.25);
+  }
+
+  % polarizer II (rotated axis)
+  \begin{scope}[shift={(3.2,0)},rotate=35]
+    \draw[thick,fill=gray!10] (-0.8,-1.2) rectangle (0.8,1.2);
+    \draw[vec,thick] (0,-0.5) -- (0,0.5);
+    \draw[vec,thick] (0,0.5) -- (0,-0.5);
+  \end{scope}
+  \node[above] at (3.2,1.0) {$\mathrm{II}$};
+
+  % transmitted light
+  \draw[vec,thick] (3.8,0.3) -- (5.5,1.2);
+  \draw[vec,thick] (4.3,0.6) -- (4.9,0.95);
+
+  % vector diagram on right
+  \draw[vec,thick] (7.0,-0.5) -- (7.0,2.0) node[above] {$M$};
+  \draw[vec,dashed] (7.0,-0.5) -- (5.5,0.8) node[left] {$N$};
+  \draw[vec,thick] (7.0,-0.5) -- (5.5,0.8);
+  \node[left] at (6.2,0.1) {$E$};
+  \draw[vec,thick] (7.0,-0.5) -- (7.0,1.2) node[right] {$E_0$};
+
+  % angle alpha
+  \draw (7.0,0.3) arc[start angle=90, end angle=135, radius=0.8];
+  \node at (6.55,0.55) {$\alpha$};
+
+  % origin O
+  \node[below] at (7.0,-0.5) {$O$};
+\end{tikzpicture}
+\end{document}

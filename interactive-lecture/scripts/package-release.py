@@ -27,7 +27,7 @@ LEGAL_FILES = (
     "LICENSE", "docs/copyright.md", "docs/third-party-notices.md",
     "docs/licenses/react-mit.txt", "docs/licenses/react-router-mit.txt",
     "docs/licenses/katex-mit.txt", "docs/licenses/katex-fonts-ofl.txt",
-    "docs/licenses/three-mit.txt",
+    "docs/licenses/three-mit.txt", "docs/licenses/meshoptimizer-mit.txt",
 )
 
 
@@ -75,6 +75,7 @@ def build_deployment(output):
     for config in ("tsconfig.app.json", "tsconfig.node.json"):
         subprocess.run([node, str(APP / "node_modules/typescript/bin/tsc"), "--noEmit", "-p", config], cwd=APP, check=True)
     subprocess.run([node, str(APP / "node_modules/vite/bin/vite.js"), "build", "--outDir", str(output), "--emptyOutDir", "false"], cwd=APP, check=True)
+    subprocess.run([node, str(APP / "scripts/copy-public.mjs"), str(output)], cwd=APP, check=True)
     subprocess.run([node, str(APP / "scripts/copy-launchers.mjs"), str(output)], cwd=APP, check=True)
 
 

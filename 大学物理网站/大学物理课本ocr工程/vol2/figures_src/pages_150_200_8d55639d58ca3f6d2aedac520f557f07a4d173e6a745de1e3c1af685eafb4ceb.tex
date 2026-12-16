@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+  % === Left: 3D box ===
+  \coordinate (O) at (0,0);
+  % Box dimensions
+  \def\xs{3.2} \def\ys{2.4} \def\zs{1.8}
+  % Back face (dashed)
+  \draw[cons,gray] (0,\ys) -- (\xs,\ys) -- (\xs+\zs*0.6,\ys+0.7) -- (\zs*0.6,\ys+0.7) -- cycle;
+  \draw[cons,gray] (\xs,0) -- (\xs,\ys);
+  \draw[cons,gray] (\zs*0.6,0.7) -- (\zs*0.6,\ys+0.7);
+
+  % Front face
+  \draw[thick] (O) rectangle (\xs,\ys);
+  % Top
+  \draw[thick] (0,\ys) -- (\zs*0.6,\ys+0.7) -- (\xs+\zs*0.6,\ys+0.7) -- (\xs,\ys);
+  % Right side
+  \draw[thick] (\xs,0) -- (\xs+\zs*0.6,0.7) -- (\xs+\zs*0.6,\ys+0.7);
+
+  % Dimension arrows
+  \draw[<->] (0,-0.3) -- (\xs,-0.3) node[midway,below] {$x$};
+  \draw[<->] (\xs+0.2,0) -- (\xs+0.2,\ys) node[midway,right] {$y$};
+  \draw[<->] (\xs+0.15,-0.15) -- (\xs+\zs*0.6+0.15,0.7-0.15) node[midway,below right] {$z$};
+
+  % Axes labels
+  \draw[axis] (\xs+0.3,-0.2) -- (\xs+1.2,-0.5) node[right] {$x$};
+  \draw[axis] (-0.3,\ys+0.2) -- (-0.3,\ys+1.0) node[above] {$y$};
+  \draw[axis] (-0.4,-0.3) -- (-1.0,-0.8) node[left] {$z$};
+
+  % Molecule at alpha with velocity v
+  \filldraw (1.0,1.0) circle (1.5pt) node[left=2pt] {$\alpha$};
+  \draw[vec,thick] (1.0,1.0) -- (2.0,1.5) node[above left] {$v$};
+
+  % Momentum labels near right wall A1
+  \node at (\xs-0.8,1.35) {\small $mv_x$};
+  \node at (\xs-0.8,1.65) {\small $-mv_x$};
+
+  % Area labels
+  \node at (0.4,0.5*\ys) {$A_2$};
+  \node at (\xs-0.4,0.5*\ys) {$A_1$};
+  \node[below left] at (O) {$O$};
+
+  % === Right: velocity decomposition ===
+  \begin{scope}[xshift=6.5cm,yshift=0.8cm,scale=0.8]
+    \draw[vec] (0,0) -- (2.5,0) node[right] {$v_x$};
+    \draw[vec] (0,0) -- (0,2.2) node[above] {$v_y$};
+    \draw[vec,dashed] (0,0) -- (-1.0,-0.8) node[below left] {$v_z$};
+    \draw[vec,thick] (0,0) -- (2.0,1.6) node[above right] {$v$};
+    \draw[cons] (2.0,0) -- (2.0,1.6) -- (0,1.6);
+    \node[below left] at (0,0) {$O$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

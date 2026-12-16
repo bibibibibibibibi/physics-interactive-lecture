@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Coordinate axes
+  \draw[axis] (-0.5,0) -- (5,0) node[below] {$x$};
+  \draw[axis] (0,-0.5) -- (0,4) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % Oz axis (out of page)
+  \node at (-0.3,0.3) {$z$};
+
+  % Point P
+  \coordinate (P) at (3.5,2.5);
+  \fill[pt] (P) circle (1.3pt) node[above right] {$P$};
+
+  % Position vector r from O to P
+  \draw[vec, thick] (0,0) -- (P) node[midway, above left] {$\mathbf{r}$};
+
+  % Force vector F at point P
+  \pgfmathsetmacro{\rLen}{4.3}
+  \draw[vec, thick] (P) -- ++(1.0,1.5) node[right] {$\mathbf{F}$};
+
+  % Angle theta between r and F
+  \pgfmathsetmacro{\angR}{atan2(2.5,3.5)}
+  \pgfmathsetmacro{\angF}{atan2(4.0,4.5)}
+  \draw[vec] ($(P)+({\angR+180}:0.6)$) arc [start angle={\angR+180}, end angle={\angF}, radius=0.6];
+  \node at ($(P)+(140:0.95)$) {$\theta$};
+
+  % Force arm d (dashed from O to line of F)
+  \draw[cons] (0,0) -- ($(0,0)!(P)!(1.0,1.5)$) node[midway, left] {$d$};
+
+  % Perpendicular marker from F line to O
+  \draw[dotted] (0,0) -- (2.0,3.0);
+
+\end{tikzpicture}
+\end{document}

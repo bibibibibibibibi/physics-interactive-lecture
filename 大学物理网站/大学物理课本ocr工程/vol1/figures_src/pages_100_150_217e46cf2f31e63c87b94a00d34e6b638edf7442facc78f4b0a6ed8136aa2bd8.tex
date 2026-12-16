@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Rotation axis Oz
+  \draw[axis, thick] (0,-0.5) -- (0,5) node[above] {$z$};
+
+  % Rigid body (irregular shape)
+  \draw[thick] (-2,1.0) -- (-2.2,3.5) -- (0.5,4.0) -- (2.5,3.2) -- (2.2,1.0) -- cycle;
+
+  % Several mass points at different radii
+  \fill[pt] (1.0,2.0) circle (1.2pt) node[right] {$\Delta m_{i}$};
+  \draw[cons] (0,2.0) -- (1.0,2.0) node[midway, below] {$r_{i}$};
+
+  \fill[pt] (-1.2,3.0) circle (1.2pt) node[left] {$\Delta m_{j}$};
+  \draw[cons] (0,3.0) -- (-1.2,3.0) node[midway, above] {$r_{j}$};
+
+  \fill[pt] (1.5,3.5) circle (1.2pt) node[right] {$\Delta m_{k}$};
+
+  % omega
+  \node at (1.5,4.5) {$\omega$};
+  \draw[vec] (1.0,3.8) arc [start angle=30, end angle=330, radius=0.3];
+
+\end{tikzpicture}
+\end{document}

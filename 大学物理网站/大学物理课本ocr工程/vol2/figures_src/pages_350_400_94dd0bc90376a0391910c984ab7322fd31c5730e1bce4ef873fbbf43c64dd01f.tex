@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % concentric circles labelled a0, 4a0, 9a0, 16a0
+  \fill[red] (0,0) circle (5pt);
+  \node[below left] at (-0.1,-0.1) {$+e$};
+  \foreach \r/\n/\lab in {1.0/1/a_0, 2.0/2/4a_0, 3.0/3/9a_0, 4.0/4/16a_0} {
+    \draw[thick,blue] (0,0) circle (\r);
+    \node[right] at (\r,0) {$\lab$};
+  }
+
+\end{tikzpicture}
+\end{document}

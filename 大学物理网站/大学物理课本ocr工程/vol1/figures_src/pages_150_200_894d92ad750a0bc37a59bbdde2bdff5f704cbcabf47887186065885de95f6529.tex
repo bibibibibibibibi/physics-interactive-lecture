@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-21(b): Gauss surface outside charged spherical shell
+  % Outer spherical shell
+  \draw[thick] (0,0) circle (1.8);
+  % Gaussian surface (dashed, outside)
+  \draw[cons] (0,0) circle (2.8);
+  % Radius labels
+  \draw[vec] (0,0)--(1.5,1.0) node[midway,above]{$R$};
+  \draw[vec] (0,0)--(2.3,1.6) node[midway,below right]{$r$};
+  % Point P
+  \fill[pt] (2.0,1.96) circle (1pt) node[right]{$P$};
+  % Center
+  \fill[pt] (0,0) circle (1pt) node[below left]{$O$};
+  % E vectors at various points on Gaussian surface
+  \foreach \ang in {0,45,90,135,180,225,270,315}
+    \draw[vec,thick] ({2.8*cos(\ang)},{2.8*sin(\ang)})--++({0.5*cos(\ang)},{0.5*sin(\ang)});
+  \node at (0,-3.2){$\sum q = Q$};
+  % Plus signs on shell
+  \foreach \ang in {0,30,60,90,120,150,180,210,240,270,300,330}
+    \node at ({1.8*cos(\ang)},{1.8*sin(\ang)}){\small $+$};
+\end{tikzpicture}
+\end{document}

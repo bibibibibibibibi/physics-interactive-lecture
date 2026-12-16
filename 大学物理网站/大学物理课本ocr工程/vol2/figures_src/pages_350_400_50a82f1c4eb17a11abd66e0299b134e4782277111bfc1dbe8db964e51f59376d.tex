@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[axis] (0,0) -- (0,3) node[above] {$z$};
+  \draw[vec] (0,0) -- (2.5,0) node[right] {$r$};
+  \draw[thick,blue] (0,0) -- (1.8,2.2);
+  \draw (0,1.0) arc (90:50:1.0);
+  \node at (0.35,1.25) {$\theta$};
+
+\end{tikzpicture}
+\end{document}

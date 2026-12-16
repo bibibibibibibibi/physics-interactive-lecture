@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-37: Electric dipole potential at point A
+  % Dipole at origin
+  \fill[pt] (-0.3,0) circle (1.5pt) node[below]{$-q$};
+  \fill[pt] (0.3,0) circle (1.5pt) node[below]{$+q$};
+  % O label
+  \node[below left] at (0,0){$O$};
+  % Point A
+  \fill[pt] (2.5,2.0) circle (1.2pt) node[above]{$A$};
+  % Position vector r
+  \draw[vec,dashed] (0,0)--(2.5,2.0) node[midway,above left]{$\mathbf{r}$};
+  % r+ and r-
+  \draw[vec,dashed] (0.3,0)--(2.5,2.0) node[midway,right]{$\mathbf{r}_+$};
+  \draw[vec,dashed] (-0.3,0)--(2.5,2.0) node[midway,below]{$\mathbf{r}_-$};
+  % Angle theta
+  \draw[vec] (1.2,0.8) arc[start angle=38,end angle=0,radius=1];
+  \node at (1.5,0.5){$\theta$};
+  % p vector (r0 from -q to +q)
+  \draw[vec,thick] (-0.3,-0.3)--(0.3,-0.3) node[midway,below]{$\mathbf{p}$};
+  % Coordinates
+  \draw[axis] (-1,0)--(3.5,0) node[below]{$x$};
+  \draw[axis] (0,-1)--(0,3) node[left]{$y$};
+  \node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{document}

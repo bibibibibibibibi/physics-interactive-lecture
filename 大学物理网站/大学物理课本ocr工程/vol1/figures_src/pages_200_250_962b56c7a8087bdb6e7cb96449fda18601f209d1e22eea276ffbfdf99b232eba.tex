@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-12(c): Polar molecules mostly aligned
+  \draw[vec,thick] (-2.5,0)--(2.5,0) node[right]{$\mathbf{E}$};
+  \foreach \x in {-2,-1,0,1,2} {
+    \pgfmathsetmacro{\rang}{rand*15}
+    \draw[vec,thick] (\x-0.15,{0.1*sin(\rang)})--(\x+0.15,{0.1*sin(\rang)});
+  }
+  \node at (0,-0.8){(c) 分子趋于沿外电场方向排列};
+\end{tikzpicture}
+\end{document}

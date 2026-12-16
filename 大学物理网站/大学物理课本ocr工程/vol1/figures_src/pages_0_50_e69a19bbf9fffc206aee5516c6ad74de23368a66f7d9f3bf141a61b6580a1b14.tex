@@ -1,0 +1,93 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % parameters (avoid shadowing \alpha, \beta, etc.)
+  \def\slopeA{20}       % slope angle alpha (degrees)
+  \def\barrelB{45}      % barrel angle beta relative to slope (degrees)
+  \def\vzero{3.2}       % initial speed (drawing units)
+  \def\grv{1.0}         % gravitational acceleration
+
+  % total initial angle from horizontal
+  \pgfmathsetmacro{\totAng}{\slopeA+\barrelB}
+
+  % landing point P: parabola intersects slope
+  \pgfmathsetmacro{\xP}{2*\vzero*\vzero*cos(\totAng)*cos(\totAng)*(tan(\totAng)-tan(\slopeA))/\grv}
+  \pgfmathsetmacro{\yP}{tan(\slopeA)*\xP}
+
+  % slope line endpoints (extend through O)
+  \pgfmathsetmacro{\sxL}{-1.5}
+  \pgfmathsetmacro{\syL}{tan(\slopeA)*\sxL}
+  \pgfmathsetmacro{\sxR}{\xP+2.2}
+  \pgfmathsetmacro{\syR}{tan(\slopeA)*\sxR}
+
+  % barrel endpoint
+  \pgfmathsetmacro{\bLen}{1.8}
+  \pgfmathsetmacro{\bx}{\bLen*cos(\totAng)}
+  \pgfmathsetmacro{\by}{\bLen*sin(\totAng)}
+
+  % v0 vector endpoint
+  \pgfmathsetmacro{\vLen}{2.6}
+  \pgfmathsetmacro{\vx}{\vLen*cos(\totAng)}
+  \pgfmathsetmacro{\vy}{\vLen*sin(\totAng)}
+
+  % cannon base endpoints (perpendicular to slope)
+  \pgfmathsetmacro{\perpSlope}{\slopeA+90}
+  \pgfmathsetmacro{\halfBase}{0.35}
+  \pgfmathsetmacro{\cbxL}{-1*\halfBase*cos(\perpSlope)}
+  \pgfmathsetmacro{\cbyL}{-1*\halfBase*sin(\perpSlope)}
+  \pgfmathsetmacro{\cbxR}{\halfBase*cos(\perpSlope)}
+  \pgfmathsetmacro{\cbyR}{\halfBase*sin(\perpSlope)}
+
+  % ----- drawing -----
+
+  \coordinate (O) at (0,0);
+  \coordinate (P) at ({\xP},{\yP});
+
+  % horizontal dashed reference line
+  \draw[cons, thin] (-1.8,0) -- ({\xP+1.8},0);
+
+  % slope
+  \draw[thick] ({\sxL},{\syL}) -- ({\sxR},{\syR});
+
+  % cannon base — small line segment at O on the slope
+  \draw[thick] ({\cbxL},{\cbyL}) -- ({\cbxR},{\cbyR});
+
+  % cannon barrel (thick line)
+  \draw[line width=2.5pt] (O) -- ({\bx},{\by});
+
+  % v0 vector
+  \draw[vec, thick] (O) -- ({\vx},{\vy}) node[above] {$\boldsymbol{v}_{0}$};
+
+  % parabolic trajectory
+  \draw[thick, densely dashed, domain=0:{\xP}, samples=100]
+    plot (\x, {tan(\totAng)*\x - \grv*\x*\x/(2*\vzero*\vzero*cos(\totAng)*cos(\totAng))});
+
+  % points
+  \fill[pt] (O) circle (1.5pt) node[below left] {$O$};
+  \fill[pt] (P) circle (1.5pt) node[above] {$P$};
+
+  % angle alpha arc
+  \pgfmathsetmacro{\aRad}{1.0}
+  \draw ({\aRad},0) arc[start angle=0, end angle={\slopeA}, radius={\aRad}];
+  \pgfmathsetmacro{\aMid}{\slopeA/2}
+  \pgfmathsetmacro{\alx}{(\aRad+0.35)*cos(\aMid)}
+  \pgfmathsetmacro{\aly}{(\aRad+0.35)*sin(\aMid)}
+  \node at ({\alx},{\aly}) {$\alpha$};
+
+  % angle beta arc
+  \pgfmathsetmacro{\bRad}{1.4}
+  \draw ({\bRad*cos(\slopeA)},{\bRad*sin(\slopeA)})
+    arc[start angle={\slopeA}, end angle={\totAng}, radius={\bRad}];
+  \pgfmathsetmacro{\bMid}{(\slopeA+\totAng)/2}
+  \pgfmathsetmacro{\blx}{(\bRad+0.38)*cos(\bMid)}
+  \pgfmathsetmacro{\bly}{(\bRad+0.38)*sin(\bMid)}
+  \node at ({\blx},{\bly}) {$\beta$};
+
+\end{tikzpicture}
+\end{document}

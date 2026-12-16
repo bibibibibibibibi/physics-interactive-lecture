@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % glass tube
+  \draw[thick] (0,1) rectangle (6,2.5);
+  % electrodes
+  \draw[thick] (1.5,1) -- (1.5,0.5) -- (1.0,0.5);
+  \draw[thick] (4.5,1) -- (4.5,0.5) -- (5.0,0.5);
+  % gas
+  \node at (3.0,1.75) {\small He--Ne mixture};
+  % mirrors
+  \draw[thick,fill=gray!50] (-0.1,0.9) -- (-0.1,2.6) arc (90:-90:0.15) -- cycle;
+  \draw[thick,fill=gray!50] (6.1,0.9) -- (6.1,2.6) arc (90:270:0.15) -- cycle;
+  % output beam
+  \draw[vec,red,very thick] (6.2,1.75) -- (7.2,1.75);
+
+\end{tikzpicture}
+\end{document}

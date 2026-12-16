@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.15,line cap=round,line join=round, color=ink]
+
+  % Pivot at top
+  \coordinate (O) at (0,0);
+  \node[above left] at (O) {$O$};
+  \draw[thick] (-0.9,0) -- (0.9,0);
+  \fill[pattern=north east lines] (-0.9,0) rectangle (0.9,0.15);
+  \draw[thick] (-0.9,0) -- (-0.9,0.15);
+  \draw[thick] (0.9,0) -- (0.9,0.15);
+
+  % Rigid body (rod + bob) hanging at angle theta from vertical
+  \def\theta{32}
+  \def\L{3.0}
+  \coordinate (C) at ({-\L*sin(\theta)}, {-\L*cos(\theta)});
+  % rod
+  \draw[thick] (O) -- (C);
+  % body (rectangle centered at C)
+  \pgfmathsetmacro{\cx}{-\L*sin(\theta)}
+  \pgfmathsetmacro{\cy}{-\L*cos(\theta)}
+  \draw[thick, fill=gray!30, rotate around={-\theta:(O)}]
+        ($(O)+(0,-\L)$) rectangle ($(O)+(0.7,-\L-0.7)$);
+  % center of mass marker
+  \fill[pt] (C) circle (2pt) node[right] {$C$};
+
+  % Vertical reference
+  \draw[cons] (O) -- ($(O)+(0,-\L-0.5)$);
+  \node[below] at ($(O)+(0,-\L-0.3)$) {};
+
+  % angle theta
+  \draw (0,-0.8) arc[start angle=-90, end angle={-90+\theta}, radius=0.8];
+  \node at (0.35,-0.55) {$\theta$};
+
+  % gravity at C
+  \coordinate (P) at ($(C)+(0,-1.1)$);
+  \draw[vec, thick, red] (C) -- (P) node[right] {$P$};
+
+  % distance l
+  \draw[<->] (0.15,0) -- ($(0.15,-\L)$);
+  \node[right] at (0.2,-1.5) {$l$};
+
+\end{tikzpicture}
+\end{document}

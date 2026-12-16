@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6cm, paperheight=9cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\fill[gray!10] (3,0.5) rectangle (5,8.2);
+\draw[thick] (3,0.5) rectangle (5,8.2);
+\foreach \y in {1.0,1.35,1.8,2.35,2.75,3.35,3.85,4.55,5.1,5.9,6.55,7.2,7.7} {
+  \draw[blue!70!black,thick] (3.1,\y) -- (4.9,\y);
+}
+\node[above] at (4,8.6) {vertical soap film};
+\node[right] at (5.2,4) {interference fringes};
+\end{tikzpicture}
+\end{document}

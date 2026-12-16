@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Pivot O at top
+  \fill[pt] (0,3) circle (1.5pt) node[above] {$O$};
+  % Rod hanging down
+  \draw[thick] (0,3) -- (0,0);
+  % Mass m at end
+  \fill[pt] (0,0) circle (2pt) node[right] {$m$};
+  % Bullet approaching
+  \draw[vec, thick] (-2,0) -- (-0.3,0) node[midway, above] {$m_{0}$};
+  % Length label
+  \node[left] at (0,1.5) {$l$};
+  % g arrow at mass
+  \draw[vec] (0.5,0) -- (0.5,-1) node[right] {$\mathbf{g}$};
+\end{tikzpicture}
+\end{document}

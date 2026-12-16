@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=6.5cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.95,line cap=round,line join=round, color=ink]
+  \draw[vec] (0,0) -- (5.5,0) node[right] {$V$};
+  \draw[vec] (0,0) -- (0,4.2) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Isobaric process: horizontal line A -> B
+  \draw[thick,->] (1,2.8) -- (4.2,2.8);
+
+  % Shaded area under curve (work Wp)
+  \fill[gray!25] (1,0) rectangle (4.2,2.8);
+  \node at (2.6,1.4) {$W_p$};
+
+  % Points
+  \filldraw (1,2.8) circle (1.5pt) node[above] {$A(p,V_1)$};
+  \filldraw (4.2,2.8) circle (1.5pt) node[above] {$B(p,V_2)$};
+
+  % Axis labels
+  \draw[cons] (1,0) -- (1,2.8) node[below] {$V_1$};
+  \draw[cons] (4.2,0) -- (4.2,2.8) node[below] {$V_2$};
+  \draw[cons] (0,2.8) -- (1,2.8) node[left] {$p$};
+\end{tikzpicture}
+\end{document}

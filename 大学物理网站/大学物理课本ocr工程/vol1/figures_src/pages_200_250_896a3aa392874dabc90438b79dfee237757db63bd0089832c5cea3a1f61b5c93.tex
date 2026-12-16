@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-34(a): Field lines and equipotentials - point charge
+  \fill[pt] (0,0) circle (2pt) node[below]{$+q$};
+  % Field lines (solid, radial)
+  \foreach \ang in {0,45,90,135,180,225,270,315}
+    \draw[vec,thick] ({0.3*cos(\ang)},{0.3*sin(\ang)})--({2.5*cos(\ang)},{2.5*sin(\ang)});
+  % Equipotential circles (dashed)
+  \foreach \r in {1.0,1.7,2.3}
+    \draw[cons] (0,0) circle (\r);
+  \node at (0,-3.0){(a) 正点电荷};
+\end{tikzpicture}
+\end{document}

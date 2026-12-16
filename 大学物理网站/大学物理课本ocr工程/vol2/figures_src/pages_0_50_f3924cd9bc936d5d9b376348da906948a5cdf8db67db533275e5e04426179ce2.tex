@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % Resonance curve: amplitude vs driving frequency
+  \draw[vec] (0,0) -- (7.5,0) node[right] {$\omega$};
+  \draw[vec] (0,0) -- (0,3.2) node[above] {$A$};
+
+  % resonance peak near omega0 = 5
+  \def\w0{5.0}
+  \def\gam{0.6}
+  \draw[thick, blue, domain=0.5:7.3, samples=200]
+    plot (\x, {2.6*\gam/(sqrt((\w0*\w0-\x*\x)^2 + (2*\gam*\x)^2))});
+
+  % natural frequency marker
+  \draw[cons, red] (\w0,0) -- (\w0,3.0);
+  \node[red, below] at (\w0,0) {$\omega_0$};
+
+  % small/large damping comparison (optional second curve)
+  \draw[thin, gray, domain=0.5:7.3, samples=200]
+    plot (\x, {2.6*1.4/(sqrt((\w0*\w0-\x*\x)^2 + (2*1.4*\x)^2))});
+
+  \node[blue, right] at (5.5,2.4) {resonance};
+
+\end{tikzpicture}
+\end{document}

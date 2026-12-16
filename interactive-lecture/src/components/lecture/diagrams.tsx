@@ -14,10 +14,6 @@ function ph(t: number, period: number, ph0 = 0): number {
   const x = (t / period + ph0) % 1
   return x < 0 ? x + 1 : x
 }
-/** 简谐相位 −1..1（余弦起手） */
-function osc(t: number, period: number, ph0 = 0): number {
-  return Math.cos(2 * Math.PI * ph(t, period, ph0))
-}
 /** 平滑往复 0..1：走到头再走回来，两端自动减速 */
 function pingpong(t: number, period: number, ph0 = 0): number {
   const x = ph(t, period, ph0)
@@ -396,11 +392,12 @@ export function XtGraph() {
 
 /** 第 8 页：x、v、a 三条曲线 */
 export function XvaGraphs() {
+  const timeX = (periods: number) => 120 + periods * 480
   const mk = (fn: (u: number) => number) => {
     const pts: string[] = []
     for (let i = 0; i <= 160; i++) {
       const u = i / 160 * 1.25
-      pts.push(`${120 + u * 480},${fn(u)}`)
+      pts.push(`${timeX(u)},${fn(u)}`)
     }
     return pts.join(' ')
   }
@@ -414,6 +411,10 @@ export function XvaGraphs() {
       <rect x="4" y="4" width="822" height="792" fill="#fff" stroke="#4a7c8c" strokeWidth="3" />
       {rows.map(r => (
         <g key={r.label}>
+          {[0.25, 0.5, 0.75, 1].map(u => (
+            <line key={u} x1={timeX(u)} x2={timeX(u)} y1={r.y0 + 113} y2={r.y0 + 237}
+              stroke="#888" strokeWidth="2" strokeDasharray="10 8" />
+          ))}
           <rect x="320" y={r.y0} width="180" height="52" fill={r.tfill} stroke={r.tline} strokeWidth="2.5" />
           <text x="410" y={r.y0 + 40} textAnchor="middle" fontSize="32" fontStyle="italic" fontFamily={SERIF}>{r.title}</text>
           <line x1="120" y1={r.y0 + 50} x2="120" y2={r.y0 + 220} stroke="#111" strokeWidth="3" />
@@ -425,15 +426,11 @@ export function XvaGraphs() {
           <text x="30" y={r.y0 + 123} fontSize="30" fontStyle="italic" fontFamily={SERIF}>{r.amp}</text>
           <text x="20" y={r.y0 + 247} fontSize="30" fontStyle="italic" fontFamily={SERIF}>{r.namp}</text>
           <text x="40" y={r.y0 + 185} fontSize="30" fontStyle="italic" fontFamily={SERIF}>O</text>
-          <text x="492" y={r.y0 + 215} fontSize="28" fontStyle="italic" fontFamily={SERIF}>T</text>
+          <text x={timeX(1) + 5} y={r.y0 + 215} fontSize="28" fontStyle="italic" fontFamily={SERIF}>T</text>
           <line x1="120" y1={r.y0 + 113} x2="730" y2={r.y0 + 113} stroke="#666" strokeWidth="2" strokeDasharray="10 7" />
           <line x1="120" y1={r.y0 + 237} x2="730" y2={r.y0 + 237} stroke="#666" strokeWidth="2" strokeDasharray="10 7" />
           <polyline points={mk(r.fn)} fill="none" stroke={r.color} strokeWidth="4.5" />
         </g>
-      ))}
-      {/* 对齐虚线 */}
-      {[216, 312, 408, 504].map(x => (
-        <line key={x} x1={x} y1="60" x2={x} y2="760" stroke="#444" strokeWidth="2" strokeDasharray="10 8" />
       ))}
     </svg>
   )
@@ -2512,52 +2509,33 @@ export function PosVec3d() {
   )
 }
 
-/** 1-1 第 6 页：位矢 + 方向余弦 α β γ（r 与 x/y/z 轴夹角，弧用 ArcLine 采样） */
+/** 各取位矢与一条轴张成的平面正视，面内角等于真实空间方向角。 */
 export function PosVec3dDir() {
-  const O: [number, number] = [520, 430]
-  const { P, Px, Py, Pz, Pxy, Pxz, Pyz, zx, zy } = oblique(O, 300, 250, 180)
-  const ze: [number, number] = [O[0] + 520 * zx, O[1] + 520 * zy]
-  const aR = Math.atan2(P[1] - O[1], P[0] - O[0])   // r 的方向角（屏幕坐标）
-  const aZ = Math.atan2(zy, zx)                      // z 轴方向角
+  const components = [300, 250, 180]
+  const magnitude = Math.hypot(...components)
   return (
-    <svg viewBox="0 0 940 640" width="100%" height="100%">
-      <g stroke="#8aa2c8" strokeWidth="2.5" strokeDasharray="10 8" fill="none">
-        <line x1={P[0]} y1={P[1]} x2={Pxy[0]} y2={Pxy[1]} />
-        <line x1={P[0]} y1={P[1]} x2={Pxz[0]} y2={Pxz[1]} />
-        <line x1={P[0]} y1={P[1]} x2={Pyz[0]} y2={Pyz[1]} />
-        <line x1={Pxy[0]} y1={Pxy[1]} x2={Px[0]} y2={Px[1]} />
-        <line x1={Pxy[0]} y1={Pxy[1]} x2={Py[0]} y2={Py[1]} />
-        <line x1={Pxz[0]} y1={Pxz[1]} x2={Px[0]} y2={Px[1]} />
-        <line x1={Pxz[0]} y1={Pxz[1]} x2={Pz[0]} y2={Pz[1]} />
-        <line x1={Pyz[0]} y1={Pyz[1]} x2={Py[0]} y2={Py[1]} />
-        <line x1={Pyz[0]} y1={Pyz[1]} x2={Pz[0]} y2={Pz[1]} />
-      </g>
-      <Arrow x1={O[0]} y1={O[1]} x2={900} y2={O[1]} color="#111" w={4} />
-      <Arrow x1={O[0]} y1={O[1]} x2={O[0]} y2={80} color="#111" w={4} />
-      <Arrow x1={O[0]} y1={O[1]} x2={ze[0]} y2={ze[1]} color="#111" w={4} />
-      <text x="908" y={O[1] + 14} fontSize="44" fontStyle="italic" fontFamily={SERIF}>x</text>
-      <text x={O[0] - 20} y="66" fontSize="44" fontStyle="italic" fontFamily={SERIF}>y</text>
-      <text x={ze[0] - 24} y={ze[1] + 40} fontSize="44" fontStyle="italic" fontFamily={SERIF}>z</text>
-      <text x={O[0] - 58} y={O[1] + 46} fontSize="42" fontStyle="italic" fontFamily={SERIF}>O</text>
-      {/* 方向角：α（r 与 x 轴，蓝）、β（r 与 y 轴，绿）、γ（r 与 z 轴，紫） */}
-      <ArcLine cx={O[0]} cy={O[1]} r={78} a0={0} a1={aR} color="#00C" w={4} />
-      <text x={O[0] + 100} y={O[1] - 34} fontSize="38" fontStyle="italic" fill="#00C" fontFamily={SERIF}>α</text>
-      <ArcLine cx={O[0]} cy={O[1]} r={60} a0={aR} a1={-Math.PI / 2} color="#0A0" w={4} />
-      <text x={O[0] + 30} y={O[1] - 74} fontSize="38" fontStyle="italic" fill="#0A0" fontFamily={SERIF}>β</text>
-      <ArcLine cx={O[0]} cy={O[1]} r={96} a0={aZ} a1={aR} color="#C0C" w={4} />
-      <text x={O[0] + 16} y={O[1] + 118} fontSize="38" fontStyle="italic" fill="#C0C" fontFamily={SERIF}>γ</text>
-      <Arrow x1={O[0]} y1={O[1]} x2={P[0]} y2={P[1]} color="#E00" w={7} />
-      <circle cx={P[0]} cy={P[1]} r="11" fill="#E00" />
-      <Vec ch="r" x={596} y={292} size={46} fill="#E00" anchor="middle" />
-      <text x={P[0] + 26} y={P[1] - 4} fontSize="46" fontStyle="italic" fill="#E00" fontFamily={SERIF}>P</text>
-      <text x={(Pz[0] + Pxz[0]) / 2 - 10} y={Pz[1] + 42} fontSize="38" fontStyle="italic" fill="#00C" fontFamily={SERIF}>x</text>
-      <text x={Pz[0] - 42} y={(Pz[1] + Pyz[1]) / 2 + 10} fontSize="38" fontStyle="italic" fill="#00C" fontFamily={SERIF}>y</text>
-      <text x={(Py[0] + Pyz[0]) / 2 - 44} y={(Py[1] + Pyz[1]) / 2 - 10} fontSize="38" fontStyle="italic" fill="#00C" fontFamily={SERIF}>z</text>
+    <svg viewBox="0 0 690 365" width="100%" height="100%">
+      <text x="345" y="42" textAnchor="middle" fontSize="32" fontFamily={HEI}>位矢与各正轴所成的角</text>
+      {components.map((component, index) => {
+        const x = 16 + index * 226, y = 253
+        const angle = Math.acos(component / magnitude)
+        const px = x + 162 * Math.cos(angle), py = y - 162 * Math.sin(angle)
+        return (
+          <g key={index}>
+            <line x1={px} y1={py} x2={px} y2={y} stroke="#7d8490" strokeWidth="2.5" strokeDasharray="6 5" />
+            <Arrow x1={x} y1={y} x2={x + 190} y2={y} color="#222" w={4} />
+            <Arrow x1={x} y1={y} x2={px} y2={py} color="#c32424" w={5} />
+            <ArcLine cx={x} cy={y} r={47} a0={-angle} a1={0} color="#2853a0" w={4} />
+            <text x={x + 63 * Math.cos(angle / 2)} y={y - 63 * Math.sin(angle / 2) + 7}
+              fill="#234889" fontFamily={SERIF} fontSize="31">{['α', 'β', 'γ'][index]}</text>
+            <Vec ch="r" x={px + 7} y={py - 5} size={31} fill="#c32424" />
+            <text x={x + 161} y={y + 42} fontFamily={SERIF} fontSize="34">+{['x', 'y', 'z'][index]}</text>
+          </g>
+        )
+      })}
     </svg>
   )
 }
-
-/* ================= 1-1 质点运动学（第 7 页起） ================= */
 
 /** 1-1 第 7 页：运动方程——三维坐标系 + 空间轨迹 + 质点沿轨迹运动，
  *  r(t) 与投影盒随质点一起走（位置由轨迹解析式给出，投影盒由 (x,y,z) 反解，
@@ -2570,8 +2548,8 @@ export function TrajCurve3d({ t = 0 }: { t?: number }) {
     [[250, 350], [340, 300], [430, 320], [520, 290]],
     [[520, 290], [580, 268], [640, 256], [691, 249]],
   ])
-  // 质点沿轨迹往返（只走中后段，保证投影盒始终有实体尺寸）
-  const u = 0.42 + 0.58 * pingpong(t, 7, 0.06)
+  // 按方向箭头走一程，再回到起点重演。
+  const u = 0.42 + 0.58 * trip(t, 7, 0.14, 0.06)
   const sp = TRAJ.pos(u), tq = TRAJ.tan(u)
   const z = zMax * u
   // 由投影关系反解 (x, y)：投影点 = [O.x + x + z·zx, O.y − y + z·zy]
@@ -2817,67 +2795,38 @@ export function VelComp() {
   )
 }
 
-/** 1-1 第 13 页：速度方向沿轨迹切线——质点从 A 出发沿轨迹走向 B，
- *  r(t)、r(t+Δt)、Δr、θ、切向单位矢 e_t 全部随质点走；
- *  切向由贝塞尔解析导数给出，e_t 严格与轨迹相切（不手估）。 */
+/** 固定 A，取越来越靠近 A 的后一时刻。极限中的切向由 A 处解析导数决定。 */
 export function VelTangent({ t = 0 }: { t?: number }) {
-  const O: [number, number] = [170, 470]
-  const A: [number, number] = [430, 220]
-  const B: [number, number] = [700, 300]
-  const SEG = chain([[[430, 220], [500, 300], [620, 332], [700, 300]]])
-  const s = 0.10 + 0.90 * trip(t, 9, 0.28)
-  const P = SEG.pos(s), T = SEG.tan(s)
-  const eLen = 175
-  const eTip: [number, number] = [P[0] + T[0] * eLen, P[1] + T[1] * eLen]
-  const aA = Math.atan2(A[1] - O[1], A[0] - O[0])
-  const aP = Math.atan2(P[1] - O[1], P[0] - O[0])
-  const thLab = polarLab(O, 150, (aA + aP) / 2)
-  const labD = midOff(A, P, 46, 0.5)
-  const labR = midOff(O, P, -56, 0.5)
-  const showChild = s > 0.16
+  const A = [310, 208], O = [95, 475]
+  const slope = 1.03
+  const height = (dx: number) => A[1] + slope * dx - 0.0021 * dx * dx
+  const dx = 385 * (1 - trip(t, 9, 0.17)) + 4
+  const B = [A[0] + dx, height(dx)]
+  const scale = 195 / Math.hypot(1, slope)
+  const tx = A[0] + scale, ty = A[1] + slope * scale
+  const track = Array.from({ length: 77 }, (_, i) => {
+    const offset = -84 + i * 7
+    return (A[0] + offset) + ',' + height(offset)
+  }).join(' ')
   return (
-    <svg viewBox="0 0 940 560" width="100%" height="100%">
-      <line x1={O[0]} y1={O[1]} x2="900" y2={O[1]} stroke="#111" strokeWidth="4" />
-      <line x1={O[0]} y1={O[1]} x2={O[0]} y2="60" stroke="#111" strokeWidth="4" />
-      <text x="908" y={O[1] + 14} fontSize="44" fontStyle="italic" fontFamily={SERIF}>x</text>
-      <text x={O[0] - 20} y="50" fontSize="44" fontStyle="italic" fontFamily={SERIF}>y</text>
-      <text x={O[0] - 54} y={O[1] + 44} fontSize="42" fontStyle="italic" fontFamily={SERIF}>O</text>
-      {/* 轨迹（洋红）：各段在 A、B 处切向连续 */}
-      <path d={`M 300 140 C 356 152, 396 184, ${A[0]} ${A[1]}`} fill="none" stroke="#C6C" strokeWidth="5" />
-      <path d={`M ${A[0]} ${A[1]} C 500 300, 620 332, ${B[0]} ${B[1]}`} fill="none" stroke="#C6C" strokeWidth="5" />
-      <path d={`M ${B[0]} ${B[1]} C 782 270, 850 250, 900 246`} fill="none" stroke="#C6C" strokeWidth="5" />
-      {/* r(t)：固定指向 A */}
-      <Arrow x1={O[0]} y1={O[1]} x2={A[0]} y2={A[1]} color="#080" w={6} />
-      <Vec ch="r" x={250} y={318} size={42} fill="#080" />
-      {/* r(t+Δt)：指向运动质点 */}
-      <Arrow x1={O[0]} y1={O[1]} x2={P[0]} y2={P[1]} color="#069" w={6} />
-      <VecN ch="r" sub="′" x={labR[0]} y={labR[1]} size={42} fill="#069" anchor="middle" />
-      {/* θ 夹角（两条半径之间） */}
-      {showChild && (
-        <>
-          <ArcLine cx={O[0]} cy={O[1]} r={120} a0={aA} a1={aP} color="#111" w={3.5} />
-          <text x={thLab[0] - 10} y={thLab[1] + 16} fontSize="40" fontStyle="italic" fontFamily={SERIF}>θ</text>
-        </>
-      )}
-      {/* Δr = r(t+Δt) − r(t) */}
-      {showChild && (
-        <g>
-          <Arrow x1={A[0]} y1={A[1]} x2={P[0]} y2={P[1]} color="#E00" w={6} />
-          <text x={labD[0] - 32} y={labD[1] + 14} fontSize="42" fontStyle="italic" fill="#E00" fontFamily={SERIF}>Δ</text>
-          <Vec ch="r" x={labD[0] + 6} y={labD[1] + 14} size={42} fill="#E00" anchor="middle" />
-        </g>
-      )}
-      <circle cx={A[0]} cy={A[1]} r="10" fill="#080" />
-      <text x={388} y="192" fontSize="42" fontStyle="italic" fill="#080" fontFamily={SERIF}>A</text>
-      <text x="424" y="178" fontSize="34" fontStyle="italic" fontFamily={SERIF}>(t)</text>
-      <text x={B[0] + 22} y={B[1] - 24} fontSize="42" fontStyle="italic" fill="#069" fontFamily={SERIF}>B</text>
-      <text x={P[0] + 58} y={P[1] - 38} fontSize="34" fontStyle="italic" fontFamily={SERIF}>(t+Δt)</text>
-      {/* 切向单位矢 e_t（严格沿质点处解析切向） */}
-      <Arrow x1={P[0]} y1={P[1]} x2={eTip[0]} y2={eTip[1]} color="#00C" w={6} />
-      <text x={eTip[0] + 10} y={eTip[1] - 28} fontSize="46" fontStyle="italic" fill="#00C" fontFamily={SERIF}>e</text>
-      <text x={eTip[0] + 40} y={eTip[1] - 14} fontSize="30" fontStyle="italic" fill="#00C" fontFamily={SERIF}>t</text>
-      <circle cx={B[0]} cy={B[1]} r="10" fill="#069" />
-      <circle cx={P[0]} cy={P[1]} r="13" fill="#E00" stroke="#fff" strokeWidth="3" />
+    <svg viewBox="0 0 900 560" width="100%" height="100%">
+      <Arrow x1={O[0]} y1={O[1]} x2={847} y2={O[1]} color="#333" w={4} />
+      <Arrow x1={O[0]} y1={O[1]} x2={O[0]} y2={60} color="#333" w={4} />
+      <text x="850" y="493" fontSize="37" fontFamily={SERIF}>x</text>
+      <text x="68" y="55" fontSize="37" fontFamily={SERIF}>y</text>
+      <text x="50" y="518" fontSize="37" fontFamily={SERIF}>O</text>
+      <polyline points={track} fill="none" stroke="#9c5893" strokeWidth="5" />
+      <Arrow x1={O[0]} y1={O[1]} x2={A[0]} y2={A[1]} color="#16824e" w={5} />
+      <Arrow x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} color="#3c738e" w={5} />
+      <Arrow x1={A[0]} y1={A[1]} x2={tx} y2={ty} color="#2848a6" w={6} />
+      <VecN ch="e" sub="t" x={tx - 2} y={ty + 37} size={39} fill="#2848a6" />
+      {dx > 30
+        ? <Arrow x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} color="#c62828" w={5} />
+        : <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke="#c62828" strokeWidth="5" />}
+      <circle cx={A[0]} cy={A[1]} r="8" fill="#16824e" />
+      <circle cx={B[0]} cy={B[1]} r="9" fill="#c62828" />
+      <text x={A[0] - 24} y={A[1] - 36} textAnchor="end" fontSize="38" fill="#12633d" fontFamily={SERIF}>A (t)</text>
+      <text x={B[0] + 12} y={B[1] - 22} fontSize="35" fill="#9e2121" fontFamily={SERIF}>B (t+Δt)</text>
     </svg>
   )
 }
@@ -2978,56 +2927,51 @@ export function TrajEx1({ t = 0 }: { t?: number }) {
   )
 }
 
-/** 1-1 第 18–20 页：刚性细杆 AB（A 贴地面左滑、B 贴墙滑动）——杆在墙角滑落，
- *  α 随时间往复（34°~64°），A、B 严格贴地与贴墙，α 弧 = 杆与墙的真实夹角，
- *  A、B 的速度方向随之始终正确。 */
-export function RigidRod({ t = 0 }: { t?: number }) {
-  const O: [number, number] = [230, 540]     // 墙角
-  const R = 20                                // 小球半径
-  const L = 460                               // 杆长
-  const alpha = (49 + 15 * osc(t, 9)) * D2R   // 杆与墙的夹角（动画：墙角落杆）
-  const B: [number, number] = [O[0] + R, O[1] - L * Math.cos(alpha)]   // 贴墙：中心距墙 R
-  const A: [number, number] = [B[0] + L * Math.sin(alpha), O[1] - R]    // 贴地：中心距地 R
-  const ux = Math.sin(alpha), uy = Math.cos(alpha)                      // 杆方向（B→A）
+/** 两滑块中心在坐标轴上。按恒定水平速度走一程，经过 60° 时定格两秒。 */
+export function RigidRod({ t = 0, solution = false }: { t?: number; solution?: boolean }) {
+  const O = [170, 514], R = 14, L = 406
+  const xStart = L * Math.sin(69 * D2R), xEnd = L * Math.sin(33 * D2R)
+  const speed = (xStart - xEnd) / 7
+  const t60 = (xStart - L * Math.sin(60 * D2R)) / speed
+  const clock = 9 * ph(t, 9)
+  const elapsed = clock - Math.max(0, Math.min(2, clock - t60))
+  const x = solution ? L * Math.sin(60 * D2R) : xStart - speed * elapsed
+  const y = Math.sqrt(L * L - x * x)
+  const alpha = Math.atan2(x, y)
+  const A = [O[0] + x, O[1]], B = [O[0], O[1] - y]
+  const lenA = 77, lenB = lenA * x / y
   return (
-    <svg viewBox="0 0 880 620" width="100%" height="100%">
-      {/* 墙（y 轴）与地面（x 轴） */}
-      <Arrow x1={O[0]} y1={O[1]} x2={840} y2={O[1]} color="#111" w={4} />
-      <Arrow x1={O[0]} y1={O[1]} x2={O[0]} y2={60} color="#111" w={4} />
-      <text x="848" y={O[1] + 14} fontSize="44" fontStyle="italic" fontFamily={SERIF}>x</text>
-      <text x={O[0] - 20} y="50" fontSize="44" fontStyle="italic" fontFamily={SERIF}>y</text>
-      <text x={O[0] - 52} y={O[1] + 46} fontSize="42" fontStyle="italic" fontFamily={SERIF}>O</text>
-      {/* 墙/地面斜线阴影 */}
-      <g stroke="#888" strokeWidth="3">
-        {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
-          <line key={`w${i}`} x1={O[0]} y1={96 + i * 56} x2={O[0] - 26} y2={122 + i * 56} />
-        ))}
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-          <line key={`g${i}`} x1={O[0] + 56 + i * 80} y1={O[1]} x2={O[0] + 30 + i * 80} y2={O[1] + 26} />
-        ))}
-      </g>
-      {/* 杆（两端严格连接两球中心） */}
-      <line x1={B[0]} y1={B[1]} x2={A[0]} y2={A[1]} stroke="#22C" strokeWidth="16" strokeLinecap="round" opacity="0.85" />
-      <text x={(A[0] + B[0]) / 2 + 34} y={(A[1] + B[1]) / 2 - 14} fontSize="46" fontStyle="italic" fontFamily={SERIF}>l</text>
-      <radialGradient id="rod_ball" cx="0.35" cy="0.35" r="0.9">
-        <stop offset="0%" stopColor="#f2a0b4" />
-        <stop offset="60%" stopColor="#c2426a" />
-        <stop offset="100%" stopColor="#7a1e3e" />
-      </radialGradient>
-      <circle cx={B[0]} cy={B[1]} r={R} fill="url(#rod_ball)" />
-      <circle cx={A[0]} cy={A[1]} r={R} fill="url(#rod_ball)" />
-      <text x={B[0] + 32} y={B[1] - 10} fontSize="46" fontStyle="italic" fontFamily={SERIF}>B</text>
-      <text x={A[0] + 24} y={A[1] - 18} fontSize="46" fontStyle="italic" fontFamily={SERIF}>A</text>
-      {/* α：墙（竖直向下）与杆的夹角，弧两端严格落在两边上 */}
-      <ArcLine cx={B[0]} cy={B[1]} r={76} a0={Math.PI / 2} a1={Math.atan2(uy, ux)} color="#0A0" w={4} />
-      <text x={B[0] + 96 * Math.sin(alpha / 2) - 4} y={B[1] + 96 * Math.cos(alpha / 2) + 12}
-        fontSize="44" fontStyle="italic" fill="#0A0" fontFamily={SERIF}>α</text>
-      {/* A 以速率 v 向左滑行 */}
-      <Arrow x1={A[0] - 34} y1={A[1]} x2={A[0] - 144} y2={A[1]} color="#E00" w={8} />
-      <Vec ch="v" x={A[0] - 92} y={A[1] - 18} size={46} fill="#E00" anchor="middle" />
-      {/* B 沿墙向上滑（A 左移 → 杆变陡 → B 上升） */}
-      <Arrow x1={B[0]} y1={B[1] - R - 6} x2={B[0]} y2={B[1] - R - 74} color="#E00" w={8} />
-      <VecN ch="v" sub="B" x={B[0] + 18} y={B[1] - R - 46} size={42} fill="#E00" />
+    <svg viewBox="0 0 790 610" width="100%" height="100%">
+      <path d={`M ${O[0] - R} 52 V ${O[1] + R} H 733`} fill="none" stroke="#888" strokeWidth="5" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <g key={i} stroke="#bbb" strokeWidth="3">
+          <line x1={O[0] - R} y1={85 + 58 * i} x2={O[0] - R - 18} y2={102 + 58 * i} />
+          <line x1={200 + 69 * i} y1={O[1] + R} x2={182 + 69 * i} y2={O[1] + R + 17} />
+        </g>
+      ))}
+      <Arrow x1={O[0]} y1={O[1]} x2={735} y2={O[1]} color="#555" w={3} />
+      <Arrow x1={O[0]} y1={O[1]} x2={O[0]} y2={49} color="#555" w={3} />
+      <text x="742" y={O[1] + 12} fontSize="37" fontFamily={SERIF}>x</text>
+      <text x={O[0] - 20} y="39" fontSize="37" fontFamily={SERIF}>y</text>
+      <text x={O[0] - 48} y={O[1] + 58} fontSize="38" fontFamily={SERIF}>O</text>
+      <line x1={B[0]} y1={B[1]} x2={A[0]} y2={A[1]} stroke="#364a94" strokeWidth="11" />
+      <text x={(A[0] + B[0]) / 2 + 15} y={(A[1] + B[1]) / 2 - 10} fontSize="39" fontStyle="italic" fontFamily={SERIF}>l</text>
+      <ArcLine cx={B[0]} cy={B[1]} r={62} a0={Math.PI / 2 - alpha} a1={Math.PI / 2} color="#198143" w={4} />
+      <text x={B[0] + 86 * Math.sin(alpha / 2)} y={B[1] + 86 * Math.cos(alpha / 2) + 13} fontSize="35" fill="#176c37" fontFamily={SERIF}>α</text>
+      <Arrow x1={A[0]} y1={A[1]} x2={A[0] - lenA} y2={A[1]} color="#c52d31" w={7} />
+      <Arrow x1={B[0]} y1={B[1]} x2={B[0]} y2={B[1] - lenB} color="#c52d31" w={7} />
+      <circle cx={A[0]} cy={A[1]} r={R} fill="#885477" />
+      <circle cx={B[0]} cy={B[1]} r={R} fill="#885477" />
+      <text x={A[0] + 13} y={A[1] - 13} fontSize="40" fontStyle="italic" fontFamily={SERIF}>A</text>
+      <text x={B[0] + 16} y={B[1] - 3} fontSize="40" fontStyle="italic" fontFamily={SERIF}>B</text>
+      <Vec ch="v" x={A[0] - 78} y={A[1] - 16} size={36} fill="#ad2227" />
+      <VecN ch="v" sub="B" x={B[0] + 11} y={B[1] - lenB + 12} size={36} fill="#ad2227" />
+      <text x="721" y="102" textAnchor="end" fontSize="39" fontFamily={SERIF}>α = {solution ? '60' : (alpha / D2R).toFixed(1)}°</text>
+      {solution && (
+        <text x="721" y="168" textAnchor="end" fontSize="42" fill="#8b1f28" fontFamily={SERIF}>
+          v<tspan baselineShift="sub" fontSize="27">B</tspan> : v<tspan baselineShift="sub" fontSize="27">A</tspan> = √3 : 1
+        </text>
+      )}
     </svg>
   )
 }
@@ -3057,7 +3001,7 @@ export function AccAvg({ t = 0 }: { t?: number }) {
   const spA = spd(tA)
   const tipA: [number, number] = [A[0] + TA[0] * spA, A[1] + TA[1] * spA]
   // 动画：质点从 A 走到 B（两端各静止一会儿，便于看清起末状态）
-  const s = tA + (tB - tA) * trip(t, 11, 0.3)
+  const s = tA + (tB - tA) * clamp01((ph(t, 11) - 0.16) / 0.68)
   const P = CURVE.pos(s), TP = CURVE.tan(s), spP = spd(s)
   const tipP: [number, number] = [P[0] + TP[0] * spP, P[1] + TP[1] * spP]
   // 矢量三角形公共起点（x 轴下方）
@@ -3067,7 +3011,7 @@ export function AccAvg({ t = 0 }: { t?: number }) {
   const labA = midOff(O2, u2A, 46)
   const labP = midOff(O2, u2P, -50)
   const labD = midOff(u2A, u2P, 46)
-  const showD = spP - spA > 12
+  const diff = Math.hypot(u2P[0] - u2A[0], u2P[1] - u2A[1])
   return (
     <svg viewBox="0 0 940 760" width="100%" height="100%">
       {/* 坐标轴 */}
@@ -3094,7 +3038,8 @@ export function AccAvg({ t = 0 }: { t?: number }) {
       <VecN ch="v" sub="A" x={labA[0]} y={labA[1]} size={44} fill="#069" anchor="middle" />
       <Arrow x1={O2[0]} y1={O2[1]} x2={u2P[0]} y2={u2P[1]} color="#C0C" w={7} />
       <Vec ch="v" x={labP[0]} y={labP[1]} size={44} fill="#C0C" anchor="middle" />
-      {showD && (
+      {diff <= 30 && <line x1={u2A[0]} y1={u2A[1]} x2={u2P[0]} y2={u2P[1]} stroke="#E00" strokeWidth="5" />}
+      {diff > 30 && (
         <g>
           <Arrow x1={u2A[0]} y1={u2A[1]} x2={u2P[0]} y2={u2P[1]} color="#E00" w={7} />
           <text x={labD[0]} y={labD[1]} textAnchor="end" fontSize={46} fontStyle="italic" fill="#E00" fontFamily={SERIF}>Δ</text>
@@ -3107,47 +3052,46 @@ export function AccAvg({ t = 0 }: { t?: number }) {
   )
 }
 
-/**
- * 1-1 第 22/23 页：曲线运动中 v 沿切向、a 指向轨迹凹侧。
- *
- * 物理自洽做法：轨迹取两段 C¹ 连续的三次贝塞尔（P₂−P₃ 方向相接），
- * 采样点与切向/法向全部由贝塞尔解析导数给出，不用手估坐标——
- *   切向 T = B′(t)/|B′(t)|                  （速度方向必须与它严格一致）
- *   凹侧法向 N ∝ B″(t) 中垂直于 T 的分量    （二阶导总指向曲线弯曲的一侧）
- * 于是每个 v 恰好落在轨迹上且严格相切，每个 a 与 v 严格垂直、且指向凹侧。
- * 动画：质点沿轨迹连续走过「峰顶前（凹侧朝下）」与「谷底后上升段（凹侧朝左上）」
- * 两个典型位置，v、a 全程跟随——等长 v 表示速率不变，故 a 始终是纯法向。
- */
+/** 圆弧上的单向加速运动：θ、ω 和 α 是同一运动方程的连续两次导数。 */
 export function AccDir({ t = 0 }: { t?: number }) {
-  // 轨迹：两段贝塞尔，接点 (450,300) 处切线同为 (110,80)，C¹ 连续
-  const CURVE = chain([
-    [[90, 520], [220, 300], [340, 220], [450, 300]],
-    [[450, 300], [560, 380], [640, 360], [740, 180]],
-  ])
-  const vLen = 106, aLen = 100
-  const s = 0.08 + 0.87 * pingpong(t, 10, 0.08)
-  const p = CURVE.pos(s), T = CURVE.tan(s), N = CURVE.nrm(s)
-  const vTip: [number, number] = [p[0] + T[0] * vLen, p[1] + T[1] * vLen]
-  const aTip: [number, number] = [p[0] + N[0] * aLen, p[1] + N[1] * aLen]
-  const vLab: [number, number] = [vTip[0] + T[0] * 28 - N[0] * 14, vTip[1] + T[1] * 28 - N[1] * 14]
-  const aLab: [number, number] = [aTip[0] + N[0] * 28 + T[0] * 14, aTip[1] + N[1] * 28 + T[1] * 14]
+  const cx = 417, cy = 405, radius = 303
+  const omega0 = 0.26, angularAcc = 0.055, duration = 4.5
+  const tau = ph(t, 9) * duration
+  const theta0 = -2.46
+  const angle = (u: number) => theta0 + omega0 * u + angularAcc * u * u / 2
+  const theta = angle(tau), omega = omega0 + angularAcc * tau
+  const tx = -Math.sin(theta), ty = Math.cos(theta)
+  const nx = -Math.cos(theta), ny = -Math.sin(theta)
+  const px = cx - radius * nx, py = cy - radius * ny
+  const v = 1.04 * radius * omega
+  const normal = 2.7 * radius * omega * omega, tangent = 2.7 * radius * angularAcc
+  const nX = px + normal * nx, nY = py + normal * ny
+  const aX = nX + tangent * tx, aY = nY + tangent * ty
   return (
-    <svg viewBox="0 0 900 600" width="100%" height="100%">
-      <path d="M 90 520 C 220 300, 340 220, 450 300 C 560 380, 640 360, 740 180"
-        fill="none" stroke="#00C" strokeWidth="5" />
-      {/* 质点处：v 沿解析切向、a 垂直 v 且指向凹侧 */}
-      <Arrow x1={p[0]} y1={p[1]} x2={vTip[0]} y2={vTip[1]} color="#E00" w={7} />
-      <Vec ch="v" x={vLab[0]} y={vLab[1]} size={42} fill="#E00" />
-      <Arrow x1={p[0]} y1={p[1]} x2={aTip[0]} y2={aTip[1]} color="#0A0" w={7} />
-      <Vec ch="a" x={aLab[0]} y={aLab[1]} size={42} fill="#0A0" />
-      <RightAngle v={p} d1={T} d2={N} L={26} color="#888" />
-      <circle cx={p[0]} cy={p[1]} r="12" fill="#00C" stroke="#fff" strokeWidth="3" />
+    <svg viewBox="0 0 850 570" width="100%" height="100%">
+      <ArcLine cx={cx} cy={cy} r={radius} a0={theta0 - 0.24} a1={angle(duration) + 0.23} color="#31448a" w={5} />
+      <line x1={px} y1={py} x2={cx} y2={cy} stroke="#abb9c1" strokeWidth="3" strokeDasharray="8 7" />
+      <circle cx={cx} cy={cy} r="5" fill="#555" />
+      <text x={cx + 10} y={cy + 24} fontFamily={HEI} fontSize="31">圆心</text>
+      <line x1={px} y1={py} x2={nX} y2={nY} stroke="#347593" strokeWidth="5" strokeDasharray="9 6" />
+      <line x1={nX} y1={nY} x2={aX} y2={aY} stroke="#986320" strokeWidth="5" strokeDasharray="9 6" />
+      <Arrow x1={px} y1={py} x2={px + v * tx} y2={py + v * ty} color="#bf2e31" w={7} />
+      <Vec ch="v" x={px + v * tx + 8} y={py + v * ty - 5} size={40} fill="#af272a" />
+      <Arrow x1={px} y1={py} x2={aX} y2={aY} color="#167546" w={7} />
+      <Vec ch="a" x={aX + 11} y={aY + 8} size={40} fill="#167546" />
+      <circle cx={px} cy={py} r="9" fill="#31448a" />
+      <g fontFamily={HEI} fontSize="30">
+        <line x1="125" y1="492" x2="180" y2="492" stroke="#347593" strokeWidth="5" strokeDasharray="9 6" />
+        <text x="192" y="503" fill="#316580">法向分量</text>
+        <line x1="430" y1="492" x2="485" y2="492" stroke="#986320" strokeWidth="5" strokeDasharray="9 6" />
+        <text x="497" y="503" fill="#775018">切向分量</text>
+      </g>
     </svg>
   )
 }
 
 /** 1-1 第 24/25 页：小球在液体中竖直下落（y 轴向下）——按例题 y = 10(1−e^{-t})、
- *  v = e^{−t} 运动：下沉越来越慢，速度箭头随之变短直至趋近于零。 */
+ *  v = 10e^{−t} 运动：下沉越来越慢，速度箭头随之变短直至趋近于零。 */
 export function BallLiquid({ t = 0 }: { t?: number }) {
   // 例中 t ∈ [0, 4] s；两端各静止一会儿
   const tau = walkAt(ph(t, 9, 0.04), 0.14) * 4
@@ -3161,11 +3105,11 @@ export function BallLiquid({ t = 0 }: { t?: number }) {
       <line x1="210" y1="60" x2="210" y2="640" stroke="#7A8CA6" strokeWidth="6" />
       <line x1="480" y1="60" x2="480" y2="640" stroke="#7A8CA6" strokeWidth="6" />
       <line x1="210" y1="640" x2="480" y2="640" stroke="#7A8CA6" strokeWidth="6" />
-      <Arrow x1={170} y1={70} x2={170} y2={620} color="#111" w={5} />
+      <Arrow x1={170} y1={220} x2={170} y2={620} color="#111" w={5} />
       <text x="196" y="626" fontSize="46" fontStyle="italic" fontFamily={SERIF}>y</text>
-      <text x="112" y="132" fontSize="46" fontStyle="italic" fontFamily={SERIF}>O</text>
+      <text x="117" y="232" fontSize="46" fontStyle="italic" fontFamily={SERIF}>O</text>
       {/* 起始位置标记 */}
-      <line x1="182" y1="220" x2="242" y2="220" stroke="#555" strokeWidth="2.5" strokeDasharray="10 8" />
+      <line x1="170" y1="220" x2="300" y2="220" stroke="#555" strokeWidth="2.5" strokeDasharray="10 8" />
       {/* 下落轨迹（竖直虚线） */}
       <line x1="300" y1="220" x2="300" y2={cy} stroke="#888" strokeWidth="2.5" strokeDasharray="10 8" />
       <radialGradient id="liq_ball" cx="0.35" cy="0.35" r="0.9">
@@ -3184,57 +3128,41 @@ export function BallLiquid({ t = 0 }: { t?: number }) {
   )
 }
 
-/** 1-1 第 26 页：例 3 讨论图——v = e^{−t} 衰减曲线与 y = 10(1−e^{−t}) 饱和曲线。
- *  两个质点按**同一个 t** 同步右移，可直接读出「速度越来越小、位移趋于 10 m」。 */
+/** 同一时刻给出例3的有量纲读数，两图横轴均延伸至约定的停时。 */
 export function Exp3Curves({ t = 0 }: { t?: number }) {
-  const vpts: string[] = []
-  const ypts: string[] = []
-  for (let i = 0; i <= 100; i++) {
-    const tau = 4 * i / 100
-    vpts.push(`${130 + 400 * i / 100},${330 - 190 * Math.exp(-tau)}`)
-    ypts.push(`${700 + 400 * i / 100},${330 - 170 * (1 - Math.exp(-tau))}`)
-  }
-  const tau = walkAt(ph(t, 9, 0.05), 0.14) * 4
-  const px = 130 + 100 * tau, py = 330 - 190 * Math.exp(-tau)
-  const qx = 700 + 100 * tau, qy = 330 - 170 * (1 - Math.exp(-tau))
+  const thresholdTime = Math.log(10000)
+  const time = thresholdTime * trip(t, 11, 0.12)
+  const speed = (at: number) => 10 * Math.exp(-at)
+  const distance = (at: number) => 10 * (1 - Math.exp(-at))
+  const y = (value: number) => 265 - value * 18
+  const panels = [
+    { origin: 90, title: 'v / (m·s⁻¹)', read: speed, value: 'v = ' + speed(time).toFixed(3) + ' m/s' },
+    { origin: 695, title: 'y / m', read: distance, value: 'y = ' + distance(time).toFixed(3) + ' m' },
+  ]
   return (
-    <svg viewBox="0 0 1200 430" width="100%" height="100%">
-      <line x1="130" y1="330" x2="570" y2="330" stroke="#111" strokeWidth="4" />
-      <line x1="130" y1="330" x2="130" y2="50" stroke="#111" strokeWidth="4" />
-      <polyline points={vpts.join(' ')} fill="none" stroke="#E00" strokeWidth="5.5" />
-      <text x="96" y="120" fontSize="38" fontStyle="italic" fontFamily={SERIF}>v₀</text>
-      <text x="578" y="322" fontSize="38" fontStyle="italic" fontFamily={SERIF}>t</text>
-      <text x="580" y="360" fontSize="30" fontFamily={SERIF}>/s</text>
-      <text x="150" y="88" fontSize="36" fontStyle="italic" fontFamily={SERIF}>v / m·s⁻¹</text>
-      <text x="96" y="368" fontSize="36" fontStyle="italic" fontFamily={SERIF}>O</text>
-      <line x1="700" y1="330" x2="1140" y2="330" stroke="#111" strokeWidth="4" />
-      <line x1="700" y1="330" x2="700" y2="50" stroke="#111" strokeWidth="4" />
-      <polyline points={ypts.join(' ')} fill="none" stroke="#E00" strokeWidth="5.5" />
-      <line x1="700" y1="160" x2="1140" y2="160" stroke="#888" strokeWidth="3" strokeDasharray="12 9" />
-      <text x="640" y="154" fontSize="38" fontFamily={SERIF}>10</text>
-      <text x="1148" y="322" fontSize="38" fontStyle="italic" fontFamily={SERIF}>t</text>
-      <text x="1150" y="360" fontSize="30" fontFamily={SERIF}>/s</text>
-      <text x="718" y="88" fontSize="36" fontStyle="italic" fontFamily={SERIF}>y / m</text>
-      <text x="666" y="368" fontSize="36" fontStyle="italic" fontFamily={SERIF}>O</text>
-      {/* 同步运动的两个质点 + 读数 */}
-      <line x1={px} y1={py} x2={px} y2="330" stroke="#888" strokeWidth="2.5" strokeDasharray="8 7" />
-      <line x1={qx} y1={qy} x2={qx} y2="330" stroke="#888" strokeWidth="2.5" strokeDasharray="8 7" />
-      {/* 读数框压在下方空白处（白底），无论质点走到哪里、投影虚线如何穿行都清晰可读 */}
-      <g>
-        <rect x="316" y="242" width="196" height="50" rx="10" fill="#FFF" opacity="0.92" stroke="#00C" strokeWidth="2.5" />
-        <text x="330" y="278" fontSize="34" fontStyle="italic" fill="#00C" fontFamily={SERIF}>
-          v = {Math.exp(-tau).toFixed(2)}
-        </text>
-      </g>
-      <g>
-        <rect x="886" y="242" width="204" height="50" rx="10" fill="#FFF" opacity="0.92" stroke="#00C" strokeWidth="2.5" />
-        <text x="900" y="278" fontSize="34" fontStyle="italic" fill="#00C" fontFamily={SERIF}>
-          y = {(10 * (1 - Math.exp(-tau))).toFixed(1)} m
-        </text>
-      </g>
-      {/* 质点画在读数框之后，确保任何时候都可见 */}
-      <circle cx={px} cy={py} r="12" fill="#00C" stroke="#fff" strokeWidth="3" />
-      <circle cx={qx} cy={qy} r="12" fill="#00C" stroke="#fff" strokeWidth="3" />
+    <svg viewBox="0 0 1260 422" width="100%" height="100%">
+      {panels.map(({ origin, title, read, value }) => {
+        const x = (at: number) => origin + 435 * at / thresholdTime
+        const curve = Array.from({ length: 101 }, (_, i) => {
+          const at = thresholdTime * i / 100
+          return x(at) + ',' + y(read(at))
+        }).join(' ')
+        return (
+          <g key={title} fontFamily={SERIF}>
+            <path d={`M ${origin} 44 V 265 H ${origin + 475}`} fill="none" stroke="#333" strokeWidth="4" />
+            <line x1={origin} y1={y(10)} x2={origin + 435} y2={y(10)} stroke="#a0a7a7" strokeWidth="2" strokeDasharray="9 7" />
+            <text x={origin - 9} y={y(10) + 10} textAnchor="end" fontSize="33">10</text>
+            <text x={origin - 8} y="291" textAnchor="end" fontSize="32">0</text>
+            <text x={origin + 10} y="41" fontSize="33">{title}</text>
+            <text x={origin + 462} y="298" fontSize="31">t / s</text>
+            <text x={origin + 435} y="300" textAnchor="end" fontSize="29">9.21</text>
+            <polyline points={curve} fill="none" stroke="#b8252b" strokeWidth="5" />
+            <line x1={x(time)} y1={y(read(time))} x2={x(time)} y2="265" stroke="#92959a" strokeWidth="2.5" strokeDasharray="7 5" />
+            <circle cx={x(time)} cy={y(read(time))} r="9" fill="#244b98" stroke="#fff" strokeWidth="2" />
+            <text x={origin + 210} y="367" textAnchor="middle" fontSize="40" fill="#23468d">{value}</text>
+          </g>
+        )
+      })}
     </svg>
   )
 }
@@ -3255,7 +3183,7 @@ export function ProjVec({ t = 0 }: { t?: number }) {
   /* 分解点取 P（t = 1）而不是落地时刻：v₀t 在落地时长达 4 倍顶点高，必然画出画布；
      这也是原图的取法——沿途矢量随质点增长，最后首尾相接正好落在 P 上。 */
   const T1 = 1
-  const tt = T1 * tripEnd(t, 11, 0.28, 0.05)
+  const tt = T1 * tripEnd(t, 11, 0.28, 0.44)
   const P = pos(tt)
   const Vt: [number, number] = [O[0] + v0x * tt, O[1] - v0y * tt]
   const labV = midOff(O, Vt, 56)
@@ -3570,8 +3498,8 @@ export function AngVel() {
       <ArcLine cx={O[0]} cy={O[1]} r={112} a0={aB * D2R} a1={aA * D2R} color="#0A0" w={5} />
       <text x={dthL[0] - 14} y={dthL[1] - 8} fontSize="44" fontStyle="italic" fill="#0A0" fontFamily={SERIF}>Δ</text>
       <text x={dthL[0] + 16} y={dthL[1] - 8} fontSize="44" fontStyle="italic" fill="#0A0" fontFamily={SERIF}>θ</text>
-      <ArcLine cx={O[0]} cy={O[1]} r={R + 26} a0={aB * D2R} a1={aA * D2R} color="#E00" w={6} />
-      <text x={dsC[0] + 16} y={dsC[1] - 10} fontSize="42" fontStyle="italic" fill="#E00" fontFamily={SERIF}>Δs</text>
+      <ArcArrow cx={O[0]} cy={O[1]} r={R + 26} a0={aB * D2R} a1={aA * D2R} color="#E00" w={6} />
+      <text x={dsC[0] + 16} y={dsC[1] - 10} fontSize="42" fontStyle="italic" fill="#E00" fontFamily={SERIF}>Δℓ</text>
     </svg>
   )
 }
@@ -3579,28 +3507,26 @@ export function AngVel() {
 /** 1-2 P4：变速率圆周运动——v = v e_t，e_t 随时间转动。
  *  动画：质点从 A 转到 B（速率按 v₁ → v₂ 线性变化，即匀角加速度），随质点走的
  *  v 箭头长度严格 ∝ 当前速率、方向严格为解析切向 e_t(a)；e_t 箭头保持单位长，
- *  与 v 同线。到达 A、B 时与图中两个静止箭头逐像素重合。 */
+ *  与 v 同线；左上角用同一比例尺比较两个端点的速率。 */
 export function CircEt({ t = 0 }: { t?: number }) {
   const O: [number, number] = [400, 410]
   const R = 226
   const aA = 10, aB = -34                      // A 先、B 后（逆时针 → 角递减）
   const A = onC(O, R, aA), B = onC(O, R, aB)
-  const tA = eTan(aA), tB = eTan(aB)
-  const v1 = tipL(A, tA, 245), v2 = tipL(B, tB, 235)
-  const e1 = tipL(A, tA, 112), e2 = tipL(B, tB, 110)
+  const vStart = 245, vEnd = 166
   /* 匀角加速度：ω 由 ωA 线性降到 ωB，且 ωB/ωA = v₂/v₁ —— 速率箭头长度比即为真值比 */
   const D = (aA - aB) * D2R
-  const rt = 235 / 245
+  const rt = vEnd / vStart
   const wA = D / ((1 + rt) / 2), wB = rt * wA
-  const tau = trip(t, 9, 0.24, 0.06)
+  const tau = ph(t, 9, 0.06)
   const w = wA + (wB - wA) * tau
   const a = aA - (wA * tau + ((wB - wA) / 2) * tau * tau) / D2R
   const P = onC(O, R, a)
   const tp = eTan(a)
-  const vP = tipL(P, tp, 245 * (w / wA))
+  const vP = tipL(P, tp, vStart * (w / wA))
   const eP = tipL(P, tp, 112)
   const vL = midOff(P, vP, 44, 0.66)
-  const eL = midOff(P, eP, -38, 1.05)
+  const eL = midOff(P, eP, -41, 0.7)
   const am = (aA + aB) / 2
   const dthL = polarLab(O, 95, am)
   const rL = polarLab(O, 132, aA)
@@ -3614,16 +3540,8 @@ export function CircEt({ t = 0 }: { t?: number }) {
       <text x={O[0] - 44} y={O[1] + 46} fontSize="40" fontStyle="italic" fontFamily={SERIF}>o</text>
       <text x={A[0] + 16} y={A[1] + 52} fontSize="44" fontStyle="italic" fill="#E00" fontFamily={SERIF}>A</text>
       <text x={B[0] + 6} y={B[1] - 18} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>B</text>
-      {/* B 点：先画 v₂，再把 e_t2 叠在同一条线上 */}
-      <Arrow x1={B[0]} y1={B[1]} x2={v2[0]} y2={v2[1]} color="#E00" w={7} />
-      <VecN ch="v" sub="2" x={v2[0] - 61} y={v2[1] + 47} size={42} fill="#E00" />
-      <Arrow x1={B[0]} y1={B[1]} x2={e2[0]} y2={e2[1]} color="#C0C" w={6} />
-      <VecN ch="e" sub="t2" x={e2[0] + 36} y={e2[1] - 10} size={40} fill="#C0C" />
-      {/* A 点：v₁ 与 e_t1 */}
-      <Arrow x1={A[0]} y1={A[1]} x2={v1[0]} y2={v1[1]} color="#E00" w={7} />
-      <VecN ch="v" sub="1" x={v1[0] + 45} y={v1[1] + 23} size={42} fill="#E00" />
-      <Arrow x1={A[0]} y1={A[1]} x2={e1[0]} y2={e1[1]} color="#C0C" w={6} />
-      <VecN ch="e" sub="t1" x={e1[0] - 68} y={e1[1] + 8} size={40} fill="#C0C" />
+      <circle cx={A[0]} cy={A[1]} r="6" fill="#777" />
+      <circle cx={B[0]} cy={B[1]} r="6" fill="#777" />
       {/* Δθ */}
       <ArcLine cx={O[0]} cy={O[1]} r={110} a0={aB * D2R} a1={aA * D2R} color="#C000C0" w={5} />
       <text x={dthL[0] - 14} y={dthL[1] - 8} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>Δ</text>
@@ -3632,8 +3550,16 @@ export function CircEt({ t = 0 }: { t?: number }) {
       <Arrow x1={P[0]} y1={P[1]} x2={vP[0]} y2={vP[1]} color="#E00" w={7} />
       <Arrow x1={P[0]} y1={P[1]} x2={eP[0]} y2={eP[1]} color="#C0C" w={7} />
       <Vec ch="v" x={vL[0]} y={vL[1]} size={42} fill="#E00" anchor="middle" />
-      <VecN ch="e" sub="t" x={eL[0]} y={eL[1]} size={40} fill="#C0C" anchor="middle" />
+      <VecN ch="e" sub="θ" x={eL[0]} y={eL[1]} size={40} fill="#C0C" anchor="middle" />
       <circle cx={P[0]} cy={P[1]} r="12" fill="#00C" stroke="#fff" strokeWidth="3" />
+      {/* Same scale for the endpoint speed magnitudes, separate from the moving vectors. */}
+      {([['A', vStart], ['B', vEnd]] as const).map(([label, length], i) => <g key={label}>
+        <text x="68" y={95 + i * 50} fontSize="31" fontFamily={SERIF}>
+          v<tspan baselineShift="sub" fontSize="22">{label}</tspan>
+        </text>
+        <line x1="120" x2={120 + length * 0.6} y1={86 + i * 50} y2={86 + i * 50}
+          stroke="#B71125" strokeWidth="7" />
+      </g>)}
     </svg>
   )
 }
@@ -3674,22 +3600,22 @@ export function CircDet({ t = 0 }: { t?: number }) {
       <ArcLine cx={O[0]} cy={O[1]} r={116} a0={aB * D2R} a1={aA * D2R} color="#C000C0" w={5} />
       {/* A 点的 e_t1（静止参照） */}
       <Arrow x1={A[0]} y1={A[1]} x2={e1[0]} y2={e1[1]} color="#C0C" w={6} />
-      <VecN ch="e" sub="t1" x={e1[0] + 14} y={e1[1] + 4} size={40} fill="#C0C" />
+      <VecN ch="e" sub="θ1" x={e1[0] + 14} y={e1[1] + 4} size={40} fill="#C0C" />
       {/* 随质点走的 e_t 与 e_n */}
       <Arrow x1={P[0]} y1={P[1]} x2={nP[0]} y2={nP[1]} color="#0A0" w={6} />
       <Arrow x1={P[0]} y1={P[1]} x2={eP[0]} y2={eP[1]} color="#C0C" w={6} />
       <VecN ch="e" sub="n" x={nL[0]} y={nL[1]} size={42} fill="#0A0" anchor="middle" />
-      <VecN ch="e" sub="t" x={eL[0]} y={eL[1]} size={40} fill="#C0C" anchor="middle" />
+      <VecN ch="e" sub="θ" x={eL[0]} y={eL[1]} size={40} fill="#C0C" anchor="middle" />
       <circle cx={P[0]} cy={P[1]} r="11" fill="#00C" stroke="#fff" strokeWidth="3" />
       {/* Δe_t 三角形：e_t1、e_t(当前) 同原点，Δe_t = e_t(当前) − e_t1 */}
       <ArcLine cx={T0[0]} cy={T0[1]} r={86} a0={aB * D2R} a1={aA * D2R} color="#CCC" w={4} />
       <text x={T0[0] + 93} y={T0[1] - 22} fontSize="40" fontStyle="italic" fill="#888" fontFamily={SERIF}>Δθ</text>
       <Arrow x1={T0[0]} y1={T0[1]} x2={p2[0]} y2={p2[1]} color="#C0C" w={6} />
-      <VecN ch="e" sub="t2" x={p2[0] - 96} y={p2[1] - 4} size={40} fill="#C0C" />
+      <VecN ch="e" sub="θ2" x={p2[0] - 96} y={p2[1] - 4} size={40} fill="#C0C" />
       <Arrow x1={T0[0]} y1={T0[1]} x2={p1[0]} y2={p1[1]} color="#C0C" w={6} />
-      <VecN ch="e" sub="t1" x={p1[0] + 14} y={p1[1] + 6} size={40} fill="#C0C" />
+      <VecN ch="e" sub="θ1" x={p1[0] + 14} y={p1[1] + 6} size={40} fill="#C0C" />
       <Arrow x1={p1[0]} y1={p1[1]} x2={p2[0]} y2={p2[1]} color="#00C" w={7} />
-      <DVec ch="e" sub="t" x={(p1[0] + p2[0]) / 2 - 118} y={(p1[1] + p2[1]) / 2 - 46} size={42} fill="#00C" />
+      <DVec ch="e" sub="θ" x={(p1[0] + p2[0]) / 2 - 118} y={(p1[1] + p2[1]) / 2 - 46} size={42} fill="#00C" />
     </svg>
   )
 }
@@ -3801,8 +3727,8 @@ export function LinAng() {
         fontSize="44" fontStyle="italic" fontFamily={SERIF}>r</text>
       <text x={A[0] - 30} y={A[1] - 14} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>B</text>
       <text x={B[0] + 10} y={B[1] - 12} fontSize="44" fontStyle="italic" fill="#E00" fontFamily={SERIF}>A</text>
-      <ArcLine cx={O[0]} cy={O[1]} r={R + 30} a0={aA * D2R} a1={aB * D2R} color="#E00" w={6} />
-      <text x={dsC[0] + 12} y={dsC[1] - 12} fontSize="42" fontStyle="italic" fill="#E00" fontFamily={SERIF}>ds</text>
+      <ArcArrow cx={O[0]} cy={O[1]} r={R + 30} a0={aA * D2R} a1={aB * D2R} color="#E00" w={6} />
+      <text x={dsC[0] + 12} y={dsC[1] - 12} fontSize="33" fontStyle="italic" fill="#E00" fontFamily={SERIF}>ds &lt; 0</text>
       <ArcLine cx={O[0]} cy={O[1]} r={124} a0={aA * D2R} a1={aB * D2R} color="#00C" w={5} />
       <text x={dthC[0] - 16} y={dthC[1] - 6} fontSize="42" fontStyle="italic" fill="#00C" fontFamily={SERIF}>d</text>
       <text x={dthC[0] + 12} y={dthC[1] - 6} fontSize="42" fontStyle="italic" fill="#00C" fontFamily={SERIF}>θ</text>
@@ -3850,7 +3776,7 @@ export function Curvature({ t = 0 }: { t?: number }) {
  *  所以不做任何出现动画、更不做半径插值（「圆从小长大」会被误读成曲率在变化）。
  *  圆心与半径全由**解析曲率**给出（ρ=(1+y′²)^{3/2}/|y″|，圆心严格落在凹侧、
  *  圆严格在 A / B 处与曲线相切）。圆若越出画布下沿，只画框内那段弧。 */
-export function CurvQuiz() {
+export function CurvQuiz({ showCircles = true }: { showCircles?: boolean } = {}) {
   const G = (x: number, a: number, c: number, w: number) => a * Math.exp(-(((x - c) / w) ** 2))
   const F = (x: number) => 240 + G(x, 86, 330, 78) + G(x, -92, 640, 190)
   const F1 = (x: number) =>
@@ -3883,11 +3809,11 @@ export function CurvQuiz() {
     <svg viewBox="0 0 920 440" width="100%" height="100%">
       <polyline points={pts.join(' ')} fill="none" stroke="#111" strokeWidth="5" />
       {/* A：急弯（曲率大、ρ 小） */}
-      <ArcLine cx={oA.cx} cy={oA.cy} r={oA.r} a0={aA[0] * D2R} a1={aA[1] * D2R} color="#E00" w={3.5} dash="9 7" />
+      {showCircles && <ArcLine cx={oA.cx} cy={oA.cy} r={oA.r} a0={aA[0] * D2R} a1={aA[1] * D2R} color="#E00" w={3.5} dash="9 7" />}
       <circle cx={PA[0]} cy={PA[1]} r="9" fill="#E00" />
       <text x="300" y={PA[1] + 56} fontSize="42" fontStyle="italic" fill="#E00" fontFamily={SERIF}>A</text>
       {/* B：缓弯（曲率小、ρ 大） */}
-      <ArcLine cx={oB.cx} cy={oB.cy} r={oB.r} a0={aB[0] * D2R} a1={aB[1] * D2R} color="#00C" w={3.5} dash="9 7" />
+      {showCircles && <ArcLine cx={oB.cx} cy={oB.cy} r={oB.r} a0={aB[0] * D2R} a1={aB[1] * D2R} color="#00C" w={3.5} dash="9 7" />}
       <circle cx={PB[0]} cy={PB[1]} r="9" fill="#00C" />
       <text x="654" y={PB[1] - 26} fontSize="42" fontStyle="italic" fill="#00C" fontFamily={SERIF}>B</text>
     </svg>
@@ -3935,15 +3861,14 @@ export function NatCoord({ t = 0 }: { t?: number }) {
  *  圆心、长度也恒定——「速率不变、方向在变，所以只有法向加速度」由两个恒定不变量
  *  直接看出来。全程由解析切向／法向给出，不手估。 */
 export function UniformCirc({ t = 0 }: { t?: number }) {
-  const O: [number, number] = [450, 420]
-  const R = 230
-  const x0 = ph(t, 9, 0.05)
-  const u = x0 < 0.12 ? 0 : x0 > 0.88 ? 1 : (x0 - 0.12) / 0.76
-  const a = -80 + 90 * u                       // 匀速转 90°（途中经过原图 A 的方位）
+  const O: [number, number] = [448, 345]
+  const R = 194
+  // Positive angular velocity is counterclockwise; SVG y points down.
+  const a = -36 - 360 * ph(t, 9)
   const A = onC(O, R, a)
   const tv = eTan(a), nv = eNrm(a)
-  const vT = tipL(A, tv, 214)
-  const aT = tipL(A, nv, 150)
+  const vT = tipL(A, tv, 140)
+  const aT = tipL(A, nv, 110)
   const vL = midOff(A, vT, -36, 1.04)
   const nL = midOff(A, aT, -34, 1.04)
   const wL = polarLab(O, 202, -149)
@@ -3967,21 +3892,30 @@ export function UniformCirc({ t = 0 }: { t?: number }) {
   )
 }
 
+const diveStartSpeed = 1940 / 3.6
+const diveEndSpeed = 2192 / 3.6
+const diveTime = 3
+const diveRadius = 3500
+const diveDistance = (diveStartSpeed + diveEndSpeed) * diveTime / 2
+const diveAngle = diveDistance / diveRadius / D2R
+const diveTangentialAcceleration = (diveEndSpeed - diveStartSpeed) / diveTime
+const diveNormalAcceleration = diveEndSpeed ** 2 / diveRadius
+
 /** 1-2 P16/P18：例——飞机沿近似圆弧由 A 俯冲到 B（v_A = 538.9、v_B = 608.9 m·s⁻¹）。
  *  动画：飞机沿圆弧俯冲，随它走的速度箭头长度严格 ∝ 真实速率（故 v_B 比 v_A 长 13%），
  *  方向沿解析切向；已飞过的弧加粗。角位置按 ∫v dt 推进（匀变速率），不是匀速扫角。 */
 export function ProjPlane({ t = 0 }: { t?: number }) {
   const O: [number, number] = [176, 664]
   const R = 486
-  const aA = -90, aB = -40
+  const aA = -90, aB = aA + diveAngle
   const A = onC(O, R, aA), B = onC(O, R, aB)
   const tA: [number, number] = [1, 0]                      // 由 A→B 为顺时针，A 处切向水平向右
   const tB: [number, number] = [-eTan(aB)[0], -eTan(aB)[1]]
-  const g = 608.9 / 538.9                                   // v_B / v_A（真题 2192 ∶ 1940 km·h⁻¹）
+  const g = diveEndSpeed / diveStartSpeed                                   // v_B / v_A（真题 2192 ∶ 1940 km·h⁻¹）
   const vA = tipL(A, tA, 268), vB = tipL(B, tB, 268 * g)
   /* 角位置按 ∫v dt 推进：v 线性增长 ⇒ φ ∝ τ(1+g′τ/2) */
   const gp = g - 1
-  const tau = tripEnd(t, 10, 0.28, 0.05)
+  const tau = Math.min(ph(t, 8, 0.01) / 0.85, 1)
   const gg = (tau * (1 + (gp / 2) * tau)) / (1 + gp / 2)
   const a = aA + (aB - aA) * gg
   const P = onC(O, R, a)
@@ -3994,14 +3928,14 @@ export function ProjPlane({ t = 0 }: { t?: number }) {
   const dart = `${dp(30, 0)} ${dp(-14, 16)} ${dp(-6, 0)} ${dp(-14, -16)}`
   const thL = polarLab(O, 208, (aA + aB) / 2)
   return (
-    <svg viewBox="-10 -10 920 640" width="100%" height="100%">
+    <svg viewBox="20 54 780 700" width="100%" height="100%">
       <ArcLine cx={O[0]} cy={O[1]} r={R} a0={aA * D2R} a1={aB * D2R} color="#00C" w={4} dash="14 10" />
       <ArcLine cx={O[0]} cy={O[1]} r={R} a0={a * D2R} a1={aA * D2R} color="#00C" w={7} />
       <line x1={O[0]} y1={O[1]} x2={A[0]} y2={A[1]} stroke="#BBB" strokeWidth="3" strokeDasharray="10 8" />
       <line x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} stroke="#111" strokeWidth="3" />
       <text x={(O[0] + A[0]) / 2 - 44} y={(O[1] + A[1]) / 2} fontSize="44" fontStyle="italic" fontFamily={SERIF}>r</text>
       <ArcLine cx={O[0]} cy={O[1]} r={132} a0={aA * D2R} a1={aB * D2R} color="#C000C0" w={5} />
-      <text x={thL[0] - 16} y={thL[1] + 14} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>θ</text>
+      <text x={thL[0] - 16} y={thL[1] + 14} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>φ</text>
       <text x={O[0] - 44} y={O[1] + 46} fontSize="40" fontStyle="italic" fontFamily={SERIF}>o</text>
       <circle cx={A[0]} cy={A[1]} r="8" fill="#111" />
       <circle cx={B[0]} cy={B[1]} r="8" fill="#111" />
@@ -4023,12 +3957,12 @@ export function ProjPlane({ t = 0 }: { t?: number }) {
 export function ProjAcc() {
   const O: [number, number] = [176, 664]
   const R = 486
-  const aA = -90, aB = -40
+  const aA = -90, aB = aA + diveAngle
   const A = onC(O, R, aA), B = onC(O, R, aB)
   const tB: [number, number] = [-eTan(aB)[0], -eTan(aB)[1]]
   const nB = eNrm(aB)
-  const vB = tipL(B, tB, 258)
-  const anL = 200, atL = (200 * 23.3) / 106                  // 真实比例 a_t : a_n
+  const vB = tipL(B, tB, 250 * diveEndSpeed / diveStartSpeed)
+  const anL = 200, atL = anL * diveTangentialAcceleration / diveNormalAcceleration
   const anT = tipL(B, nB, anL)
   const atT = tipL(B, tB, atL)
   const aT = tipL(atT, nB, anL)
@@ -4040,13 +3974,13 @@ export function ProjAcc() {
   const bisLab = polarLab(B, 112, (angA + angN) / 2)
   const thL = polarLab(O, 208, (aA + aB) / 2)
   return (
-    <svg viewBox="0 0 900 720" width="100%" height="100%">
+    <svg viewBox="20 54 780 700" width="100%" height="100%">
       <ArcLine cx={O[0]} cy={O[1]} r={R} a0={aA * D2R} a1={aB * D2R} color="#00C" w={6} />
       <line x1={O[0]} y1={O[1]} x2={A[0]} y2={A[1]} stroke="#111" strokeWidth="3" strokeDasharray="10 8" />
       <line x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} stroke="#111" strokeWidth="3" />
       <text x={(O[0] + A[0]) / 2 - 44} y={(O[1] + A[1]) / 2} fontSize="44" fontStyle="italic" fontFamily={SERIF}>r</text>
       <ArcLine cx={O[0]} cy={O[1]} r={132} a0={aA * D2R} a1={aB * D2R} color="#C000C0" w={5} />
-      <text x={thL[0] - 16} y={thL[1] + 14} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>θ</text>
+      <text x={thL[0] - 16} y={thL[1] + 14} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>φ</text>
       <text x={O[0] - 44} y={O[1] + 46} fontSize="40" fontStyle="italic" fontFamily={SERIF}>o</text>
       <circle cx={A[0]} cy={A[1]} r={8} fill="#111" />
       <circle cx={B[0]} cy={B[1]} r={8} fill="#111" />
@@ -4066,7 +4000,7 @@ export function ProjAcc() {
       <line x1={atT[0]} y1={atT[1]} x2={aT[0]} y2={aT[1]} stroke="#00C" strokeWidth="3" strokeDasharray="9 7" />
       <ArcLine cx={B[0]} cy={B[1]} r={86} a0={angA * D2R} a1={angN * D2R} color="#C000C0" w={5} />
       <text x={bisLab[0] + 6} y={bisLab[1] + 8} fontSize="44" fontStyle="italic" fill="#C000C0" fontFamily={SERIF}>β</text>
-      <text x={B[0] + 30} y={B[1] + 118} fontSize="38" fill="#888" fontFamily={SERIF}>
+      <text x={B[0] + 43} y={B[1] + 171} fontSize="33" fill="#555" fontFamily={SERIF}>
         {`(β = ${beta.toFixed(1)}°)`}
       </text>
     </svg>
@@ -4076,20 +4010,14 @@ export function ProjAcc() {
 
 /* ======================== 1-3 相对运动 ========================
    所有几何一律由解析式给出，禁止手估：
-   · ★ 位移图（P4）、速度三角形（P5）、平行四边形（P6）**共用同一构型 REL_TRI**：
-     速度 = 对应的位移 ÷ Δt ⇒ 三张图只差一个比例尺、**必须同形**（三个夹角逐项相等）。
-     各写一份坐标必然漂移，历史上就出现过 P4 51.71° 而 P5 59.63°（用户：「不严格」）。
+   · P5 有限时间内的平均速度图与 P4 位移图同形。P6 用一个平行四边形说明瞬时速度相加。
    · 速度三角形 ū + v̄′ = v̄ 逐分量严格闭合，且场景与矢量图共用同一像素比例尺；
    · 伽利略例题取 u = 10 m·s⁻¹、|v̄′| = 20 m·s⁻¹、v̄′ 与 x′ 轴负向成 60°，
      于是 v̄ 铅直向上、|v̄| = |v̄′|sin60° = 17.3 m·s⁻¹（与题给「B 看到弹丸铅直向上」自洽）；
    · 上抛轨迹由 x = u t、y = v₀t − ½gt² 采样：同一组 (v₀, u, g) 下，
      S′ 系轨迹为竖直直线、S 系轨迹为抛物线。 */
 
-/** ★ 1-3 的**统一几何构型**：位移三角形（P4）三边的方向与比例。
- *  ⚠️ P5 速度三角形、P6 平行四边形**都**必须由它按比例尺派生 ——
- *  因为「速度 = 对应的位移 ÷ Δt」，三者只差一个比例尺，**必须同形**
- *  （三个夹角逐项相等、三边比相同）。各写一份坐标必然漂移：
- *  曾出现 P4 夹角 51.71° 而 P5 画成 59.63°，同一物理构型两张图不同形。 */
+/** P4 两个位移之和。P5 将它们除以同一时间间隔，P6 复用这个构型举例。 */
 const REL_TRI: { D: [number, number]; rp: [number, number] } = {
   D: [200, 0],       // ΔD̄ = ūΔt：沿 x（S′ 系只沿 x 方向平动）
   rp: [150, -190],   // Δr̄′：屏幕坐标（y 向下），故「向右偏上」写作负 y
@@ -4158,7 +4086,7 @@ export function RelClockScale({ t = 0 }: { t?: number }) {
   ]
   const W = 330
   // 同一只钟：分针 6 s 一圈；时针 = 分针 ÷ 12，且整点起手偏一个小时，两只针不重叠
-  const q = ph(t, 6)
+  const q = t / 6
   const aM = -Math.PI / 2 + 2 * Math.PI * q
   const aH = -Math.PI / 2 + (Math.PI / 6) * (q + 1)
   const hand = (c: [number, number], a: number, L: number, color: string, w: number) => (
@@ -4199,7 +4127,7 @@ export function RelClockScale({ t = 0 }: { t?: number }) {
       })}
       <Arrow x1={374} y1={196} x2={526} y2={196} color="#C000C0" w={8} />
       <Vec ch="u" x={438} y={176} size={48} fill="#C000C0" />
-      <text x={450} y={378} fontSize="30" fontFamily={SERIF} fill="#777" textAnchor="middle">S′ 相对 S 匀速平动</text>
+      <text x={450} y={378} fontSize="29" fontFamily={SERIF} fill="#555" textAnchor="middle">计同一对事件的时长；各系同时记录尺的两端</text>
     </svg>
   )
 }
@@ -4225,8 +4153,9 @@ export function RelTraj({ t = 0 }: { t?: number }) {
   /** (b) 系里小球的位置（x 随车走、y 与 (a) 相同） */
   const pt = (tt: number): [number, number] => [bX + u * tt * S, yd - hgt(tt) * S]
   const ts = [0, T / 4, T / 2, (3 * T) / 4, T]
-  const prog = tripEnd(t, 12, 0.28, 0.04)
-  const tt = T * prog
+  // 四倍慢放让相等的播放间隔对应相等的物理时间，飞行结束后停留两秒。
+  const tt = Math.min((t % (4 * T + 2)) / 4, T)
+  const prog = tt / T
   const aY = yd - hgt(tt) * S              // (a) 小球此刻的高度
   const Pb = pt(tt)                        // (b) 小球此刻的位置
   // 抛物线路径串：走到 prog 比例为止
@@ -4299,7 +4228,7 @@ export function RelDisplacement({ t = 0 }: { t?: number }) {
   const AY = 150                               // y 轴长度，两幅图一致
   const PL0: [number, number] = [Ox + 140, Oy0 - 90]      // 上图：质点在 S(≡S′) 中的位置
   const PL: [number, number] = [Ox + 140, Oy - 90]        // 下图：同一质点、同一 S 系读数
-  const s = tripEnd(t, 14, 0.3, 0.03)
+  const s = Math.min(ph(t, 14) / 0.7, 1)
   const Pp: [number, number] = [PL[0] + uDt * s, PL[1]]                    // P′ = P + ΔD̄
   const Q: [number, number] = [Pp[0] + REL_TRI.rp[0] * s, Pp[1] + REL_TRI.rp[1] * s]  // Q = P′ + Δr̄′
   const Oxp = Ox + uDt * s                                                 // o′ = o + ūΔt
@@ -4335,7 +4264,7 @@ export function RelDisplacement({ t = 0 }: { t?: number }) {
       </g>
       {/* ūΔt：从 o 量到 o′，与绿色 ΔD̄ 等长 */}
       <Line2Arrows x1={Ox} y1={Oy + 84} x2={Oxp} y2={Oy + 84} color="#2E8B57" w={4} />
-      <text x={150} y={Oy + 116} fontSize="44" fontStyle="italic" fontFamily={SERIF} fill="#2E8B57">uΔt</text>
+      <text x={150} y={Oy + 116} fontSize="44" fontStyle="italic" fontFamily={SERIF} fill="#2E8B57">{s < 1 ? 'ut' : 'uΔt'}</text>
       {/* 位移三角形：Δr̄ = Δr̄′ + ΔD̄（同步累积，故每一时刻都闭合） */}
       <Arrow x1={PL[0]} y1={PL[1]} x2={Pp[0]} y2={Pp[1]} color="#2E8B57" w={8} />
       <Arrow x1={Pp[0]} y1={Pp[1]} x2={Q[0]} y2={Q[1]} color="#0000CD" w={8} />
@@ -4360,7 +4289,7 @@ export function RelDisplacement({ t = 0 }: { t?: number }) {
         <Arrow x1={650} y1={432} x2={800} y2={432} color="#C00000" w={8} />
         <Vec ch="u" x={711} y={406} size={48} fill="#C00000" />
       </g>
-      <text x={720} y={530} fontSize="44" fontStyle="italic" fontFamily={SERIF}>t = Δt</text>
+      <text x={682} y={530} fontSize="40" fontStyle="italic" fontFamily={SERIF}>{s < 1 ? 't < Δt' : 't = Δt'}</text>
     </svg>
   )
 }
@@ -4379,18 +4308,18 @@ export function RelVelTriangle() {
   // 三个标签都放三角形**外侧**（内侧那条缝只有 23°，塞进去必蹭线）：
   //   ū 挂在绿线下方；v̄′ 挂在蓝线**右**侧（蓝线的左手侧是三角形内部）；
   //   v̄ 挂在红线上方、靠近箭尾 1/3 处。
-  const lU = midOff(O, A, -66), lVp = midOff(A, C, -64), lV = midOff(O, C, 50, 0.35)
   return (
     <svg viewBox="0 0 900 700" width="100%" height="100%">
       <Arrow x1={O[0]} y1={O[1]} x2={A[0]} y2={A[1]} color="#2E8B57" w={9} />
       <Arrow x1={A[0]} y1={A[1]} x2={C[0]} y2={C[1]} color="#0000CD" w={9} />
       <Arrow x1={O[0]} y1={O[1]} x2={C[0]} y2={C[1]} color="#C00000" w={9} />
-      <Vec ch="u" x={lU[0]} y={lU[1]} size={48} fill="#2E8B57" anchor="middle" />
-      <VecN ch="v" sub="′" x={lVp[0]} y={lVp[1]} size={46} fill="#0000CD" anchor="middle" />
-      <Vec ch="v" x={lV[0]} y={lV[1]} size={50} fill="#C00000" anchor="middle" />
+      <text x={290} y={615} textAnchor="middle" fontSize={38} fill="#2E8B57" fontFamily={SERIF}>车的速度（恒定）</text>
+      <text x={670} y={445} fontSize={39} fill="#0000CD" fontFamily={SERIF}>车上测得的</text>
+      <text x={670} y={495} fontSize={39} fill="#0000CD" fontFamily={SERIF}>平均速度</text>
+      <text x={100} y={285} fontSize={39} fill="#C00000" fontFamily={SERIF}>地面测得的平均速度</text>
       <circle cx={O[0]} cy={O[1]} r={8} fill="#111" />
       <text x={O[0]} y={O[1] + 44} textAnchor="middle" fontSize="42" fontStyle="italic" fontFamily={SERIF}>O</text>
-      <text x={52} y={68} fontSize="32" fontFamily={SERIF} fill="#888">（三边同除 Δt，与上一页位移三角形同形）</text>
+      <text x={52} y={68} fontSize="34" fontFamily={SERIF} fill="#555">同一有限时间间隔内的平均速度</text>
     </svg>
   )
 }
@@ -4492,7 +4421,7 @@ export function RelCart() {
       <VecN ch="v" sub="′" x={502} y={118} size={46} fill="#0000CD" />
       <Vec ch="v" x={714} y={124} size={50} fill="#C00000" />
       <Vec ch="u" x={822} y={382} size={46} fill="#2E8B57" />
-      <text x={812} y={668} textAnchor="end" fontSize="32" fontFamily={SERIF} fill="#888">（矢量图与场景同一比例尺）</text>
+      <text x={745} y={693} textAnchor="end" fontSize="31" fontFamily={SERIF} fill="#555">有色速度矢量对应小球刚离手的时刻</text>
     </svg>
   )
 }
@@ -6737,26 +6666,16 @@ export function RocketSplit() {
       <text x={536} y={250} fontSize="30" fontFamily={SERIF} fill="#0000CD">
         v = 2.5×10³ m·s⁻¹
       </text>
-      {/* ── 分离后：两段分开，各自的速度矢量（长度 ∝ 速率）── */}
+      {/* 题目页只标待求量，速度与推导在下一页揭示。 */}
       <text x={70} y={330} fontSize="32" fontFamily={HEI} fill="#555">分离后</text>
       <rect x={140} y={352} width={300} height={66} fill="#F2F5F8" stroke="#333" strokeWidth="2.5" />
       <text x={290} y={394} textAnchor="middle" fontSize="27" fontFamily={HEI} fill="#111">火箭容器</text>
       <rect x={610} y={352} width={167} height={66} fill="#F2F5F8" stroke="#333" strokeWidth="2.5" />
       <text x={693} y={394} textAnchor="middle" fontSize="27" fontFamily={HEI} fill="#111">仪器舱</text>
-      <Arrow x1={140} y1={458} x2={360} y2={458} color="#0000CD" w={7} />
-      <VecN ch="v" sub="2" x={372} y={468} size={36} fill="#0000CD" />
-      <text x={420} y={468} fontSize="30" fontFamily={SERIF} fill="#0000CD">= 2.2×10³ m·s⁻¹</text>
-      <Arrow x1={610} y1={458} x2={930} y2={458} color="#0000CD" w={7} />
-      <VecN ch="v" sub="1" x={942} y={468} size={36} fill="#0000CD" />
-      <text x={990} y={468} fontSize="30" fontFamily="SimSun, serif" fill="#0000CD">
-        = 3.2×10³ m·s⁻¹
-      </text>
-      {/* 相对运动关系（纯文字） */}
-      <text x={760} y={172} fontSize="28" fontFamily={HEI} fill="#0A8A0A">
-        v′ = v₁ − v₂ = 1.0×10³ m·s⁻¹
-      </text>
-      <text x={520} y={528} fontSize="30" fontFamily={HEI} fill="#666">
-        (m₁ + m₂) v = m₁ v₁ + m₂ v₂　（水平方向动量守恒）
+      <text x={290} y={468} textAnchor="middle" fontSize="34" fontFamily={SERIF} fill="#0000CD">v₂ = ?</text>
+      <text x={693} y={468} textAnchor="middle" fontSize="34" fontFamily={SERIF} fill="#0000CD">v₁ = ?</text>
+      <text x={140} y={528} fontSize="30" fontFamily={HEI} fill="#555">
+        仪器舱相对容器向前运动，速率为 1.0×10³ m·s⁻¹
       </text>
     </svg>
   )
@@ -6776,21 +6695,12 @@ export function IcePush() {
       <VecN ch="F" sub="′" x={392} y={140} size={32} fill="#E00" anchor="end" />
       <Arrow x1={490} y1={200} x2={588} y2={200} color="#E00" w={6} />
       <VecN ch="F" sub="" x={598} y={212} size={32} fill="#E00" />
-      <text x={300} y={272} fontSize="30" fontFamily={HEI} fill="#666">
-        互推力等大反向、作用时间相同 ⇒ 两边受到的冲量大小相等
+      <text x={510} y={272} textAnchor="middle" fontSize="30" fontFamily={HEI} fill="#555">
+        两人起初静止，随后互推
       </text>
       {/* ── 下：推开之后 ── */}
-      <rect x={250} y={400} width={160} height={76} fill="#F1F5FB" stroke="#333" strokeWidth="2.5" />
-      <rect x={700} y={384} width={200} height={92} fill="#FAF2F2" stroke="#333" strokeWidth="2.5" />
-      <line x1={210} y1={476} x2={940} y2={476} stroke="#9AA7B5" strokeWidth="3" />
-      <text x={330} y={450} textAnchor="middle" fontSize="30" fontFamily={HEI} fill="#111">甲</text>
-      <text x={800} y={444} textAnchor="middle" fontSize="30" fontFamily={HEI} fill="#111">乙</text>
-      <Arrow x1={250} y1={524} x2={80} y2={524} color="#0000CD" w={7} />
-      <VecN ch="v" sub="甲" x={46} y={534} size={36} fill="#0000CD" anchor="end" />
-      <Arrow x1={900} y1={524} x2={1013} y2={524} color="#0000CD" w={7} />
-      <VecN ch="v" sub="乙" x={1026} y={534} size={36} fill="#0000CD" />
-      <text x={210} y={578} fontSize="30" fontFamily={HEI} fill="#0A8A0A">
-        动量守恒：两者的动量等大反向，质量小的速度大
+      <text x={510} y={412} textAnchor="middle" fontSize="36" fontFamily={HEI} fill="#0000CD">
+        分开时，谁的速率更大？
       </text>
     </svg>
   )
@@ -11503,41 +11413,32 @@ export function GaussShell() {
 
 /** 5-3 P20：无限长带电圆柱 + 同轴圆柱形高斯面 */
 export function GaussCyl() {
-  const cx = 470, cyT = 200, cyB = 470, rx = 104, ry = 30, rc = 168
   return (
-    <svg viewBox="230 110 660 490" width="100%" height="100%">
-      {/* 带电圆柱 */}
-      <rect x={cx - rx} y={cyT} width={2 * rx} height={cyB - cyT} fill="#DCEBF7"
-        opacity="0.75" />
-      <ellipse cx={cx} cy={cyT} rx={rx} ry={ry} fill="#EAF2FA" stroke="#1F4E9C" strokeWidth="3" />
-      <line x1={cx - rx} y1={cyT} x2={cx - rx} y2={cyB} stroke="#1F4E9C" strokeWidth="3" />
-      <line x1={cx + rx} y1={cyT} x2={cx + rx} y2={cyB} stroke="#1F4E9C" strokeWidth="3" />
-      <ellipse cx={cx} cy={cyB} rx={rx} ry={ry} fill="none" stroke="#1F4E9C" strokeWidth="3"
-        strokeDasharray="10 7" />
-      {/* 高斯面 */}
-      <ellipse cx={cx} cy={cyT - 40} rx={rc} ry={ry * 1.5} fill="none" stroke="#D0021B"
-        strokeWidth="3" strokeDasharray="11 8" />
-      <line x1={cx - rc} y1={cyT - 40} x2={cx - rc} y2={cyB + 40} stroke="#D0021B"
-        strokeWidth="3" strokeDasharray="11 8" />
-      <line x1={cx + rc} y1={cyT - 40} x2={cx + rc} y2={cyB + 40} stroke="#D0021B"
-        strokeWidth="3" strokeDasharray="11 8" />
-      <ellipse cx={cx} cy={cyB + 40} rx={rc} ry={ry * 1.5} fill="none" stroke="#D0021B"
-        strokeWidth="3" strokeDasharray="11 8" />
-      {/* 侧面法线与 E */}
-      <Arrow x1={cx + rc} y1={cyT + 120} x2={cx + rc + 96} y2={cyT + 120} color="#1F6FBF"
-        w={5} />
-      <text x={cx + rc + 104} y={cyT + 128} fontSize="30" fontStyle="italic"
-        fontFamily={SERIF} fill="#1F6FBF">E</text>
-      <text x={cx + rc + 12} y={cyT + 106} fontSize="28" fontStyle="italic"
-        fontFamily={SERIF} fill="#D0021B">n</text>
-      {/* r 与 l */}
-      <line x1={cx} y1={cyB + 76} x2={cx + rc} y2={cyB + 76} stroke="#12852F" strokeWidth="2.6" />
-      <text x={cx + rc / 2} y={cyB + 68} textAnchor="middle" fontSize="26"
-        fontStyle="italic" fontFamily={SERIF} fill="#12852F">r</text>
-      <line x1={cx - rc - 44} y1={cyT - 40} x2={cx - rc - 44} y2={cyB + 40} stroke="#9AA7B5"
-        strokeWidth="2" />
-      <text x={cx - rc - 62} y={(cyT + cyB) / 2} textAnchor="end" fontSize="28"
-        fontStyle="italic" fontFamily={SERIF} fill="#555">l</text>
+    <svg viewBox="0 0 650 470" width="100%" height="100%" role="img"
+      aria-label="无限长薄柱壳穿过红色虚线高斯面的两个端面，柱壳半径 R 小于高斯面半径 r。图示正电荷。">
+      <g stroke="#276094" strokeWidth="3" fill="none">
+        <path d="M229 27 Q247 15 267 25 T302 25 T341 24 T371 24 L371 419 Q350 431 329 421 T288 421 T249 420 T229 421Z"
+          fill="#e2edf6" stroke="none" />
+        <path d="M229 26 V421 M371 24 V419" />
+        <path d="M229 26 Q247 15 267 25 T302 25 T341 24 T371 24 M229 421 Q247 410 267 420 T302 420 T341 419 T371 419"
+          strokeWidth="2" />
+      </g>
+      <path d="M300 13 V435" stroke="#7894a9" strokeDasharray="10 7 2 7" strokeWidth="2" />
+      <g stroke="#ba3444" strokeWidth="3" strokeDasharray="10 7" fill="none">
+        <ellipse cx="300" cy="117" rx="135" ry="32" />
+        <path d="M165 117 V333 M435 117 V333" />
+        <ellipse cx="300" cy="333" rx="135" ry="32" />
+      </g>
+      <path d="M130 117 H147 M138 117 V333 M130 333 H147" fill="none" stroke="#586777" strokeWidth="2" />
+      <text x="124" y="234" fontSize="25" textAnchor="end" fontStyle="italic" fontFamily={SERIF}>l</text>
+      <Arrow x1={300} y1={185} x2={371} y2={185} color="#285984" w={2.8} />
+      <text x="326" y="174" fill="#285984" fontSize="25" fontStyle="italic" fontFamily={SERIF}>R</text>
+      <Arrow x1={300} y1={282} x2={435} y2={282} color="#aa3143" w={2.8} />
+      <text x="382" y="271" fill="#aa3143" fontSize="25" fontStyle="italic" fontFamily={SERIF}>r</text>
+      <Arrow x1={435} y1={218} x2={509} y2={218} color="#126396" w={4} />
+      <text x="517" y="225" fontSize="24" fill="#126396" fontFamily={SERIF}>E (λ &gt; 0)</text>
+      <text x="389" y="48" fontSize="22" fill="#285984" fontFamily={HEI}>带电薄柱壳</text>
+      <text x="454" y="335" fontSize="22" fill="#aa3143" fontFamily={HEI}>高斯面</text>
     </svg>
   )
 }
@@ -17863,6 +17764,8 @@ export function HalfZone() {
     const top = 150
     const bot = 470
     const h = (bot - top) / n
+    // Same aperture and wavelength in both panels: b sinθ = nλ/2.
+    const tilt = Math.tan(Math.asin(n * 0.15))
     return (
       <g>
         {/* 缝 */}
@@ -17873,7 +17776,7 @@ export function HalfZone() {
             opacity="0.85" stroke="#8a6d1a" strokeWidth="1" />
         ))}
         {/* 波阵面（斜线） */}
-        <line x1={ox + 18} y1={top} x2={ox + 18 + (bot - top) * 0.45} y2={bot}
+        <line x1={ox + 18} y1={top} x2={ox + 18 + (bot - top) * tilt} y2={bot}
           stroke={OPT_RED} strokeWidth="3" />
         <text x={ox + 18} y={top - 52} fontSize="26" fontFamily={SERIF} fill="#111">A</text>
         <text x={ox + 18} y={bot + 44} fontSize="26" fontFamily={SERIF} fill="#111">B</text>
@@ -17893,7 +17796,7 @@ export function HalfZone() {
   return (
     <svg viewBox="0 0 1100 640" width="100%" height="100%">
       {draw(200, 2, '#F7C6C6', "两带相消 → 暗纹", "b sin θ = 2 · λ/2 = λ")}
-      {draw(620, 3, "#DDF0DC", "剩一带 → 明纹", "b sin θ = 3 · λ/2")}
+      {draw(620, 3, "#DDF0DC", "三带未全消", "b sin θ = 3 · λ/2")}
       <text x="560" y="620" textAnchor="middle" fontSize="24" fontFamily={HEI} fill="#666">
         把缝上的波阵面按 λ/2 划分：相邻两带的光程差恰为 λ/2，互相抵消
       </text>
@@ -17903,39 +17806,40 @@ export function HalfZone() {
 
 /** 11-6 P5：单缝衍射的光强分布与条纹图样。 */
 export function SlitPattern() {
-  const W = 1000
-  const mid = 300
-  const pts: string[] = []
-  for (let i = 0; i <= 400; i++) {
-    const t = (i / 400) * 12 - 6
-    const u = t * 0.9
-    const I = u === 0 ? 1 : Math.pow(Math.sin(u) / u, 2)
-    pts.push(`${60 + (i / 400) * W},${mid - I * 200}`)
-  }
+  const left = 64, right = 732, baseline = 228, height = 132
+  const orders = 3
+  const sampleCount = 288
+  const plotX = (order: number) => left + (right - left) * (order + orders) / (2 * orders)
+  const samples = Array.from({ length: sampleCount + 1 }, (_, i) => {
+    const offset = i / sampleCount
+    const order = (2 * offset - 1) * orders
+    const u = Math.PI * order
+    const intensity = u === 0 ? 1 : (Math.sin(u) / u) ** 2
+    // Encode linear intensity for an sRGB display so the weak side lobes remain visible.
+    const level = intensity <= 0.0031308 ? 12.92 * intensity : 1.055 * intensity ** (1 / 2.4) - 0.055
+    return { offset, x: plotX(order), y: baseline - height * intensity, level }
+  })
   return (
-    <svg viewBox="0 0 1120 520" width="100%" height="100%">
-      {/* 图样 */}
-      <rect x="60" y="60" width={W} height="70" fill="#151515" />
-      <rect x={60 + W / 2 - 84} y="60" width="168" height="70" fill="#F2C230" />
-      {[1, 2, 3, 4].map((k) => (
-        <g key={k}>
-          <rect x={60 + W / 2 - 84 - k * 84 - 26} y="60" width="52" height="70" fill="#C98A10"
-            opacity={0.85 - k * 0.15} />
-          <rect x={60 + W / 2 + 84 + k * 84 - 26} y="60" width="52" height="70" fill="#C98A10"
-            opacity={0.85 - k * 0.15} />
-        </g>
-      ))}
-      {/* 光强曲线 */}
-      <line x1="60" y1={mid} x2={60 + W} y2={mid} stroke="#666" strokeWidth="1.8" />
-      <line x1="60" y1="90" x2="60" y2={mid} stroke="#666" strokeWidth="1.8" />
-      <polyline points={pts.join(' ')} fill="none" stroke={OPT_RED} strokeWidth="3" />
-      <text x="20" y="120" fontSize="24" fontFamily={SERIF} fill="#555">I</text>
-      <text x={60 + W + 8} y={mid + 8} fontSize="24" fontFamily={SERIF} fill="#555">sinθ</text>
-      <text x={60 + W / 2} y={mid + 44} textAnchor="middle" fontSize="24" fontFamily={HEI}
-        fill="#555">0</text>
-      <text x="150" y="470" fontSize="24" fontFamily={HEI} fill="#555">
-        中央明纹最宽最亮，两侧依次减弱
-      </text>
+    <svg viewBox="0 0 790 286" width="100%" height="100%" role="img"
+      aria-label="单缝远场条纹与相对光强。两侧第一暗纹在横轴 u/π 等于正负一的位置。">
+      <defs>
+        <linearGradient id="slit-intensity-band">
+          {samples.map(({ offset, level }) => <stop key={offset} offset={offset}
+            stopColor={`rgb(${Math.round(255 * level)}, ${Math.round(210 * level)}, ${Math.round(93 * level)})`} />)}
+        </linearGradient>
+      </defs>
+      <rect x={left} y="14" width={right - left} height="44" fill="url(#slit-intensity-band)" />
+      {[-1, 1].map(n => <line key={n} x1={plotX(n)} y1="60" x2={plotX(n)} y2={baseline}
+        stroke="#8692a0" strokeDasharray="4 5" />)}
+      <path d={`M ${left} 86 V ${baseline} H ${right}`} fill="none" stroke="#666" strokeWidth="1.6" />
+      <text x={left - 12} y="95" textAnchor="end" fontSize="20" fontFamily={SERIF}>I/I₀</text>
+      <polyline points={samples.map(p => `${p.x.toFixed(2)},${p.y.toFixed(3)}`).join(' ')}
+        fill="none" stroke={OPT_RED} strokeWidth="2.4" />
+      {[-3, -2, -1, 0, 1, 2, 3].map(n => <g key={n}>
+        <line x1={plotX(n)} x2={plotX(n)} y1={baseline} y2={baseline + 5} stroke="#666" />
+        <text x={plotX(n)} y={baseline + 28} textAnchor="middle" fontSize="22" fontFamily={SERIF}>{n}</text>
+      </g>)}
+      <text x={right + 8} y={baseline + 6} fontSize="21" fontFamily={SERIF}>u/π</text>
     </svg>
   )
 }
@@ -24203,36 +24107,40 @@ export function StoppingLine() {
 /** 15-3 P3：康普顿散射 —— X 射线入射到石墨上，不同散射角 θ 方向上
  *  测到两种波长：λ₀（原波长）和 λ > λ₀。 */
 export function ComptonSetup() {
+  // Both peaks belong to the same observation direction. Heights and widths
+  // illustrate the spectrum and do not represent measured intensities.
+  const peaks = Array.from({ length: 211 }, (_, i) => {
+    const x = 385 + i * 1.3
+    const y = 253 - 98 * Math.exp(-((x - 456) ** 2) / 85) - 133 * Math.exp(-((x - 560) ** 2) / 230)
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
+  }).join(' ')
   return (
-    <svg viewBox="0 0 700 360" width="100%" height="100%">
-      {/* 入射 */}
-      <line x1="60" y1="180" x2="290" y2="180" stroke="#1F6FBF" strokeWidth="4" />
-      <polygon points="302,180 284,172 284,188" fill="#1F6FBF" />
-      <text x="150" y="164" fontSize="19" fontFamily={HEI} fill="#1F6FBF">入射 X 射线 λ₀</text>
-
-      {/* 散射体 */}
-      <rect x="304" y="146" width="70" height="70" rx="6" fill="#E4EAF2" stroke="#5B7290" strokeWidth="2.4" />
-      <text x="339" y="188" textAnchor="middle" fontSize="17" fontFamily={HEI} fill="#40556F">石墨</text>
-
-      {/* 散射束 */}
-      <line x1="374" y1="180" x2="600" y2="180" stroke="#C08A2E" strokeWidth="4" />
-      <polygon points="612,180 594,172 594,188" fill="#C08A2E" />
-      <text x="470" y="164" fontSize="18" fontFamily={HEI} fill="#C08A2E">λ₀</text>
-
-      <line x1="374" y1="180" x2="520" y2="66" stroke="#C00000" strokeWidth="4" />
-      <polygon points="530,58 512,60 518,74" fill="#C00000" />
-      <text x="470" y="76" fontSize="18" fontFamily={HEI} fill="#C00000">λ &gt; λ₀</text>
-
-      <line x1="374" y1="180" x2="560" y2="286" stroke="#C00000" strokeWidth="4" />
-      <polygon points="570,292 556,282 548,296" fill="#C00000" />
-      <text x="480" y="300" fontSize="18" fontFamily={HEI} fill="#C00000">λ &gt; λ₀</text>
-
-      {/* 角度 */}
-      <path d="M 430 180 A 56 56 0 0 0 454 132" fill="none" stroke="#2E8B57" strokeWidth="2" />
-      <text x="452" y="152" fontSize="18" fontStyle="italic" fontFamily={SERIF} fill="#2E8B57">θ</text>
-
-      <text x="350" y="336" textAnchor="middle" fontSize="18" fontFamily={HEI} fill="#5B7290">
-        散射束里既有原波长，也有变长的波长；偏移量与散射角有关，与散射物无关
+    <svg viewBox="0 0 710 370" width="100%" height="100%" role="img"
+      aria-label="探测器置于与入射线成九十度的方向，测得的同一张散射谱上同时有原波长峰和长波峰。">
+      <text x="178" y="39" textAnchor="middle" fontSize="24" fontFamily={HEI} fill="#283d57">固定探测角</text>
+      <text x="525" y="39" textAnchor="middle" fontSize="24" fontFamily={HEI} fill="#283d57">该角度的散射谱（示意）</text>
+      <Arrow x1={23} y1={224} x2={156} y2={224} color="#226da2" w={4} />
+      <text x="25" y="209" fontSize="20" fill="#226da2" fontFamily={HEI}>入射光 λ₀</text>
+      <rect x="161" y="210" width="32" height="30" rx="3" fill="#68727d" />
+      <text x="177" y="274" fontSize="22" textAnchor="middle" fontFamily={HEI}>石墨靶</text>
+      <path d="M194 224 H291" stroke="#929eaa" strokeWidth="2" strokeDasharray="7 5" />
+      <Arrow x1={177} y1={208} x2={177} y2={109} color="#ab3a3a" w={4} />
+      <path d="M178 191 H207 V223" fill="none" stroke="#637183" strokeWidth="2" />
+      <text x="211" y="195" fontSize="22" fontFamily={SERIF}>θ = 90°</text>
+      <rect x="105" y="66" width="145" height="36" rx="6" fill="#e8eef2" stroke="#526c80" strokeWidth="2" />
+      <text x="177" y="92" textAnchor="middle" fontSize="22" fontFamily={HEI}>探测器</text>
+      <Arrow x1={376} y1={258} x2={672} y2={258} color="#596673" w={2} />
+      <Arrow x1={376} y1={258} x2={376} y2={88} color="#596673" w={2} />
+      <text x="371" y="77" fontSize="19" textAnchor="middle" fontFamily={HEI}>强度</text>
+      <text x="672" y="289" fontSize="19" textAnchor="end" fontFamily={HEI}>波长</text>
+      <path d={peaks} fill="none" stroke="#a23a46" strokeWidth="3.5" />
+      <path d="M456 252 V142 M560 252 V105" stroke="#8b919a" strokeWidth="1.5" strokeDasharray="4 4" />
+      <text x="456" y="287" textAnchor="middle" fontSize="22" fontFamily={SERIF}>λ₀</text>
+      <text x="560" y="287" textAnchor="middle" fontSize="22" fontFamily={SERIF}>λ₀ + Δλ</text>
+      <path d="M456 110 V99 H560 V110" fill="none" stroke="#273c50" strokeWidth="2" />
+      <text x="508" y="89" textAnchor="middle" fontSize="22" fontFamily={SERIF}>Δλ</text>
+      <text x="355" y="341" textAnchor="middle" fontSize="21" fontFamily={HEI} fill="#435467">
+        保持探测方向不变，分别读出原波长峰和长波峰的位置。
       </text>
     </svg>
   )
@@ -25573,6 +25481,7 @@ const DIAGRAMS: Record<string, (props: { t?: number }) => JSX.Element> = {
   chaos_split: ChaosSplit,
   sun_earth: SunEarth,
   pos_vec3d: PosVec3d,
+  pos_vec3d_dir: PosVec3dDir,
   traj_curve3d: TrajCurve3d,
   curve_ab: CurveAb,
   disp_vs_path: DispVsPath,
@@ -25582,6 +25491,7 @@ const DIAGRAMS: Record<string, (props: { t?: number }) => JSX.Element> = {
   pos2d_quiz: Pos2dQuiz,
   traj_ex1: TrajEx1,
   rigid_rod: RigidRod,
+  rigid_rod_60: () => <RigidRod solution />,
   acc_avg: AccAvg,
   acc_dir: AccDir,
   ball_liquid: BallLiquid,
@@ -25598,7 +25508,8 @@ const DIAGRAMS: Record<string, (props: { t?: number }) => JSX.Element> = {
   acc_decomp: AccDecomp,
   lin_ang: LinAng,
   curvature: Curvature,
-  curv_quiz: CurvQuiz,
+  curv_quiz: () => <CurvQuiz />,
+  curv_quiz_prompt: () => <CurvQuiz showCircles={false} />,
   nat_coord: NatCoord,
   uniform_circ: UniformCirc,
   proj_plane: ProjPlane,

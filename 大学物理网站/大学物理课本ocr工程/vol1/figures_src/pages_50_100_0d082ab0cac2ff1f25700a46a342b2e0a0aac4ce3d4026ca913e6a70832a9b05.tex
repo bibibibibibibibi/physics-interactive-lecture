@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Axes
+  \draw[axis] (-0.5,0) -- (5.5,0) node[below] {$x$};
+  \draw[vec] (0,-2.5) -- (0,1.5) node[left] {$F$};
+
+  % F = -kx line (negative slope through origin)
+  \draw[thick] (0,0) -- (4.5,-2.0);
+
+  % x1 and x2 vertical dashed
+  \draw[cons] (1.0,0) node[above] {$x_{1}$} -- (1.0,-0.45);
+  \draw[cons] (3.5,0) node[above] {$x_{2}$} -- (3.5,-1.55);
+
+  % F1 and F2 horizontal dashed
+  \draw[cons] (0,-0.45) node[left] {$F_{1}$} -- (1.0,-0.45);
+  \draw[cons] (0,-1.55) node[left] {$F_{2}$} -- (3.5,-1.55);
+
+  % Shaded trapezoid area
+  \fill[gray!30] (1.0,0) -- (1.0,-0.45) -- (3.5,-1.55) -- (3.5,0) -- cycle;
+
+  % Label
+  \node at (2.3,-0.6) {$W$};
+
+\end{tikzpicture}
+\end{document}

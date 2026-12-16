@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 7-10(b): Charge moving perpendicular to B, max force
+  \draw[vec,thick] (-2,0)--(2,0) node[right]{$\mathbf{B}$};
+  \draw[vec,thick] (0,0)--(0,1.2) node[midway,right]{$\mathbf{v}$};
+  \draw[vec,thick] (0,0)--(1.2,0) node[midway,below]{$\mathbf{F}_{\perp}$};
+  \fill[pt] (0,0) circle (2pt) node[below left]{$+q$};
+  \node at (0,-1){(b) $\mathbf{v}\perp\mathbf{B}, F=F_{\perp}$};
+\end{tikzpicture}
+\end{document}

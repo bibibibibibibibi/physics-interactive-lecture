@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-3: Relationship between surface charge and E field
+  % Conductor surface (boundary)
+  \draw[thick] (-3,0)--(3,0);
+  \node at (3.3,0){$A$};
+  \node at (-3.3,-0.2){导体};
+  % Area element Delta S on surface
+  \draw[thick,fill=gray!20] (-0.5,0)--(0.5,0)--(0.5,0.8)--(-0.5,0.8)--cycle;
+  \node at (0,0.4){$\Delta S$};
+  % Gaussian pillbox
+  \draw[thick] (-0.8,0.8)--(0.8,0.8);
+  \draw[thick] (-0.5,0)--(-0.5,-0.6);
+  \draw[thick] (0.5,0)--(0.5,-0.6);
+  \draw[thick] (-0.5,-0.6)--(0.5,-0.6);
+  % E field above surface (perpendicular)
+  \foreach \x in {-0.3,0,0.3}
+    \draw[vec,thick] (\x,0.8)--(\x,1.5);
+  \node at (0,1.8){$\mathbf{E}$};
+  % Plus signs on surface
+  \foreach \x in {-0.3,0,0.3}
+    \node at (\x,0.1){\small $+$};
+  \node at (1.5,1.2){$\sigma$};
+\end{tikzpicture}
+\end{document}

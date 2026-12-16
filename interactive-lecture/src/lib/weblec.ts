@@ -45,14 +45,16 @@ export interface WebElement {
 export interface WebBullet extends Bullet { elIdx: number }
 
 /** 随堂互动答题卡：全局时钟 t 越过该时刻自动暂停弹出，作答后点「继续」恢复。
-    有 options 为选择题（answer=正确项下标）；无 options 为开放题（answer=参考解答文字） */
+    有 options 为选择题（answer 为单个下标或多选下标数组）；开放题使用参考解答文字。 */
 export interface WebQuiz {
   t: number
   q: string
   /** 活动题先记录预测，再收起卡片允许 iframe 操作，查看解释后才恢复讲解。 */
-  type?: 'activity'
+  type?: 'choice' | 'activity'
   options?: string[]
-  answer: number | string
+  answer: number | number[] | string
+  /** 放进题卡的图示，与幻灯片使用同一注册表。 */
+  diagram?: string
   explain?: string
   /** 与 options 顺序一致的理由；普通题立即反馈，活动题完成操作后反馈。 */
   feedbackPerOption?: string[]

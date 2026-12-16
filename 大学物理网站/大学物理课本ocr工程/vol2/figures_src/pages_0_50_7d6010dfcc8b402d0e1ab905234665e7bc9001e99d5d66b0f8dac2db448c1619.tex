@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  \coordinate (O) at (0,0);
+
+  % two component vectors A1, A2 and resultant A
+  \def\R{2.0}
+  \def\ta{20}
+  \def\tb{65}
+  \coordinate (M1) at ({\R*cos(\ta)},{\R*sin(\ta)});
+  \pgfmathsetmacro{\ax}{\R*cos(\ta)}
+  \pgfmathsetmacro{\ay}{\R*sin(\ta)}
+  \pgfmathsetmacro{\bx}{\R*cos(\tb)}
+  \pgfmathsetmacro{\by}{\R*sin(\tb)}
+  \coordinate (M2) at ({\ax+\bx},{\ay+\by});
+
+  \draw[vec, thick, blue] (O) -- (M1) node[midway, below] {$\boldsymbol{A}_1$};
+  \draw[vec, thick, green!50!black] (M1) -- (M2) node[midway, right] {$\boldsymbol{A}_2$};
+  \draw[vec, thick, red] (O) -- (M2) node[midway, above] {$\boldsymbol{A}$};
+
+  % axes
+  \draw[axis] (-0.4,0) -- (4.2,0) node[right] {$x$};
+  \draw[axis] (0,-0.4) -- (0,3.6) node[above] {$y$};
+  \node[below left] at (O) {$O$};
+
+  % resultant angle
+  \pgfmathsetmacro{\tr}{atan2(\ay+\by,\ax+\bx)}
+  \draw (0.7,0) arc[start angle=0, end angle=\tr, radius=0.7];
+  \node at (1.0,0.35) {$\varphi$};
+
+\end{tikzpicture}
+\end{document}

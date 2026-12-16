@@ -1,0 +1,84 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=13cm, paperheight=10cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.85,line cap=round,line join=round, color=ink]
+
+  % === PANEL (a) Endoscope ===
+  % Objective
+  \draw[thick, fill=gray!20] (-5.5,2.0) ellipse (0.2 and 0.5);
+  \node[above] at (-5.5,2.5) {\small Obj.};
+  % Light source
+  \draw[thick, fill=gray!40] (-5.5,3.5) rectangle (-4.5,4.0);
+  \node[above] at (-5.0,4.0) {\small Light source};
+  % Light guide label
+  \draw[vec, thick] (-5.0,3.5) .. controls (-3.5,3.0) and (-2.0,3.5) .. (0,2.5);
+  \node[above] at (-3.0,3.5) {\small Light guide};
+
+  % Optical fiber bundle (large curved line)
+  \draw[thick] (-5.0,3.0) .. controls (-3.0,2.5) and (-1.0,1.0) .. (0.5,0.0);
+  \draw[thick, dashed] (-5.0,2.8) .. controls (-3.0,2.3) and (-1.0,0.8) .. (0.5,-0.2);
+  \node at (-3.0,1.5) {\small Optical};
+  \node at (-3.0,1.0) {\small fiber};
+  \node at (-1.5,0.3) {\small Image};
+  \node at (-1.5,-0.1) {\small bundle};
+
+  % Eyepiece
+  \draw[thick, fill=gray!30] (0.5,-0.2) ellipse (0.4 and 0.6);
+  \node[above] at (0.5,0.5) {\small Eye};
+  % Control knobs
+  \draw[thick, fill=gray!40] (-0.3,-0.8) circle (0.2);
+  \draw[thick, fill=gray!40] (0.5,-0.8) circle (0.2);
+  \node[below] at (0.0,-1.2) {\small Control};
+
+  % (a) tag
+  \node at (-3.0,-1.7) {$(a)$ Endoscope};
+
+  % === PANEL (b) Telescope (right top) ===
+  % Telescope body
+  \draw[thick, fill=gray!15] (4.0,2.0) ellipse (1.5 and 1.8);
+  \draw[thick, fill=gray!15] (3.5,0.0) ellipse (1.2 and 1.5);
+  % Eyepiece cylinder
+  \draw[thick, fill=gray!30] (4.0,3.5) rectangle (5.0,4.4);
+  \draw[thick, fill=gray!30] (3.5,2.5) rectangle (5.5,3.5);
+  % Objective lens
+  \draw[thick, fill=gray!40] (3.5,1.0) ellipse (0.8 and 1.0);
+  % Light rays through
+  \draw[vec, thick] (5.7,4.0) -- (6.2,4.5);
+  \draw[vec, thick] (6.0,4.0) -- (6.6,4.8);
+  \draw[vec, thick] (1.5,2.0) -- (2.5,1.5);
+  \draw[vec, thick] (1.5,2.5) -- (2.5,1.8);
+  \draw[vec, thick] (1.5,3.0) -- (2.5,2.0);
+  % Prisms inside
+  \draw[thick, fill=gray!50] (2.5,1.5) -- (3.2,2.0) -- (2.8,2.5) -- cycle;
+  \draw[thick, fill=gray!50] (3.3,3.0) -- (3.9,2.6) -- (4.2,3.3) -- cycle;
+  \node[right] at (5.5,3.0) {\small Prism};
+
+  % (b) tag
+  \node at (4.0,-1.7) {$(b)$ Telescope};
+
+  % === PANEL (c) Optical fiber (bottom) ===
+  % Wavy fiber
+  \draw[thick, fill=gray!20] (-5.0,-3.5) .. controls (-3.0,-4.5) and (-1.0,-3.0) .. (1.0,-3.8) .. controls (3.0,-4.5) and (5.0,-3.0) .. (5.5,-3.5) -- (5.5,-2.8) .. controls (5.0,-2.3) and (3.0,-3.8) .. (1.0,-3.1) .. controls (-1.0,-2.3) and (-3.0,-3.8) .. (-5.0,-2.8) -- cycle;
+  % Outer label
+  \node[above] at (3.0,-2.3) {\small $n_2$};
+  \node[below] at (-3.0,-4.4) {\small $n_2$};
+  % Inner core
+  \node at (0.0,-3.3) {\small $n_1$};
+  % Zigzag rays inside (TIR)
+  \draw[vec, thick] (-4.5,-3.5) -- (-3.5,-3.0);
+  \draw[vec, thick] (-3.5,-3.0) -- (-2.5,-3.6);
+  \draw[vec, thick] (-2.5,-3.6) -- (-1.5,-3.1);
+  \draw[vec, thick] (-1.5,-3.1) -- (-0.5,-3.7);
+  \draw[vec, thick] (-0.5,-3.7) -- (0.5,-3.2);
+  \draw[vec, thick] (0.5,-3.2) -- (1.5,-3.8);
+
+  % (c) tag
+  \node at (0.0,-5.0) {$(c)$ Optical fiber};
+
+\end{tikzpicture}
+\end{document}

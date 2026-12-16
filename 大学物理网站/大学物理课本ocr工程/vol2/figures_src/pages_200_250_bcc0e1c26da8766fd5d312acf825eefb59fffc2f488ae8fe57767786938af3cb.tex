@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.9,line cap=round,line join=round, color=ink]
+
+  % Heat engine / thermodynamic cycle diagram
+  \draw[vec] (-2,0) -- (2.2,0) node[right] {$V$};
+  \draw[vec] (0,-0.3) -- (0,2.2) node[above] {$p$};
+
+  % Generic cycle (rectangle-ish for Otto/Carnot/Diesel)
+  % Isochoric heating
+  \draw[thick, red] (-1.2,0.4) -- (-1.2,1.6);
+  % Adiabatic expansion
+  \draw[thick, blue] (-1.2,1.6) -- (0.5,1.0);
+  % Isochoric cooling
+  \draw[thick, green!60!black] (0.5,1.0) -- (0.5,0.3);
+  % Adiabatic compression
+  \draw[thick, orange] (0.5,0.3) -- (-1.2,0.4);
+
+  % Direction arrows on cycle
+  \draw[vec, red, thick] (-1.2,1.0) -- (-1.2,1.4);
+  \draw[vec, blue, thick] (-0.8,1.38) -- (-0.4,1.18);
+  \draw[vec, green!60!black, thick] (0.5,0.7) -- (0.5,0.4);
+  \draw[vec, orange, thick] (-0.2,0.33) -- (-0.6,0.36);
+
+  % Area label (work done)
+  \node at (-0.4,0.75) {\small $W$};
+
+  % State labels
+  \node[left] at (-1.2,0.4) {\small $1$};
+  \node[left] at (-1.2,1.6) {\small $2$};
+  \node[right] at (0.5,1.0) {\small $3$};
+  \node[right] at (0.5,0.3) {\small $4$};
+
+  % Q_in and Q_out labels
+  \draw[vec, thick] (-1.6,1.0) -- (-1.25,1.0) node[midway, above] {\tiny $Q_{1}$};
+  \draw[vec, thick] (0.9,0.65) -- (0.55,0.65) node[midway, above] {\tiny $Q_{2}$};
+
+\end{tikzpicture}
+\end{document}

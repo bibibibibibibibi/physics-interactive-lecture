@@ -307,6 +307,9 @@ class ReleaseCheck:
                             continue
                         for pose in POSES:
                             self.require(webroot / "poses" / character / ("pose_" + pose + ".png"), "teacher pose")
+                        if character in {"aqiang", "professor", "zhongshan"}:
+                            for sheet in ("gesture-sequence.webp", "cue-sequence.webp"):
+                                self.require(webroot / "poses" / character / sheet, "teacher animation")
                 for webroot in (APP / "public", self.dist):
                     if row.get("slidesUrl"):
                         self.reference(row["slidesUrl"], webroot / "index.html", webroot, "menu slidesUrl")

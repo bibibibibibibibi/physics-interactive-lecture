@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-32: V-r curve for uniformly charged spherical shell
+  \draw[vec] (-0.5,0)--(5,0) node[right]{$r$};
+  \draw[vec] (0,-0.5)--(0,3.5) node[left]{$V$};
+  \node[below left] at (0,0){$O$};
+  % V = const inside (horizontal)
+  \draw[thick] (0,2.5)--(2,2.5);
+  % V ~ 1/r outside
+  \draw[thick] (2,2.5) to[out=-30,in=180] (4.5,1.1);
+  % Dashed at r=R
+  \draw[cons] (2,0)--(2,2.5);
+  \node at (2,-0.3){$R$};
+  % Tick on V axis
+  \draw (0,2.5) node[left]{$V_R$}--(0.1,2.5);
+  % Label
+  \node at (1.0,2.8){$V=\text{const}$};
+  \node at (3.5,2.0){$V \propto 1/r$};
+  \node at (2,3.2){$V_R = \frac{Q}{4\pi\varepsilon_0 R}$};
+\end{tikzpicture}
+\end{document}

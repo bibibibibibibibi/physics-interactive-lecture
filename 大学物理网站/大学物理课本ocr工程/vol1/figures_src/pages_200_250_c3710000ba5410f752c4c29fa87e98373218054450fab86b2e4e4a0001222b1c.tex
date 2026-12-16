@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 5-31(b): Uniformly charged spherical shell - inside
+  \draw[thick] (0,0) circle (2.5);
+  \fill[pt] (0,0) circle (1.5pt) node[below left]{$O$};
+  % Points A and B inside
+  \fill[pt] (0.8,0.6) circle (1.2pt) node[above]{$A$};
+  \fill[pt] (-0.5,-0.8) circle (1.2pt) node[below]{$B$};
+  % r_A, r_B
+  \draw[vec,dashed] (0,0)--(0.8,0.6) node[midway,above]{$r_A$};
+  \draw[vec,dashed] (0,0)--(-0.5,-0.8) node[midway,left]{$r_B$};
+  % E = 0 inside
+  \node at (1.5,-1.0){$\mathbf{E}=0$};
+  % Plus signs on shell
+  \foreach \ang in {0,30,60,90,120,150,180,210,240,270,300,330}
+    \node at ({2.5*cos(\ang)},{2.5*sin(\ang)}){\small $+$};
+  % Radius R
+  \draw[vec] (0,0)--(2.2,1.1) node[midway,above]{$R$};
+\end{tikzpicture}
+\end{document}

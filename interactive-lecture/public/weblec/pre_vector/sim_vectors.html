@@ -121,6 +121,15 @@
     body.embed .plot-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 11px; font-size: 11px; }
     body.embed .plot-foot .legend { display: none; }
     body.embed .full-link { display: inline-flex; white-space: nowrap; }
+    body.projection main { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; }
+    body.projection .plot-bar { display: none; }
+    body.projection .plot-foot { justify-content: flex-start; gap: 22px; padding: 8px 14px; font-size: 19px; }
+    body.projection .full-link { order: -1; }
+    body.projection aside { position: static; width: auto; max-height: none; overflow: visible; padding: 0; border: 0; box-shadow: none; }
+    body.projection .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    body.projection .result { padding: 8px 14px; }
+    body.projection .result .name { font-size: 26px; color: var(--ink); }
+    body.projection .result .value { font-size: 34px; }
   </style>
 </head>
 <body>
@@ -163,7 +172,9 @@
   <script>
     (() => {
       'use strict';
-      document.body.classList.toggle('embed', new URLSearchParams(location.search).has('embed'));
+      const params = new URLSearchParams(location.search);
+      const embedded = params.has('embed');
+      document.body.classList.toggle('embed', embedded);
       const NS = 'http://www.w3.org/2000/svg';
       const plane = document.getElementById('plane');
       const grid = document.getElementById('grid');
@@ -180,14 +191,18 @@
         components: { title: '矢量的坐标分解', intro: '把 A 沿 x、y 两个正交方向投影。向左或向下时，对应分量为负。', hint: '拖动 A 的端点，观察水平分量 Aₓ 和竖直分量 Aᵧ。', legend: [['a', 'A'], ['sum', 'Aₓ'], ['diff', 'Aᵧ']] },
         products: { title: '点积与叉积', intro: '改变两支矢量的夹角。点积是标量；本图中叉积垂直纸面，显示其 z 分量和方向。', hint: '拖动 A、B 的端点，观察夹角、点积和叉积方向。', legend: [['a', 'A'], ['b', 'B']] }
       };
-      let mode = Object.hasOwn(settings, new URLSearchParams(location.search).get('mode'))
-        ? new URLSearchParams(location.search).get('mode') : 'add';
+      let mode = Object.hasOwn(settings, params.get('mode')) ? params.get('mode') : 'add';
+      const requested = params.get('focus');
+      const focusModes = { add: 'add', components: 'components', dot: 'products', cross: 'products' };
+      const focus = embedded && focusModes[requested] === mode ? requested : null;
+      document.body.classList.toggle('projection', Boolean(focus));
       let A = copy(defaults[mode].A), B = copy(defaults[mode].B);
       let dragging = null;
       const OX = 500, OY = 320, UNIT = 60;
       const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
       const nearZero = n => Math.abs(n) < .005 ? 0 : n;
       const fmt = n => nearZero(n).toFixed(2);
+      const scalar = n => n && Math.abs(n) < .005 ? n.toExponential(1) : fmt(n);
       const fmtInput = n => Number(n.toFixed(2)).toString();
       const xy = v => ({ x: OX + v.x * UNIT, y: OY - v.y * UNIT });
       const add = (u, v) => ({ x: u.x + v.x, y: u.y + v.y });
@@ -260,7 +275,8 @@
         vector(A, '#2362c5', 'arrowA', 'A');
         vector(B, '#d16b2b', 'arrowB', 'B');
         handle(A, 'A'); handle(B, 'B');
-        readout.innerHTML = result('蓝色矢量 A', pair(A)) + result('橙色矢量 B', pair(B), 'orange')
+        const operands = result('蓝色矢量 A', pair(A)) + result('橙色矢量 B', pair(B), 'orange');
+        readout.innerHTML = (focus === 'add' ? '' : operands)
           + result('和 A+B', pair(sum), 'green') + result('差 A−B', pair(diff), 'purple');
         document.getElementById('explain').textContent = `按分量计算：A+B = (${fmt(A.x)}+${fmt(B.x)}, ${fmt(A.y)}+${fmt(B.y)})；A−B = (${fmt(A.x)}−${fmt(B.x)}, ${fmt(A.y)}−${fmt(B.y)})。虚线表示平移后的矢量，平移不改变矢量。`;
       }
@@ -277,8 +293,8 @@
         handle(A, 'A');
         const mag = Math.hypot(A.x, A.y);
         const direction = mag < .005 ? '未定义（零矢量）' : `${(Math.atan2(A.y, A.x) * 180 / Math.PI + 360) % 360 < .05 ? '0.0' : ((Math.atan2(A.y, A.x) * 180 / Math.PI + 360) % 360).toFixed(1)}°`;
-        readout.innerHTML = result('A 的坐标', pair(A))
-          + result('水平分量 Aₓ', fmt(A.x), 'green') + result('竖直分量 Aᵧ', fmt(A.y), 'purple')
+        const components = result('水平分量 Aₓ', fmt(A.x), 'green') + result('竖直分量 Aᵧ', fmt(A.y), 'purple');
+        readout.innerHTML = focus === 'components' ? components : result('A 的坐标', pair(A)) + components
           + result('模长 |A|', fmt(mag)) + result('与 +x 轴逆时针夹角', direction);
         document.getElementById('explain').textContent = `A = Aₓ i + Aᵧ j = ${fmt(A.x)} i ${A.y < 0 ? '−' : '+'} ${fmt(Math.abs(A.y))} j；|A| = √(Aₓ²+Aᵧ²)。角度从 +x 轴逆时针量起。`;
       }
@@ -286,8 +302,22 @@
         const dot = A.x * B.x + A.y * B.y;
         const cross = A.x * B.y - A.y * B.x;
         const ma = Math.hypot(A.x, A.y), mb = Math.hypot(B.x, B.y);
+        const collinear = Math.abs(cross) <= 8 * Number.EPSILON * ma * mb;
+        const normal = collinear ? '无方向' : cross > 0 ? '⊙ 出纸面' : '⊗ 入纸面';
+        if (focus === 'cross' && !collinear) {
+          const sum = add(A, B);
+          const corners = [{ x: 0, y: 0 }, A, sum, B].map(xy);
+          el('polygon', { points: corners.map(p => p.x + ',' + p.y).join(' '),
+            fill: '#ba9edb', 'fill-opacity': 0.36, stroke: '#8751b5',
+            'stroke-width': 3, 'stroke-dasharray': '8 6' }, drawing);
+          const centre = xy({ x: sum.x / 2, y: sum.y / 2 });
+          const mark = el('text', { x: centre.x, y: centre.y, 'text-anchor': 'middle',
+            'dominant-baseline': 'central', 'font-size': 38, fill: '#623695',
+            'paint-order': 'stroke', stroke: 'white', 'stroke-width': 3 }, drawing);
+          mark.textContent = cross > 0 ? '⊙' : '⊗';
+        }
         let angleText = '未定义';
-        if (ma > .005 && mb > .005) {
+        if (ma > 0 && mb > 0) {
           const signed = Math.atan2(cross, dot);
           const r = 55, a0 = Math.atan2(A.y, A.x), a1 = a0 + signed;
           const start = { x: OX + r * Math.cos(a0), y: OY - r * Math.sin(a0) };
@@ -309,10 +339,18 @@
         const dotMeaning = ma < .005 || mb < .005 ? '零矢量与任何矢量的点积、叉积均为 0。'
           : Math.abs(dot) < .005 ? '夹角约为 90°，两矢量正交，点积为 0。'
           : dot > 0 ? '夹角为锐角，点积为正。' : '夹角为钝角，点积为负。';
-        readout.innerHTML = result('夹角 θ（0°—180°）', angleText)
-          + result('点积 A·B = AₓBₓ+AᵧBᵧ', fmt(dot), 'green')
-          + result('叉积 z 分量 AₓBᵧ−AᵧBₓ', fmt(cross), 'purple')
-          + result('A×B 的方向', z, cross >= 0 ? 'green' : 'purple');
+        if (focus === 'dot') {
+          const perpendicular = Math.abs(dot) <= 8 * Number.EPSILON * ma * mb;
+          readout.innerHTML = result('夹角 θ', angleText) + result('点积 A·B', scalar(perpendicular ? 0 : dot), 'green');
+        } else if (focus === 'cross') {
+          readout.innerHTML = result('平行四边形面积', scalar(collinear ? 0 : Math.abs(cross)), 'purple')
+            + result('A×B 的方向', normal, 'purple');
+        } else {
+          readout.innerHTML = result('夹角 θ（0°—180°）', angleText)
+            + result('点积 A·B = AₓBₓ+AᵧBᵧ', fmt(dot), 'green')
+            + result('叉积 z 分量 AₓBᵧ−AᵧBₓ', fmt(cross), 'purple')
+            + result('A×B 的方向', z, cross >= 0 ? 'green' : 'purple');
+        }
         const turn = crossZero ? '两矢量共线或有零矢量时，叉积没有方向。'
           : cross > 0 ? '从 A 转向 B 是逆时针；右手四指沿此方向弯曲，拇指指向纸面外。'
           : '从 A 转向 B 是顺时针；右手四指沿此方向弯曲，拇指指向纸面内。';
@@ -334,7 +372,9 @@
         document.getElementById('pageTitle').textContent = settings[mode].title;
         document.getElementById('panelTitle').textContent = settings[mode].title;
         document.getElementById('intro').textContent = settings[mode].intro;
-        document.getElementById('plotHint').textContent = settings[mode].hint;
+        const hints = { add: '拖动 A 或 B，比较和与差。', components: '拖动 A，观察两个分量。',
+          dot: '拖动 B，观察夹角和点积。', cross: '拖动 B 越过 A 的方向，观察法向。' };
+        document.getElementById('plotHint').textContent = hints[focus] || settings[mode].hint;
         document.getElementById('bRow').hidden = mode === 'components';
         document.getElementById('legend').innerHTML = settings[mode].legend.map(([cls, text]) => `<span class="${cls}">${text}</span>`).join('');
         document.getElementById('fullLab').href = `sim_vectors.html?mode=${mode}`;
@@ -357,6 +397,19 @@
         const v = dragging === 'A' ? A : B;
         v.x = clamp((p.x - OX) / UNIT, -3.8, 3.8);
         v.y = clamp((OY - p.y) / UNIT, -2.5, 2.5);
+        // A short snap range lets a presenter stop at exactly 0 or 90 degrees.
+        if (focus === 'cross' || focus === 'dot') {
+          const other = dragging === 'A' ? B : A;
+          const axis = focus === 'cross' ? other : { x: -other.y, y: other.x };
+          const length2 = axis.x * axis.x + axis.y * axis.y;
+          if (length2 > 0) {
+            const t = (v.x * axis.x + v.y * axis.y) / length2;
+            const x = t * axis.x, y = t * axis.y;
+            if (Math.hypot(v.x - x, v.y - y) * UNIT < 5 && Math.abs(x) <= 3.8 && Math.abs(y) <= 2.5) {
+              v.x = x; v.y = y;
+            }
+          }
+        }
         render();
       });
       const endDrag = () => { dragging = null; };

@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{ctex}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Ex 6-16: Grounded metal sphere + point charge q
+  \draw[thick] (0,0) circle (1.5);
+  \fill[pt] (0,0) circle (1pt) node[below]{$O$};
+  \node at (0.8,0.6){$R$};
+  \fill[pt] (3.5,0) circle (2pt) node[above]{$q$};
+  \draw[<->] (0,-0.3)--(3.5,-0.3) node[midway,below]{$r$};
+  \draw[thick] (0,-2)--(0,-2.5);
+  \draw[thick] (-0.4,-2.5)--(0.4,-2.5);
+  \node at (0,-2.8){接地};
+\end{tikzpicture}
+\end{document}

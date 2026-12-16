@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % two nuclei at finite distance
+  \fill[red] (1.0,1.5) circle (4pt);
+  \fill[red] (4.0,1.5) circle (4pt);
+  \draw[<->] (1.2,1.3) -- (3.8,1.3);
+  \node[below] at (2.5,1.2) {$R$};
+  % split levels
+  \draw[thick,blue] (0.5,2.7) -- (1.5,2.9);
+  \draw[thick,red] (0.5,2.3) -- (1.5,2.1);
+  \draw[thick,blue] (3.5,2.9) -- (4.5,2.7);
+  \draw[thick,red] (3.5,2.1) -- (4.5,2.3);
+  \node[right] at (4.6,2.8) {$E_+$};
+  \node[right] at (4.6,2.2) {$E_-$};
+
+\end{tikzpicture}
+\end{document}

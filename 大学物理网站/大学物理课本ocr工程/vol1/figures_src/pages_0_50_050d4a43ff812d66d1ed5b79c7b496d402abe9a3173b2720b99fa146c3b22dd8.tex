@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+% ----- panel (a): t = 0 -----
+\draw[axis] (-0.3,0) -- (6,0) node[below] {$x\;x'$};
+\draw[axis] (0,-0.3) -- (0,4.5) node[left] {$y\;y'$};
+\node[below left]  at (0,0) {$O$};
+\node[below right] at (0,0) {$O'$};
+
+\coordinate (Pa) at ({4},{3.5});
+\fill[pt] (Pa) circle (1.4pt) node[above right] {$P(P')$};
+\draw[cons] (Pa) -- ({4},{0});
+
+\node at (3,-0.7) {(a) $t=0$};
+
+% ----- panel (b): t = Δt -----
+\begin{scope}[yshift=-6.5cm]
+  \coordinate (O)  at ({0},{0});
+  \coordinate (Op) at ({3},{0});
+  \coordinate (P)  at ({4},{3.5});
+  \coordinate (Pp) at ({4+3},{3.5});
+  \coordinate (Q)  at ({5.5},{5.5});
+
+  % axes
+  \draw[axis] (-0.3,0) -- (8,0) node[below] {$x\;x'$};
+  \draw[axis] (0,-0.3) -- (0,6) node[left] {$y$};
+  \draw[axis] (Op) -- ({3},{6}) node[left] {$y'$};
+  \node[below left] at (O)  {$O$};
+  \node[below]      at (Op) {$O'$};
+
+  % dashed construction lines
+  \draw[cons] (P)  -- ({4},{0});
+  \draw[cons] (Pp) -- ({7},{0});
+  \draw[cons] (Q)  -- ({5.5},{0});
+
+  % points
+  \fill[pt] (P)  circle (1.4pt) node[left]       {$P$};
+  \fill[pt] (Pp) circle (1.4pt) node[right]      {$P'$};
+  \fill[pt] (Q)  circle (1.4pt) node[above right]{$Q$};
+
+  % displacement vectors
+  \draw[vec, thick] (P)  -- (Q)  node[midway, above left]  {$\Delta\boldsymbol{r}$};
+  \draw[vec, thick] (Pp) -- (Q)  node[midway, above right] {$\Delta\boldsymbol{r}'$};
+  \draw[vec, thick] (P)  -- (Pp) node[midway, below]       {$\Delta\boldsymbol{D}$};
+
+  % relative velocity of S' frame
+  \draw[vec] (5,6) -- (6.7,6) node[right] {$\boldsymbol{u}$};
+
+  % displacement of S' origin
+  \draw[|<->|] ({4},{-0.8}) -- ({7},{-0.8}) node[midway, below] {$\Delta D=u\Delta t$};
+
+  \node at (4,-1.5) {(b) $t=\Delta t$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

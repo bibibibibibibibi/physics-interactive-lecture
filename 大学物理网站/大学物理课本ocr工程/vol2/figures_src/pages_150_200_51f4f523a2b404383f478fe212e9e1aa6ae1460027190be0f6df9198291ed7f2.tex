@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % incoming natural light
+  \draw[vec,thick] (-3.5,0) -- (-1.2,0);
+  \foreach \x in {-3.0,-2.4,-1.8} {
+    \fill[pt] (\x,0) circle (1.2pt);
+    \draw[fill=white,thick] (\x,0) circle (3pt);
+    \fill[pt] (\x,0) circle (1pt);
+  }
+  \foreach \x in {-2.7,-2.1,-1.5} {
+    \draw[vec,thick] (\x,-0.2) -- (\x,0.2);
+    \draw[vec,thick] (\x,0.2) -- (\x,-0.2);
+  }
+
+  % polarizer plate
+  \draw[thick,fill=gray!10] (-0.8,-1.0) rectangle (0.8,1.0);
+  % transmission axis (vertical double arrow)
+  \draw[vec,thick] (0,-0.5) -- (0,0.5);
+  \draw[vec,thick] (0,0.5) -- (0,-0.5);
+
+  % transmitted linearly polarized light
+  \draw[vec,thick] (1.0,0) -- (3.5,0) node[right] {$v$};
+  \foreach \x in {1.4,2.0,2.6,3.2} {
+    \draw[vec,thick] (\x,-0.25) -- (\x,0.25);
+    \draw[vec,thick] (\x,0.25) -- (\x,-0.25);
+  }
+\end{tikzpicture}
+\end{document}

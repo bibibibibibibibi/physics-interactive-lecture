@@ -1,0 +1,104 @@
+/* Teacher assignment intake and individual marking. */
+.grading-roster {
+  --grade-accent: var(--green);
+  --grade-tint: color-mix(in srgb, var(--grade-accent) 7%, var(--card));
+  container-type: inline-size;
+}
+.grading-roster [hidden] { display: none !important; }
+.grading-roster .grade-roster-header { align-items: center; }
+.grade-intake-progress {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 24px; padding: 16px 18px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--grade-tint);
+}
+.grade-intake-numbers { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 5px 12px; }
+.grade-intake-numbers > strong, .grade-tally { font-variant-numeric: tabular-nums; }
+.grade-intake-numbers > strong { font-size: 19px; }
+.grade-intake-numbers progress {
+  width: 100%; height: 5px; grid-column: 1 / -1; appearance: none;
+  border: 0; border-radius: 5px; background: var(--line); color: var(--grade-accent);
+}
+.grade-intake-numbers progress::-webkit-progress-bar { background: var(--line); border-radius: 5px; }
+.grade-intake-numbers progress::-webkit-progress-value { background: var(--grade-accent); border-radius: 5px; }
+.grade-intake-numbers progress::-moz-progress-bar { background: var(--grade-accent); border-radius: 5px; }
+.grade-intake-action, .grade-save-actions, .grade-sheet-controls {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+}
+.grade-intake-action > button { align-self: center; }
+.grade-roster-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.grade-roster-controls input { flex: 1 1 150px; min-width: 0; }
+.grade-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.grade-filters button {
+  display: inline-flex; gap: 5px; align-items: center; padding: 6px 9px; min-height: 38px;
+  background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 7px; font-weight: 600;
+}
+.grade-filters button:hover { background: var(--soft); color: var(--ink); }
+.grade-filters button[aria-pressed="true"] { background: var(--grade-tint); border-color: var(--line); color: var(--grade-accent); }
+.grade-filter-count { font-size: 12px; font-variant-numeric: tabular-nums; }
+.grading-list .grading-summary {
+  min-height: 66px; padding-inline: 8px; gap: 4px 12px; border-radius: 7px;
+}
+.grading-list .grading-summary-person .muted { font-size: 13px; }
+.grading-list .grading-student { word-break: break-word; }
+.grading-status .tag { white-space: nowrap; }
+.grading-open-label::after { content: "›"; }
+.grade-reading { border-top: 0; }
+.grade-reading > li { border-bottom: 0; scroll-margin-block-start: 80px; }
+.grade-reading .grading-summary { background: var(--grade-tint); padding: 12px 15px; }
+.grade-reading .grading-student strong { font-size: 19px; }
+.grade-reading .grading-open-label { display: none; }
+.grade-reading .grading-editor-content { padding: 10px 0 0; gap: 9px; }
+.grade-sheet-controls { justify-content: space-between; }
+.grade-sheet-controls select { width: auto; max-width: 100%; }
+.grade-back::before { content: "‹"; padding-inline-end: 6px; font-size: 1.25em; }
+.grade-sheet { gap: 16px; }
+.grade-sheet .grade-item {
+  scroll-margin-block-start: 88px; padding: clamp(12px, 2.3cqw, 20px); gap: 13px;
+  box-shadow: none; background: var(--card); border: 1px solid var(--line); border-radius: 11px; min-width: 0;
+}
+.grade-item .grade-answer { padding: 12px 14px; border-inline-start: 3px solid var(--grade-accent); background: var(--grade-tint); min-width: 0; }
+.grade-answer h4 { font: 650 13px/1.45 var(--sans); color: var(--grade-accent); margin: 0; }
+.grade-references { display: grid; gap: 7px; }
+.grade-references:empty { display: none; }
+.grade-references > details { margin: 0; }
+.grade-item-marks {
+  min-width: 0; padding-block-start: 12px; border-block-start: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(160px, .65fr) minmax(0, 1.35fr); gap: 12px 20px;
+}
+.grade-item-marks .field { min-width: 0; }
+.grade-item-marks .field > label { font-size: 14px; }
+.grade-points-field { position: relative; align-self: start; }
+.grade-points-field input { padding-inline-end: 55px; }
+.grade-points-field input::-webkit-inner-spin-button { appearance: none; }
+.grade-full {
+  position: absolute; inset-inline-end: 5px; bottom: 4px; height: 34px;
+  border: 0; border-radius: 5px; padding-inline: 9px; background: var(--grade-tint); color: var(--green-dark); font-size: 13px; font-weight: 600;
+}
+.grade-item-marks textarea { min-height: 44px; }
+.grade-submit-bar {
+  position: sticky; z-index: 2; bottom: 0; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 9px 18px; padding: 12px 14px; border: 1px solid var(--line); background: var(--card);
+  box-shadow: 0 -3px 12px #1c302110; border-radius: 10px;
+}
+.grade-score-counter { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.grade-tally { color: var(--ink); font-weight: 700; }
+.grade-checked, .grade-draft { color: var(--muted); font-size: 13px; }
+.grade-draft { color: #805421; }
+.grade-save-actions { gap: 6px; }
+.grade-save-actions:has(button:not([hidden]) + button:not([hidden])) button:first-child {
+  background: var(--card); border-color: var(--line); color: var(--green-dark);
+}
+.grading-editor :is(input,textarea,button,select) { scroll-margin-bottom: 120px; }
+@container (max-width: 540px) {
+  .grade-roster-controls { display: grid; }
+  .grade-filters { column-gap: 2px; }
+  .grade-filters button { min-height: 44px; padding-inline: 7px; }
+  .grade-intake-progress { padding: 10px 12px; }
+  .grade-intake-action { gap: 3px 10px; }
+  .grade-item-marks { grid-template-columns: minmax(0, 1fr); }
+  .grade-points-field { width: min(100%, 210px); }
+  .grade-submit-bar { display: grid; gap: 5px; padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .grade-save-actions > button { flex: 1 1 auto; min-height: 44px; }
+  .grade-score-counter { gap: 1px 8px; }
+  .grade-submit-bar .grade-tally { font-size: 14px; }
+}

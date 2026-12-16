@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.markings}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+\draw[thick] (1,2) -- (9,2);
+\fill[gray!30] (1,1.8) rectangle (9,2);
+\node[below] at (5,1.5) {mirror $M$};
+\fill[black] (2,4) circle(0.1) node[above]{$S_1$};
+\fill[black!40] (2,0) circle(0.1) node[below]{$S_2$ (virtual)};
+\draw[cons] (2,4) -- (2,0);
+\draw[thick] (9,2) -- (9,6);
+\draw[vec,red,thick] (2,4) -- (9,4.4) node[midway,above]{1};
+\draw[vec,red,thick] (2,4) -- (5.5,2);
+\draw[vec,red,thick] (5.5,2) -- (9,4.4) node[midway,above]{2};
+\fill[blue!10] (6,2) -- (9,2) -- (9,6) -- (6,3.8) -- cycle;
+\fill[black] (9,2) circle(0.08) node[right]{$L$ (dark)};
+\end{tikzpicture}
+\end{document}

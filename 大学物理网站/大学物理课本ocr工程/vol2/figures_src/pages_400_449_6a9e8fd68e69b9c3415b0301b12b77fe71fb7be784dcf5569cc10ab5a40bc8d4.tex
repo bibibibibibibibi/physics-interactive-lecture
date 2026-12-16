@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % surface atoms
+  \foreach \x in {0,0.8,1.6,2.4,3.2,4.0} {
+    \fill[blue] (\x,0.3) circle (4pt);
+  }
+  % atom being moved
+  \fill[red] (1.6,0.3) circle (5pt);
+  % tip
+  \draw[thick,fill=gray!50] (1.6,2.0) -- (1.9,2.5) -- (2.3,2.5) -- (2.6,2.0) -- cycle;
+  \draw[vec,red,thick] (2.2,2.0) -- (2.8,0.6);
+  % final position
+  \draw[cons] (3.2,0.3) circle (6pt);
+  \draw[vec,blue,thick] (1.7,0.3) -- (3.1,0.3);
+
+\end{tikzpicture}
+\end{document}

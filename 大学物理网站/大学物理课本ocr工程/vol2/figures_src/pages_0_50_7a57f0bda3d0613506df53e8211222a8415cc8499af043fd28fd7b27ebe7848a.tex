@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=7cm, paperheight=7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.1,line cap=round,line join=round, color=ink]
+
+  % Circle
+  \def\R{2.2}
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (\R);
+  \draw[axis] (-\R-0.4,0) -- (\R+0.4,0) node[right] {$x$};
+  \draw[axis] (0,-\R-0.4) -- (0,\R+0.4) node[above] {$y$};
+  \node[below left] at (O) {$O$};
+
+  % Rotating vector OM at angle theta
+  \def\theta{50}
+  \coordinate (M) at ({\R*cos(\theta)},{\R*sin(\theta)});
+  \draw[vec, thick, blue] (O) -- (M) node[above right] {$\boldsymbol{A}$};
+
+  % Velocity vector v (tangential, perpendicular to OM)
+  \pgfmathsetmacro{\vlen}{1.0}
+  \coordinate (V) at ($(M)+({-\vlen*sin(\theta)},{\vlen*cos(\theta)})$);
+  \draw[vec, thick, red] (M) -- (V) node[above left] {$\boldsymbol{v}$};
+
+  % Acceleration vector a (centripetal, toward O)
+  \pgfmathsetmacro{\alen}{1.3}
+  \coordinate (A) at ($(M)+({-\alen*cos(\theta)},{-\alen*sin(\theta)})$);
+  \draw[vec, thick, green!50!black] (M) -- (A) node[below left] {$\boldsymbol{a}$};
+
+  % Reference M0 on x-axis
+  \coordinate (M0) at (\R,0);
+  \draw[cons] (O) -- (M0);
+  \node[below] at (M0) {$M_0$};
+  \node[above right] at (M) {$M$};
+
+  % angle theta
+  \draw (0.7,0) arc[start angle=0, end angle=\theta, radius=0.7];
+  \node at (0.95,0.35) {$\omega t+\varphi$};
+
+\end{tikzpicture}
+\end{document}

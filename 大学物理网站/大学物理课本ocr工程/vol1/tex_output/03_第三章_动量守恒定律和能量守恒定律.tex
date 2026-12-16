@@ -1,0 +1,1652 @@
+\chapter{动量守恒定律和能量守恒定律}
+\label{ch:3}
+
+
+\section{质点和质点系的动量定理}
+\label{sec:3-1}
+
+\subsection{冲量 质点的动量定理}
+
+在上一章中，将牛顿第二定律表述为
+
+$$\mathbf{F} = \frac{\mathrm{d}\mathbf{p}}{\mathrm{d}t} = \frac{\mathrm{d}(m\mathbf{v})}{\mathrm{d}t}$$
+
+上式可写成
+
+$$\mathbf{F}\mathrm{d}t = \mathrm{d}\mathbf{p} = \mathrm{d}(m\mathbf{v})$$
+
+在低速运动的牛顿力学范围内，质点的质量可视为是不改变的，故 $\mathrm{d}(m\mathbf{v})$ 可写成 $m\mathrm{d}\mathbf{v}$.此外，一般说来，作用在质点上的力是随时间而改变的，即力是时间的函数，$\mathbf{F} = \mathbf{F}(t)$.考虑到以上两点，在时间间隔 $\Delta t = t_{2} - t_{1}$ 内，上式的积分为
+
+\begin{equation}
+\int_{t_{1}}^{t_{2}} \mathbf{F}(t)\mathrm{d}t = m\mathbf{v}_{2} - m\mathbf{v}_{1} \tag{3-1}
+\end{equation}
+
+
+式中 $\mathbf{v}_{1}$ 和 $\mathbf{p}_{1}$ 是质点在时刻 $t_{1}$ 的速度和动量，$\mathbf{v}_{2}$ 和 $\mathbf{p}_{2}$ 是质点在时刻 $t_{2}$ 的速度和动量.$\int_{t_{1}}^{t_{2}} \mathbf{F}(t)\mathrm{d}t$ 为力对时间的积分，称为力的冲量，它也是矢量，用符号 $\mathbf{I}$ 表示。式(3-1)的物理意义是：在给定时间间隔内，外力作用在质点上的冲量等于质点在此时间内动量的增量。这就是质点的动量定理。一般来说，冲量的方向并不与动量的方向相同，而是与动量增量的方向相同。
+
+式(3-1)是质点动量定理的矢量表达式，在直角坐标系中，其分量式为
+
+\begin{equation}
+\left.\begin{aligned} I_{x} &= \int_{t_{1}}^{t_{2}} F_{x}\mathrm{d}t = mv_{2x} - mv_{1x} \\ I_{y} &= \int_{t_{1}}^{t_{2}} F_{y}\mathrm{d}t = mv_{2y} - mv_{1y} \\ I_{z} &= \int_{t_{1}}^{t_{2}} F_{z}\mathrm{d}t = mv_{2z} - mv_{1z} \end{aligned}\right\} \tag{3-2}
+\end{equation}
+
+显然，质点在某一轴线上的动量增量，仅与该质点在此轴线上所受外力的冲量有关。
+
+下面简单说明一下动量 $\mathbf{p}$ 的物理意义。从动量定理可以知道，在相等的冲量作用下，不同质量的物体的速度变化是不相同的，但它们的动量的变化却是相同的，所以从过程角度来看，动量 $\mathbf{p}$ 比速度 $\mathbf{v}$ 更能确切地反映物体的运动状态。因此，物体作机械运动时，动量 $\mathbf{p}$ 和位矢 $\mathbf{r}$ 是描述物体运动状态的参量。
+
+\subsection{质点系的动量定理}
+
+上面我们讨论了质点的动量定理。然而在许多问题中还需研究由一些质点构成的质点系的动量变化与作用在质点系上的力之间的关系。
+
+如图3-1所示，在系统 $S$ 内有两个质点1和2，它们的质量分别为 $m_{1}$ 和 $m_{2}$.
+
+外界对系统内质点作用的力叫做外力，系统内质点间的相互作用力则叫做内力。设作用在两质点上的外力分别是 $\mathbf{F}_{1}$ 和 $\mathbf{F}_{2}$，而两质点间相互作用的内力分别为 $\mathbf{F}_{12}$ 和 $\mathbf{F}_{21}$.根据质点的动量定理，在时间间隔 $\Delta t = t_{2} - t_{1}$ 内，两质点所受力的冲量和动量增量分别为
+
+$$\int_{t_{1}}^{t_{2}} (\mathbf{F}_{1} + \mathbf{F}_{12})\mathrm{d}t = m_{1}\mathbf{v}_{1} - m_{1}\mathbf{v}_{10}$$
+
+和
+
+$$\int_{t_{1}}^{t_{2}} (\mathbf{F}_{2} + \mathbf{F}_{21})\mathrm{d}t = m_{2}\mathbf{v}_{2} - m_{2}\mathbf{v}_{20}$$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_fc08fedca888754277ff456c6828d1599a6e7a6962361f7f6db21e3992487ae2.pdf}
+\end{figure}
+图3-1 质点系的内力和外力
+
+将上两式相加，有
+
+\begin{equation}
+\int_{t_{1}}^{t_{2}} (\mathbf{F}_{1} + \mathbf{F}_{2})\mathrm{d}t + \int_{t_{1}}^{t_{2}} (\mathbf{F}_{12} + \mathbf{F}_{21})\mathrm{d}t = (m_{1}\mathbf{v}_{1} + m_{2}\mathbf{v}_{2}) - (m_{1}\mathbf{v}_{10} + m_{2}\mathbf{v}_{20}) \tag{3-3}
+\end{equation}
+
+由牛顿第三定律知 $\mathbf{F}_{12} = -\mathbf{F}_{21}$，故上式可写为
+
+$$\int_{t_{1}}^{t_{2}} (\mathbf{F}_{1} + \mathbf{F}_{2})\mathrm{d}t = (m_{1}\mathbf{v}_{1} + m_{2}\mathbf{v}_{2}) - (m_{1}\mathbf{v}_{10} + m_{2}\mathbf{v}_{20})$$
+
+上式表明，作用于两质点组成系统的合外力的冲量等于系统内两质点动量之和的增量，亦即系统的动量增量。
+
+上述结论容易推广到由 $n$ 个质点所组成的系统。考虑到内力总是成对出现，且每一对力总是大小相等、方向相反，则其矢量和必为零，即 $\sum_{i=1}^{n} \mathbf{F}_{i}^{\mathrm{in}} = 0$.如作用于系统的合外力用 $\mathbf{F}^{\mathrm{ex}}$ 表示，且系统的初动量和末动量各为 $\mathbf{p}_{0}$ 和 $\mathbf{p}$，那么由上式可得，作用于系统的合外力的冲量与系统动量的增量之间的关系为
+
+\begin{equation}
+\int_{t_{1}}^{t_{2}} \mathbf{F}^{\mathrm{ex}}\mathrm{d}t = \sum_{i=1}^{n} m_{i}\mathbf{v}_{i} - \sum_{i=1}^{n} m_{i}\mathbf{v}_{i0} = \mathbf{p} - \mathbf{p}_{0} \tag{3-4a}
+\end{equation}
+
+式(3-4a)表明，作用于系统的合外力的冲量等于系统动量的增量。这就是质点系的动量定理。
+
+如同质点的动量定理一样，也可将式(3-4a)的矢量表达式写成像式(3-2)那样的分量式。
+
+需要强调指出：作用于系统的合外力是作用于系统内每一质点的外力的矢量和。只有外力才对系统的动量变化有贡献，而系统的内力(系统内各质点间的相互作用)是不能改变整个系统的动量的，这是牛顿第三定律的直接结果。利用这个道理来研究几个物体组成的系统的动力学问题就可化繁为简了。
+
+在无限小的时间间隔内，质点系的动量定理可写成
+
+$$\mathbf{F}^{\mathrm{ex}}\mathrm{d}t = \mathrm{d}\mathbf{p}$$
+
+或
+
+\begin{equation}
+\mathbf{F}^{\mathrm{ex}} = \frac{\mathrm{d}\mathbf{p}}{\mathrm{d}t} \tag{3-4b}
+\end{equation}
+
+上式表明，作用于质点系的合外力等于质点系的动量随时间的变化率。
+
+在人造地球卫星的定轨和运行过程中，常常需要调整卫星的运行轨道。近年来，人们采用一种叫做离子推进器\textcircled{1}的系统所产生的推力，使卫星能保持在适当的方位上，其基本原理就是质点系的动量定理。
+
+\subsection*{关于动量的相对性和动量定理不变性的讨论}
+
+牛顿运动定律曾指出，质点运动时其速度是随惯性系的选取而有所差异的，因此，在某一时刻，运动物体的动量也是相对于不同惯性系而不相同的。如图3-2所示，有一质量为 $m$ 的小球在光滑平面上沿直线运动，在外力 $\mathbf{F}(t)$ 的持续作用下，位于地面惯性系 $S$ 中的观察者观测到，在时间间隔 $\Delta t = t_{2} - t_{1}$ 内，小球的速度由 $\mathbf{v}_{1}$ 增至 $\mathbf{v}_{2}$，其动量亦相应地由 $m\mathbf{v}_{1}$ 增加到 $m\mathbf{v}_{2}$.那么，以速度 $\mathbf{u}$ 相对地面作匀速直线运动的车厢为惯性系 $S'$，其中的观察者观测到，此小球的速度和动量先后分别为 $(\mathbf{v}_{1} - \mathbf{u})$ 和 $(\mathbf{v}_{2} - \mathbf{u})$，以及 $m(\mathbf{v}_{1} - \mathbf{u})$ 和 $m(\mathbf{v}_{2} - \mathbf{u})$.显然这两个惯性系所测得小球的动量是不相同的。这就是动量的相对性。然而，无论是对 $S$ 系的观察者，还是对 $S'$ 系的观察者，小球动量的增量都是相等的，均为 $m\mathbf{v}_{2} - m\mathbf{v}_{1}$.所以，无论对 $S$ 系或者是 $S'$ 系，动量定理的形式相同，即
+
+$$\int_{t_{1}}^{t_{2}} \mathbf{F}\mathrm{d}t = m\mathbf{v}_{2} - m\mathbf{v}_{1}$$
+
+这说明，小球的动量随惯性系的选取的不同而有所差异，但动量定理却是相同的，这就是动量定理的不变性。在下面将要讲述的动能定理是否也具有不变性呢？读者可试予论证。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_479a0e082de5d3c969b31bf230fcc702b03ce82e63a1ae49e4a08a19f55f4d71.pdf}
+\end{figure}
+图3-2 动量原理的不变性
+
+
+\textbf{例1}
+
+如图3-3所示，一质量为 $0.05\ \mathrm{kg}$、速率为 $10\ \mathrm{m \cdot s^{-1}}$ 的钢球，以与钢板法线呈 $45^\circ$ 角的方向撞击在钢板上，并以相同的速率和角度弹回来。球与钢板的碰撞时间为 $0.05\ \mathrm{s}$.求在此碰撞时间内钢板所受到的平均冲力。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_08b815985ee91b59e94a511539eb6c03bcdec95ab2710ec3e840eebadfe570e1.pdf}
+\end{figure}
+图3-3
+
+
+\textbf{解} 由题意知 $v_{1} = v_{2} = v = 10\ \mathrm{m \cdot s^{-1}}$，按图所选定的坐标系，$\mathbf{v}_{1}$ 和 $\mathbf{v}_{2}$ 均在 $x$、$y$ 平面内，故 $v_{1}$ 在 $Ox$ 轴和 $Oy$ 轴上的分量为 $v_{1x} = v\cos\alpha$，$v_{1y} = v\sin\alpha$，$v_{2}$ 在 $Ox$ 轴和 $Oy$ 轴上的分量为 $v_{2x} = -v\cos\alpha$，$v_{2y} = v\sin\alpha$.由动量定理的分量式(3-2)可得，在碰撞过程中球所受的冲量为
+
+$$F_{x}\Delta t = mv_{2x} - mv_{1x} = -2mv\cos\alpha$$
+$$F_{y}\Delta t = mv_{2y} - mv_{1y} = 0$$
+
+
+因此，球所受的平均冲力为
+
+$$\overline{F} = \frac{2mv\cos\alpha}{\Delta t}$$
+
+如令 $\overline{\mathbf{F}}'$ 为球对钢板作用的平均冲力，则由牛顿第三定律有 $\overline{\mathbf{F}} = -\overline{\mathbf{F}}'$，即球对钢板作用的平均冲力与钢板对球作用的平均冲力大小相等，方向相反，故有
+
+$$\overline{F}' = \frac{2mv\cos\alpha}{\Delta t}$$
+
+代入已知数据，得
+
+$$\overline{F}' = \frac{2 \times 0.05 \times 10 \times \cos 45^{\circ}}{0.05}\ \mathrm{N} = 14.1\ \mathrm{N}$$
+
+$\overline{\mathbf{F}}'$ 的方向与 $Ox$ 轴正向相反。
+
+
+\textbf{例2}
+
+如图3-4所示，一柔软链条长为 $l$，质量线密度为 $\lambda$.链条放在桌上，桌上有一小孔，链条一端由小孔稍向下伸，其余部分堆在小孔周围。由于某种扰动，链条因自身重量开始下落。求链条下落速度与下落距离之间的关系。设链条与各处的摩擦均略去不计，且认为链条柔软得可自由伸开。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_ee21e9474a05eeedd23e389790e5ea1a8d4c9a5d829ba4a8ddff4e78216e7b4b.pdf}
+\end{figure}
+图3-4
+
+
+\textbf{解} 如图所示，选桌面上一点为坐标原点 $O$，竖直向下的轴为 $Oy$ 轴正向。在某时刻 $t$，链条下垂部分的长度为 $y$，此时在桌面上尚有长为 $l-y$ 的链条。如选链条为一系统，那么此系统含有竖直悬挂的链条和在桌面上的链条两部分，它们之间作用的力为内力。由于链条与各处的摩擦略去不计，故下垂部分链条所受的重力 $\mathbf{P}_{1} = m_{1}\mathbf{g}$，桌面上链条所受的重力 $\mathbf{P}_{2} = m_{2}\mathbf{g}$，所受的支持力 $\mathbf{F}_{\mathrm{N}} = -m_{2}\mathbf{g}$，所以作用于系统的外力为 $\mathbf{F}^{\mathrm{ex}} = m_{1}\mathbf{g}$，其中 $m_{1} = \lambda y$.在无限小时间间隔 $\mathrm{d}t$ 内，外力 $\mathbf{F}^{\mathrm{ex}}$ 在 $Oy$ 轴上的冲量应为 $\mathbf{F}^{\mathrm{ex}}\mathrm{d}t$.所以，由质点系的动量定理可得
+
+\begin{equation}
+F^{\mathrm{ex}}\mathrm{d}t = \lambda y g\,\mathrm{d}t = \mathrm{d}p \tag{1}
+\end{equation}
+
+$\mathrm{d}p$ 为系统的动量增量，即链条下垂部分的动量增量。
+
+在时刻 $t$，链条下垂长度为 $y$，下落速度为 $v$，因此这部分链条的动量为
+
+$$p = m_{1}v = \lambda y v$$
+
+在 $\mathrm{d}t$ 时间里，下垂部分链条动量的增量为
+
+$$\mathrm{d}p = \lambda\mathrm{d}(yv)$$
+
+把它代入式(1)有
+
+$$\lambda y g\,\mathrm{d}t = \lambda\mathrm{d}(yv)$$
+
+也即
+
+$$yg = \frac{\mathrm{d}(yv)}{\mathrm{d}t}$$
+
+等式两边各乘以 $y\mathrm{d}y$，上式为
+
+\begin{equation}
+gy^{2}\mathrm{d}y = y\frac{\mathrm{d}y}{\mathrm{d}t}\mathrm{d}(yv) = yv\,\mathrm{d}(yv) \tag{2}
+\end{equation}
+
+已知在开始时，链条尚未下落，其下落速度当然也为零，即 $(yv) = 0$.于是式(2)的积分为
+
+$$\int_{0}^{yv} (yv)\,\mathrm{d}(yv) = g\int_{0}^{y} y^{2}\mathrm{d}y$$
+$$\frac{1}{2}(yv)^{2} = \frac{1}{3}gy^{3}$$
+
+得
+
+$$v = \sqrt{\frac{2}{3}gy}$$
+
+这就是链条下落速度与下落距离之间的关系。
+
+\section{动量守恒定律}
+\label{sec:3-2}
+
+从式(3-4)可以看出，当系统所受合外力为零，即 $\mathbf{F}^{\mathrm{ex}} = 0$ 时，系统的总动量的增量亦为零，即 $\mathbf{p} - \mathbf{p}_{0} = 0$.这时系统的总动量保持不变，即
+
+\begin{equation}
+\mathbf{p} = \sum_{i=1}^{n} m_{i}\mathbf{v}_{i} = \text{常矢量} \tag{3-5a}
+\end{equation}
+
+
+这就是动量守恒定律，它的表述为：当系统所受合外力为零时，系统的总动量将保持不变。式(3-5a)是动量守恒定律的矢量式。在直角坐标系中，其分量式为
+
+\begin{equation}
+\left.\begin{aligned} p_{x} &= \sum m_{i}v_{ix} = C_{1} \quad (F_{x}^{\mathrm{ex}} = 0) \\ p_{y} &= \sum m_{i}v_{iy} = C_{2} \quad (F_{y}^{\mathrm{ex}} = 0) \\ p_{z} &= \sum m_{i}v_{iz} = C_{3} \quad (F_{z}^{\mathrm{ex}} = 0) \end{aligned}\right\} \tag{3-5b}
+\end{equation}
+
+式中 $C_{1},C_{2}$ 和 $C_{3}$ 均为常量。
+
+在应用动量守恒定律时应该注意以下几点：
+
+(1)在动量守恒定律中，系统的动量是守恒量或不变量。由于动量是矢量，故系统的总动量不变是指系统内各物体动量的矢量和不变，而不是指其中某一个物体的动量不变。此外，各物体的动量还必须都相对于同一惯性参考系。
+
+(2)系统的动量守恒是有条件的。这个条件就是系统所受的合外力必须为零。然而，有时系统所受的合外力虽不为零，但与系统的内力相比较，外力远小于内力，这时可以略去外力对系统的作用，认为系统的动量是守恒的。像爆炸这类问题，一般都可以这样来处理，所以在爆炸过程的前后，系统的总动量可近似视为是不变的。
+
+(3)如果系统所受外力的矢量和并不为零，但合外力在某个坐标轴上的分矢量为零，此时，系统的总动量虽不守恒，但在该坐标轴上的分动量却是守恒的。这一点对处理某些问题是很有用的。
+
+(4)动量守恒定律是物理学最普遍、最基本的定律之一。动量守恒定律虽然是从表述宏观物体运动规律的牛顿运动定律导出的，但近代的科学实验和理论分析都表明：在自然界中，大到天体间的相互作用，小到质子、中子、电子等微观粒子间的相互作用都遵守动量守恒定律；而在原子、原子核等微观领域中，牛顿运动定律却是不适用的。因此，动量守恒定律比牛顿运动定律更加基本，它与能量守恒定律一样，是自然界中最普遍、最基本的定律之一。
+
+
+\textbf{例1}
+
+设有一静止的原子核，衰变辐射出一个电子和一个中微子\textcircled{1}后成为一个新的原子核。已知电子和中微子的运动方向相互垂直，且电子的动量为 $1.2 \times 10^{-22}\ \mathrm{kg \cdot m \cdot s^{-1}}$，中微子的动量为 $6.4 \times 10^{-23}\ \mathrm{kg \cdot m \cdot s^{-1}}$.问新的原子核的动量的值和方向如何?
+
+\textbf{解} 以 $\mathbf{p}_{\mathrm{e}}$、$\mathbf{p}_{\nu}$ 和 $\mathbf{p}_{\mathrm{N}}$ 分别代表电子、中微子和新原子核的动量，且 $\mathbf{p}_{\mathrm{e}}$ 与 $\mathbf{p}_{\nu}$ 相互垂直(图3-5).在原子核衰变的短暂时间内，粒子间的内力远大于外界作用于该粒子系统上的外力，故粒子系统在衰变前后的动量是守恒的。考虑到原子核在衰变前是静止的，所以衰变后电子、中微子和新原子核的动量之和亦应为零，即
+
+$$\mathbf{p}_{\mathrm{e}} + \mathbf{p}_{\nu} + \mathbf{p}_{\mathrm{N}} = 0$$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_8ab01c66f6421fabc1c7663087427090d77f98ba855173a54383b5d8492be2c8.pdf}
+\end{figure}
+图3-5
+
+由于 $\mathbf{p}_{\mathrm{e}}$ 与 $\mathbf{p}_{\nu}$ 垂直，有
+
+$$p_{\mathrm{N}} = (p_{\mathrm{e}}^{2} + p_{\nu}^{2})^{1/2}$$
+
+代入已知数据，得
+
+$$p_{\mathrm{N}} = \sqrt{(1.2 \times 10^{-22})^{2} + (6.4 \times 10^{-23})^{2}}\ \mathrm{kg \cdot m \cdot s^{-1}} = 1.36 \times 10^{-22}\ \mathrm{kg \cdot m \cdot s^{-1}}$$
+
+图3-5中的 $\alpha$ 角为
+
+$$\alpha = \arctan\frac{p_{\mathrm{e}}}{p_{\nu}} = \arctan\frac{1.2 \times 10^{-22}}{6.4 \times 10^{-23}} = 61.9^{\circ}$$
+
+或者新原子核的动量 $\mathbf{p}_{\mathrm{N}}$ 与中微子动量 $\mathbf{p}_{\nu}$ 之间的夹角为 $\theta = 180^{\circ} - 61.9^{\circ} = 118.1^{\circ}$.
+
+\textcircled{1} 中微子常用符号 $\nu$ 表示，不带电，稳定。中微子的存在是在研究原子核的 $\beta$ 衰变时从理论上首先提出的，但由于它与其他物质的作用极为微弱，直到1956年才比较直接地在实验中被观察到。
+
+
+\textbf{例2}
+
+一枚返回式火箭以 $2.5 \times 10^{3}\ \mathrm{m \cdot s^{-1}}$ 的速率相对惯性系 $S$ 沿如图所示的 $Ox$ 轴正向飞行。设空气阻力不计。现由控制系统使火箭分离为两部分，前部分是质量为 $100\ \mathrm{kg}$ 的仪器舱，后部分是质量为 $200\ \mathrm{kg}$ 的火箭容器。若仪器舱相对火箭容器的水平速率为 $1.0 \times 10^{3}\ \mathrm{m \cdot s^{-1}}$，求仪器舱和火箭容器相对惯性系的速度。
+
+\textbf{解} 如图3-6所示，$S$ 系($Oxyz$)为惯性系。设 $v$ 为火箭分离前火箭相对 $S$ 系沿 $xx'$ 轴的速度，$v_{1}$ 和 $v_{2}$ 分别为火箭分离后仪器舱 $m_{1}$ 和火箭容器 $m_{2}$ 相对 $S$ 系的速度，$v'$ 为分离后仪器舱相对火箭容器的速度。取火箭容器为惯性系 $S'(O'x'y'z')$，$S'$ 系沿 $xx'$ 轴以速度 $v_{2}$ 相对 $S$ 系运动。由相对运动的速度公式(1-20)，有
+
+$$v_{1} = v_{2} + v'$$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_ffcb00441f7a4f27146f425c0eb832ea4a4c5508da7f338f6be79631a7f8aeb0.pdf}
+\end{figure}
+图3-6
+
+由于 $v_{1}$、$v_{2}$ 和 $v'$ 都在同一方向上，故上式为
+
+$$v_{1} = v_{2} + v'$$
+
+火箭分离前后，它在 $xx'$ 轴上没有受到外力作用，所以沿 $xx'$ 轴动量守恒，有
+
+$$(m_{1} + m_{2})v = m_{1}v_{1} + m_{2}v_{2}$$
+
+解上两式，得
+
+$$v_{2} = v - \frac{m_{1}}{m_{1} + m_{2}}v',\quad v_{1} = v + \frac{m_{2}}{m_{1} + m_{2}}v'$$
+
+代入数据，有
+
+$$v_{2} = 2.5 \times 10^{3} - \frac{100}{300} \times 1.0 \times 10^{3} = 2.17 \times 10^{3}\ \mathrm{m \cdot s^{-1}}$$
+$$v_{1} = 2.5 \times 10^{3} + \frac{200}{300} \times 1.0 \times 10^{3} = 3.17 \times 10^{3}\ \mathrm{m \cdot s^{-1}}$$
+
+$v_{1}$ 和 $v_{2}$ 都为正值，由此可知它们的速度方向相同，且与 $v$ 同向。只不过仪器舱经火箭推动后其速率变大，而火箭容器的速率却变小了，从而实现了动量的转移。
+
+\section{系统内质量移动问题}
+\label{sec:3-3}
+
+当系统内部的质量发生移动时，系统内各部分的质量、速度及动量要发生变化。这类由于质量移动而引起的速度及动量变化的问题是很多的。如砂粒流入车厢，柔软绳索落在桌面上，雨滴下落的加速度\textcircled{1}，以及火箭在飞行中由于燃料燃烧而射出大量粒子等，都属这类问题。其中，火箭飞行是特别有趣的问题。
+
+在火箭的运行过程中，火箭内部的燃料发生爆炸性的燃烧，产生的大量粒子流从火箭的末端沿与火箭运动相反的方向射出。设每个粒子相对火箭的速率均为 $u$，$u$ 叫做喷射速率。在这过程中，火箭里燃料的质量在减少，而粒子流的质量在增加。若把火箭、燃料和粒子流作为一个系统，那么虽然这个系统的总质量是守恒的，但有部分质量的燃料变为粒子了。
+
+为简单起见，我们讨论如图3-7所示的情况。设在时刻 $t$，火箭-燃料系统(简称系统)的质量为 $m'$，它相对某一选定的惯性系的速度为 $\mathbf{v}$；在 $t \to t + \Delta t$ 时间间隔内，有质量为 $\Delta m$ 的燃料变为粒子，并以速度 $\mathbf{u}$ 相对火箭喷射出去，此时系统则包括火箭、燃料以及由部分燃料变成的粒子流。在时刻 $t + \Delta t$ 火箭相对选定的惯性系的速度为 $\mathbf{v} + \Delta\mathbf{v}$，而粒子流相对此惯性系的速度则为 $\mathbf{v} + \Delta\mathbf{v} + \mathbf{u}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_4580abbabb490f2c8ff80a92569b41b795de5f14a2dac868fa3b670e240ce22f.pdf}
+\end{figure}
+图 3-7 火箭飞行原理
+
+按上述分析，在时刻 $t$，系统的动量为
+
+$$\mathbf{p}(t) = m'\mathbf{v}$$
+
+在时刻 $t + \Delta t$，系统的动量为
+
+$$\mathbf{p}(t + \Delta t) = (m' - \Delta m)(\mathbf{v} + \Delta\mathbf{v}) + \Delta m(\mathbf{v} + \Delta\mathbf{v} + \mathbf{u})$$
+
+在 $t \to t + \Delta t$ 时间间隔内，系统动量的增量为
+
+$$\Delta\mathbf{p} = \mathbf{p}(t + \Delta t) - \mathbf{p}(t)$$
+
+即
+
+$$\Delta\mathbf{p} = m'\Delta\mathbf{v} + \mathbf{u}\Delta m$$
+
+由上式可得动量随时间的变化率为
+
+$$\frac{\mathrm{d}\mathbf{p}}{\mathrm{d}t} = m'\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} + \mathbf{u}\frac{\mathrm{d}m}{\mathrm{d}t}$$
+
+式中 $\mathrm{d}m/\mathrm{d}t$ 是粒子流质量随时间的变化率，而它是由火箭中喷射出来的，故有
+
+$$\frac{\mathrm{d}m}{\mathrm{d}t} = -\frac{\mathrm{d}m'}{\mathrm{d}t}$$
+
+于是，上式可写成
+
+$$\frac{\mathrm{d}\mathbf{p}}{\mathrm{d}t} = m'\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} - \mathbf{u}\frac{\mathrm{d}m'}{\mathrm{d}t}$$
+
+从式(3-4b)我们已知道，作用于系统的合外力应等于系统的动量随时间的变化率。因此，若以 $\mathbf{F}$ 表示作用于系统的合外力，则有
+
+$$\mathbf{F} = \frac{\mathrm{d}\mathbf{p}}{\mathrm{d}t} = m'\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} - \mathbf{u}\frac{\mathrm{d}m'}{\mathrm{d}t}$$
+
+上式也可写成
+
+\begin{equation}
+m'\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = \mathbf{F} + \mathbf{u}\frac{\mathrm{d}m'}{\mathrm{d}t} \tag{3-6}
+\end{equation}
+
+$\mathbf{u}\frac{\mathrm{d}m'}{\mathrm{d}t}$ 叫做火箭发动机的推力。从上式可以看出，火箭的加速度是与外力 $\mathbf{F}$ 及推力的矢量和成正比的。当外力给定时，推力越大，火箭获得的加速度 $\mathrm{d}\mathbf{v}/\mathrm{d}t$ 也越大。从式(3-6)还可以看出，要使火箭获得较大的推力，必须使粒子流具有较大的喷射速率 $u$ 和较大的排出率 $\mathrm{d}m'/\mathrm{d}t$.如喷射速率为 $2000\ \mathrm{m \cdot s^{-1}}$，排出率为 $300\ \mathrm{kg \cdot s^{-1}}$，则火箭的推力为 $6 \times 10^{5}\ \mathrm{N}$.
+
+对于在远离地球的星际空间（即所谓自由空间）中飞行的火箭，可以认为不受外力作用，即 $\mathbf{F} = 0$.于是式(3-6)可写为
+
+$$m'\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = \mathbf{u}\frac{\mathrm{d}m'}{\mathrm{d}t}$$
+
+或
+
+$$m'\mathrm{d}\mathbf{v} = \mathbf{u}\,\mathrm{d}m'$$
+
+如设粒子流的喷射速度 $\mathbf{u}$ 为常矢量，且在 $t = 0$ 时刻，火箭的质量为 $m'_{0}$，速度为 $\mathbf{v}_{0}$，在 $t = t$ 时刻，火箭的质量为 $m'$，速度为 $\mathbf{v}$，那么对上式积分，得
+
+$$\int_{v_{0}}^{v} \mathrm{d}v = u\int_{m'_{0}}^{m'} \frac{\mathrm{d}m'}{m'}$$
+
+有
+
+$$v - v_{0} = u\ln\frac{m'}{m'_{0}} = -u\ln\frac{m'_{0}}{m'}$$
+
+应当注意，粒子流相对火箭的喷射速度 $\mathbf{u}$ 与火箭相对惯性系的速度方向相反。若选取 $\mathbf{v}$ 的方向为正向，上式可写为
+
+\begin{equation}
+v = v_{0} + u\ln\frac{m'_{0}}{m'} = v_{0} + u\ln N \tag{3-7}
+\end{equation}
+
+式中 $N = m'_{0}/m'$ 叫做质量比。显然，火箭的质量比越大，粒子流的喷射速率越大，火箭获得的速度也越大。然而，仅靠增加单级火箭的质量比或增大粒子流喷射速率来提高火箭的飞行速度是不够的。从目前的理论分析，粒子流喷射速率的理论值只能是 $5000\ \mathrm{m \cdot s^{-1}}$，而实际上能达到的喷射速率最多只是这个值的一半；此外，由于单级火箭燃料的运载量有限，因此质量比也不能很大。这就是说，依靠单级火箭是不能实现人造地球卫星或宇宙飞行器的发射的，必须采用多级火箭。
+
+视频：从火箭的发射谈动量迁移问题
+
+如有一人造地球卫星由三级火箭从地面静止发射，每级火箭的燃料燃烧完后便自动脱落。设想粒子流的喷射速率恒为 $u = 2.5\ \mathrm{km \cdot s^{-1}}$，且略去燃料用完后脱落燃料容器时而引起的箭体速度的改变。若一、二、三级火箭的质量比各为 $N_{1} = m'_{0}/m'_{1}$，$N_{2} = m'_{1}/m'_{2}$，$N_{3} = m'_{2}/m'_{3}$，其中 $m'_{0}$ 为三级火箭(含燃料)的初始总质量，$m'_{1}$ 为第二、三两级火箭的初始总质量，$m'_{2}$ 为第三级火箭的初始总质量。那么由式(3-7)可得，各级火箭中的燃料燃烧完后的速率各为
+
+$$v_{1} = u\ln N_{1},\quad v_{2} = v_{1} + u\ln N_{2},\quad v_{3} = v_{2} + u\ln N_{3}$$
+
+所以，第三级火箭中的燃料燃烧完后，人造地球卫星的速率为
+
+$$v_{3} = u(\ln N_{1} + \ln N_{2} + \ln N_{3}) = u\ln(N_{1} \times N_{2} \times N_{3})$$
+
+已知 $u = 2.5\ \mathrm{km \cdot s^{-1}}$，并设 $N_{1} = 4$，$N_{2} = 3$，$N_{3} = 2$，则由上式可算得 $v_{3} = 7.93\ \mathrm{km \cdot s^{-1}}$.这个速率已达人造地球卫星的入轨速率\textcircled{1}.实际上，上述计算只是一种估算，若计及燃料用完后储存燃料\textcircled{1}的容器脱落时引起的箭体速度的改变，计算还要复杂一点。
+
+
+\textbf{例}
+
+长为 $l$ 密度均匀的柔软链条，质量线密度为 $\lambda$，卷成一堆放在地面上(图3-8).手握链条的一端，以匀速 $v$ 将其上提。当链条一端被提离地面高度为 $y$ 时，求手的提力。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_e920de6ede5e46a2552b23db2a644b2984cc2a9c77c55f202d9620de4e3f6900.pdf}
+\end{figure}
+图3-8
+
+
+\textbf{解} 取地面为惯性参考系，地面上一点为坐标原点 $O$，竖直向上为 $Oy$ 轴正向。以整个链条为一系统。设在时刻 $t$，链条一端距原点的高度为 $y$，其速率为 $v$.由于在地面部分的链条的速度为零，故在时刻 $t$，链条的动量为
+
+$$\mathbf{p}(t) = \lambda y v\,\mathbf{j}$$
+
+由于 $\lambda$ 和 $v$ 均为常量，故链条的动量随时间的变化率为
+
+\begin{equation}
+\frac{\mathrm{d}\mathbf{p}}{\mathrm{d}t} = \lambda v\frac{\mathrm{d}y}{\mathrm{d}t}\mathbf{j} = \lambda v^{2}\mathbf{j} \tag{1}
+\end{equation}
+
+作用于整个链条上的外力，有手的提力 $\mathbf{F}$，重力 $\lambda y\mathbf{g}$ 和 $\lambda(l-y)\mathbf{g}$，以及地面对 $(l-y)$ 长链条的支持力 $\mathbf{F}_{\mathrm{N}}$.由上述的分析可知 $\mathbf{F}_{\mathrm{N}}$ 与 $\lambda(l-y)\mathbf{g}$ 的大小相等、方向相反，所以系统所受的合外力为
+
+\begin{equation}
+\mathbf{F} - \lambda y\mathbf{g} = (F - \lambda y g)\mathbf{j} \tag{2}
+\end{equation}
+
+由式(1)和式(2)得
+
+$$(F - \lambda y g)\mathbf{j} = \lambda v^{2}\mathbf{j}$$
+
+即
+
+\begin{equation}
+F = \lambda v^{2} + \lambda y g \tag{3}
+\end{equation}
+
+这个例题是已知运动状态求作用力，而第3-1节例2则是已知作用力求运动状态。
+
+\section{动能定理}
+\label{sec:3-4}
+
+\subsection{功}
+
+一质点在力的作用下沿路径 $AB$ 运动，如图3-9所示，在力 $\mathbf{F}$ 作用下质点发生元位移 $\mathrm{d}\mathbf{r}$，$\mathbf{F}$ 与 $\mathrm{d}\mathbf{r}$ 之间的夹角为 $\theta$.功定义为：力在位移方向的分量与该位移大小的乘积。按此定义，力 $\mathbf{F}$ 所做的元功为
+
+\begin{equation}
+\mathrm{d}W = F\cos\theta\,|\mathrm{d}\mathbf{r}| \tag{3-8a}
+\end{equation}
+
+如用 $\mathrm{d}s$ 表示 $|\mathrm{d}\mathbf{r}|$，即 $\mathrm{d}s = |\mathrm{d}\mathbf{r}|$，那么上式也可写成
+
+\begin{equation}
+\mathrm{d}W = F\cos\theta\,\mathrm{d}s \tag{3-8b}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_ea0b8c33f950aaa85cf812744bbe806b556dc7a41d6105643413f122afc6bbaf.pdf}
+\end{figure}
+图 3-9 功的定义
+
+从上式可以看出，当 $0^{\circ} \leqslant \theta < 90^{\circ}$ 时，功为正值，即力对质点做正功；当 $90^{\circ} < \theta \leqslant 180^{\circ}$ 时，功为负值，即力对质点做负功。
+
+由于力 $\mathbf{F}$ 和位移 $\mathrm{d}\mathbf{r}$ 均为矢量，从矢量的标积定义\textcircled{1}知，式(3-8a)等号右边为 $\mathbf{F}$ 与 $\mathrm{d}\mathbf{r}$ 的标积，即
+
+\begin{equation}
+\mathrm{d}W = \mathbf{F} \cdot \mathrm{d}\mathbf{r} \tag{3-8c}
+\end{equation}
+
+上式表明，虽然力和位移都是矢量，但它们的标积——功却是标量。
+
+如果把式(3-8a)写成 $\mathrm{d}W = F(|\mathrm{d}\mathbf{r}|\cos\theta)$，那么功的定义也可以说成是：质点的位移在力方向的分量和力的大小的乘积。这个叙述显然与前述功的定义是等效的。在具体问题中采用哪一种叙述，视方便而定。
+
+若有一质点沿如图3-10(a)所示的路径由点 $A$ 运动到点 $B$，而在这过程中作用于质点上的力的大小和方向都在改变。为求得在这过程中变力所做的功，我们把路径分成很多段位移元，使得在这些位移元里，力可近似看成是不变的。于是，质点从点 $A$ 运动到点 $B$ 的过程中，变力所做的功应等于力在每段位移元上所做元功的代数和，即
+
+\begin{equation}
+W = \int_{A}^{B} \mathbf{F} \cdot \mathrm{d}\mathbf{r} \tag{3-9a}
+\end{equation}
+
+
+上式是变力做功的表达式。
+
+功常用图示法来计算。如图3-10(b)所示，图中的曲线表示 $F\cos\theta$ 随路径变化的函数关系。曲线下面的面积等于变力所做功的代数值。
+
+在直角坐标系中，$\mathbf{F}$ 和 $\mathrm{d}\mathbf{r}$ 都是坐标 $x$、$y$、$z$ 的函数，即
+
+$$\mathbf{F} = F_{x}\mathbf{i} + F_{y}\mathbf{j} + F_{z}\mathbf{k}$$
+$$\mathrm{d}\mathbf{r} = \mathrm{d}x\mathbf{i} + \mathrm{d}y\mathbf{j} + \mathrm{d}z\mathbf{k}$$
+
+因此式(3-9a)亦可写成\textcircled{1}
+
+\begin{equation}
+W = \int_{A}^{B} (F_{x}\mathrm{d}x + F_{y}\mathrm{d}y + F_{z}\mathrm{d}z) \tag{3-9b}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_300d8ca34bf66fcde9989d5ccffac63b25dea1fdfe221d68b79ea7376c6a0c55.pdf}
+\end{figure}
+(a)
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_9f2a372389f21e0c9b7b4c72c923ab7b86dbaee478fa1c3f82da57a1eeffa654.pdf}
+\end{figure}
+(b)  
+图 3-10 变力的功
+
+式(3-9b)是变力做功的另一数学表达式，它与式(3-9a)是等同的。
+
+若有几个力同时作用在质点上，它们所做的功是多少呢？设有 $\mathbf{F}_{1},\mathbf{F}_{2},\mathbf{F}_{3},\cdots,\mathbf{F}_{i},\cdots$ 作用在质点上，它们的合力为 $\mathbf{F} = \mathbf{F}_{1} + \mathbf{F}_{2} + \mathbf{F}_{3} + \cdots + \mathbf{F}_{i} + \cdots$.由功的定义式(3-9a)知，此合力所做的功为
+
+$$W = \int \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int (\mathbf{F}_{1} + \mathbf{F}_{2} + \mathbf{F}_{3} + \dots + \mathbf{F}_{i} + \dots) \cdot \mathrm{d}\mathbf{r}$$
+
+由矢量标积的分配律\textcircled{2}，上式为
+
+$$W = \int \mathbf{F}_{1} \cdot \mathrm{d}\mathbf{r} + \int \mathbf{F}_{2} \cdot \mathrm{d}\mathbf{r} + \int \mathbf{F}_{3} \cdot \mathrm{d}\mathbf{r} + \cdots + \int \mathbf{F}_{i} \cdot \mathrm{d}\mathbf{r} + \cdots$$
+
+即
+
+\begin{equation}
+W = W_{1} + W_{2} + W_{3} + \cdots + W_{i} + \cdots \tag{3-10}
+\end{equation}
+
+式(3-10)表明，合力对质点所做的功，等于每个分力所做功的代数和。
+
+在国际单位制中，力的单位是 $\mathrm{N}$，位移的单位是 $\mathrm{m}$，所以功的单位是 $\mathrm{N \cdot m}$，这个单位叫做焦耳(J).
+
+功率定义为力在单位时间内所做的功，即
+
+\begin{equation}
+P = \frac{\mathrm{d}W}{\mathrm{d}t} = \mathbf{F} \cdot \mathbf{v} \tag{3-11}
+\end{equation}
+
+在国际单位制中，功率的单位名称为瓦特(watt)，简称瓦，符号为 $\mathrm{W}$.$1\ \mathrm{kW} = 10^{3}\ \mathrm{W}$.
+
+
+\textbf{例1}
+
+质量为 $m$ 的小球竖直落入水中，刚接触水面时其速率为 $v_{0}$.设此球在水中所受的浮力与重力相等，水的阻力为 $\mathbf{F}_{\mathrm{r}} = -b\mathbf{v}$，$b$ 为一常量。求阻力对球做功与时间的函数关系。
+
+\textbf{解} 由于阻力随球的速率而变化，故本题属变力做功问题。取水面上某点为坐标原点 $O$，竖直向下的轴为 $Ox$ 轴正向。由功的定义可知
+
+$$W = \int \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int -bv\,\mathrm{d}x = -\int bv\frac{\mathrm{d}x}{\mathrm{d}t}\mathrm{d}t$$
+
+即
+
+\begin{equation}
+W = -b\int v^{2}\mathrm{d}t \tag{1}
+\end{equation}
+
+又由第2-4节例5的式(5)知，仅在阻力作用下，物体下落速度与时间的关系为
+
+\begin{equation}
+v = v_{0}\mathrm{e}^{-\frac{b}{m}t} \tag{2}
+\end{equation}
+
+$m$ 是下落物体的质量，在这里就是球的质量。将式(2)代入式(1)，有
+
+$$W = -bv_{0}^{2}\int \mathrm{e}^{-\frac{2b}{m}t}\mathrm{d}t$$
+
+如以小球刚落入水面时为计时起点，即 $t_{0} = 0$，那么上式的积分为
+
+$$W = -bv_{0}^{2}\int_{0}^{t} \mathrm{e}^{-\frac{2b}{m}t}\mathrm{d}t = -bv_{0}^{2}\left(\frac{m}{2b}\right)\left(\mathrm{e}^{-\frac{2b}{m}t} - 1\right)$$
+
+即
+
+$$W = \frac{1}{2}mv_{0}^{2}(\mathrm{e}^{-\frac{2b}{m}t} - 1)$$
+
+\subsection{质点的动能定理}
+
+下面我们讨论力对空间累积作用的效果，从而得出力对质点做功与其动能变化之间的关系。
+
+如图3-11所示，一质量为 $m$ 的质点在合力 $\mathbf{F}$ 作用下，自点 $A$ 沿曲线移动到点 $B$，它在点 $A$ 和点 $B$ 的速率分别为 $v_{1}$ 和 $v_{2}$.设作用在位移元 $\mathrm{d}\mathbf{r}$ 上的合力 $\mathbf{F}$ 与 $\mathrm{d}\mathbf{r}$ 之间的夹角为 $\theta$.由式(3-8)可得，合力 $\mathbf{F}$ 对质点所做的元功为
+
+$$\mathrm{d}W = \mathbf{F} \cdot \mathrm{d}\mathbf{r} = F\cos\theta\,|\mathrm{d}\mathbf{r}|$$
+
+由牛顿第二定律及切向加速度 $a_{\mathrm{t}}$ 的定义，有
+
+$$F\cos\theta = ma_{\mathrm{t}} = m\frac{\mathrm{d}v}{\mathrm{d}t}$$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_ee5a0a3c403b66d5610655b92ca65974a7ca7e7f8943bcda5b2f9c824ecf2146.pdf}
+\end{figure}
+图 3-11 动能定理
+
+考虑到 $|\mathrm{d}\mathbf{r}| = \mathrm{d}s$，而 $\mathrm{d}s = v\mathrm{d}t$，可得
+
+$$\mathrm{d}W = m\frac{\mathrm{d}v}{\mathrm{d}t}\mathrm{d}s = mv\,\mathrm{d}v$$
+
+于是，质点自点 $A$ 移至点 $B$ 这一过程中，合力所做的总功为
+
+\begin{equation}
+W = \int_{v_{1}}^{v_{2}} mv\,\mathrm{d}v = \frac{1}{2}mv_{2}^{2} - \frac{1}{2}mv_{1}^{2} \tag{3-12a}
+\end{equation}
+
+上式表明，合力对质点做功的结果使得 $\frac{1}{2}mv^{2}$ 这个量获得了增量，而 $\frac{1}{2}mv^{2}$ 是与质点的运动状态有关的参量，叫做质点的动能，用 $E_{\mathrm{k}}$ 表示，即
+
+$$E_{\mathrm{k}} = \frac{1}{2}mv^{2}$$
+
+这样，$E_{\mathrm{k1}} = \frac{1}{2}mv_{1}^{2}$ 和 $E_{\mathrm{k2}} = \frac{1}{2}mv_{2}^{2}$ 分别表示质点在起始和终了位置时的动能。式(3-12a)可写成
+
+\begin{equation}
+W = E_{\mathrm{k2}} - E_{\mathrm{k1}} \tag{3-12b}
+\end{equation}
+
+上式表明，合力对质点所做的功等于质点动能的增量。这个结论就叫做质点的动能定理.$E_{\mathrm{k1}}$ 称为初动能，而 $E_{\mathrm{k2}}$ 称为末动能。
+
+关于质点的动能定理还应说明以下两点：
+
+(1)功与动能之间的联系和区别。只有力对质点做功，才能使质点的动能发生变化，功是能量变化的量度。由于功是与在力作用下质点的位置移动过程相联系的，故功是一个过程量。而动能则是取决于质点的运动状态的，故它是运动状态的函数。
+
+(2)与牛顿第二定律一样，动能定理也适用于惯性系。此外，在不同的惯性系中，质点的位移和速度都是不同的，因此，功和动能依赖于惯性系的选取。但对不同的惯性系，动能定理的形式相同。
+
+动能的单位和量纲与功的单位和量纲相同。
+
+应该指出，应用动能定理时要计算力的线积分，故必须知道质点的运动路径。然而在许多情况下，这往往又是十分困难的。值得高兴的是，有些力的线积分与积分路径无关，只与质点的起始和终了位置有关，这些力就是下一节要讲到的保守力。
+
+
+\textbf{例2}
+
+如图3-12所示，一质量为 $1.0\ \mathrm{kg}$ 的小球系在长为 $1.0\ \mathrm{m}$ 的细绳下端，绳的上端固定在天花板上。起初把绳子放在与竖直线成 $\theta_{0} = 30^{\circ}$ 角处，然后放手使小球沿圆弧下落。试求绳与竖直线成 $\theta = 10^{\circ}$ 角时小球的速率。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_a2e7657736a9cc929ed767c4915220f06e839c58e8355c1c07f1934d37aaa9e9.pdf}
+\end{figure}
+图3-12
+
+
+\textbf{解} 设小球的质量为 $m$，细绳长为 $l$，在起始时刻细绳与竖直线的夹角为 $\theta_{0}$，小球的速率 $v_{0} = 0$.在某一时刻细绳与竖直线的夹角为 $\theta$，小球的速率为 $v$，小球受到绳的拉力 $\mathbf{F}_{\mathrm{T}}$ 和重力 $\mathbf{P}$ 的作用。由功的计算式(3-8)可知，在合力作用下，小球在圆弧上有无限小位移 $\mathrm{d}s$ 时，合力 $\mathbf{F}$ 做的功为
+
+\begin{equation}
+\mathrm{d}W = \mathbf{F} \cdot \mathrm{d}s = \mathbf{F}_{\mathrm{T}} \cdot \mathrm{d}s + \mathbf{P} \cdot \mathrm{d}s \tag{1}
+\end{equation}
+
+由于 $\mathbf{F}_{\mathrm{T}}$ 的方向始终与小球运动方向垂直，故 $\mathbf{F}_{\mathrm{T}} \cdot \mathrm{d}s = 0$，而
+
+$$\mathbf{P} \cdot \mathrm{d}s = P\cos\varphi\,\mathrm{d}s$$
+
+其中 $\varphi$ 为 $\mathbf{P}$ 与 $\mathrm{d}s$ 之间的夹角，由于 $\varphi + \theta = \pi/2$，故
+
+$$\mathbf{P} \cdot \mathrm{d}s = P\sin\theta\,\mathrm{d}s$$
+
+从图3-12可知，位移 $\mathrm{d}s$ 的大小 $\mathrm{d}s = -l\mathrm{d}\theta$.于是式(1)可写成
+
+$$\mathrm{d}W = \mathbf{P} \cdot \mathrm{d}s = -mgl\sin\theta\,\mathrm{d}\theta$$
+
+在摆角由 $\theta_{0}$ 改变为 $\theta$ 的过程中，合力所做的功为
+
+\begin{equation}
+W = -mgl\int_{\theta_{0}}^{\theta} \sin\theta\,\mathrm{d}\theta = mgl(\cos\theta - \cos\theta_{0}) \tag{2}
+\end{equation}
+
+由动能定理式(3-12)，得
+
+$$W = mgl(\cos\theta - \cos\theta_{0}) = \frac{1}{2}mv^{2} - \frac{1}{2}mv_{0}^{2}$$
+
+由题意知 $v_{0} = 0$，故绳与竖直线成 $\theta$ 角时，小球的速率为
+
+$$v = \sqrt{2gl(\cos\theta - \cos\theta_{0})}$$
+
+把已知数据 $l = 1.0\ \mathrm{m}$，$\theta_{0} = 30^{\circ}$，$\theta = 10^{\circ}$ 代入上式，得
+
+$$v = \sqrt{2 \times 9.8 \times 1.0 \times (\cos 10^{\circ} - \cos 30^{\circ})}\ \mathrm{m \cdot s^{-1}} = 1.53\ \mathrm{m \cdot s^{-1}}$$
+
+\section{保守力与非保守力 势能}
+\label{sec:3-5}
+
+上一节介绍了作为机械运动能量之一的动能，本节将介绍另一种机械能——势能。为此，我们将从万有引力、弹性力以及摩擦力等力的做功特点出发，引出保守力和非保守力概念，然后介绍引力势能、弹性势能和重力势能。
+
+\subsection{万有引力和弹性力做功的特点}
+
+\subsubsection{万有引力做功}
+
+如图3-13所示，有两个质量分别为 $m$ 和 $m'$ 的质点，其中质点 $m'$ 固定不动\textcircled{1}，$m$ 经任一路径由点 $A$ 运动到点 $B$.如取 $m'$ 的位置为坐标原点 $O$，那么 $A$、$B$ 两点对 $m'$ 的距离分别为 $r_{A}$ 和 $r_{B}$.设在某一时刻质点 $m$ 距质点 $m'$ 的距离为 $r$，其位矢为 $\mathbf{r}$，这时质点 $m$ 受到质点 $m'$ 的万有引力为
+
+$$\mathbf{F} = -G\frac{m'm}{r^{2}}\mathbf{e}_{r}$$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_b7b8bd84cf60472cd6849de8d804a7d47bd6df1c34579b124b2f7649117558fd.pdf}
+\end{figure}
+图 3-13 万有引力做功
+
+$\mathbf{e}_{r}$ 为沿位矢 $\mathbf{r}$ 的单位矢量。当 $m$ 沿路径移动位移元 $\mathrm{d}\mathbf{r}$ 时，万有引力做的功为
+
+$$\mathrm{d}W = \mathbf{F} \cdot \mathrm{d}\mathbf{r} = -G\frac{m'm}{r^{2}}\mathbf{e}_{r} \cdot \mathrm{d}\mathbf{r}$$
+
+从图3-13中可以看出
+
+$$\mathbf{e}_{r} \cdot \mathrm{d}\mathbf{r} = |\mathbf{e}_{r}||\mathrm{d}\mathbf{r}|\cos\theta = |\mathrm{d}\mathbf{r}|\cos\theta = \mathrm{d}r$$
+
+于是，上式可写为
+
+$$\mathrm{d}W = -G\frac{m'm}{r^{2}}\mathrm{d}r$$
+
+所以，质点 $m$ 从点 $A$ 沿任一路径到达点 $B$ 的过程中，万有引力做的功为
+
+$$W = \int_{A}^{B} \mathrm{d}W = -Gm'm\int_{r_{A}}^{r_{B}} \frac{1}{r^{2}}\mathrm{d}r$$
+
+即
+
+\begin{equation}
+W = Gm'm\left(\frac{1}{r_{B}} - \frac{1}{r_{A}}\right) \tag{3-13}
+\end{equation}
+
+上式表明，当质点的质量 $m'$ 和 $m$ 给定时，万有引力做的功只取决于质点 $m$ 的起始和终了的位置($r_{A}$ 和 $r_{B}$)，而与所经过的路径无关。这是万有引力做功的一个重要特点。
+
+\subsubsection{弹性力做功}
+
+图3-14所示是一放置在光滑平面上的弹簧，弹簧的一端固定，另一端与一质量为 $m$ 的物体相连接。当弹簧在水平方向不受外力作用时，它将不发生形变，此时物体位于点 $O$(即位于 $x = 0$ 处)，这个位置叫做平衡位置。现以平衡位置 $O$ 为坐标原点，向右为 $Ox$ 轴正向。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_fd6864ee08e357fdebb1878ccab0c3d863cab36fa5faec1dd962039098b12bc6.pdf}
+\end{figure}
+图3-14 弹簧的伸长
+
+若物体受到沿 $Ox$ 轴正向的外力 $\mathbf{F}'$ 作用，弹簧将沿 $Ox$ 轴正向被拉长，弹簧的伸长量为 $x$.根据胡克定律，在弹性限度内，弹簧的弹性力 $\mathbf{F}$ 与弹簧的伸长量 $x$ 之间的关系为
+
+$$\mathbf{F} = -kx\mathbf{i}$$
+
+式中 $k$ 称为弹簧的弹性系数。在弹簧被拉长的过程中，弹性力是变力(图3-15).但弹簧位移为 $\mathrm{d}x$ 时的弹性力 $\mathbf{F}$ 可近似看成是不变的。于是，弹簧位移为 $\mathrm{d}x$ 时，弹性力做的元功为
+
+$$\mathrm{d}W = \mathbf{F} \cdot \mathrm{d}x = -kx\mathbf{i} \cdot \mathrm{d}x\mathbf{i} = -kx\mathrm{d}x$$
+
+这样，弹簧的伸长量由 $x_{1}$ 变到 $x_{2}$ 时，弹性力所做的功就等于各个元功之和，数值上等于图3-15所示梯形的面积。由积分计算可得
+
+\begin{equation}
+W = \int \mathrm{d}W = -k\int_{x_{1}}^{x_{2}} x\mathrm{d}x = -\frac{1}{2}kx_{2}^{2} + \frac{1}{2}kx_{1}^{2} \tag{3-14}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_0d082ab0cac2ff1f25700a46a342b2e0a0aac4ce3d4026ca913e6a70832a9b05.pdf}
+\end{figure}
+图3-15 弹性力做的功
+
+从式(3-14)可以看出，对在弹性限度内具有给定弹性系数的弹簧来说，弹性力所做的功只由弹簧起始和终了的位置($x_{1}$ 和 $x_{2}$)决定，而与弹性形变的过程无关。这一特点与万有引力做功的特点是相同的。
+
+应当指出，这里所用的弹簧-物体系统，虽只是一个特例，但上述结论适用于一切弹性力作用的系统。
+
+\subsection{保守力与非保守力 保守力做功的数学表达式}
+
+从上述对万有引力和弹性力做功的讨论中可以看出，它们所做的功只与质点的始末位置有关，而与路径无关。这是它们的一个共同特点。我们把具有这种特点的力叫做保守力。除了上面所讲的万有引力和弹性力是保守力外，电荷间相互作用的库仑力也是保守力。
+
+如何用一个统一的数学式，把各种保守力做功与路径无关这一特点表达出来呢？
+
+如图3-16(a)所示，设一质点在保守力 $\mathbf{F}$ 作用下自点 $A$ 沿路径 $ACB$ 到达点 $B$，或沿路径 $ADB$ 到达点 $B$.根据保守力做功与路径无关的特点，有\textcircled{1}
+
+\begin{equation}
+W_{ACB} = W_{ADB} = \int_{ACB} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_{ADB} \mathbf{F} \cdot \mathrm{d}\mathbf{r} \tag{3-15}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_2dee4fe79a302a8465f2ee8c7152799e23e51c1e55c0f0afcdf03b3e62da04f1.pdf}
+\end{figure}
+(a)
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_349dffc3488c0a6dadd5b65878fbba851d3abee64ab09f0d2083cd6d4c1cf0d5.pdf}
+\end{figure}
+(b)  
+图 3-16 保守力做功
+
+显然，此积分结果只是 $A$、$B$ 两点位置的函数。如果质点沿如图3-16(b)所示的 $ACBDA$ 闭合路径运动一周时，保守力对质点做的功为
+
+$$W = \oint_{l} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_{ACB} \mathbf{F} \cdot \mathrm{d}\mathbf{r} + \int_{BDA} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$$
+
+由于
+
+$$\int_{BDA} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = -\int_{ADB} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$$
+
+所以，上式为
+
+$$W = \oint_{l} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_{ACB} \mathbf{F} \cdot \mathrm{d}\mathbf{r} - \int_{ADB} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$$
+
+由式(3-15)知，上式为
+
+\begin{equation}
+W = \oint \mathbf{F} \cdot \mathrm{d}\mathbf{r} = 0 \tag{3-16}
+\end{equation}
+
+上式表明，质点沿任意闭合路径运动一周时，保守力对它所做的功为零。式(3-16)是反映保守力做功特点的数学表达式。无论是万有引力、弹性力还是库仑力，它们沿闭合路径做功都符合式(3-16).此外还应指出，式(3-16)是根据式(3-15)得出的，所以，我们可以说，保守力做功与路径无关的特点与保守力沿任意闭合路径一周做功为零的特点是一致的，也是等效的。
+
+然而，在物理学中并非所有的力都具有做功与路径无关这一特点，例如常见的摩擦力，它所做的功就与路径有关，路径越长，摩擦力做的功也越大。显然，摩擦力做功就不具有保守力做功的特点。另外，还有一些力做功也与路径有关，如磁场对电流作用的安培力做的功就与路径有关。我们把这种做功与路径有关的力叫做非保守力。摩擦力就是一种非保守力。
+
+\subsection{势能}
+
+从上面的讨论中，我们知道这些保守力做功均只与质点的始末位置有关，那么，此类功一定可以写成某个状态量的差值。为此，可以引入势能概念。我们把与质点位置有关的能量称为质点的势能，用符号 $E_{\mathrm{p}}$ 表示。于是，万有引力和弹性力的势能分别为
+
+引力势能
+
+\begin{equation}
+E_{\mathrm{p}} = -G\frac{m'm}{r} \tag{3-17a}
+\end{equation}
+
+弹性势能
+
+\begin{equation}
+E_{\mathrm{p}} = \frac{1}{2}kx^{2} \tag{3-17b}
+\end{equation}
+
+质点在地球表面附近距地面高为 $y$ 时，具有的引力势能称为重力势能，其值为 $E_{\mathrm{p}} = mgy$.它可由式(3-17a)求得。由式(3-17a)可知，质点在距地球表面为 $y$ 处的引力势能与在地球表面上的引力势能之差为
+
+$$E_{\mathrm{p},R_{\mathrm{E}}+y} - E_{\mathrm{p},R_{\mathrm{E}}} = -Gmm_{\mathrm{E}}\left(\frac{1}{R_{\mathrm{E}} + y} - \frac{1}{R_{\mathrm{E}}}\right) = Gmm_{\mathrm{E}}\frac{y}{R_{\mathrm{E}}(R_{\mathrm{E}} + y)}$$
+
+式中 $R_{\mathrm{E}}$ 和 $m_{\mathrm{E}}$ 分别为地球的半径和质量。由于质点位于地球表面附近，故 $R_{\mathrm{E}}(R_{\mathrm{E}} + y) \approx R_{\mathrm{E}}^{2}$，上式可近似写成
+
+$$E_{\mathrm{p},R_{\mathrm{E}}+y} - E_{\mathrm{p},R_{\mathrm{E}}} \approx G\frac{mm_{\mathrm{E}}}{R_{\mathrm{E}}^{2}}y$$
+
+由于地球表面附近重力加速度 $g = Gm_{\mathrm{E}}/R_{\mathrm{E}}^{2}$，且取地球表面作为重力势能为零的参考点，即 $E_{\mathrm{p},R_{\mathrm{E}}} = 0$，那么，从上式可得 $E_{\mathrm{p},R_{\mathrm{E}}+y} = mgy$，一般写成
+
+\begin{equation}
+E_{\mathrm{p}} = mgy \tag{3-17c}
+\end{equation}
+
+因此，重力做功一般也可写为
+
+\begin{equation}
+W = -(mgy_{2} - mgy_{1}) \tag{3-17d}
+\end{equation}
+
+式中 $y_{1}$ 和 $y_{2}$ 分别为始点和终点距地面的高度。
+
+式(3-13)、式(3-14)和式(3-17d)可统一写成
+
+\begin{equation}
+W = -(E_{\mathrm{p}2} - E_{\mathrm{p}1}) = -\Delta E_{\mathrm{p}} \tag{3-18}
+\end{equation}
+
+上式表明，保守力对质点做的功等于质点势能增量的负值。
+
+在一维的情况下，由式(3-18)可得
+
+$$\int_{x}^{x+\mathrm{d}x} F(x)\mathrm{d}x = -\Delta E_{\mathrm{p}}(x) = -[E_{\mathrm{p}}(x + \Delta x) - E_{\mathrm{p}}(x)]$$
+
+对于足够小的 $\Delta x$ 来说，在积分范围内保守力 $F(x)$ 可视为恒定的，于是有
+
+$$F(x) = -\frac{\Delta E_{\mathrm{p}}(x)}{\Delta x}$$
+
+在 $\Delta x \to 0$ 的情况下，得
+
+\begin{equation}
+F(x) = -\frac{\mathrm{d}E_{\mathrm{p}}(x)}{\mathrm{d}x} \tag{3-19}
+\end{equation}
+
+上式表明，作用于质点上的在 $Ox$ 轴上的保守力，等于势能对坐标 $x$ 的导数的负值。
+
+为加深对势能的理解，我们再作一些讨论。
+
+(1)势能是状态的函数。在保守力作用下，只要质点的起始和终了位置确定了，保守力所做的功也就确定了，而与所经过的路径是无关的。所以说，势能是坐标的函数，亦即是状态的函数，即 $E_{\mathrm{p}} = E_{\mathrm{p}}(x,y,z)$.前面还说过，动能亦是状态的函数，$E_{\mathrm{k}} = E_{\mathrm{k}}(v_{x},v_{y},v_{z})$.
+
+(2)势能具有相对性。势能的值与势能零点的选取有关。一般选地面的重力势能为零，引力势能的零点取在无限远处，而水平放置的弹簧处于平衡位置时，其弹性势能为零。当然，势能零点也可以任意选取，选取不同的势能零点，质点的势能就将具有不同的值。所以，通常说势能具有相对性。但也应当注意，任意两点间的势能之差却具有绝对性。
+
+(3)势能是属于系统的。势能是由于系统内各物体间具有保守力作用而产生的，因而它是属于系统的。单独谈单个质点的势能是没有意义的。这样，弹性势能和引力势能就是属于弹性力和引力系统的。应当注意，在平常叙述时，常将地球与质点系统的重力势能说成是质点的，这只是为了叙述上的简便，其实它是属于地球和质点系统的。至于质点的引力势能和弹性势能，也都是这样。
+
+\subsection{势能曲线}
+
+从上述讨论可以看出，当坐标系和势能零点一经确定后，质点的势能便仅是坐标的函数，即 $E_{\mathrm{p}} = E_{\mathrm{p}}(x,y,z)$.按此函数画出的势能随坐标变化的曲线，称为势能曲线。图3-17是重力势能的势能曲线，该曲线是一条直线。图3-18是弹性势能的势能曲线，该曲线是一条通过原点的抛物线。原点为平衡位置，其势能为零，它是弹性势能的最小值。图3-19是万有引力势能的势能曲线，是一条双曲线。从图中可见，当 $r \to \infty$ 时，引力势能趋于零，这与前面规定在无限远处万有引力势能为零是一致的。
+
+应当强调指出，势能曲线不仅给出势能在空间的分布，而且还可以表示系统的稳定状态。例如在图3-18的弹性势能曲线上，由式(3-19)可得点 $A$ 处的 $\mathrm{d}E_{\mathrm{p}}/\mathrm{d}x > 0$，故该处的弹性力是负的；而点 $B$ 处的 $\mathrm{d}E_{\mathrm{p}}/\mathrm{d}x < 0$，故点 $B$ 处的弹性力是正的；而在点 $O$ 处，有 $\mathrm{d}E_{\mathrm{p}}/\mathrm{d}x = 0$，即点 $O$ 处弹性力为零，弹性势能亦为零，故点 $O$ 是一维弹簧振子的平衡位置。这就是说，无论是向左或向右偏离平衡位置点 $O$，质点都将受到指向平衡位置的弹性力。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_21c86d90b5065f991b739f97008c54ceac9151240f22e35a6df44c87a21f8b4a.pdf}
+\end{figure}
+图3-17 重力势能曲线
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_5b791ce2449da3f6887ee24b0cd53df7893b290c5223fe249b9d40fda40a6958.pdf}
+\end{figure}
+图3-18 弹性势能曲线
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_0e1e87b598c74301f8439c6135a98d23885b21b2056ad21329b78dc0cf7f7ad6.pdf}
+\end{figure}
+图3-19 万有引力势能曲线
+\section{功能原理 机械能守恒定律}
+\label{sec:3-6}
+
+前面我们讨论了质点机械运动的能量——动能和势能，以及合力对质点做功引起质点动能改变的动能定理。可是，在许多实际问题中，我们需要研究由许多质点所构成的系统。这时系统内的质点，既受到系统内各质点之间相互作用的内力，又可能受到系统外的质点对系统内质点作用的外力。
+
+\subsection{质点系的动能定理}
+
+设一系统内有 $n$ 个质点，作用于各个质点的力所做的功分别为 $W_{1},W_{2},W_{3},\cdots$，使各质点由初动能 $E_{\mathrm{k}10},E_{\mathrm{k}20},E_{\mathrm{k}30},\cdots$ 改变为末动能 $E_{\mathrm{k}1},E_{\mathrm{k}2},E_{\mathrm{k}3},\cdots$.由质点的动能定理式(3-12)，可得
+
+$$\begin{aligned} W_{1} &= E_{\mathrm{k}1} - E_{\mathrm{k}10} \\ W_{2} &= E_{\mathrm{k}2} - E_{\mathrm{k}20} \\ W_{3} &= E_{\mathrm{k}3} - E_{\mathrm{k}30} \\ &\ \cdots\cdots\cdots\cdots \end{aligned}$$
+
+以上各式相加，有
+
+\begin{equation}
+\sum_{i=1}^{n} W_{i} = \sum_{i=1}^{n} E_{\mathrm{k}i} - \sum_{i=1}^{n} E_{\mathrm{k}i0} \tag{3-20}
+\end{equation}
+
+式中 $\sum_{i=1}^{n} E_{\mathrm{k}i0}$ 是系统内 $n$ 个质点的初动能之和，$\sum_{i=1}^{n} E_{\mathrm{k}i}$ 是这些质点的末动能之和，$\sum_{i=1}^{n} W_{i}$ 则是作用在 $n$ 个质点上的力所做的功之和。因此，上式的物理意义是：作用于质点系的力所做的功，等于该质点系的动能增量。这也叫做质点系的动能定理。
+
+正如前面所说，系统内的质点所受的力，既有来自系统外的外力，也有来自系统内各质点间相互作用的内力，因此，作用于质点系的力所做的功 $\sum W_{i}$，应是一切外力对质点系所做的功 $\sum W_{i}^{\mathrm{ex}} = W^{\mathrm{ex}}$ 与质点系内一切内力所做的功 $\sum W_{i}^{\mathrm{in}} = W^{\mathrm{in}}$ 之和，即
+
+$$\sum_{i=1}^{n} W_{i} = \sum_{i=1}^{n} W_{i}^{\mathrm{ex}} + \sum_{i=1}^{n} W_{i}^{\mathrm{in}} = W^{\mathrm{ex}} + W^{\mathrm{in}}$$
+
+这样式(3-20)亦可写成
+
+\begin{equation}
+W^{\mathrm{ex}} + W^{\mathrm{in}} = \sum_{i=1}^{n} E_{\mathrm{k}i} - \sum_{i=1}^{n} E_{\mathrm{k}i0} \tag{3-21}
+\end{equation}
+
+这是质点系动能定理的另一数学表达式，它表明，质点系的动能的增量等于作用于质点系的一切外力做的功与一切内力做的功之和。
+
+\subsection{质点系的功能原理}
+
+前面已经指出，作用于质点系的力有保守力与非保守力。因此，如以 $W_{\mathrm{c}}^{\mathrm{in}}$ 表示质点系内各保守内力做功之和，$W_{\mathrm{nc}}^{\mathrm{in}}$ 表示质点系内各非保守内力做功之和，那么，质点系内一切内力所做的功则应为
+
+$$W^{\mathrm{in}} = W_{\mathrm{c}}^{\mathrm{in}} + W_{\mathrm{nc}}^{\mathrm{in}}$$
+
+此外，从式(3-18)已知，系统内保守力做的功等于势能增量的负值，因此，有
+
+$$W_{\mathrm{c}}^{\mathrm{in}} = -\left(\sum_{i=1}^{n} E_{\mathrm{p}i} - \sum_{i=1}^{n} E_{\mathrm{p}i0}\right)$$
+
+考虑了以上两点，式(3-21)可写为
+
+\begin{equation}
+W^{\mathrm{ex}} + W_{\mathrm{nc}}^{\mathrm{in}} = \left(\sum_{i=1}^{n} E_{\mathrm{k}i} + \sum_{i=1}^{n} E_{\mathrm{p}i}\right) - \left(\sum_{i=1}^{n} E_{\mathrm{k}i0} + \sum_{i=1}^{n} E_{\mathrm{p}i0}\right) \tag{3-22}
+\end{equation}
+
+在力学中，动能和势能统称为机械能。若以 $E_{0}$ 和 $E$ 分别代表质点系的初机械能和末机械能，那么，式(3-22)可写成
+
+\begin{equation}
+W^{\mathrm{ex}} + W_{\mathrm{nc}}^{\mathrm{in}} = E - E_{0} \tag{3-23}
+\end{equation}
+
+上式表明，质点系的机械能的增量等于外力与非保守内力做功之和。这就是质点系的功能原理。
+
+功和能量既有联系又是有区别的。功总是和能量的变化与转化过程相联系，功是能量变化与转化的一种量度。而能量是代表质点系统在一定状态下所具有的做功本领，它和质点系统的状态有关，对机械能来说，它与质点系统的机械运动状态(即位置和速度)有关。
+
+\subsection{机械能守恒定律}
+
+从质点系的功能原理式(3-23)可以看出，当外力对质点系不做功 $W^{\mathrm{ex}} = 0$，质点系内的非保守力亦不做功 $W_{\mathrm{nc}}^{\mathrm{in}} = 0$，有
+
+\begin{equation}
+E = E_{0} \tag{3-24a}
+\end{equation}
+
+即
+
+\begin{equation}
+\sum E_{\mathrm{k}i} + \sum E_{\mathrm{p}i} = \sum E_{\mathrm{k}i0} + \sum E_{\mathrm{p}i0} \tag{3-24b}
+\end{equation}
+
+它的物理意义是：当作用于质点系的外力和非保守内力均不做功，此时质点系内的动能和势能可以相互转化，但质点系的总机械能是守恒的。这就是机械能守恒定律。
+
+机械能守恒定律的数学表达式(3-24)还可以写成
+
+$$\sum E_{\mathrm{k}i} - \sum E_{\mathrm{k}i0} = -\left(\sum E_{\mathrm{p}i} - \sum E_{\mathrm{p}i0}\right)$$
+
+即
+
+\begin{equation}
+\Delta E_{\mathrm{k}} = -\Delta E_{\mathrm{p}} \tag{3-25}
+\end{equation}
+
+可见，在满足机械能守恒的条件下，质点系内的动能和势能可以相互转化，但动能和势能之和却是不变的。所以说，在机械能守恒定律中，机械能是不变量或守恒量。而质点系内的动能和势能之间的转化则是通过质点系内的保守力做功($W_{\mathrm{c}}^{\mathrm{in}}$)来实现的。
+
+
+\textbf{例1}
+
+如图3-20所示，一雪橇从高度为 $50\ \mathrm{m}$ 的山顶上点 $A$ 沿冰道由静止下滑，山顶到山下的坡道长为 $500\ \mathrm{m}$.雪橇滑至山下点 $B$ 后，又沿水平冰道继续滑行，滑行若干米后停止在 $C$ 处。若雪橇与冰道的摩擦因数为 $0.050$.求此雪橇沿水平冰道滑行的路程。点 $B$ 附近可视为连续弯曲的冰道，略去空气阻力的作用。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_d063d7bee0c5d44e4df5cbbc7ce4c4098afe47f1d355ce8372b3ce5afaa5a427.pdf}
+\end{figure}
+图3-20
+
+
+\textbf{解} 如把雪橇、冰道和地球视为一个系统，由于略去空气阻力对雪橇的作用，故作用于雪橇的力只有重力 $\mathbf{P}$、支持力 $\mathbf{F}_{\mathrm{N}}$ 和摩擦力 $\mathbf{F}_{\mathrm{f}}$.且只有保守内力(重力)和非保守内力(摩擦力)做功，没有外力做功。故由功能原理可知，雪橇在下滑过程中，摩擦力所做的功为
+
+\begin{equation}
+W^{\mathrm{in}} = W_{1} + W_{2} = (E_{\mathrm{p}2} + E_{\mathrm{k}2}) - (E_{\mathrm{p}1} + E_{\mathrm{k}1}) \tag{1}
+\end{equation}
+
+式中 $W_{1}$ 和 $W_{2}$ 分别为雪橇沿斜坡下滑和沿水平冰道运动时摩擦力做的功；$E_{\mathrm{p}1}$ 和 $E_{\mathrm{k}1}$ 为雪橇在山顶时的势能和动能，$E_{\mathrm{p}2}$ 和 $E_{\mathrm{k}2}$ 为雪橇静止在水平冰道上的势能和动能。如选水平冰道处的势能为零，由题意可知 $E_{\mathrm{p}1} = mgh$，$E_{\mathrm{k}1} = 0$，$E_{\mathrm{p}2} = 0$，$E_{\mathrm{k}2} = 0$；于是由上式有
+
+\begin{equation}
+W_{1} + W_{2} = -mgh \tag{2}
+\end{equation}
+
+另由功的定义式(3-9)，有
+
+$$W_{1} = \int \mathbf{F}_{\mathrm{f}} \cdot \mathrm{d}\mathbf{r} = -\mu mg\cos\theta\,s'$$
+
+因斜坡的坡度很小($\cos\theta \approx 1$)，故
+
+$$W_{1} = -\mu mgs'$$
+
+$$W_{2} = \int \mathbf{F}_{\mathrm{f}} \cdot \mathrm{d}\mathbf{r} = -\mu mgs$$
+
+把上述结果代入式(2)，得
+
+$$-\mu mgs' - \mu mgs = -mgh$$
+$$s = \frac{h}{\mu} - s'$$
+
+从题意知 $h = 50\ \mathrm{m}$，$\mu = 0.050$，$s' = 500\ \mathrm{m}$，代入上式，雪橇沿水平冰道滑行的路程为
+
+$$s = 500\ \mathrm{m}$$
+
+应当指出，这个题目也可以应用牛顿第二定律先求出加速度，再利用匀变速直线运动公式解出。但运算步骤要略繁一点，读者不妨一试。
+
+
+\textbf{例2}
+
+如图3-21所示，有一质量略去不计的轻弹簧，其一端系在竖直放置的圆环的顶点 $P$，另一端系一质量为 $m$ 的小球，小球穿过圆环并在圆环上作摩擦可略去不计的运动。设开始时小球静止于点 $A$，弹簧处于自然状态，其长度为圆环的半径 $R$；当小球运动到圆环的底端点 $B$ 时，小球对圆环没有压力。求此弹簧的弹性系数。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_50_100_0f38e41ed37404684fab07aa34066d42eb6725f689afd61e98b3a624ce5cf623.pdf}
+\end{figure}
+图3-21
+
+
+\textbf{解} 取弹簧、小球和地球为一个系统，小球与地球间的重力、小球与弹簧间的作用力均为保守内力。而圆环对小球的支持力和点 $P$ 对弹簧的拉力虽都为外力但都不做功。所以，小球从 $A$ 运动到 $B$ 的过程中，系统的机械能是不变量，机械能应守恒。因小球在点 $A$ 时弹簧为自然状态，故取点 $A$ 的弹性势能为零；另取点 $B$ 时小球的重力势能为零。那么，由机械能守恒定律可得
+
+\begin{equation}
+\frac{1}{2}mv^{2} + \frac{1}{2}kR^{2} = mgR(2 - \sin 30^{\circ}) \tag{1}
+\end{equation}
+
+式中 $v$ 是小球在点 $B$ 时的速率。又小球在点 $B$ 时的牛顿第二定律方程为
+
+\begin{equation}
+kR - mg = m\frac{v^{2}}{R} \tag{2}
+\end{equation}
+
+解式(1)和式(2)，得弹簧的弹性系数为
+
+$$k = \frac{2mg}{R}$$
+
+\subsection{宇宙速度}
+
+众所周知，人造地球卫星和人造行星是人类认识宇宙的重要工具。但怎样才能把物体抛向天空，使之成为人造地球卫星或人造行星呢？这取决于抛体的初速度。有趣的是，在牛顿的《自然哲学的数学原理》中有一幅插图。这幅图指出抛体的运动轨迹取决于抛体的初速度，它预示着发射人造地球卫星的可能性，当然这种可能性在当时只是理论上的.270年后，人类才把理论上的人造地球卫星变成了现实。
+
+\subsubsection{人造地球卫星 第一宇宙速度}
+
+设地球的平均半径为 $R_{\mathrm{E}}$、质量为 $m_{\mathrm{E}}$.在地面上有一质量为 $m$ 的抛体，以初速 $v_{1}$ 竖直向上发射，到达距地面高度为 $h$ 时，以速率 $v$ 绕地球作匀速率圆周运动。如略去大气对抛体的阻力，那么抛体至少应具有多大的初速 $v_{1}$ 才能使之成为地球卫星？如把抛体与地球作为一个系统，由于没有外力作用在这个系统上，系统的机械能守恒。于是，由式(3-24)，有
+
+\begin{equation}
+E = \frac{1}{2}mv_{1}^{2} - \frac{Gmm_{\mathrm{E}}}{R_{\mathrm{E}}} = \frac{1}{2}mv^{2} - \frac{Gmm_{\mathrm{E}}}{R_{\mathrm{E}} + h} \tag{1}
+\end{equation}
+
+上式可写成
+
+\begin{equation}
+v_{1}^{2} = v^{2} - 2\frac{Gm_{\mathrm{E}}}{R_{\mathrm{E}} + h} + 2\frac{Gm_{\mathrm{E}}}{R_{\mathrm{E}}} \tag{2}
+\end{equation}
+
+又由牛顿第二定律和万有引力定律，有
+
+\begin{equation}
+m\frac{v^{2}}{R_{\mathrm{E}} + h} = \frac{Gm_{\mathrm{E}}m}{(R_{\mathrm{E}} + h)^{2}} \tag{3}
+\end{equation}
+
+上式可写成
+
+\begin{equation}
+v^{2} = \frac{Gm_{\mathrm{E}}}{R_{\mathrm{E}} + h} \tag{4}
+\end{equation}
+
+将式(4)代入式(2)，且已知地球表面附近的重力加速度 $g = Gm_{\mathrm{E}}/R_{\mathrm{E}}^{2}$，得
+
+$$v_{1} = \sqrt{gR_{\mathrm{E}}\left(2 - \frac{R_{\mathrm{E}}}{R_{\mathrm{E}} + h}\right)}$$
+
+上式中 $R_{\mathrm{E}} = 6.37 \times 10^{6}\ \mathrm{m}$.显然对于地球表面附近的人造地球卫星有 $R_{\mathrm{E}} \gg h$，故上式可简化为
+
+\begin{equation}
+v_{1} = \sqrt{gR_{\mathrm{E}}} = 7.9\ \mathrm{km \cdot s^{-1}} \tag{5}
+\end{equation}
+
+这就是在地面上发射人造地球卫星所需达到的最小速度，通常叫做第一宇宙速度。在地球表面附近的卫星($R_{\mathrm{E}} \gg h$)，由式(2)可得 $v \approx v_{1}$.故常说，人造地球卫星环绕地球的最小发射速度亦为 $7.9\ \mathrm{km \cdot s^{-1}}$.
+
+\subsubsection{人造行星 第二宇宙速度}
+
+如果抛体的发射速度继续增大，致使抛体与地球之间的距离增加到趋于无限远时，即 $r = \infty$，这时可认为抛体已脱离地球引力的作用范围。抛体成为太阳系的人造行星。在这种情况下，抛体在地球引力作用下的引力势能为零，即 $E_{\mathrm{p}\infty} = 0$.若此时抛体的动能也为零，即 $E_{\mathrm{k}\infty} = 0$，那么抛体在距地球无限远处的总机械能 $E_{\infty} = E_{\mathrm{p}\infty} + E_{\mathrm{k}\infty} = 0$.这就是说，在抛体从地面飞行到刚好脱离地球引力作用的过程中，抛体以自己的动能克服引力而做功，从而把动能转化为引力势能。由于略去阻力以及其他星体的作用力所做的功，故机械能应守恒，由式(3-24)，有
+
+$$E = \frac{1}{2}mv_{2}^{2} - \frac{Gm_{\mathrm{E}}m}{R_{\mathrm{E}}} = E_{\mathrm{k}\infty} + E_{\mathrm{p}\infty} = 0$$
+
+式中 $v_{2}$ 是使抛体脱离地球引力作用范围，在地面发射时抛体所必须具有的最小发射速度。这个速度又叫做第二宇宙速度。
+
+由上式可得第二宇宙速度为
+
+$$v_{2} = \sqrt{\frac{2Gm_{\mathrm{E}}}{R_{\mathrm{E}}}} = \sqrt{2gR_{\mathrm{E}}} = \sqrt{2}v_{1} = 11.2\ \mathrm{km \cdot s^{-1}}$$
+
+从上述关于第二宇宙速度的讨论中可以看出，要使抛体脱离地球引力作用，只要抛体具有不小于 $11.2\ \mathrm{km \cdot s^{-1}}$ 的发射速度就行了，而这时可以不考虑发射速度的方向，就能得到所要求的数值。这是用能量观点来讨论这类问题最显著的一个优点。
+
+\subsubsection{飞出太阳系 第三宇宙速度}
+
+如果我们继续增加从地球表面发射抛体的速度，并使之能脱离太阳引力的束缚而飞出太阳系，这个速度叫做第三宇宙速度，用 $v_{3}$ 来表示。
+
+显然，要使抛体脱离太阳系的束缚，必须先脱离地球引力的束缚，然后再脱离太阳引力的束缚。这就是说，抛体脱离地球引力束缚后还要具有足够大的动能实现飞出太阳系的目的。
+
+首先讨论抛体脱离地球引力场的情形。我们把地球和抛体作为一个系统，并取地球为参考系。设从地球表面发射一个速度为 $v_{3}$ 的抛体，其动能为 $mv_{3}^{2}/2$，引力势能为 $-Gm_{\mathrm{E}}m/R_{\mathrm{E}}$.当抛体脱离地球引力的束缚后，它相对地球的速度为 $v'$.按机械能守恒定律，有
+
+\begin{equation}
+\frac{1}{2}mv_{3}^{2} - G\frac{m_{\mathrm{E}}m}{R_{\mathrm{E}}} = \frac{1}{2}m{v'}^{2} \tag{1}
+\end{equation}
+
+为求 $v'$，取太阳为参考系，此抛体距太阳的距离为 $r_{\mathrm{s}}$，相对太阳的速度为 $v'_{3}$.由相对速度公式(1-20)可知，抛体相对太阳的速度 $v'_{3}$ 应当等于抛体相对地球的速度 $\mathbf{v}'$ 与地球相对太阳的速度 $\mathbf{v}_{\mathrm{E}}$ 之和，即
+
+$$\mathbf{v}'_{3} = \mathbf{v}' + \mathbf{v}_{\mathrm{E}}$$
+
+如 $\mathbf{v}'$ 与 $\mathbf{v}_{\mathrm{E}}$ 方向相同，则抛体相对太阳的速度最大，有
+
+\begin{equation}
+v'_{3} = v' + v_{\mathrm{E}} \tag{2}
+\end{equation}
+
+此后，抛体在太阳的引力作用下飞行，其引力势能为 $-Gm_{\mathrm{s}}m/r_{\mathrm{s}}$，动能为 $m{v'_{3}}^{2}/2$，其中 $m_{\mathrm{s}}$ 为太阳的质量，故抛体要脱离太阳引力作用，其机械能至少是
+
+\begin{equation}
+\frac{1}{2}m{v'_{3}}^{2} - G\frac{m_{\mathrm{s}}m}{r_{\mathrm{s}}} = 0 \tag{3}
+\end{equation}
+
+有
+
+\begin{equation}
+v'_{3} = \left(\frac{2Gm_{\mathrm{s}}}{r_{\mathrm{s}}}\right)^{1/2} \tag{4}
+\end{equation}
+
+把式(4)代入式(2)，有
+
+\begin{equation}
+v' = v'_{3} - v_{\mathrm{E}} = \left(\frac{2Gm_{\mathrm{s}}}{r_{\mathrm{s}}}\right)^{1/2} - v_{\mathrm{E}} \tag{5}
+\end{equation}
+
+如设地球绕太阳的运动轨道近似为一圆，那么由于抛体与地球的运动方向相同，且都只受太阳引力的作用，故可以认为此时抛体至太阳的距离 $r_{\mathrm{s}}$ 即是地球轨道圆的半径。于是由牛顿第二定律有
+
+$$G\frac{m_{\mathrm{E}}m_{\mathrm{s}}}{r_{\mathrm{s}}^{2}} = m_{\mathrm{E}}\frac{v_{\mathrm{E}}^{2}}{r_{\mathrm{s}}}$$
+
+即得
+
+$$v_{\mathrm{E}} = \left(G\frac{m_{\mathrm{s}}}{r_{\mathrm{s}}}\right)^{1/2}$$
+
+把上式代入式(5)，得
+
+$$v' = (\sqrt{2} - 1)\left(G\frac{m_{\mathrm{s}}}{r_{\mathrm{s}}}\right)^{1/2}$$
+
+从附录三可查得 $m_{\mathrm{s}} = 1.99 \times 10^{30}\ \mathrm{kg}$，$r_{\mathrm{s}} = 1.50 \times 10^{11}\ \mathrm{m}$，故得 $v' = 12.3\ \mathrm{km \cdot s^{-1}}$.将 $v'$ 的值代入式(1)，有
+
+$$v_{3} = \left({v'}^{2} + 2G\frac{m_{\mathrm{E}}}{R_{\mathrm{E}}}\right)^{1/2}$$
+
+式中 $m_{\mathrm{E}} = 5.97 \times 10^{24}\ \mathrm{kg}$，$R_{\mathrm{E}} = 6.37 \times 10^{6}\ \mathrm{m}$，所以第三宇宙速度为
+
+$$v_{3} = 16.7\ \mathrm{km \cdot s^{-1}}$$
+
+自1957年世界上第一颗人造地球卫星上天以来，1961年苏联宇航员加加林乘坐宇宙飞船环绕地球一周，人类首次进入了太空.1969年7月美国"阿波罗"11号宇宙飞船首次实现载人登月.1976年美国"海盗"1号宇宙飞船成功登上火星，发回5万多张照片和大量探测数据.1997年7月4日，美国"火星探路者"探测器又在火星上着陆，并以火星车在火星表面采集样品，拍摄照片。有关资料表明，在几十亿年以前火星上非常可能发生过特大洪水。然而，火星上是否真的有过液态水，甚至有过生命，仍然是一个有待进一步考察研究的问题.2011年11月26日美国宇航局用"宇宙神"5号火箭发射"好奇号"火星探测器，并于2012年8月6日使之成功在火星上着陆。该探测器的任务之一是调查火星在此前和现在维持生命的可能性。这项研究有许多国家参与。探测器发现火星有大的古老河床迹象，并在火星的岩石粉末中发现氮、氢、氧、磷和碳等元素。美国宇航局筹划在不久的将来将宇航员送到绕火星的轨道，甚至使宇航员登上火星。人类完全有信心实现载人火星飞行，并在火星上建造适宜人类居住的太空城等愿望。中国已于2020年7月发射"天问一号"火星探测器，并计划一次实现"绕、落、巡"三大目标。
+
+\section{完全弹性碰撞 完全非弹性碰撞}
+\label{sec:3-7}
+
+两物体在碰撞过程中，如它们之间相互作用的内力较之其他物体对它们作用的外力要大得多，在研究两物体间的碰撞问题时，可将其他物体对它们作用的外力忽略不计。如果在碰撞后，两物体的动能之和完全没有损失，那么，这种碰撞叫做完全弹性碰撞。实际上，在两物体碰撞时，由于非保守力作用，致使机械能转化为热能、声能、化学能等其他形式的能量，或者其他形式的能量转化为机械能，这种碰撞叫做非弹性碰撞。如两物体在非弹性碰撞后以同一速度运动，这种碰撞叫做完全非弹性碰撞。下面通过举例来讨论完全非弹性碰撞和完全弹性碰撞。
+
+
+\textbf{例1}
+
+设在宇宙中有密度为 $\rho$ 的尘埃，这些尘埃相对惯性参考系是静止的。一质量为 $m_{0}$ 的宇宙飞船以初速度 $\mathbf{v}_{0}$ 穿过宇宙尘埃，尘埃粘到飞船上，致使飞船的速度发生改变。求飞船的速度与其在尘埃中飞行时间的关系。为便于计算，设想飞船的外形是截面积为 $S$ 的圆柱体(图3-22).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_3cbfbd726b5ca45141d8032b8983554abdb89fc1c7a3ac5ea0590b1f5776e091.pdf}
+\end{figure}
+图3-22
+
+
+\textbf{解} 按题设条件，可认为尘埃与飞船作完全非弹性碰撞，把尘埃与飞船作为一个系统。考虑到飞船在自由空间飞行，无外力作用在这个系统上，因此系统的动量守恒。如以 $m_{0}$ 和 $v_{0}$ 为飞船进入尘埃前(即 $t = 0$)的质量和速度，$m$ 和 $v$ 为飞船在尘埃中(即时刻 $t$)的质量和速度。那么，由动量守恒有
+
+\begin{equation}
+m_{0}v_{0} = mv \tag{1}
+\end{equation}
+
+此外，在 $t \sim t + \mathrm{d}t$ 时间间隔内，由于飞船与尘埃间作完全非弹性碰撞，而粘在宇宙飞船上尘埃的质量即飞船所增加的质量为
+
+$$\mathrm{d}m = \rho Sv\,\mathrm{d}t$$
+
+由式(1)有
+
+$$m = \frac{m_{0}v_{0}}{v},\quad \mathrm{d}m = -\frac{m_{0}v_{0}}{v^{2}}\mathrm{d}v$$
+
+从而得
+
+$$\rho Sv\,\mathrm{d}t = -\frac{m_{0}v_{0}}{v^{2}}\mathrm{d}v$$
+
+由已知条件，上式积分
+
+$$\int_{v_{0}}^{v} \frac{\mathrm{d}v}{v^{3}} = -\frac{\rho S}{m_{0}v_{0}}\int_{0}^{t} \mathrm{d}t$$
+
+$$\frac{1}{2}\left(\frac{1}{v^{2}} - \frac{1}{v_{0}^{2}}\right) = \frac{\rho S}{m_{0}v_{0}}t$$
+
+$$v = \left(\frac{m_{0}}{2\rho Sv_{0}t + m_{0}}\right)^{1/2}v_{0}$$
+
+显然，飞船在尘埃中飞行的时间愈长，其速度就愈低。
+
+1999年2月美国发射"星尘号"飞船，其任务就是搜集彗星尘埃.2006年1月15日飞船返回地球。在胡萝卜状的气凝胶内，有多达百万颗尘埃粒子，这也许会有助于研究宇宙和地球生命的起源。
+
+除上例外，完全非弹性碰撞的事例还有很多，如采用子弹打入沙摆的方法来测量子弹的速度，就是这方面一个常见的例子。
+
+
+\textbf{例2}
+
+如图3-23所示，设有两个质量分别为 $m_{1}$ 和 $m_{2}$，速度分别为 $\mathbf{v}_{10}$ 和 $\mathbf{v}_{20}$ 的弹性小球作对心碰撞，两球的速度方向相同。若碰撞是完全弹性的，求碰撞后的速度 $\mathbf{v}_{1}$ 和 $\mathbf{v}_{2}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_dc4068b337bb9f792c44be31f3386cd5af2aab52566689caf34660b48c70f2d4.pdf}
+\end{figure}
+图3-23
+
+
+\textbf{解} 由动量守恒定律得
+
+\begin{equation}
+m_{1}v_{10} + m_{2}v_{20} = m_{1}v_{1} + m_{2}v_{2} \tag{1}
+\end{equation}
+
+由完全弹性碰撞的动能守恒得
+
+\begin{equation}
+\frac{1}{2}m_{1}v_{10}^{2} + \frac{1}{2}m_{2}v_{20}^{2} = \frac{1}{2}m_{1}v_{1}^{2} + \frac{1}{2}m_{2}v_{2}^{2} \tag{2}
+\end{equation}
+
+式(1)可改写为
+
+\begin{equation}
+m_{1}(v_{10} - v_{1}) = m_{2}(v_{2} - v_{20}) \tag{3}
+\end{equation}
+
+式(2)可改写为
+
+\begin{equation}
+m_{1}(v_{10}^{2} - v_{1}^{2}) = m_{2}(v_{2}^{2} - v_{20}^{2}) \tag{4}
+\end{equation}
+
+由式(3)、式(4)可解得
+
+$$v_{10} + v_{1} = v_{2} + v_{20}$$
+
+或
+
+\begin{equation}
+v_{10} - v_{20} = v_{2} - v_{1} \tag{5}
+\end{equation}
+
+式(5)表明，碰撞前两球相互趋近的相对速度 $(v_{10} - v_{20})$ 等于碰撞后它们相互分开的相对速度 $(v_{2} - v_{1})$.
+
+从式(3)和式(5)，可解出
+
+\begin{equation}
+v_{1} = \frac{(m_{1} - m_{2})v_{10} + 2m_{2}v_{20}}{m_{1} + m_{2}},\quad v_{2} = \frac{(m_{2} - m_{1})v_{20} + 2m_{1}v_{10}}{m_{1} + m_{2}} \tag{6}
+\end{equation}
+
+讨论：(1)若 $m_{1} = m_{2}$，从式(6)可得
+
+$$v_{1} = v_{20},\quad v_{2} = v_{10}$$
+
+即两质量相同的小球碰撞后互相交换速度。
+
+(2)若 $m_{2} \gg m_{1}$ 且 $v_{20} = 0$，从式(6)可得
+
+$$v_{1} \approx -v_{10},\quad v_{2} \approx 0$$
+
+即碰撞后，质量为 $m_{1}$ 的小球将以同样大小的速率，从质量为 $m_{2}$ 的大球上反弹回来，而大球 $m_{2}$ 几乎保持静止。皮球对墙壁的碰撞，以及气体分子和容器壁的碰撞都属于这种情形。
+
+(3)若 $m_{2} \ll m_{1}$，且 $v_{20} = 0$，从式(6)可得
+
+$$v_{1} \approx v_{10},\quad v_{2} \approx 2v_{10}$$
+
+这个结果表示：一个质量很大的球体，当它与质量很小的球体相碰撞时，它的速度不发生显著改变，但质量很小的球却以近两倍于大球体的速度向前运动。
+
+读者若有兴趣，可用讨论完全弹性碰撞的方法去说明第一章问题1-13.上面这个例题属一维完全弹性碰撞中的对心碰撞问题。一般说来，完全弹性碰撞常常不是对心碰撞，读者若有兴趣可解习题3-35.
+
+\section{能量守恒定律}
+\label{sec:3-8}
+
+在机械能守恒定律这一节中，我们知道如果外力和非保守内力都不做功，系统内的动能和势能之间是可以相互转化的，其和是守恒的。但是，如果系统内部除重力和弹性力等保守内力做功外，还有摩擦力等非保守内力做功，那么系统的机械能就要与其他形式的能量发生转化。
+
+亥姆霍兹(H. von Helmholtz,1821—1894)，德国物理学家和生理学家。他在J.P.焦耳和J.R.迈耶的能量守恒研究的基础上，于1847年发表了《论力(现称能量)守恒》的讲演，首先系统地以数学方式阐述了自然界各种运动形式之间都遵守能量守恒这条规律。这对近代物理学的发展起了很大作用，所以说亥姆霍兹是能量守恒定律的创立者之一。
+
+在长期的生产生活和科学实验中，人们总结出一条重要的结论：对于一个与自然界无任何联系的系统来说，系统内各种形式的能量是可以相互转化的，但是不论如何转化，能量既不能产生，也不能消灭。这一结论叫做能量守恒定律，它是自然界的基本定律之一。能量是这一守恒定律的不变量或守恒量，在能量守恒定律中，系统的能量是不变的，但能量的各种形式之间却可以相互转化。例如机械能、电磁能、热能、光能以及分子能、原子能、核能等能量之间都可以相互转化。应当指出，在能量转化的过程中，能量的变化常用功来量度。在机械运动范围内，功是机械能变化的唯一量度。但是，不能把功与能量等同起来，功是和能量转化过程联系在一起的，而能量则只和系统的状态有关，是系统状态的函数。
+
+\section{质心 质心运动定理}
+\label{sec:3-9}
+
+研究由许多质点所组成的系统的运动时，质心是十分有用的概念。无论这些质点是彼此隔离开来的，还是结构紧密的，都是如此。这一节我们先介绍质心的概念，然后讨论质心运动定理。
+
+\subsection{质心}
+
+一人向空中抛一匀质薄三角板[图3-24(a)]，实际观测表明，板上有一点 $C$ 的运动轨迹为抛物线，而其他各点既随点 $C$ 作抛物线运动，又绕通过点 $C$ 的轴线作圆周运动。这时板的运动可看成是板的平动与整个板绕点 $C$ 转动这两种运动的合成。因此，我们可用点 $C$ 的运动来代表整个板的平动，点 $C$ 就是三角板的质心。就平动而言，板的全部质量似乎集中在质心这一点上。跳水运动员在空中的质心的运动轨迹也是抛物线[图3-24(b)].下面分别讨论质心位置的确定和质心运动的规律。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_5b47d97cbb768cd2c37020146ab994a018141a268a6bc591468eba6a4a5f09f3.pdf}
+\end{figure}
+图3-24 质心
+
+
+在如图3-25所示的直角坐标系中，有 $n$ 个质点组成的质点系，其质心位置可由下式确定：
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_fb3024b5e5ad0fcfee79182ed05bfb64adc056fbfa3813841cec20b21bba46d3.pdf}
+\end{figure}
+图3-25 质心位置的确定
+
+
+\begin{equation}
+\mathbf{r}_{C} = \frac{\sum_{i=1}^{n} m_{i}\mathbf{r}_{i}}{m'} \tag{3-26a}
+\end{equation}
+
+式中 $m'$ 为质点系内各质点的质量总和；$\mathbf{r}_{i}$ 为第 $i$ 个质点对原点 $O$ 的位矢，$\mathbf{r}_{C}$ 为质心对原点 $O$ 的位矢，它在 $Ox$ 轴、$Oy$ 轴和 $Oz$ 轴上的分量即质心在 $Ox$ 轴、$Oy$ 轴和 $Oz$ 轴上的坐标，分别为
+
+\begin{equation}
+x_{C} = \frac{\sum_{i=1}^{n} m_{i}x_{i}}{m'},\quad y_{C} = \frac{\sum_{i=1}^{n} m_{i}y_{i}}{m'},\quad z_{C} = \frac{\sum_{i=1}^{n} m_{i}z_{i}}{m'} \tag{3-26b}
+\end{equation}
+
+对于质量连续分布的物体，可把物体分成许多质量元 $\mathrm{d}m$，式(3-26b)中的求和 $\sum x_{i}m_{i}$，可用积分 $\int x\mathrm{d}m$ 来替代。于是，质心的坐标为
+
+\begin{equation}
+x_{C} = \frac{1}{m'}\int x\mathrm{d}m,\quad y_{C} = \frac{1}{m'}\int y\mathrm{d}m,\quad z_{C} = \frac{1}{m'}\int z\mathrm{d}m \tag{3-26c}
+\end{equation}
+
+对于密度均匀、形状对称分布的物体，其质心都在它的几何中心处，例如圆环的质心在圆环中心，球的质心在球心等。
+
+
+\textbf{例1}
+
+水分子 $\mathrm{H}_{2}\mathrm{O}$ 由两个氢原子和一个氧原子构成，它们的结构如图3-26所示。每个氢原子与氧原子之间的距离均为 $d = 1.0 \times 10^{-10}\ \mathrm{m}$，氢原子与氧原子两条连线之间的夹角为 $\theta = 104.6^{\circ}$.求水分子的质心。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_93c411c0f5a494b51e04e4f307e7b19c83da025c21073edb121be62e9a0a2374.pdf}
+\end{figure}
+图3-26
+
+
+\textbf{解} 选如图所示的坐标系。由于氧原子的中心位于坐标原点 $O$，两个氢原子对 $x$ 轴对称，故质心 $C$ 在 $y$ 轴上的坐标 $y_{C} = 0$，利用式(3-26)可得质心 $C$ 在 $x$ 轴上的坐标为
+
+$$x_{C} = \frac{\sum m_{i}x_{i}}{m'} = \frac{m_{\mathrm{O}} \cdot 0 + 2m_{\mathrm{H}} \cdot d\cos(\theta/2)}{m_{\mathrm{O}} + 2m_{\mathrm{H}}}$$
+
+关于氢原子和氧原子的质量 $m_{\mathrm{H}}$ 和 $m_{\mathrm{O}}$，如以 $\mathrm{u}$(原子质量单位\textcircled{1})为单位计算，$m_{\mathrm{H}} = 1.0\ \mathrm{u}$，$m_{\mathrm{O}} = 16\ \mathrm{u}$.把已知数据代入，得
+
+$$x_{C} = \frac{2 \times 1.0 \times 1.0 \times 10^{-10} \times \cos 52.3^{\circ}}{16 + 2 \times 1.0} = 6.8 \times 10^{-12}\ \mathrm{m}$$
+
+即质心处于图3-26中 $y = 0$，$x = 6.8 \times 10^{-12}\ \mathrm{m}$ 处，其位矢为 $\mathbf{r}_{C} = 6.8 \times 10^{-12}\,\mathbf{i}\ \mathrm{m}$.
+
+
+\textbf{例2}
+
+求半径为 $R$ 的匀质半薄球壳的质心。
+
+\textbf{解} 选如图3-27所示的坐标系。由于球壳对 $Oy$ 轴对称，质心显然位于图中的 $Oy$ 轴上。在半球壳上取一圆环，圆环所在的平面与 $Oy$ 轴垂直。圆环的面积为 $\mathrm{d}S = 2\pi R\sin\theta \cdot R\mathrm{d}\theta$.设匀质薄球壳的质量面密度为 $\sigma$，则圆环的质量为
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_1a3c3a0d6de05890786fae2584f903817528183cbefe44881cfff357a9a6b29d.pdf}
+\end{figure}
+图3-27
+
+
+$$\mathrm{d}m = \sigma \cdot 2\pi R^{2}\sin\theta\,\mathrm{d}\theta$$
+
+由式(3-26c)可得匀质薄球壳的质心处于
+
+$$y_{C} = \frac{\int y\mathrm{d}m}{\int \mathrm{d}m} = \frac{\int_{0}^{\pi/2} R\cos\theta \cdot \sigma \cdot 2\pi R^{2}\sin\theta\,\mathrm{d}\theta}{\sigma \cdot 2\pi R^{2}} = \frac{R\int_{0}^{\pi/2} \cos\theta\sin\theta\,\mathrm{d}\theta}{\int_{0}^{\pi/2} \sin\theta\,\mathrm{d}\theta}$$
+
+从图3-27可见，$y = R\cos\theta$，所以上式可写为
+
+$$y_{C} = R\frac{\int_{0}^{\pi/2} \cos\theta\sin\theta\,\mathrm{d}\theta}{\int_{0}^{\pi/2} \sin\theta\,\mathrm{d}\theta} = \frac{1}{2}R$$
+
+即质心位于 $y_{C} = R/2$ 处，其位矢为 $\mathbf{r}_{C} = (R/2)\mathbf{j}$.
+
+\subsection{质心运动定理}
+
+在如图3-25所示的质点系中，式(3-26a)可写成
+
+$$m'\mathbf{r}_{C} = \sum_{i=1}^{n} m_{i}\mathbf{r}_{i}$$
+
+考虑到质点系内各质点的质量总和 $m'$ 是一定的，因此，上式对时间的一阶导数为
+
+\begin{equation}
+m'\frac{\mathrm{d}\mathbf{r}_{C}}{\mathrm{d}t} = \sum_{i=1}^{n} m_{i}\frac{\mathrm{d}\mathbf{r}_{i}}{\mathrm{d}t} \tag{3-27}
+\end{equation}
+
+式中 $\mathrm{d}\mathbf{r}_{C}/\mathrm{d}t$ 是质心的速度，用 $\mathbf{v}_{C}$ 表示，$\mathrm{d}\mathbf{r}_{i}/\mathrm{d}t$ 是第 $i$ 个质点的速度，用 $\mathbf{v}_{i}$ 表示，故上式为
+
+\begin{equation}
+m'\mathbf{v}_{C} = \sum_{i=1}^{n} m_{i}\mathbf{v}_{i} = \sum_{i=1}^{n} \mathbf{p}_{i} \tag{3-28}
+\end{equation}
+
+上式表明，系统内各质点的动量的矢量和等于系统质心的速度乘以系统的质量。
+
+前面在讨论质点系的动量定理时已经讲过，系统内各质点间相互作用的内力的矢量和为零，即 $\sum_{i=1}^{n} \mathbf{F}_{i}^{\mathrm{in}} = 0$.因此，作用在系统上的合力就等于合外力，即 $\mathbf{F}^{\mathrm{ex}} = \sum_{i=1}^{n} \mathbf{F}_{i}^{\mathrm{ex}}$.于是由式(3-28)可得
+
+\begin{equation}
+\mathbf{F}^{\mathrm{ex}} = m'\frac{\mathrm{d}\mathbf{v}_{C}}{\mathrm{d}t} = m'\mathbf{a}_{C} \tag{3-29}
+\end{equation}
+
+上式表明，作用在系统上的合外力等于系统的总质量乘以系统质心的加速度。它与牛顿第二定律在形式上完全相同，只是系统的质量集中于质心，在合外力作用下，质心以加速度 $\mathbf{a}_{C}$ 运动。通常我们把式(3-29)作为质心运动定理的数学表达式。
+
+利用质心运动定理求解多粒子体系的物理问题时，会带来许多方便\textcircled{1}.下面举两个这方面的例子。
+
+
+\textbf{例3}
+
+设有一质量为 $2m$ 的弹丸，从地面斜抛出去，它在最高点处爆炸成质量相等的两个碎片(图3-28)，其中一个碎片竖直自由下落，另一个碎片水平飞出，它们同时落地。试问第二个碎片落地点在何处？
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_72a83e61fb08e7bb3a66a7fd418bfb45b17263b7e5e01ced9962e1dd80841a84.pdf}
+\end{figure}
+图3-28
+
+
+\textbf{解} 考虑弹丸为一系统，空气阻力略去不计。爆炸前和爆炸后弹丸质心的运动轨迹都在同一抛物线上，这就是说，爆炸以后两碎片质心的运动轨迹仍沿爆炸前弹丸的抛物线运动轨迹。取第一个碎片的落地点为坐标原点 $O$，水平向右为 $Ox$ 轴正向。设 $m_{1}$ 和 $m_{2}$ 为第一和第二碎片的质量，且 $m_{1} = m_{2} = m$，$x_{1}$ 和 $x_{2}$ 为两碎片同时落地时距原点 $O$ 的距离，$x_{C}$ 为两碎片落地时它们的质心距原点 $O$ 的距离。由图可知 $x_{1} = 0$，于是，从式(3-26)可得
+
+$$x_{C} = \frac{m_{1}x_{1} + m_{2}x_{2}}{m_{1} + m_{2}} = \frac{0 + mx_{2}}{2m} = \frac{x_{2}}{2}$$
+
+即
+
+$$x_{2} = 2x_{C}$$
+
+即第二个碎片与第一个碎片落地点的水平距离为碎片的质心与第一个碎片的落地点水平距离的两倍。这个问题虽也可用第一章的质点运动学方法来求解，但要复杂一点，读者不妨一试。
+
+
+\textbf{例4}
+
+在第3-3节的例题中，我们曾作为质量移动问题的例子，用牛顿运动定律讨论了从地面上匀速提起柔软链条的过程中，手的提力与链条提离地面长度的关系。这里我们用质心运动定理来讨论。
+
+如图3-29所示，设链条长为 $l$，质量线密度为 $\lambda$.在时刻 $t$，链条被提离地面的高度为 $y$，提起的速度为 $v$，且 $v$ 为常量。取地面为坐标原点，竖直向上为 $Oy$ 轴正向。由式(3-26a)，链条质心的坐标为
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_73300fadc54804dc0610d9c57c3236492845e6ba3864922ff68b8c37ec28fd8c.pdf}
+\end{figure}
+图3-29
+
+
+\begin{equation}
+y_{C} = \frac{\lambda y \cdot (y/2) + \lambda(l-y) \cdot 0}{\lambda l} = \frac{y^{2}}{2l} \tag{1}
+\end{equation}
+
+式中 $\lambda$ 为链条的质量线密度。而作用于链条的合外力为 $\mathbf{F} + \lambda y\mathbf{g}$，故由质心运动定理有
+
+\begin{equation}
+F - \lambda y g = l\lambda\frac{\mathrm{d}^{2}y_{C}}{\mathrm{d}t^{2}} \tag{2}
+\end{equation}
+
+式(1)对时间 $t$ 求二阶导数，有
+
+$$\frac{\mathrm{d}^{2}y_{C}}{\mathrm{d}t^{2}} = \frac{1}{l}\left[\left(\frac{\mathrm{d}y}{\mathrm{d}t}\right)^{2} + y\frac{\mathrm{d}^{2}y}{\mathrm{d}t^{2}}\right]$$
+
+考虑到 $v = \mathrm{d}y/\mathrm{d}t$ 及 $\mathrm{d}^{2}y/\mathrm{d}t^{2} = 0$，得
+
+$$\frac{\mathrm{d}^{2}y_{C}}{\mathrm{d}t^{2}} = \frac{v^{2}}{l}$$
+
+把上式代入式(2)，得
+
+$$(F - \lambda y g)\mathbf{j} = \lambda v^{2}\mathbf{j}$$
+
+即
+
+$$F = \lambda v^{2} + \lambda y g$$
+
+可见，这两种解法所得的结果是相同的。
+
+\section{对称性与守恒律}
+\label{sec:3-10}
+
+虽然动量守恒定律和能量守恒定律是从经典力学里得出的，但这些守恒定律比牛顿运动定律的适应面更广、更基本，在牛顿运动定律不适用的领域，它们仍然成立。现代物理学已经认识到这些守恒定律与时空对称性紧密联系着。下面先来介绍一点有关对称性的概念。
+
+\subsection{对称性}
+
+最初，对称性概念来源于生活，来源于对自然的认识。圆、雪花、树叶、动物的体形和中国古代建筑都具有很好的对称性(图3-30).下面介绍几个名词。系统从一个状态变化到另一个状态的过程叫做变换，或叫做操作。通过操作把系统从一个状态变化到另一个与之等价的状态，就称系统对于这个操作是对称的。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_2f6c667ca2d0eef1c0ad3acf825c630284a8c2a417ee31ac5266267a922fbc77.pdf}
+\end{figure}
+图3-30 几种对称性的物体
+
+
+常见的对称性时空操作，有空间的平移、转动以及时间的平移等。例如一根无限长的直导线沿其自身方向作任意大小的平移将都是对称的；同样，一个无限大的平面对沿面内任意方向的平移也是对称的。但晶体只能沿某特定方向，作给定长度的平移才是对称的。所以就空间平移的对称性来说，晶体平移对称性的程度较之无限长直导线和无限大平面来说要低很多。
+
+如果一个物体绕某轴旋转一角度后，仍和原来相同，这种对称叫做旋转对称或简称轴对称。显然，树叶要绕其轴旋转 $180^{\circ}$，甚至 $360^{\circ}$ 后方可恢复原状；图3-30中的六角形雪花，只要对通过其中心的垂直轴绕 $60^{\circ}$ 后就可恢复原状了；而圆形物则对通过圆心并垂直于圆平面的轴旋转任意角度都能保持原状。所以说，上述雪花的对称性比树叶要高，比圆要低。
+
+关于时间不变性可以这样来理解，即一个系统的状态经过给定的时间平移后，其状态表现出不变性。理想的单摆是时间平移不变性的一个很好例子。如图3-31所示，单摆经历时间 $T = 2\pi(l/g)^{1/2}$ 后仍恢复原来的状态。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_f2a91a7be93325a598bde7e761c275104b70aea628e893924c89d1320f29e2ca.pdf}
+\end{figure}
+图3-31 时间不变性
+
+
+\subsection{对称性与守恒律}
+
+物理定律的对称性是指经过一定的操作后物理定律的形式保持不变，所以物理定律的对称性又叫物理定律的不变性。物理学中的各守恒定律的存在并不是偶然的，它们是各种对称性的反映。下面介绍几种对应关系。
+
+\subsubsection{空间平移不变性与动量守恒律}
+
+设在系统中有一对粒子 $A$ 和 $B$(图3-32)，它们间的相互作用势能为 $E_{\mathrm{p}}$.若 $B$ 不动，将 $A$ 移动至 $A'$，系统势能的增量 $\Delta E_{\mathrm{p}} = -\mathbf{F}_{BA} \cdot \Delta\mathbf{s}$，式中 $-\mathbf{F}_{BA} \cdot \Delta\mathbf{s}$ 为反抗 $B$ 对 $A$ 的力做的功。同样，如 $A$ 不动，将 $B$ 沿反方向以相等距离移到 $B'$，系统势能的增量 $\Delta E_{\mathrm{p}}' = -\mathbf{F}_{AB} \cdot \Delta\mathbf{s}'$，式中 $-\mathbf{F}_{AB} \cdot \Delta\mathbf{s}'$ 为反抗 $A$ 对 $B$ 的力做的功。令 $\Delta\mathbf{s}' = -\Delta\mathbf{s}$，则从整体上来看，这两种情况的区别只在两粒子系统在空间有个平移，而它们的相对位置改变相同，以致它们势能的增量应相等，即 $\Delta E_{\mathrm{p}} = \Delta E_{\mathrm{p}}'$，于是有 $\mathbf{F}_{AB} = -\mathbf{F}_{BA}$.如设 $A$ 的动量为 $\mathbf{p}_{A}$，$B$ 的动量为 $\mathbf{p}_{B}$，那么由牛顿第二定律可得 $(\mathrm{d}\mathbf{p}_{A}/\mathrm{d}t + \mathrm{d}\mathbf{p}_{B}/\mathrm{d}t) = 0$，可得
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/pages_100_150_b077ec01aa5934b0fbd8696d1db0e0c3a96d3716ef653b52022bb71363eb71cf.pdf}
+\end{figure}
+图3-32 空间平移不变性
+
+
+$$\mathbf{p}_{A} + \mathbf{p}_{B} = \text{常矢量}$$
+
+即两粒子系统的动量守恒，与它们整体在空间的平移无关。这样就从空间平移不变性推出了动量守恒律。
+
+\subsubsection{时间平移不变性与能量守恒律}
+
+前面在讲述机械能守恒定律时曾强调指出，若系统为一孤立的保守系统，那么这个系统中的势能和动能可以相互转化，但它们之和是守恒的，是不随时间的流逝而改变的。这就是机械能的时间平移不变性。不仅如此，能量守恒定律也具有时间平移不变性。下面举个反例来说明。
+
+设想某一储能水电站所在地的重力加速度是随昼夜不同而变化的。譬如，白天为 $g$，晚上为 $g'$，且 $g > g'$.那么我们可以在晚上利用重力加速度小的时候把水抽到水库里，到白天再用水库里的水冲击水轮机发电。这样一来，抽水电站不仅避开用电高峰获得了经济效益，而且由于重力加速度的周期性变化而取得能量的盈余。这是多么好的"永动机"啊！然而，重力加速度的时间平移不变性不容许这种情况存在。
+
+上面我们仅由时空对称性推出和说明了动量守恒律和能量守恒律，物理学的其他定律也具有对称性。德国女数学家诺特(E.Noether，1882—1935)指出：作用量的每一种对称性都对应一个守恒定律，有一个守恒量。不仅在经典力学里，对称性与守恒量紧密联系在一起，而且在20世纪中叶以后，粒子物理学的进展使得对称性的研究取得更多的成果，从而推动了现代物理学的发展。
+
+\section*{问题}
+
+\textbf{3-1} 如图所示，设地球在太阳引力的作用下绕太阳作匀速圆周运动。试问：在下述情况下，(1)地球从点 $A$ 运动到点 $B$，(2)地球从点 $A$ 运动到点 $C$，(3)地球从点 $A$ 出发绕行一周又返回点 $A$，地球的动量增量和所受的冲量各为多少？
+
+\textbf{3-2} 假使你处在摩擦可略去不计的覆盖着冰的湖面上，周围又无其他可资利用的工具，你怎样依靠自身的努力返回湖岸呢？
+
+\textbf{3-3} 在上升气球下方悬挂一梯子，梯上站一人。问人站在梯上不动或以加速度向上攀升，气球的加速度有无变化？
+
+\textbf{3-4} 一人在帆船上用电动鼓风机正对帆鼓风，试图使帆船前进，但他发觉，船非但不前进，反而缓慢后退，这是为什么？
+
+\textbf{3-5} 在大气中，打开充气气球下方的塞子，让空气从球中冲出，则气球可在大气中上升。如果在真空中打开气球的塞子，气球也会上升吗？说明其道理。
+
+\textbf{3-6} 两个物体系于轻绳的两端，绳跨过一定滑轮。若把两物体和绳视为一个系统，哪些力是外力？哪些力是内力？并请讨论内力之间的等量和性质关系。
+
+\textbf{3-7} 在水平光滑的平面上放一长为 $L$、质量为 $m'$ 的小车，车的一端站有质量为 $m$ 的人，人和车都是静止不动的。当人以速率 $v$ 相对地面从车的一端走向另一端，在此过程中人和小车相对地面各移动了多少距离？
+
+\textbf{3-8} 人从大船上容易跳上岸，而从小舟上则不容易跳上岸，这是为什么？
+
+\textbf{3-9} 三艘船的质量相同，且相距很近，以相同的速度鱼贯而行。突然中间的船同时向前后两船分别抛去质量相同的重物。这三艘船的运动情况各有何变化？设水的阻力略去不计。
+
+\textbf{3-10} 合外力对物体所做的功等于物体动能的增量，而其中某一个分力做的功，能否大于物体动能的增量？
+
+\textbf{3-11} 质点的动量和动能是否与惯性系的选取有关？功是否与惯性系有关？质点的动量定理和动能定理是否与惯性系有关？请举例说明。
+
+\textbf{3-12} 关于质点系的动能定理，有人认为可以这样理解，即："在质点系内，由于各质点间相互作用的力(内力)总是成对出现的，它们大小相等、方向相反，因而所有内力做功相互抵消。这样质点系的总动能增量等于外力对质点系做的功."显然这与式(3-20)所表述的质点系的动能定理不符。错误出在哪里呢？
+
+\textbf{3-13} 在弹性限度内，如果将弹簧的伸长量增加到原来的两倍，那么弹性势能是否也增加为原来的两倍？是否能从弹簧的力-位移曲线中得到结论？
+
+\textbf{3-14} 有两个同样的物体处于同一位置，其中一个水平抛出，另一个沿斜面无摩擦地自由滑下，问哪一个物体先到达地面？到达地面时两者速率是否相等？
+
+\textbf{3-15} 如图所示，光滑斜面与水平面间的夹角为 $\alpha$.(1)一质量为 $m$ 的物体沿斜面从点 $A_{1}$ 下滑至点 $C$，重力所做的功是多少？(2)若物体从点 $A_{2}$ 自由下落至点 $B$，重力所做的功又是多少？从所得结果你能得出什么结论(点 $A_{1}$、$A_{2}$ 在同一水平线上)？
+
+\textbf{3-16} 保守力做的功总是负的，对吗？举例说明。在式(3-18) $W = -\Delta E_{\mathrm{p}}$ 里，我们已经知道保守力做功等于势能增量的负值；若假定为正值，那又将如何呢？
+
+\textbf{3-17} 把物体抛向空气中，有哪些力对它做功，这些力是否都是保守力？
+
+\textbf{3-18} 一质点 $P$ 处于如图所示的方形势阱底部。若有力作用在质点上，在什么情形下，此质点的运动可以不受方形势阱的束缚？在什么情形下，质点仍要受束缚？
+
+\textbf{3-19} 举例说明用能量方法和用牛顿运动定律各自求解哪些力学问题较方便，哪些力学问题不方便。
+
+\textbf{3-20} 在弹性碰撞中，有哪些量保持不变？在非弹性碰撞中，又有哪些量保持不变？
+
+\textbf{3-21} 在质点系的质心处，一定存在一个质点吗？
+
+\textbf{3-22} 假设在宇宙空间站外面，两位宇航员甲和乙漂浮在太空中。起先甲将扳手扔给乙，过后，乙又将此扳手扔还给甲。试问他们的质心如何运动？
+
+\section*{习题}
+
+\textbf{3-1} 对质点系有以下几种说法：(1)质点系总动量的改变与内力无关；(2)质点系总动能的改变与内力无关；(3)质点系机械能的改变与保守内力无关。下列对上述说法判断正确的是( ).
+
+(A)只有(1)是正确的 (B)(1)、(2)是正确的 (C)(1)、(3)是正确的 (D)(2)、(3)是正确的
+
+\textbf{3-2} 两个倾角不同、高度相同、质量一样的斜面放在光滑的水平面上，斜面是光滑的，两个一样的物块分别从这两个斜面的顶点由静止开始滑下，则( ).
+
+(A)物块到达斜面底端时的动量相等 (B)物块到达斜面底端时的动能相等 (C)物块和斜面(以及地球)组成的系统，机械能不守恒 (D)物块和斜面组成的系统水平方向上动量守恒
+
+\textbf{3-3} 对功的概念有以下几种说法：(1)保守力做正功时，系统内相应的势能增加；(2)质点运动经一闭合路径，保守力对质点做的功为零；(3)作用力和反作用力大小相等、方向相反，所以两者所做功的代数和必为零。下列对上述说法判断正确的是( ).
+
+(A)(1)、(2)是正确的 (B)(2)、(3)是正确的 (C)只有(2)是正确的 (D)只有(3)是正确的
+
+\textbf{3-4} 如图所示，质量分别为 $m_{1}$ 和 $m_{2}$ 的物体 $A$ 和 $B$ 置于光滑桌面上，$A$ 和 $B$ 之间连有一轻弹簧。另有质量为 $m_{1}$ 和 $m_{2}$ 的物体 $C$ 和 $D$ 分别置于物体 $A$ 与 $B$ 之上，且物体 $A$ 和 $C$、$B$ 和 $D$ 之间的摩擦因数均不为零。首先用外力沿水平方向相向推压 $A$ 和 $B$，使弹簧被压缩，然后撤掉外力，则在 $A$ 和 $B$ 弹开的过程中，对 $A$、$B$、$C$、$D$ 以及弹簧组成的系统，有( ).
+
+(A)动量守恒，机械能守恒 (B)动量不守恒，机械能守恒 (C)动量不守恒，机械能不守恒 (D)动量守恒，机械能不一定守恒
+
+\textbf{3-5} 如图所示，子弹射入放在水平光滑地面上静止的木块后而穿出。以地面为参考系，下列说法中正确的是( ).
+
+(A)子弹减少的动能转化为木块的动能 (B)子弹-木块系统的机械能守恒 (C)子弹动能的减少等于子弹克服木块阻力所做的功 (D)子弹克服木块阻力所做的功等于这一过程中产生的热
+
+\textbf{3-6} 一架以 $3.0 \times 10^{2}\ \mathrm{m \cdot s^{-1}}$ 的速率水平飞行的飞机，与一只身长为 $0.20\ \mathrm{m}$、质量为 $0.50\ \mathrm{kg}$ 的飞鸟相碰。设碰撞后飞鸟的尸体与飞机具有同样的速度，而原来飞鸟对于地面的速率甚小，可以忽略不计。试估计飞鸟对飞机的冲击力(碰撞时间可用飞鸟身长被飞机速率相除来估算).根据本题计算结果，你对于高速运动的物体(如飞机、汽车)与通常情况下不足以引起危害的物体(如飞鸟、小石子)相碰后会产生什么后果的问题有些什么体会？
+
+\textbf{3-7} 质量为 $m$ 的物体，由水平面上点 $O$ 以初速度 $\mathbf{v}_{0}$ 抛出，$\mathbf{v}_{0}$ 与水平面成仰角 $\alpha$.若不计空气阻力，求：(1)物体从发射点 $O$ 到最高点的过程中，重力的冲量；(2)物体从发射点到落回至同一水平面的过程中，重力的冲量。
+
+\textbf{3-8} 合外力 $F = 30 + 4t$(式中 $F$ 的单位为 $\mathrm{N}$，$t$ 的单位为 $\mathrm{s}$)作用在质量 $m = 10\ \mathrm{kg}$ 的物体上，试求：(1)在开始 $2\ \mathrm{s}$ 内此力的冲量 $I$；(2)若冲量 $I = 300\ \mathrm{N \cdot s}$，此力作用的时间；(3)若物体的初速度大小 $v_{1} = 10\ \mathrm{m \cdot s^{-1}}$，方向与 $\mathbf{F}$ 相同，在 $t = 6.86\ \mathrm{s}$ 时，此物体的速度大小 $v_{2}$.
+
+\textbf{3-9} 如图所示，洗车时，喷水管中的水以恒定速率 $v_{0} = 20\ \mathrm{m \cdot s^{-1}}$ 从喷口喷出，喷出的水射在汽车的表面上后，速率降为零。设单位时间从喷口喷出水的质量 $\mathrm{d}m/\mathrm{d}t = 1.5\ \mathrm{kg \cdot s^{-1}}$，求喷出的水施加在车身上的作用力的大小。
+
+\textbf{3-10} 高空作业时系安全带是非常必要的。假如一质量为 $51.0\ \mathrm{kg}$ 的人，在操作时不慎从高空竖直跌落下来，由于安全带的保护，最终他被悬挂起来。已知此时人离原处的距离为 $2.0\ \mathrm{m}$，安全带弹性缓冲作用时间为 $0.50\ \mathrm{s}$，求安全带对人的平均冲力。
+
+\textbf{3-11} 质量为 $m$ 的小球在力 $\mathbf{F} = -k\mathbf{x}$ 作用下运动，已知 $\mathbf{x} = A\cos\omega t$，其中 $k$、$\omega$、$A$ 均为正常量。求在 $t = 0$ 到 $t = \pi/(2\omega)$ 时间间隔内小球动量的增量。
+
+\textbf{3-12} 如图所示，在水平地面上有一横截面 $S = 0.20\ \mathrm{m}^{2}$ 的直角弯管，管中有流速为 $v = 3.0\ \mathrm{m \cdot s^{-1}}$ 的水通过，求弯管所受力的大小和方向。
+
+\textbf{3-13} 一个作斜抛运动的物体在最高点炸裂为质量相等的两块，最高点距离地面为 $19.6\ \mathrm{m}$.爆炸后 $1.00\ \mathrm{s}$，第一块落到爆炸点正下方的地面上，此处距抛出点的水平距离为 $1.00 \times 10^{2}\ \mathrm{m}$.问第二块落在距抛出点多远的地面上？(设空气的阻力不计.)
+
+\textbf{3-14} 一棒球投手将 $0.14\ \mathrm{kg}$ 的棒球沿水平方向以 $50\ \mathrm{m \cdot s^{-1}}$ 的速率投向击球手，击球手用棒击球，使球与水平线成 $30^{\circ}$ 角斜向上飞出，速率为 $80\ \mathrm{m \cdot s^{-1}}$.设棒与球接触时间为 $0.02\ \mathrm{s}$，棒作用在球上的平均力为多少呢？
+
+\textbf{3-15} $A$、$B$ 两船在平静的湖面上平行相向航行，当两船擦肩相遇时，两船各自向对方平稳地传递 $50\ \mathrm{kg}$ 的重物，结果是 $A$ 船停了下来，而 $B$ 船以 $3.4\ \mathrm{m \cdot s^{-1}}$ 的速度继续向前驶去.$A$、$B$ 两船原有质量分别为 $0.5 \times 10^{3}\ \mathrm{kg}$ 和 $1.0 \times 10^{3}\ \mathrm{kg}$，求在传递重物前两船的速度.(忽略水对船的阻力.)
+
+\textbf{3-16} 质量为 $m'$ 的人手里拿着一个质量为 $m$ 的物体，此人以与水平面成 $\alpha$ 角的速率 $v_{0}$ 向前跳去。当他达到最高点时，他将物体以相对于人为 $u$ 的水平速率向后抛出。问：由于人抛出物体，他跳跃的距离增加了多少？(假设人可视为质点.)
+
+\textbf{\*3-17} 一质量均匀柔软的绳竖直地悬挂着，绳的下端刚好触到水平桌面上。如果把绳的上端放开，绳将落在桌面上。试证明：在绳下落的过程中的任意时刻，作用于桌面上的压力等于已落到桌面上绳的重量的3倍。
+
+\textbf{3-18} 设在地球表面附近，一初质量为 $5.00 \times 10^{5}\ \mathrm{kg}$ 的火箭，从尾部喷出气体的速率为 $2.00 \times 10^{3}\ \mathrm{m \cdot s^{-1}}$. (1)试问：每秒需喷出多少气体，才能使火箭最初向上的加速度大小为 $4.90\ \mathrm{m \cdot s^{-2}}$？(2)若火箭的质量比为 $6.00$，求该火箭的最后速率。
+
+\textbf{3-19} 质量为 $m$ 的质点在外力 $\mathbf{F}$ 的作用下沿 $Ox$ 轴运动，已知 $t = 0$ 时质点位于原点，且初始速度为零。设外力 $\mathbf{F}$ 随距离线性地减小，且 $x = 0$ 时，$F = F_{0}$，当 $x = L$ 时，$F = 0$.试求质点从 $x = 0$ 运动到 $x = L$ 处的过程中力 $\mathbf{F}$ 对质点所做的功和质点在 $x = L$ 处的速率。
+
+\textbf{3-20} 如图所示，一绳索跨过无摩擦的滑轮，系在质量为 $1.00\ \mathrm{kg}$ 的物体上，起初物体静止在无摩擦的水平面上。若用 $5\ \mathrm{N}$ 的恒力作用在绳索的另一端，使物体向右作加速运动，当系在物体上的绳索从与水平面成 $30^{\circ}$ 角变为 $37^{\circ}$ 角时，力对物体所做的功为多少？已知滑轮与水平面之间的距离为 $1\ \mathrm{m}$.
+
+\textbf{3-21} 质量为 $m = 5.6\ \mathrm{g}$ 的子弹，以 $v_{0} = 501\ \mathrm{m \cdot s^{-1}}$ 的速率水平地射入一静止在水平面上的质量为 $m' = 2\ \mathrm{kg}$ 的木块内。子弹射入木块后，它们向前移动了 $s = 50\ \mathrm{cm}$ 而停止，求：(1)木块与水平面间的摩擦因数.(2)木块对子弹所做的功 $W_{1}$.(3)子弹对木块所做的功 $W_{2}$.(4) $W_{1}$ 与 $W_{2}$ 的大小是否相等？为什么？
+
+\textbf{3-22} 一物体在介质中按规律 $x = ct^{3}$ 作直线运动，$c$ 为一常量。设介质对物体的阻力正比于速度的二次方。试求物体由 $x_{0} = 0$ 运动到 $x = l$ 时阻力所做的功.(已知阻力系数为 $k$.)
+
+\textbf{3-23} 一人从 $10.0\ \mathrm{m}$ 深的井中提水，起始桶中装有 $10.0\ \mathrm{kg}$ 的水，由于水桶漏水，每升高 $1.00\ \mathrm{m}$ 要漏去 $0.20\ \mathrm{kg}$ 的水。求水桶被匀速地从井中提到井口的过程中，人所做的功。
+
+\textbf{3-24} 一质量为 $0.20\ \mathrm{kg}$ 的球，系在长为 $2.00\ \mathrm{m}$ 的细绳上，细绳的另一端系在天花板上。把小球移至使细绳与竖直方向成 $30^{\circ}$ 角的位置，然后由静止放开。求：(1)在绳索从 $30^{\circ}$ 角到 $0^{\circ}$ 角的过程中，重力和张力所做的功；(2)物体在最低位置时的动能和速率；(3)在最低位置时细绳的张力。
+
+\textbf{3-25} 一质量为 $m$ 的质点，系在细绳的一端，绳的另一端固定在水平面上。此质点在粗糙水平面上作半径为 $r$ 的圆周运动。设质点的最初速率是 $v_{0}$，当运动一周时，其速率为 $v_{0}/2$.求：(1)摩擦力做的功；(2)动摩擦因数；(3)在静止以前质点运动了多少圈？
+
+\textbf{3-26} 如图所示，$A$ 和 $B$ 两块板用一轻弹簧连接起来，它们的质量分别为 $m_{1}$ 和 $m_{2}$.问在 $A$ 板上需加多大的压力，方可使力停止作用后，恰能使 $A$ 在跳起来时 $B$ 稍被提起？(设弹簧的弹性系数为 $k$.)
+
+\textbf{3-27} 如图所示，一自动卸货矿车满载时的质量为 $m'$，从与水平面成倾角 $\alpha = 30.0^{\circ}$ 的斜面上的点 $A$ 由静止下滑。设斜面对车的阻力为车重的 $0.25$ 倍，矿车下滑距离 $l$ 时，矿车与缓冲弹簧一道沿斜面运动。当矿车使弹簧产生最大压缩形变时，矿车自动卸货，然后矿车借助弹簧的弹性力作用，返回原位置 $A$ 再装货。试问要完成这一过程，空载时与满载时车的质量之比应为多大？
+
+\textbf{3-28} 用铁锤把钉子敲入墙面木板。设木板对钉子的阻力与钉子进入木板的深度成正比。若第一次敲击时，能把钉子钉入木板 $1.00 \times 10^{-2}\ \mathrm{m}$，第二次敲击时，保持第一次敲击钉子的速度，那么第二次能把钉子钉入多深？
+
+\textbf{3-29} 一质量为 $m$ 的人造地球卫星，沿半径为 $3R_{\mathrm{E}}$ 的圆轨道运动，$R_{\mathrm{E}}$ 为地球的半径。已知地球的质量为 $m_{\mathrm{E}}$，求：(1)卫星的动能；(2)卫星的引力势能；(3)卫星的机械能。
+
+\textbf{3-30} 如图所示，天文观测台有一半径为 $R$ 的半球形屋面，有一冰块从光滑屋面的最高点由静止沿屋面滑下，若摩擦力略去不计，求此冰块离开屋面的位置以及在该位置时的速度。
+
+\textbf{3-31} 如图所示，质量 $m = 0.20\ \mathrm{kg}$ 的小球放在位置 $A$ 时，弹簧被压缩 $\Delta l = 7.5 \times 10^{-2}\ \mathrm{m}$.小球从位置 $A$ 由静止被释放，然后在弹簧的弹性力作用下，小球沿轨道 $ABCD$ 运动。小球与轨道间的摩擦不计。已知 $BCD$ 为半径 $r = 0.15\ \mathrm{m}$ 的半圆弧，$AB$ 相距为 $2r$，求弹簧弹性系数的最小值。
+
+\textbf{3-32} 如图所示，质量为 $m$、速度为 $\mathbf{v}$ 的钢球，射向质量为 $m'$ 的靶。靶中心有一小孔，内有弹性系数为 $k$ 的弹簧，此靶最初处于静止状态，但可在水平面内作无摩擦滑动。求子弹射入靶内弹簧后，弹簧的最大压缩长度。
+
+\textbf{3-33} 如图所示，质量为 $m$ 的子弹穿过如图所示的摆锤后，速率由 $v$ 减少到 $v/2$.已知摆锤的质量为 $m'$，摆线长度为 $l$，如果摆锤能在竖直平面内完成一个完全的圆周运动，子弹速率的最小值应为多少？
+
+\textbf{3-34} 一个电子和一个原来静止的氢原子发生对心弹性碰撞，试求电子的动能中传递给氢原子的能量的百分数.(已知氢原子质量约为电子质量的1840倍。不考虑电磁相关作用.)
+
+\textbf{3-35} 质量为 $7.2 \times 10^{-23}\ \mathrm{kg}$、速率为 $6.0 \times 10^{7}\ \mathrm{m \cdot s^{-1}}$ 的粒子 $A$，与另一个质量为其一半而静止的粒子 $B$ 发生二维完全弹性碰撞，碰撞后粒子 $A$ 的速率为 $5.0 \times 10^{7}\ \mathrm{m \cdot s^{-1}}$.求：(1)粒子 $B$ 的速率及相对粒子 $A$ 原来速度方向的偏转角；(2)粒子 $A$ 的偏转角。
+
+\textbf{3-36} 如图所示，一辆小车质量为 $m_{\mathrm{A}} = 300\ \mathrm{kg}$，另一辆小车质量为 $m_{\mathrm{B}} = 400\ \mathrm{kg}$.如果两辆车都以 $14\ \mathrm{m \cdot s^{-1}}$ 的速率向一个十字路口开去，不幸，它们互相碰撞且缠到了一起，并在 $\theta$ 角的方向上驶了出去。求：(1)碰撞后缠在一起的两辆车速度的大小和方向；(2)碰撞中损耗的能量。
+
+\textbf{3-37} 如图所示，一质量为 $m'$ 的物块放置在斜面的最底端 $A$ 处，斜面的倾角为 $\alpha$，高度为 $h$，物块与斜面的动摩擦因数为 $\mu$.今有一质量为 $m$ 的子弹以速度 $\mathbf{v}_{0}$ 沿水平方向射入物块并留在其中，且使物块沿斜面向上滑动，求物块滑出顶端时的速度大小。
+
+\textbf{3-38} 如图所示，一个质量为 $m$ 的小球从内壁为半球形的容器边缘点 $A$ 滑下。设容器质量为 $m'$，半径为 $R$，内壁光滑，并放置在摩擦可以忽略的水平桌面上。开始时小球和容器都处于静止状态。当小球沿内壁滑到容器底部的点 $B$ 时，受到向上的支持力为多大？
+
+\textbf{3-39} 打桩机锤的质量为 $m = 10\ \mathrm{t}$，将质量为 $m' = 24\ \mathrm{t}$、横截面为 $S = 0.25\ \mathrm{m}^{2}$(正方形截面)、长达 $l = 38.5\ \mathrm{m}$ 的钢筋混凝土桩打入地层，单位侧面积上所受泥土的阻力为 $K = 2.65 \times 10^{4}\ \mathrm{N \cdot m^{-2}}$.问：(1)桩依靠自重能下沉多深？(2)在桩稳定后，将锤提升至离桩顶面 $1\ \mathrm{m}$ 处让其自由下落击桩，假定锤与桩发生完全非弹性碰撞，第一锤能使桩下沉多少？(3)若桩已下沉 $35\ \mathrm{m}$ 时，锤再一次下落，此时锤与桩的碰撞已不是完全非弹性碰撞了，锤在击桩后反弹起 $0.05\ \mathrm{m}$，这种情况下，桩又下沉多少？
+
+\textbf{3-40} 一系统由质量为 $3.0\ \mathrm{kg}$、$2.0\ \mathrm{kg}$ 和 $5.0\ \mathrm{kg}$ 的三个质点组成，它们在同一平面内运动，其中第一个质点的速度为 $6.0\mathbf{j}\ \mathrm{m \cdot s^{-1}}$，第二个质点以与 $x$ 轴成 $-30^{\circ}$ 角、大小为 $8.0\ \mathrm{m \cdot s^{-1}}$ 的速度运动。如果地面上的观察者测出系统的质心是静止的，那么第三个质点的速度是多少？
+
+\textbf{3-41} 如图所示，质量分别为 $m_{1} = 10.0\ \mathrm{kg}$ 和 $m_{2} = 6.0\ \mathrm{kg}$ 的 $A$、$B$ 两小球，用质量可略去不计的刚性细杆连接，开始时它们静止在 $Oxy$ 平面上，在受到图示的外力 $\mathbf{F}_{1} = 8.0\mathbf{i}\ \mathrm{N}$ 和 $\mathbf{F}_{2} = 6.0\mathbf{j}\ \mathrm{N}$ 作用下运动。试求：(1)它们质心的坐标与时间的函数关系；(2)系统总动量与时间的函数关系。
+

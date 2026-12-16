@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=5cm, paperheight=4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=0.8,line cap=round,line join=round, color=ink]
+
+  % Sub-figure (c): third phase of oscillation
+  \draw[vec] (-1.5,0) -- (1.5,0) node[right] {\small $t$};
+  \draw[vec] (0,-1.2) -- (0,1.3) node[above] {\small $x$};
+
+  % Phase-shifted cosine
+  \draw[thick, purple, smooth] plot coordinates {
+    (-1.4,-0.6) (-1.05,-1.0) (-0.7,-0.7) (-0.35,0.0)
+    (0.0,0.7) (0.35,1.0) (0.7,0.7) (1.05,0.0)
+    (1.4,-0.7)
+  };
+  \node at (0,-1.6) {$(c)$};
+
+\end{tikzpicture}
+\end{document}

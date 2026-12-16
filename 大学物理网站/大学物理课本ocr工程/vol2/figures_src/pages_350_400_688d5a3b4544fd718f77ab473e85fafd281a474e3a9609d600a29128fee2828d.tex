@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  % glass tube envelope
+  \draw[thick] (0,1) rectangle (6,3);
+  % cathode K with heater
+  \draw[thick,decorate,decoration={coil,aspect=0.5,segment length=3pt,amplitude=2.5pt}] (0.6,1.3) -- (0.6,2.7);
+  \draw[thick] (0.8,1.5) -- (0.8,2.5);
+  \node[left] at (0.5,2.0) {\small K};
+  % grid G
+  \draw[thick] (2.5,1.5) -- (2.5,2.5);
+  \foreach \y in {1.6,1.9,2.2,2.4} \draw (2.5,\y) -- (2.7,\y);
+  \node[above] at (2.6,2.5) {\small G};
+  % anode A
+  \draw[thick] (4.5,1.5) -- (4.5,2.5);
+  \node[above] at (4.5,2.5) {\small A};
+  % electrons
+  \draw[vec,blue,thick] (1.0,2.0) -- (2.3,2.0);
+  \draw[vec,blue,thick] (2.8,2.0) -- (4.3,2.0);
+  % circuit
+  \draw[thick] (4.5,1.5) -- (6.5,1.5) -- (6.5,0.3) -- (5.5,0.3);
+  \draw[thick] (0.8,1.5) -- (-0.5,1.5) -- (-0.5,0.3) -- (0.5,0.3);
+  % ammeter and voltmeter
+  \draw[thick] (1.0,0.1) rectangle (1.8,0.5) node[midway] {\small A};
+  \draw[thick] (2.2,0.1) rectangle (3.0,0.5) node[midway] {\small V};
+  \draw[thick] (1.4,0.3) -- (1.4,-0.2) -- (5.5,-0.2) -- (5.5,0.3);
+  % variable source
+  \draw[thick] (5.0,-0.4) circle (0.2);
+  \draw (5.0,-0.4) -- (4.85,-0.55);
+
+\end{tikzpicture}
+\end{document}

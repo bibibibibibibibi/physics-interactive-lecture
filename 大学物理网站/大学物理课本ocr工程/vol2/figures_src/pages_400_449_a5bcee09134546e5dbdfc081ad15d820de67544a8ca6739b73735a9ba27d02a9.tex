@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec] (-0.2,0) -- (5,0) node[right] {$T/\mathrm{K}$};
+  \draw[vec] (0,-0.2) -- (0,3.2) node[above] {$R$};
+  % normal resistance then drop
+  \draw[thick,blue,smooth] plot coordinates {
+    (0,2.8) (1.0,2.6) (2.0,2.3) (3.0,2.0) (3.6,1.0) (3.8,0.05) (4.5,0.05) (5.0,0.05)
+  };
+  \draw[cons] (3.8,0) -- (3.8,2.8);
+  \node[above] at (3.8,2.85) {$4.2\,\mathrm{K}$};
+
+\end{tikzpicture}
+\end{document}

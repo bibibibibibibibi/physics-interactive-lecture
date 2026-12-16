@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % === Ground ===
+  \draw[line width=1pt] (-0.5,0) -- (8.0,0);
+  \foreach \gx in {-0.3,-0.1,...,7.7} {
+    \draw[thin] (\gx,0) -- ++(-0.08,-0.12);
+  }
+
+  % === Wheels ===
+  \draw[thick, fill=white] (1.6,0.28) circle (0.28);
+  \draw[thick, fill=white] (5.6,0.28) circle (0.28);
+
+  % === Truck body ===
+  % Floor
+  \draw[thick] (0.8,0.56) -- (6.4,0.56);
+  % Rear gate (left end)
+  \draw[thick, fill=white] (0.8,0.56) rectangle (1.15,1.02);
+  % Cab (front/right, taller)
+  \draw[thick, fill=white] (4.6,0.56) rectangle (6.4,2.24);
+
+  % === Rectangular cargo on flatbed ===
+  \draw[thick, fill=white] (2.6,0.56) rectangle (3.9,1.34);
+
+  % === Key points ===
+  \coordinate (CabTop)  at (4.6,2.24);   % cab top-rear
+  \coordinate (CargoTop) at (3.9,1.34);  % cargo top-front
+
+  % === Critical rain trajectory (dashed) ===
+  \draw[cons] (CabTop) -- (CargoTop);
+  \draw[cons] (CabTop) -- (3.7,3.45);
+
+  % === Car velocity v1 (horizontal, rightward) ===
+  \draw[vec, thick] (5.5,1.50) -- (6.9,1.50) node[above] {$\boldsymbol{v}_{1}$};
+
+  % === Rain velocity v2 (at angle theta ahead of vertical) ===
+  \coordinate (R0) at (1.5,3.30);
+  % Vertical reference
+  \draw[cons] (R0) -- (1.5,1.60);
+  % v2 vector (leaning right/forward from vertical by theta)
+  \draw[vec, thick] (R0) -- (3.05,1.60) node[midway, above left] {$\boldsymbol{v}_{2}$};
+
+  % === Angle theta ===
+  \draw (1.5,2.40) arc[start angle=270, end angle=308, radius=0.90];
+  \node at (2.05,2.28) {$\theta$};
+
+  % === Dimension l (horizontal: cab back to cargo front) ===
+  \draw[<->] (4.6,0.22) -- (3.9,0.22) node[midway, below] {$l$};
+
+  % === Dimension h (cargo height) ===
+  \draw[<->] (4.25,0.56) -- (4.25,1.34) node[midway, right] {$h$};
+
+\end{tikzpicture}
+\end{document}

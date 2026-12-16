@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=11cm, paperheight=5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+  % two horizontal lines (road)
+  \draw[thick] (0,2.0) -- (10,2.0);
+  \draw[thick] (0,1.6) -- (10,1.6);
+
+  % road segment labels
+  \draw[<->] (1.5,2.2) -- (8.5,2.2) node[midway,above] {$s$};
+  \draw[<->] (1.5,1.4) -- (5.0,1.4) node[midway,below] {$s_1$};
+  \draw[<->] (5.0,1.4) -- (8.5,1.4) node[midway,below] {$s_2$};
+
+  % radar antenna at (1.5,0)
+  \draw[thick] (1.2,0) -- (1.8,0);
+  % parabolic dish
+  \draw[thick] (1.5,0) parabola bend (1.1,0.6) (1.5,0.6);
+  \draw[thick] (1.5,0.6) parabola bend (1.9,0.0) (1.5,0.0);
+  % feed
+  \draw[fill] (1.5,0.3) circle (1.5pt);
+  % support
+  \draw[thick] (1.5,0) -- (1.5,-0.4);
+  \draw[thick] (1.3,-0.4) -- (1.7,-0.4);
+
+  % distance d
+  \draw[<->] (0.7,0) -- (0.7,2.0) node[midway,left] {$d=15\,\mathrm{m}$};
+
+  % aperture b
+  \draw[<->] (1.8,-0.2) -- (2.2,0.25) node[right] {$b=0.10\,\mathrm{m}$};
+
+  % beam boundary rays
+  \draw[thin] (1.5,0.3) -- (9.0,2.0);
+  \draw[thin] (1.5,0.3) -- (9.0,1.6);
+
+  % beam divergence angle theta
+  \draw (2.2,0.45) arc[start angle=15, end angle=9, radius=1.0];
+  \node at (3.0,0.35) {$\theta$};
+  \draw (2.0,0.5) arc[start angle=15, end angle=9, radius=0.8];
+  \node at (2.8,0.55) {$\theta$};
+
+  % alpha angles on road
+  \draw (3.5,2.0) arc[start angle=180, end angle=165, radius=0.6];
+  \node at (2.8,2.15) {$\alpha_1$};
+
+  \draw (7.5,2.0) arc[start angle=180, end angle=170, radius=0.8];
+  \node at (6.7,2.15) {$\alpha_2$};
+
+  % 15 degree mark
+  \node at (5.0,2.25) {$15^\circ$};
+\end{tikzpicture}
+\end{document}

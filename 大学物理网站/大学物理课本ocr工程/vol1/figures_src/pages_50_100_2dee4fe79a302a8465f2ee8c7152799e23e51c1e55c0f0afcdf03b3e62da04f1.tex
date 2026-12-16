@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Points A and B
+  \fill[pt] (0,0) circle (1.5pt) node[below left] {$A$};
+  \fill[pt] (5,3) circle (1.5pt) node[above right] {$B$};
+
+  % Path ACB (upper curve)
+  \draw[thick] (0,0) .. controls (1.5,2.5) and (3.5,1.8) .. (5,3)
+    node[pos=0.5, above] at (3,2.5) {$C$};
+
+  % Path ADB (lower curve)
+  \draw[thick] (0,0) .. controls (1.5,0.3) and (3.5,2.0) .. (5,3)
+    node[pos=0.5, below] at (3,0.8) {$D$};
+
+  % Force vector at one point on each path
+  \draw[vec, thick] (1.8,1.8) -- ++(0.6,0.6) node[right] {$\mathbf{F}$};
+  \draw[vec, thick] (2.2,1.0) -- ++(0.6,0.6) node[right] {$\mathbf{F}$};
+
+  % Displacement vector at one point
+  \draw[vec, thick] (1.8,1.8) -- ++(0.8,0.1) node[above] {$\mathrm{d}\mathbf{r}$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+
+  % Irregular body
+  \draw[thick] (-1.5,-1.5) .. controls (1.5,-2) and (2.5,0) .. (2,2) .. controls (1,3.5) and (-2,2.5) .. (-2,0) .. controls (-2,-1) and (-2.5,-1.5) .. (-1.5,-1.5);
+
+  % Center O
+  \fill[pt] (0,0) circle (1.3pt) node[below left] {$O$};
+
+  % Force F1 at r1 (left side, upward)
+  \draw[vec, thick] (-1.8,0.5) -- (-1.8,1.8) node[left] {$\mathbf{F}_{1}$};
+  \draw[cons] (0,0) -- (-1.8,0.5) node[midway, below] {$\mathbf{r}_{1}$};
+
+  % Force F2 at r2 (right side, upward)
+  \draw[vec, thick] (1.5,0.8) -- (1.5,2.0) node[right] {$\mathbf{F}_{2}$};
+  \draw[cons] (0,0) -- (1.5,0.8) node[midway, below] {$\mathbf{r}_{2}$};
+
+  % Force F3 at r3 (bottom, rightward)
+  \draw[vec, thick] (0.8,-1.2) -- (2.0,-1.2) node[below] {$\mathbf{F}_{3}$};
+  \draw[cons] (0,0) -- (0.8,-1.2) node[midway, left] {$\mathbf{r}_{3}$};
+
+\end{tikzpicture}
+\end{document}

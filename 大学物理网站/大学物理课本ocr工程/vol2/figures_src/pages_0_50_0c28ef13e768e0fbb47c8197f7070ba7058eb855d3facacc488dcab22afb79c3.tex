@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=9cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % LC oscillator loop drawn with primitive shapes (no circuit lib needed)
+  % battery (left), inductor (top coil), capacitor (right), wire (bottom)
+  \def\bx{0} \def\top{2.2} \def\rx{5.0}
+
+  % left wire + battery
+  \draw[thick] (\bx,0) -- (\bx,\top);
+  % battery symbol (two plates)
+  \draw[thick] (\bx-0.35,1.0) -- (\bx+0.35,1.0);
+  \draw[thick] (\bx-0.2,1.3) -- (\bx+0.2,1.3);
+  \node[left] at (\bx-0.4,1.15) {$E$};
+
+  % top wire to inductor region
+  \draw[thick] (\bx,\top) -- (1.2,\top);
+  % inductor coil (series of semicircles)
+  \foreach \xx in {1.2,1.7,2.2,2.7,3.2} {
+    \draw[thick] (\xx,\top) arc[start angle=180, end angle=0, radius=0.25];
+  }
+  \draw[thick] (3.7,\top) -- (\rx,\top);
+  \node[above] at (2.45,\top+0.55) {$L$};
+
+  % right wire down to capacitor
+  \draw[thick] (\rx,\top) -- (\rx,1.4);
+  % capacitor (two plates)
+  \draw[thick] (\rx-0.5,1.4) -- (\rx+0.5,1.4);
+  \draw[thick] (\rx-0.5,0.9) -- (\rx+0.5,0.9);
+  \node[right] at (\rx+0.5,1.15) {$C$};
+
+  % bottom wire back to battery
+  \draw[thick] (\rx,0.9) -- (\rx,0) -- (\bx,0);
+
+  % current arrow
+  \draw[vec, red, thick] (2.45,\top-0.4) -- (2.45,\top-1.0) node[right] {$i$};
+  \node at (2.45,-0.5) {LC oscillation};
+
+\end{tikzpicture}
+\end{document}

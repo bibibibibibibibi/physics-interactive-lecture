@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+
+  \draw[vec,red,very thick] (0,0) -- (3,0) node[midway,below] {$p_0$};
+  \draw[vec,red,very thick] (3,0) -- (4.5,1.5) node[midway,above,sloped] {$p$};
+  \draw[vec,blue,very thick] (0,0) -- (4.5,1.5) node[midway,below,sloped] {$p_e$};
+  \draw (3.3,0) arc (0:45:0.3);
+  \node at (3.55,0.22) {$\theta$};
+  \draw (0.6,0) arc (0:22:0.6);
+  \node at (0.95,0.18) {$\varphi$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage[margin=5pt, paperwidth=8cm, paperheight=6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,scale=1.0,line cap=round,line join=round, color=ink]
+
+  % ===== Two close-frequency waves + beat =====
+  \def\A{0.9}
+  \def\T{7.0}        % width
+  \draw[vec] (-0.3,0) -- (\T+0.3,0) node[right] {$t$};
+
+  % individual waves (slightly different freq)
+  \draw[thin, gray, domain=0:\T, samples=200]
+    plot (\x, {\A*cos(360*1.5*\x/\T)});
+  \draw[thin, gray, domain=0:\T, samples=200]
+    plot (\x, {\A*cos(360*1.8*\x/\T)});
+
+  % sum (beat): envelope 2A cos(delta/2 t), carrier cos(avg t)
+  \draw[thick, blue, domain=0:\T, samples=300]
+    plot (\x, {2*\A*cos(360*(0.15)*\x/\T)*cos(360*(1.65)*\x/\T)});
+
+  % envelope (dashed)
+  \draw[cons, red, domain=0:\T, samples=200]
+    plot (\x, {2*\A*cos(360*(0.15)*\x/\T)});
+  \draw[cons, red, domain=0:\T, samples=200]
+    plot (\x, {-2*\A*cos(360*(0.15)*\x/\T)});
+
+  \node[blue, above] at (\T*0.5, 1.55) {$y=y_1+y_2$};
+  \node[red, below] at (\T*0.5, -1.8) {beat frequency $\nu_2-\nu_1$};
+
+\end{tikzpicture}
+\end{document}

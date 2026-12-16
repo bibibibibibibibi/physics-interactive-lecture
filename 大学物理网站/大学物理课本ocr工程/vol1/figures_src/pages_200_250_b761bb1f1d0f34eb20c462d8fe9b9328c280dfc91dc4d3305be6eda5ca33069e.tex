@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage[margin=0pt]{geometry}
+\thispagestyle{empty}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\input{figpalette}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=Stealth, scale=1, color=ink]
+  % Fig 6-21: Spherical capacitor
+  \draw[thick] (0,0) circle (2.5);
+  \draw[thick] (0,0) circle (1.5);
+  \fill[pt] (0,0) circle (1pt) node[below right]{$O$};
+  \node at (1.2,0.5){$R_1$};
+  \node at (2.2,1.2){$R_2$};
+  \node at (1.9,0){$\varepsilon_{\mathrm{r}}$};
+  % Plus inside, minus outside
+  \foreach \ang in {0,60,120,180,240,300}
+    \node at ({1.5*cos(\ang)},{1.5*sin(\ang)}){\small $+$};
+  \foreach \ang in {30,90,150,210,270,330}
+    \node at ({2.5*cos(\ang)},{2.5*sin(\ang)}){\small $-$};
+  \node at (3.5,0){$+Q$};
+  \node at (3.5,-0.5){$-Q$};
+\end{tikzpicture}
+\end{document}
