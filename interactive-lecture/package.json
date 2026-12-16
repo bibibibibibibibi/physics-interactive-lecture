@@ -11,6 +11,8 @@
     "build": "tsc -b && vite build && node scripts/copy-public.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "classroom": "node server/main.mjs",
+    "classroom:add-teacher": "node server/main.mjs add-teacher",
     "build:slides": "vite build --config vite.slides.config.ts",
     "postbuild": "node scripts/copy-launchers.mjs",
     "test:launchers": "node --test scripts/copy-launchers.test.mjs",
