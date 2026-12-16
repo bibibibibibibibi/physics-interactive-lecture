@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% View from +z: each mass follows its own circle about the same axis.
+% For angular acceleration alpha>0, a_ti=r_i alpha. The radius is the
+% distance to the fixed axis, not the distance to a displaced rotation arrow.
+\begin{tikzpicture}[scale=1.25,transform shape]
+  \draw[thick,fill=figmuted!9] (-1.60,-.62)--(-1.40,.77)--(.49,1.11)
+          --(1.64,.54)--(1.39,-.92)--(-.65,-1.09)--cycle;
+  \coordinate (I) at (1.08,-.28);
+  \coordinate (J) at (-.89,.49);
+  \draw[fig guide] (0,0)--(I) node[midway,below] {$r_i$};
+  \draw[fig guide] (0,0)--(J) node[midway,above right] {$r_j$};
+  \node[fill=white,inner sep=0pt] at (0,0) {$\odot$};
+  \node[below left] at (0,0) {$O$};
+  \draw[fig blue,->] (159:.54) arc[start angle=159,end angle=240,radius=.54];
+  \fill[figred] (J) circle(1.7pt) node[below] {$\Delta m_j$};
+  \fill[figred] (I) circle(1.7pt) node[below] {$\Delta m_i$};
+  \draw[fig blue,->] (I)--++({.60*.28},{.60*1.08}) node[above left] {$\mathbf a_{\mathrm t i}$};
+  \node at (0,-1.40) {从 $+z$ 轴端俯视，$\alpha>0$};
+\end{tikzpicture}
+\end{document}

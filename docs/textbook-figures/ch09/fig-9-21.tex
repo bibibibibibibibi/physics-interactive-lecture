@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Six equal chords of a circle, phase step 24 degrees; N*step=144 < 180.
+% The first chord OB lies along +x. PO=PB=PQ=R and arg(OQ)=60 degrees.
+\begin{tikzpicture}
+  \def\step{24}\def\chord{1.10}
+  \pgfmathsetmacro{\rad}{\chord/(2*sin(\step/2))}
+  \coordinate (P) at ({.5*\chord},{\rad*cos(\step/2)});
+  \foreach \i in {0,...,6}{
+    \coordinate (v\i) at ($(P)+({-90-\step/2+\i*\step}:\rad)$);
+  }
+  \draw[fig axis] (-.26,0)--(2.68,0) node[right] {$x$};
+  \draw[fig guide] (v0)--(P)--(v1) (P)--(v6);
+  \node[left] at ($(v0)!.57!(P)$) {$R$};
+  \foreach \i in {0,...,5}{
+    \pgfmathtruncatemacro{\j}{\i+1}
+    \draw[fig blue,->] (v\i)--(v\j);
+  }
+  \draw[fig red,->] (v0)--(v6) node[pos=.62,sloped,above,text=figred] {$\boldsymbol A$};
+  \draw[figgold,thin] ($(P)+(-102:.52)$) arc[start angle=-102,end angle=-78,radius=.52];
+  \draw[figgold,thin] ($(P)+(-90:.52)$)--++(-.47,-.24)--++(-.28,0)
+    node[left,text=figgold] {$\Delta\varphi$};
+  \draw[figgold,thin,->] ($(P)+(-102:.86)$) arc[start angle=-102,end angle=42,radius=.86];
+  \node[above left,text=figgold] at ($(P)+(57:1.01)$) {$N\Delta\varphi$};
+  \fill (P) circle[radius=1.45pt] node[above left] {$P$};
+  \node[below left] at (v0) {$O$};
+  \node[below] at (v1) {$B$};
+  \node[above] at (v6) {$Q$};
+  \node[below] at ($(v0)!.5!(v1)$) {$A_0$};
+\end{tikzpicture}
+\end{document}

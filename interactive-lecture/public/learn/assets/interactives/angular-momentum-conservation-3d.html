@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Preserve the original parameterized scenes used by older teaching slides.
+  const query = new URLSearchParams(location.search);
+  const legacy = ['r','w0','cam','mode','M','b','demo','expfull','exp','pts','rend'];
+  if (!legacy.some(key => query.has(key))) {
+    query.set('lab','angular-momentum-conservation');
+    location.replace('/labs/experiment-3d.html?' + query + location.hash);
+  }
+</script>
 <title>角动量守恒 · 转台收臂实验 | 3D 交互模拟 v3.1（含实验记录）</title>
 
 <!-- KaTeX（defer，与 three 模块加载互不阻塞） -->

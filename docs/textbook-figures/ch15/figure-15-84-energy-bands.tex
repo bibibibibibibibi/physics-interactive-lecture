@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round]
+  % Two broad bands and the seven discrete levels in each original band.
+  \fill[gray!37] (0,1.48) rectangle (1.50,1.72);
+  \fill[gray!37] (0,.20) rectangle (1.50,.44);
+  \filldraw[fill=gray!27,draw=black!82,line width=.8pt]
+    (2.09,.68)--(3.04,.68)--(3.04,.40)--(3.58,.95)--(3.04,1.49)
+    --(3.04,1.21)--(2.09,1.21)--cycle;
+  \foreach \j in {0,...,6}{
+    \draw[black!75,line width=.58pt] (4.20,{1.21+.13*\j})--(6.34,{1.21+.13*\j});
+    \draw[black!75,line width=.58pt] (4.20,{.71-.13*\j})--(6.34,{.71-.13*\j});
+  }
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Idealized local meridional sketch of a sharp-edged thin-wall orifice.
+% A monotone family y=s*w(x) stays ordered (no streamline crosses).
+% The positive jet half-width falls from a at the opening to a_c outside.
+\begin{tikzpicture}
+  \def\halfwidth{.46}
+  \def\contracted{.36}
+  \draw[very thick] (0,1.40)--(0,\halfwidth)
+                    (0,-\halfwidth)--(0,-1.40);
+  \foreach \s in {-1,-.5,0,.5,1}{
+    \draw[figblue,thick] (-2.08,{1.19*\s})
+      .. controls (-1.28,{1.04*\s}) and (-.33,{.59*\s}) .. (0,{\halfwidth*\s})
+      .. controls (.32,{.40*\s}) and (.58,{\contracted*\s}) .. (.84,{\contracted*\s})
+      -- (1.94,{\contracted*\s});
+    \draw[figblue,->] (1.27,{\contracted*\s})--(1.62,{\contracted*\s});
+  }
+  \draw[fig guide] (0,-\halfwidth)--(0,\halfwidth);
+  \draw[figred,densely dashed] (.90,-\contracted)--(.90,\contracted);
+  \node[below left] at (0,-\halfwidth) {$S_2$};
+  \node[above] at (.90,\contracted) {$S'_2$};
+\end{tikzpicture}
+\end{document}

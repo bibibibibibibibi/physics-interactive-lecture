@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% A=(R cos(theta),R sin(theta)). For increasing polar angle,
+% e_t=(-sin(theta),cos(theta)) and e_n=(-cos(theta),-sin(theta)).
+% Varying angle or radius keeps both unit arrows perpendicular and equally long.
+\begin{tikzpicture}[scale=1.25,transform shape]
+  \def\radius{1.60}
+  \def\angleA{35}
+  \def\unitlengthdraw{.99}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (\angleA:\radius);
+  \draw[figmuted] (O) circle[radius=\radius];
+  \draw[figmuted,thin] (O) -- (A);
+  \fill (O) circle (1.1pt) node[below left] {$O$};
+  \node[below] at (\angleA:.43) {$r$};
+  \begin{scope}[shift={(A)},rotate=\angleA]
+    \draw[thin,figmuted] (-.16,0) -- (-.16,.16) -- (0,.16);
+    \draw[fig blue,->] (0,0) -- (0,\unitlengthdraw) coordinate (T);
+    \draw[fig red,->] (0,0) -- (-\unitlengthdraw,0) coordinate (N);
+  \end{scope}
+  \node[above left,text=figblue] at (T) {$\mathbf e_{\mathrm t}$};
+  \node[below right,text=figred] at (N) {$\mathbf e_{\mathrm n}$};
+  \fill (A) circle (1.4pt) node[right] {$A$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Numerical values in SI units: (x,y)=(2+t,2+t^2/4).  Both axes use the same
+% length scale.  The marked instants straddle the vertex t=0, not the origin.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+  \draw[fig axis] (-2.9,0) -- (7.45,0) node[below left] {$x/\mathrm m$};
+  \draw[fig axis] (0,-.06) -- (0,7.23) node[above] {$y/\mathrm m$};
+  \foreach \k in {-2,0,2,4,6}
+    \draw (\k,.08) -- (\k,-.08) node[below] {$\k$};
+  \foreach \k in {2,4,6}
+    \draw (.08,\k) -- (-.08,\k) node[left] {$\k$};
+  \draw[fig blue,domain=-4.35:4.35,samples=83,variable=\t]
+    plot ({2+\t},{2+\t*\t/4});
+  \foreach \t in {-4,-2,0,2,4}
+    \fill[figred] ({2+\t},{2+\t*\t/4}) circle (1.6pt);
+  \node[left]        at (-2,6) {$-4\,\mathrm s$};
+  \node[above right] at (0,3)  {$-2\,\mathrm s$};
+  \node[below]       at (2,2)  {$0\,\mathrm s$};
+  \node[below right] at (4,3)  {$2\,\mathrm s$};
+  \node[right]       at (6,6)  {$4\,\mathrm s$};
+\end{tikzpicture}
+\end{document}

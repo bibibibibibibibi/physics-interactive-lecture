@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The reference faces are at x and x+dx. Subtracting their displaced
+% positions gives dx+dy, with dy=(partial y/partial x)_t dx.
+\begin{tikzpicture}
+  \node[left] at (-.12,.95) {平衡位置};
+  \draw[thick] (0,.70) rectangle (7.5,1.20);
+  \filldraw[fill=figblue!15,draw=figblue,thick] (2.9,.70) rectangle (4.8,1.20);
+  \draw[fig guide] (0,1.25)--(0,1.95) (2.9,1.25)--(2.9,1.95)
+                    (4.8,1.25)--(4.8,1.95);
+  \draw[<->] (0,1.52)--(2.9,1.52) node[midway,above] {$x$};
+  \draw[<->] (2.9,1.52)--(4.8,1.52) node[midway,above] {$\mathrm dx$};
+  \draw[fig guide] (2.9,.66)--(2.9,-.87) (4.8,.66)--(4.8,-.87)
+                    (3.65,-.92)--(3.65,.44) (6,-.92)--(6,.44);
+  \draw[fig red,->] (2.9,.08)--(3.65,.08) node[midway,above] {$y$};
+  \draw[fig red,->] (4.8,.08)--(6,.08) node[midway,above] {$y+\mathrm dy$};
+  \node[left] at (-.12,-1.13) {形变以后};
+  \draw[thick] (0,-1.38) rectangle (7.5,-.88);
+  \filldraw[fill=figred!14,draw=figred,thick] (3.65,-1.38) rectangle (6,-.88);
+  \draw[fig guide] (3.65,-1.44)--(3.65,-1.93) (6,-1.44)--(6,-1.93);
+  \draw[<->] (3.65,-1.74)--(6,-1.74) node[midway,below] {$\mathrm dx+\mathrm dy$};
+  \draw[fig blue,->] (6.55,1.64)--(7.5,1.64) node[midway,above] {$u$};
+\end{tikzpicture}
+\end{document}

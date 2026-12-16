@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \x in {-2,-1,0,1,2}{\foreach \y in {-1.4,-.7,0,.7,1.4}{\node[figmuted] at (\x,\y) {$\times$};}}
+\draw[fig blue] (0,-1.08) node[left,fill=white] {$O$} arc(-90:90:1.08) node[left,fill=white] {$P$};
+\draw[fig guide] (0,-1.08)--(0,1.08);
+\draw[fig axis] (1.17,.1)--(2.02,.1) node[above,fill=white] {$\mathbf v$};
+\node[right] at (2.17,.94) {$\mathbf B$ 向里};
+\end{tikzpicture}
+\end{document}

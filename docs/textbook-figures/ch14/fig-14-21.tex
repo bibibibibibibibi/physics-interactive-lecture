@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Both observers are static. Delta tau and oscillator phase are read
+% with each observer's local clock. In weak gravity r2>r1 gives
+% phi2>phi1, Delta tau_B>Delta tau_A, and therefore nu_B<nu_A.
+\begin{tikzpicture}
+  \fill[figgold!20,draw=figgold,thick] (0,0) circle[radius=.96cm];
+  \fill[figink] (0,0) circle[radius=1.25pt] node[below left] {$O$};
+  \draw[figmuted,thin,densely dashed] (0,0)--(5.83,0);
+  \fill[figred] (1.29,0) circle[radius=1.75pt] node[above,text=figred] {$A$};
+  \fill[figblue] (5.48,0) circle[radius=1.75pt] node[above,text=figblue] {$B$};
+  \draw[figblue,thick,->] (1.46,0)--(5.28,0) node[midway,above,text=figblue] {光脉冲};
+  \node[text=figred] at (1.29,-.59) {发射 $\nu_A$};
+  \node[text=figblue] at (5.48,-.59) {接收 $\nu_B<\nu_A$};
+  \draw[figmuted,thin,<->] (0,-1.17)--(1.29,-1.17) node[midway,below] {$r_1$};
+  \draw[figmuted,thin,<->] (0,-1.87)--(5.48,-1.87) node[midway,below] {$r_2$};
+  \draw[fig guide] (0,-.96)--(0,-1.87) (1.29,-.82)--(1.29,-1.21) (5.48,-.82)--(5.48,-1.9);
+\end{tikzpicture}
+\end{document}

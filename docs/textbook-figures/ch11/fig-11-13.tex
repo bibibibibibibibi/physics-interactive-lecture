@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Grazing angle a=24 degrees is illustrative. Incoming direction u=(cos a,-sin a).
+% B is the projection of A onto the incident ray through C. AC-BC=2 h sin a.
+\begin{tikzpicture}[ray/.style={very thick,postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth}}}}]
+  \def\a{24}
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (4.25,{4.25*tan(\a)});
+  \coordinate (D) at ($(C)+(180-\a:5)$);
+  \coordinate (B) at ($(C)!(A)!(D)$);
+  \fill[figblue!10] (-2.6,0) rectangle (5,-.27);
+  \draw[thick] (-2.6,0)--(5,0) node[below left] {湖面};
+  \draw[ray,figblue] ($(A)+(180-\a:2.65)$)--(A);
+  \draw[ray,figblue] (A)--(C) node[pos=.54,below,sloped] {反射波};
+  \draw[ray,figred] (D)--(C) node[pos=.54,above,sloped] {直达波};
+  \draw[fig guide] (A)--(B);
+  \draw[thin] ($(B)+(-\a:.18)$)--++(270-\a:.18)--++(180-\a:.18);
+  \draw[<->] (4.62,0)--node[right] {$h$}(4.62,{4.25*tan(\a)});
+  \draw[fig guide] (C)--(4.68,{4.25*tan(\a)});
+  \fill (A) circle(1.5pt) node[below left] {$A$};
+  \fill (B) circle(1.5pt) node[above right] {$B$};
+  \fill (C) circle(1.5pt) node[above right] {$C$};
+  \draw (.73,0) arc[start angle=0,end angle=\a,radius=.73];
+  \node at (1.04,.18) {$\alpha$};
+\end{tikzpicture}
+\end{document}

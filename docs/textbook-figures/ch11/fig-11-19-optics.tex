@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Gap thickness h(x)=D*x/L for a shallow wedge. It vanishes at x=0.
+% With one reflection phase inversion, reflected dark fringes have 2*n*h=m*lambda.
+\begin{tikzpicture}
+  \def\L{6.1}\def\D{.77}
+  \filldraw[fill=figblue!10,thick] (0,0)--(\L,0)--(\L,-.27)--(0,-.27)--cycle;
+  \filldraw[fill=figblue!10,thick] (0,0)--(\L,\D)--(\L,{\D+.24})--(0,.24)--cycle;
+  \draw[fig guide] (0,0)--(-.5,0);
+  \fill (0,0) circle(1.7pt) node[below left] {$O$};
+  \draw[<->] (6.43,0)--node[right] {$D$}(6.43,\D);
+  \draw[<->] (0,-.62)--node[below] {$L$}(\L,-.62);
+  \draw[{Stealth[length=1.15mm]}-{Stealth[length=1.15mm]}]
+    (2.71,0)--node[right] {$d$}(2.71,{2.71*\D/\L});
+  \draw[figblue,very thick,->] (4.41,1.9)--(4.41,{4.41*\D/\L+.32});
+  \node[above] at (4.41,1.91) {近垂直入射};
+  \draw[figred,thick,->] (4.75,{4.75*\D/\L})--(4.75,1.53);
+  \draw[figred,thick,->] (5.23,0)--(5.23,1.53);
+  \fill[figred] (4.75,{4.75*\D/\L}) circle(1.3pt);
+  \fill[figred] (5.23,0) circle(1.3pt);
+  \node at (1.05,1.41) {接触处为暗纹};
+\end{tikzpicture}
+\end{document}

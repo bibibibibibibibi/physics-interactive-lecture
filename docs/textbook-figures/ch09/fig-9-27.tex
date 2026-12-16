@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% r = omega_p/omega_0, zeta = delta/omega_0; the static displacement is F/k.
+\begin{tikzpicture}
+  \begin{axis}[
+    textbook axes, width=9.1cm,height=5.5cm,
+    xmin=0,xmax=2.5,ymin=0,ymax=5.5,
+    xtick={0,.5,1,1.5,2,2.5},ytick={0,1,2,3,4,5},
+    xlabel={驱动频率比 $\omega_{\mathrm p}/\omega_0$},
+    ylabel={位移振幅 $A/(F/k)$},
+    legend style={at={(.99,.97)},anchor=north east,legend cell align=left},
+    domain=0:2.5,samples=251,
+    declare function={response(\r,\z)=1/sqrt((1-\r^2)^2+(2*\z*\r)^2);},
+  ]
+    \addplot[figblue,thick] {response(x,.10)};
+    \addlegendentry{$\zeta=0.10$}
+    \addplot[figred,thick,dashed] {response(x,.30)};
+    \addlegendentry{$\zeta=0.30$}
+    \addplot[figgold,thick,densely dotted] {response(x,.80)};
+    \addlegendentry{$\zeta=0.80$}
+    % A nonzero-frequency peak exists for zeta < 1/sqrt(2) only.
+    \foreach \zetaValue/\peakColor in {.10/figblue,.30/figred}{
+      \pgfmathsetmacro{\peakX}{sqrt(1-2*\zetaValue^2)}
+      \pgfmathsetmacro{\peakY}{1/(2*\zetaValue*sqrt(1-\zetaValue^2))}
+      \edef\placePeak{\noexpand\fill[\peakColor]
+        (axis cs:\peakX,\peakY) circle[radius=1.65pt];}
+      \placePeak
+    }
+  \end{axis}
+\end{tikzpicture}
+\end{document}

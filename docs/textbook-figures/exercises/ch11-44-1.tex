@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig guide] (-2.8,0)--(2.15,0);
+\draw[<->,thick,figblue] (0,-1.15)--(0,1.15);
+\node[below right] at (0,0) {$O$};\fill (0,0) circle (.025);
+\draw[fig red] (-2.4,0)--(-2.4,.62);
+\node[above] at (-2.4,.62) {短金属丝};
+\draw[<->] (-2.4,-.48)--node[below] {$50\,\mathrm{cm}$}(0,-.48);
+\fill (-1.68,0) circle (.03) node[above] {$F$};
+\fill (1.68,0) circle (.03) node[above] {$F'$};
+\end{tikzpicture}
+\end{document}

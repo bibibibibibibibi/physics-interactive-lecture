@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\betaValue{.50}
+  \def\xValue{3.5}
+  \def\ctValue{2.6}
+  \coordinate (P) at (\xValue,\ctValue);
+  \coordinate (X) at (\xValue,0);
+  \coordinate (T) at (0,\ctValue);
+  % These are projections parallel to the other primed axis.
+  \pgfmathsetmacro{\primedX}{(\xValue-\betaValue*\ctValue)/(1-\betaValue^2)}
+  \pgfmathsetmacro{\primedT}{(\ctValue-\betaValue*\xValue)/(1-\betaValue^2)}
+  \coordinate (Xp) at (\primedX,{\betaValue*\primedX});
+  \coordinate (Tp) at ({\betaValue*\primedT},\primedT);
+  \draw[figmuted,densely dotted,thin] (0,0)--(3.78,3.78) node[above right] {光线 $x=ct$};
+  \draw[fig axis] (0,-.20)--(0,3.96) node[above] {$ct$};
+  \draw[fig axis] (-.20,0)--(4.65,0) node[right] {$x$};
+  \draw[fig blue,->] (0,0)--({\betaValue*3.96},3.96) node[above] {$ct'$};
+  \draw[fig blue,->] (0,0)--(4.48,{\betaValue*4.48}) node[right] {$x'$};
+  \draw[fig guide] (X)--(P)--(T);
+  \draw[figblue,densely dashed,thin] (Xp)--(P)--(Tp);
+  \fill (X) circle[radius=1.2pt] node[below] {$x_P$};
+  \fill (T) circle[radius=1.2pt] node[left] {$ct_P$};
+  \fill[figblue] (Xp) circle[radius=1.35pt] node[below right] {$x'_P$};
+  \fill[figblue] (Tp) circle[radius=1.35pt] node[above left] {$ct'_P$};
+  \fill[figred] (P) circle[radius=2pt] node[above right] {事件 $P$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

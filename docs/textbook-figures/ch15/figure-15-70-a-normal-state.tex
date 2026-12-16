@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \draw[thick,fill=figblue!13] (0,0) circle (1);
+  \foreach \x in {-1.14,-.855,-.57,-.285,0,.285,.57,.855,1.14}{
+    \draw[figblue,thin,->] (\x,-2.45)--(\x,2.45);
+  }
+  \node[text=figblue,right] at (1.18,2.33) {$\mathbf B$};
+  \node[below] at (0,-2.51) {$T>T_{\mathrm c}$};
+\end{tikzpicture}
+\end{document}

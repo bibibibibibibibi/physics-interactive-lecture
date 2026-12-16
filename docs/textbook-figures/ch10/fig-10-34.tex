@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Set v_s/u=2. The source is now S; a front emitted age t earlier
+% is centred v_s t behind S, radius ut. The radius to its point of
+% tangency is perpendicular to the Mach cone; sin(alpha)=ut/(v_s t).
+\begin{tikzpicture}
+  \coordinate (S) at (0,0);
+  \coordinate (O) at (-4,0);
+  \coordinate (H) at (-3,{sqrt(3)});
+  \draw[fig guide] (-4.25,0)--(S);
+  \foreach \i in {1,...,4}{
+    \draw[figblue,thin] (-\i,0) circle[radius={.5*\i}];
+    \fill[figmuted] (-\i,0) circle[radius=1.2pt];
+  }
+  \draw[fig red] (-4.92,{4.92/sqrt(3)})--(S)--(-4.92,{-4.92/sqrt(3)});
+  \draw[figmuted,thick] (O)--(H) node[midway,left] {$u t$};
+  \draw[figmuted,thin] ($(H)+(240:.18)$)--++(330:.18)--++(60:.18);
+  \draw[figgold,thin] (150:.78) arc[start angle=150,end angle=180,radius=.78];
+  \node[text=figgold] at (165:1.01) {$\alpha$};
+  \draw[figmuted,thin,<->] (-4,-.33)--(0,-.33) node[midway,below,fill=white,inner sep=1pt] {$v_s t$};
+  \fill[figred] (S) circle[radius=1.8pt] node[above right] {$S$};
+  \draw[figred,thick,->] (.14,0)--(1.18,0) node[right,text=figred] {$v_s>u$};
+  \node at (-2.03,-2.28) {$\sin\alpha=u/v_s$};
+\end{tikzpicture}
+\end{document}

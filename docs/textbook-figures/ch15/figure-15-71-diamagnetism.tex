@@ -1,0 +1,24 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,arrow on field/.style={
+  postaction={decorate},decoration={markings,mark=at position .65 with {\arrow{Stealth[length=2.6mm]}}}}]
+  \draw[line width=.8pt] (0,-1.75) ellipse[x radius=1.12,y radius=.36]
+                            (0,-1.75) ellipse[x radius=1.01,y radius=.25];
+  \draw[-{Stealth[length=2.5mm]},line width=.9pt] (-.30,-2.01)--(.25,-2.01);
+  \node[below=1pt] at (0,-2.11) {$I$};
+  \draw[black,line width=.9pt] (0,.62) circle[radius=.94];
+  \node at (0,1.12) {S};
+  \node at (0,.09) {N};
+  \foreach \side in {-1,1}{
+    \foreach \bottom/\near/\far/\top in {.54/.13/.985/.35,.85/.41/1.18/.55,1.16/.66/1.40/.76}{
+      \draw[black!63,line width=.62pt,arrow on field]
+        ({\side*\bottom},-3.44)
+        .. controls ({\side*\near},-2.61) and ({\side*\near},-1.68) .. ({\side*\near},-1.32)
+        .. controls ({\side*\near},-.67) and ({\side*\far},-.04) .. ({\side*\far},.62)
+        .. controls ({\side*\far},1.30) and ({\side*\top},1.57) .. ({\side*\top},2.6);
+    }
+  }
+  \node[right] at (1.43,.44) {$\mathbf B$};
+\end{tikzpicture}
+\end{document}

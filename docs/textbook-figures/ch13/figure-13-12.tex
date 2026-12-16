@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% Reduce by the initial pressure and volume of the textbook example.
+% Isothermal: p/p1=(V/V1)^(-1). Reversible adiabatic: p/p1=(V/V1)^(-gamma).
+\newcommand{\adiabaticExponent}{1.41}
+\begin{tikzpicture}
+  \begin{axis}[
+    textbook axes, width=9.25cm, height=5.25cm,
+    xmin=0,xmax=1.10,ymin=0,ymax=30,
+    xlabel={$V/V_1$}, ylabel={$p/p_1$},
+    xtick={.1,.5,1},ytick={0,10,20,30},
+    legend pos=north east,clip=false,
+  ]
+    \addplot[figblue,domain=.1:1,samples=145] {1/x};
+    \addlegendentry{等温}
+    \addplot[figred,domain=.1:1,samples=145] {x^(-\adiabaticExponent)};
+    \addlegendentry{绝热}
+    \pgfmathsetmacro{\adiabaticEnd}{10^\adiabaticExponent}
+    \draw[fig guide] (axis cs:.1,0) -- (axis cs:.1,\adiabaticEnd);
+    \fill[figink] (axis cs:1,1) circle[radius=1.5pt]
+      node[above right] {$1$};
+    \fill[figblue] (axis cs:.1,10) circle[radius=1.5pt]
+      node[above right,text=figblue] {$2'$};
+    \fill[figred] (axis cs:.1,\adiabaticEnd) circle[radius=1.5pt]
+      node[above right,text=figred] {$2$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

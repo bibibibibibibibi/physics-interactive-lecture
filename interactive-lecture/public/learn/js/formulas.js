@@ -1,13 +1,10 @@
 /* ============================================================
- * formulas.js — 公式速查页：聚合 15 章全部独立公式
+ * formulas.js — 公式速查页：按阅读目录聚合各章的独立公式
  * 分组：学科 → 章节 → 公式卡片（KaTeX 渲染 + 式号 + 所在节）
  * 支持：关键词过滤 + 学科筛选
  * ============================================================ */
 (function () {
   'use strict';
-
-  var CH_IDS = ['ch01','ch02','ch03','ch04','ch05','ch06','ch07','ch08',
-                'ch09','ch10','ch11','ch12','ch13','ch14','ch15'];
 
   var root = document.getElementById('fx-root');
   var qEl = document.getElementById('fx-q');
@@ -35,19 +32,21 @@
 
   function load() {
     var pj = fetch('data/subjects.json').then(function (r) { return r.json(); });
-    var pcs = CH_IDS.map(function (id) {
-      return fetch('data/chapters/' + id + '.json').then(function (r) { return r.json(); });
+    var pcs = fetch('reading/index.json').then(function (r) { return r.json(); }).then(function (index) {
+      return Promise.all(Object.keys(index).map(function (id) {
+        return fetch('data/chapters/' + id + '.json').then(function (r) { return r.json(); });
+      }));
     });
-    Promise.all([pj].concat(pcs)).then(function (arr) {
+    Promise.all([pj, pcs]).then(function (arr) {
       var subs = arr[0].subjects;
       var byCh = {};
       subs.forEach(function (s) {
         (s.links || []).forEach(function (l) { byCh[l.id] = s; });
       });
       subjectsMeta = subs;
-      arr.slice(1).forEach(function (data, i) {
-        var id = CH_IDS[i];
-        var s = byCh[id] || { name: '其他', color: '#3B82F6' };
+      arr[1].forEach(function (data) {
+        var id = data.id;
+        var s = byCh[id] || subs.find(function (subject) { return subject.id === data.subject; }) || { name: '其他', color: '#3B82F6' };
         var out = [];
         collect(data.blocks, { sec: '（章首）' }, out);
         out.forEach(function (f) {
@@ -140,7 +139,7 @@
         var parts = k.split('|');
         var cDiv = document.createElement('div');
         cDiv.className = 'fx-chapter';
-        cDiv.innerHTML = '<h3><a href="/#catalog' + parts[1] + '&unit=0">' + parts[0] + ' →</a></h3>';
+        cDiv.innerHTML = '<h3><a href="/learn/textbook.html?ch=' + parts[1] + '&amp;sec=intro">' + parts[0] + ' →</a></h3>';
         var grid = document.createElement('div');
         grid.className = 'fx-grid';
         chapters[k].forEach(function (f) {

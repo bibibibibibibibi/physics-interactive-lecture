@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  % A molecule has diameter d. The excluded disk for the other center has radius d.
+  \def\diameter{2.25}
+  \pgfmathsetmacro{\radius}{\diameter/2}
+  \coordinate (fixed) at (0,0);
+  \coordinate (contact) at (\diameter,0);
+  \draw[figblue,line width=0.95pt,densely dashed] (fixed) circle[radius=\diameter];
+  \foreach \center in {fixed,contact} {
+    \filldraw[fill=figblue!13,draw=figink,line width=0.95pt]
+      (\center) circle[radius=\radius];
+    \draw[figmuted,thin] (\center) -- +(0,2.88);
+    \fill[figink] (\center) circle[radius=1.35pt];
+  }
+  \draw[<->,figink,line width=0.72pt]
+    (0,2.67) -- node[above] {$d$} (\diameter,2.67);
+\end{tikzpicture}
+\end{document}

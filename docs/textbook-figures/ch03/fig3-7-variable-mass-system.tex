@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Both panels follow the same matter. u is relative to the remaining body,
+% so the lab velocity of the separated parcel is v+dv+u, not u.
+\begin{tikzpicture}
+  \draw[fill=figmuted!12] (-.78,-.24) rectangle (.78,.24);
+  \node at (0,0) {$m'$};
+  \draw[fig blue,->] (-.45,.53)--(.65,.53) node[midway,above] {$\mathbf v$};
+  \node at (0,-.59) {(a) 时刻 $t$};
+  \draw[figmuted!40] (1.07,-.76)--(1.07,1.02);
+  \draw[fill=figmuted!12] (3.18,-.24) rectangle (4.80,.24);
+  \node at (3.99,0) {$m'-\Delta m$};
+  \draw[fig blue,->] (3.35,.53)--(4.68,.53) node[midway,above] {$\mathbf v+\Delta\mathbf v$};
+  \draw[fill=figgold!12] (1.60,-.18) rectangle (2.34,.18);
+  \node at (1.97,0) {$\Delta m$};
+  \draw[figgold,thick,->] (2.55,.46)--(1.53,.46) node[midway,above] {$\mathbf u$};
+  \node[below] at (1.98,-.21) {相对余体};
+  \node at (3.36,-.80) {(b) 时刻 $t+\Delta t$};
+\end{tikzpicture}
+\end{document}

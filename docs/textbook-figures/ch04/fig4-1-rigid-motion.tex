@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Translation preserves the orientation of every material line. In the
+% rotation panel the rotation axis is perpendicular to the depicted disc.
+\begin{tikzpicture}
+  \draw[thick] (0,0) rectangle (1.18,.79);
+  \draw[fig guide] (1.60,.36) rectangle (2.78,1.15);
+  \draw[fig blue,->] (.15,.16)--(.83,.62);
+  \draw[fig blue,->] (1.75,.52)--(2.43,.98);
+  \draw[figgold,thick,->] (1.18,0)--(2.78,.36);
+  \node at (1.42,-.44) {(a) 平动};
+  \begin{scope}[shift={(4.04,.45)}]
+    \draw[thick] (0,0) circle(.70);
+    \node at (0,0) {$\odot$};
+    \draw[fig blue,->] (-50:.48) arc[start angle=-50,end angle=185,radius=.48];
+    \node at (0,-.89) {(b) 绕轴转动};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

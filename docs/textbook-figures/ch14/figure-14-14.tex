@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% In a uniform B field, v_parallel is constant while the perpendicular
+% velocity rotates: r_L=m v_perp/(|q|B) in the nonrelativistic limit.
+% Both projections show the same constant r_L, with opposite v_parallel.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \y in {0,1.18,2.36,3.54} {
+    \draw[figmuted,thin,->] (0,\y) -- (8.5,\y);
+  }
+  \node[right] at (8.5,2.36) {$\mathbf B$};
+  \begin{scope}[shift={(2.1,2.36)}]
+    \draw[fig red] plot[variable=\t,domain=0:1800,samples=241]
+      ({\t/420+.25*sin(\t)}, {.32*cos(\t)});
+  \end{scope}
+  \begin{scope}[shift={(6.38,1.18)}]
+    \draw[fig red] plot[variable=\t,domain=0:1800,samples=241]
+      ({-\t/420+.25*sin(\t)}, {.32*cos(\t)});
+  \end{scope}
+  \draw[fig red,->] (2.2,1.86) -- (3.5,1.86) node[right] {$v_{\parallel}>0$};
+  \draw[fig red,->] (6.45,.67) -- (5.15,.67) node[left] {$v_{\parallel}<0$};
+\end{tikzpicture}
+\end{document}

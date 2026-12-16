@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Both outputs from one incident ray are reflected to the same side of
+% a parallel film. 1 reflects at the front face; 2 refracts, reflects at
+% the rear face, then refracts out. Snell's law fixes the internal angle.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\incidence{22}
+  \def\thickness{.63}
+  \pgfmathsetmacro{\sI}{tan(\incidence)}
+  \pgfmathsetmacro{\offset}{\thickness*tan(asin(sin(\incidence)/1.5))}
+  \coordinate (A) at (.15,0);
+  \coordinate (B) at ({.15+\offset},-\thickness);
+  \coordinate (C) at ({.15+2*\offset},0);
+  \coordinate (P) at ({1.62+1.94*\sI},4.18);
+  \draw[fill=figblue!10,draw=figmuted] (-1.43,0) rectangle (3.7,-\thickness);
+  \node[below] at (1.52,-\thickness) {平行薄膜};
+  \draw[fig guide] (A)--++(0,1.23);
+  \draw[figblue,thick,->] ({.15-1.85*\sI},1.85)--(A);
+  \node[left,text=figblue] at ({.15-1.62*\sI},1.62) {入射光};
+  \node[above left,text=figmuted] at (.15,.40) {$i$};
+  \draw[figred,thick,->] (A)--({.15+2.24*\sI},2.24)
+    node[pos=.61,left,text=figred] {$1$};
+  \draw[figgold,thick,->] (A)--(B);
+  \draw[figgold,thick,->] (B)--(C);
+  \draw[figgold,thick,->] (C)--({.15+2*\offset+2.24*\sI},2.24)
+    node[pos=.62,right,text=figgold] {$2$};
+  \draw[fig guide] (1.62,1.88)--(1.62,4.25);
+  \fill[figblue!13,draw=figblue,thick] (.30,2.24) to[out=14,in=166]
+    (3.16,2.24) to[out=-166,in=-14] cycle;
+  \node[right,text=figblue] at (3.16,2.24) {透镜 $L$};
+  \draw[figred,thick,->] ({.15+2.24*\sI},2.24)--(P);
+  \draw[figgold,thick,->] ({.15+2*\offset+2.24*\sI},2.24)--(P);
+  \draw[figmuted,thin] (.30,4.18)--(3.26,4.18) node[right] {后焦平面};
+  \fill[figred] (P) circle[radius=1.6pt] node[above] {$P$};
+  \node[text=figink] at (1.14,-1.34) {相同倾角的反射光会聚在焦面上同一半径处};
+\end{tikzpicture}
+\end{document}

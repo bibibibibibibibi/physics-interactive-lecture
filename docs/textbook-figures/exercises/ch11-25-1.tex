@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[thick,fill=figblue!8] (-2.0,.7)--(2,.7)--(2,.39) parabola bend (0,0) (-2,.39)--cycle;
+\draw[thick,fill=figink!9] (-2,.20) parabola bend (0,0) (2,.20)--(2,-.45)--(-2,-.45)--cycle;
+\draw[fig guide] (0,-.62)--(0,1.05); \node at (.99,.51) {$R_1$};\node at (.99,-.19) {$R_2$};
+\node[above] at (-.9,.70) {平凸透镜};\node[below] at (-.9,-.45) {待测凹面};
+\end{tikzpicture}
+\end{document}

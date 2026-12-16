@@ -1,15 +1,14 @@
 /* ============================================================
  * sims/incline-block.js — 力与运动模拟器：斜面上的滑块（第 2 章核心仿真）
- * 交互：调倾角 θ（5°~60°）、动摩擦因数 μ（0~0.80）、沿斜面向上外力 F（0~15 N），
- *       释放后滑块沿斜面下滑，右侧实时绘制 v-t 图；
+ * 交互：调倾角 θ（5°~60°）、摩擦因数 μ（0~0.80）、沿斜面向上外力 F（0~15 N），
+ *       释放后由坡中点出发，右侧绘制有符号的 v-t 图；
  *       常驻参考：同参数无摩擦（μ=0）v-t 虚线；
  *       画布左侧常驻受力示意图（mg 分解、N、摩擦力 f、外力 F）。
  * 模型：m = 2.0 kg 固定；沿斜面取向下为正，
  *       驱动力 D = m·g·sinθ − F；最大摩擦 ≈ μ·m·g·cosθ
- *       D > μ·m·g·cosθ → a = (D − μ·m·g·cosθ)/m 匀加速下滑
- *       否则 a = 0，滑块静止（静摩擦足以平衡）
- *       斜面全长 L = 12 m（固定），v = √(2aL)，T = √(2L/a)
- * 规范（5.3）：v-t 坐标固定（t ∈ [0,5] s，v ∈ [0,16] m/s），
+ *       |D| 超过静摩擦上限时，滑动摩擦反向作用；否则保持静止。
+ *       斜面全长 12 m，从中点到任一端为 6 m。
+ * 规范（5.3）：v-t 坐标固定（t ∈ [0,5] s，v ∈ [-16,16] m/s），
  *       只动物理量；参数变化映射为图形可见变化；标注随进度浮现。
  * ============================================================ */
 window.Sims = window.Sims || {};
@@ -34,7 +33,7 @@ window.Sims['incline-block'] = (function () {
     panel.innerHTML =
       '<label>倾角 θ = <span id="ib-theta-val">30</span>°</label>' +
       '<input type="range" id="ib-theta" min="5" max="60" step="1" value="30">' +
-      '<label>动摩擦因数 μ = <span id="ib-mu-val">0.10</span></label>' +
+      '<label>摩擦因数 μ（静、动取相同值）= <span id="ib-mu-val">0.10</span></label>' +
       '<input type="range" id="ib-mu" min="0" max="0.8" step="0.02" value="0.10">' +
       '<label>沿斜面向上外力 F = <span id="ib-fext-val">0</span> N</label>' +
       '<input type="range" id="ib-fext" min="0" max="15" step="0.5" value="0">' +
@@ -44,27 +43,25 @@ window.Sims['incline-block'] = (function () {
       '</div>' +
       '<div class="sim-readouts">' +
       '<div class="row"><span>沿斜面驱动力 D = mgsinθ − F</span><span class="val" id="ib-d">—</span></div>' +
-      '<div class="row"><span>加速度 a = (D − μmgcosθ)/m</span><span class="val" id="ib-a">—</span></div>' +
-      '<div class="row"><span>滑到底端（L = 12 m）末速度 v</span><span class="val" id="ib-v">—</span></div>' +
-      '<div class="row"><span>下滑时间 T</span><span class="val" id="ib-t">—</span></div>' +
+      '<div class="row"><span>加速度（沿斜面向下为正）</span><span class="val" id="ib-a">—</span></div>' +
+      '<div class="row"><span>到端点前的速度 v</span><span class="val" id="ib-v">—</span></div>' +
+      '<div class="row"><span>到端点所需时间 T</span><span class="val" id="ib-t">—</span></div>' +
       '</div>' +
-      '<label style="margin-top:10px;color:#8B95A7">提示：m 固定 2.0 kg；' +
-      '当 D ≤ μmgcosθ 时静摩擦足以平衡，滑块静止（a = 0）；' +
-      'μ = tanθ（无外力时）为恰好匀速的临界条件</label>';
+      '<label style="margin-top:10px;color:#8B95A7">2.0 kg 的滑块从坡中点由静止释放，距两端各 6 m。' +
+      '当 |D| ≤ μmgcosθ 时保持静止；超过上限后沿 D 的方向滑动，摩擦力与滑动方向相反。灰色虚线表示取消摩擦后的运动。</label>';
 
     /* ---- 物理量 ---- */
     function drive() { return M * G * Math.sin(rad()) - state.fext; }
     function fric()  { return state.mu * M * G * Math.cos(rad()); }
     function rad()   { return state.theta * Math.PI / 180; }
     function accel() {
-      var a = (drive() - fric()) / M;
-      return a > 0 ? a : 0;
+      return Math.sign(drive()) * Math.max(0, Math.abs(drive()) - fric()) / M;
     }
 
     /* ---- 布局：左侧斜面场景 330px，右侧 v-t 图 ---- */
     var vtX0 = 392, vtY0 = 30, vtW = 226, vtH = 300;
     function TX(t) { return vtX0 + vtW * t / TMAX; }
-    function VY(v) { return vtY0 + vtH - vtH * v / VMAX; }
+    function VY(v) { return vtY0 + vtH * (1 - v / VMAX) / 2; }
 
     /* 斜面几何：顶点（坡顶）固定在 (268,88)，底端沿斜面向左下 */
     var apexX = 268, apexY = 88, sLen = 250;   /* 斜面视觉长度 px */
@@ -113,11 +110,7 @@ window.Sims['incline-block'] = (function () {
       g.fillText('θ', base[0] + 40 * Math.cos(a / 2), base[1] - 40 * Math.sin(a / 2) + 4);
 
       /* 滑块位置 */
-      var s = 0;
-      if (sliding && accel() > 0) {
-        var x = 0.5 * accel() * sliding.t * sliding.t;    /* 已滑距离 m */
-        s = Math.min(x / LEN, 1);
-      }
+      var s = sliding ? Math.max(0, Math.min(1, 0.5 + 0.5 * accel() * sliding.t * sliding.t / LEN)) : 0.5;
       var c = slopePoint(s);
       /* 滑块（贴着斜面的方块，随斜面旋转） */
       var ux = -Math.cos(a), uy = Math.sin(a);            /* 沿斜面向下单位向量 */
@@ -131,7 +124,7 @@ window.Sims['incline-block'] = (function () {
       g.restore();
 
       /* ---- 常驻受力示意图（画在滑块质心处） ---- */
-      var px = cx, py = cy - bh / 2;
+      var px = cx + nx * bh / 2, py = cy + ny * bh / 2;
       var acc = accel();
       /* 重力分量 mgsinθ（沿斜面向下） */
       var gs = M * G * Math.sin(a), gc = M * G * Math.cos(a);
@@ -140,18 +133,16 @@ window.Sims['incline-block'] = (function () {
       drawArrow(px, py, px - nx * gc * 1.3, py - ny * gc * 1.3, '#94A3B8', 'mgcosθ', -58, 20);
       /* 支持力 N */
       drawArrow(px, py, px + nx * gc * 1.3, py + ny * gc * 1.3, '#059669', 'N', 6, -8);
-      /* 摩擦力（有滑动趋势/滑动时沿斜面向上） */
-      if (drive() > 0) {
-        drawArrow(px, py, px - ux * Math.min(fric(), drive()) * 1.6, py - uy * Math.min(fric(), drive()) * 1.6,
-                  '#F59E0B', 'f', -26, 14);
-      }
+      var frictionForce = -Math.sign(drive()) * Math.min(fric(), Math.abs(drive()));
+      drawArrow(px, py, px + ux * frictionForce * 1.6, py + uy * frictionForce * 1.6,
+                '#F59E0B', 'f', -26, 14);
       /* 外力 F（沿斜面向上） */
       if (state.fext > 0) {
         drawArrow(px, py, px - ux * state.fext * 1.6, py - uy * state.fext * 1.6, '#7C3AED', 'F', -22, -8);
       }
       /* 加速度指示 */
-      if (acc > 0) {
-        drawArrow(apexX + 16, apexY + 30, apexX + 16 + 40, apexY + 30, '#059669', null);
+      if (acc !== 0) {
+        drawArrow(apexX + 16, apexY + 30, apexX + 16 + ux * Math.sign(acc) * 32, apexY + 30 + uy * Math.sign(acc) * 32, '#059669', null);
         g.fillStyle = '#059669'; g.font = '12px sans-serif'; g.textAlign = 'left';
         g.fillText('a = ' + acc.toFixed(2) + ' m/s²', apexX + 16, apexY + 52);
       } else {
@@ -165,39 +156,39 @@ window.Sims['incline-block'] = (function () {
       g.strokeStyle = '#E2E8F0'; g.fillStyle = '#64748B';
       g.lineWidth = 1; g.font = '11px sans-serif'; g.textAlign = 'center';
       for (var t = 0; t <= TMAX; t += 1) {
-        g.beginPath(); g.moveTo(TX(t), VY(0)); g.lineTo(TX(t), VY(VMAX)); g.stroke();
-        g.fillText(t + '', TX(t), VY(0) + 15);
+        g.beginPath(); g.moveTo(TX(t), VY(-VMAX)); g.lineTo(TX(t), VY(VMAX)); g.stroke();
+        g.fillText(t + '', TX(t), VY(-VMAX) + 15);
       }
       g.textAlign = 'right';
-      for (var v = 0; v <= VMAX; v += 4) {
+      for (var v = -VMAX; v <= VMAX; v += 4) {
         g.beginPath(); g.moveTo(TX(0), VY(v)); g.lineTo(TX(TMAX), VY(v)); g.stroke();
         g.fillText(v + '', TX(0) - 6, VY(v) + 4);
       }
       g.fillStyle = '#475569'; g.textAlign = 'left';
-      g.fillText('t / s', TX(TMAX) - 30, VY(0) + 29);
-      g.save(); g.translate(vtX0 - 32, VY(VMAX) - 6); g.rotate(-Math.PI / 2);
+      g.fillText('t / s', TX(TMAX) - 30, VY(-VMAX) + 29);
+      g.save(); g.translate(vtX0 - 32, VY(0)); g.rotate(-Math.PI / 2);
       g.fillText('v / (m·s⁻¹)', 0, 0); g.restore();
       g.strokeStyle = '#334155'; g.lineWidth = 1.6;
       g.beginPath(); g.moveTo(TX(0), VY(0)); g.lineTo(TX(TMAX), VY(0)); g.stroke();
-      g.beginPath(); g.moveTo(TX(0), VY(0)); g.lineTo(TX(0), VY(VMAX)); g.stroke();
+      g.beginPath(); g.moveTo(TX(0), VY(-VMAX)); g.lineTo(TX(0), VY(VMAX)); g.stroke();
 
       /* 常驻参考：同参数无摩擦 v-t（虚线，至到端点） */
       var a0 = drive() / M;
-      if (a0 > 0) {
-        var T0 = Math.sqrt(2 * LEN / a0);
+      if (a0 !== 0) {
+        var T0 = Math.min(TMAX, Math.sqrt(LEN / Math.abs(a0)));
         g.strokeStyle = '#CBD5E1'; g.lineWidth = 1.6; g.setLineDash([5, 4]);
         g.beginPath(); g.moveTo(TX(0), VY(0));
-        g.lineTo(TX(Math.min(T0, TMAX)), VY(Math.min(a0 * T0, VMAX)));
+        g.lineTo(TX(T0), VY(a0 * T0));
         g.stroke(); g.setLineDash([]);
         g.fillStyle = '#94A3B8'; g.font = '11px sans-serif'; g.textAlign = 'left';
-        g.fillText('无摩擦参考', TX(Math.min(T0, TMAX)) - 58, VY(Math.min(a0 * T0, VMAX)) - 8);
+        g.fillText('无摩擦参考', TX(T0) - 58, VY(a0 * T0) - 8);
       }
 
       /* 当前 v-t：v = a·t，到端点 L 为止 */
       var acc = accel();
-      if (acc > 0) {
-        var Tend = Math.sqrt(2 * LEN / acc);
-        var tNow = sliding ? Math.min(sliding.t, Tend) : Tend;   /* 未释放时画全预期曲线（细线） */
+      if (acc !== 0) {
+        var Tend = Math.sqrt(LEN / Math.abs(acc));
+        var tNow = Math.min(TMAX, sliding ? sliding.t : Tend);
         g.strokeStyle = '#2563EB'; g.lineWidth = sliding ? 2.5 : 1.4;
         g.beginPath();
         for (var i = 0; i <= 40; i++) {
@@ -207,7 +198,7 @@ window.Sims['incline-block'] = (function () {
         }
         g.stroke();
         /* 标注随进度浮现：到端点后标末速度 */
-        if (sliding && sliding.t >= Tend) {
+        if (sliding && sliding.t >= Tend && Tend <= TMAX) {
           var vend = acc * Tend;
           g.fillStyle = '#DC2626'; g.font = '12px sans-serif'; g.textAlign = 'left';
           g.fillText('v = ' + vend.toFixed(2) + ' m/s', Math.min(TX(Tend) - 96, TX(TMAX) - 110), VY(vend) - 8);
@@ -223,13 +214,13 @@ window.Sims['incline-block'] = (function () {
       /* 读数 */
       var acc = accel();
       panel.querySelector('#ib-d').textContent = 'D = ' + drive().toFixed(2) + ' N';
-      panel.querySelector('#ib-a').textContent = acc > 0 ? 'a = ' + acc.toFixed(2) + ' m/s²' : 'a = 0（静止）';
-      if (acc > 0) {
-        panel.querySelector('#ib-v').textContent = 'v = ' + Math.sqrt(2 * acc * LEN).toFixed(2) + ' m/s';
-        panel.querySelector('#ib-t').textContent = 'T = ' + Math.sqrt(2 * LEN / acc).toFixed(2) + ' s';
+      panel.querySelector('#ib-a').textContent = acc !== 0 ? 'a = ' + acc.toFixed(2) + (acc > 0 ? ' m/s²（下滑）' : ' m/s²（上滑）') : 'a = 0（静止）';
+      if (acc !== 0) {
+        panel.querySelector('#ib-v').textContent = 'v = ' + (Math.sign(acc) * Math.sqrt(Math.abs(acc) * LEN)).toFixed(2) + ' m/s';
+        panel.querySelector('#ib-t').textContent = 'T = ' + Math.sqrt(LEN / Math.abs(acc)).toFixed(2) + ' s';
       } else {
         panel.querySelector('#ib-v').textContent = 'v = 0 m/s';
-        panel.querySelector('#ib-t').textContent = 'T = —（不下滑）';
+        panel.querySelector('#ib-t').textContent = 'T = —（不到达端点）';
       }
     }
 
@@ -249,8 +240,8 @@ window.Sims['incline-block'] = (function () {
 
     panel.querySelector('#ib-release').addEventListener('click', function () {
       stopAnim();
-      if (accel() <= 0) { draw(); return; }
-      var Tend = Math.sqrt(2 * LEN / accel());
+      if (accel() === 0) { draw(); return; }
+      var Tend = Math.sqrt(LEN / Math.abs(accel()));
       var t0 = null;
       sliding = { t: 0 };
       function step(ts) {

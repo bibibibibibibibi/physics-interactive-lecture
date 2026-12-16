@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "intro",
-   "summary": "本章研究静电场与物质（导体、电介质）的相互作用。先讨论静电场中的导体：静电平衡条件（导体内 E = 0、导体是等势体）、电荷分布规律（净电荷只分布在表面，表面附近 E = σ/ε₀）、尖端效应与静电屏蔽；再讨论电介质：有极分子与无极分子的极化机制、电极化强度 P、极化电荷与自由电荷的关系；在此基础上引入电位移矢量 D，建立有电介质时的高斯定理 ∮D·dS = Σq₀；然后学习电容与电容器（孤立导体电容、平板/圆柱/球形电容器的电容、电容器的串并联）；进而学习静电场的能量 W = ½QU = ½CU² 与能量密度 w = ½εE²；最后介绍电容器的充放电规律（RC 时间常量）以及范德格拉夫静电起电机、静电除尘、静电分离等静电应用。"
+   "summary": "把金属或绝缘材料放入外电场，电荷都会重新分布，方式却不同：导体中的自由电荷能移动到表面，电介质则通过极化在局部形成偶极矩。本章由此解释静电屏蔽和电容。对平板电容器，插入介质后首先要问：极板已与电源断开而电荷不变，还是仍接在恒压电源上？两个条件给出的场强、极板电荷和储能变化不同。"
   },
   {
    "type": "section",
@@ -42,7 +42,7 @@
   },
   {
    "type": "text",
-   "html": "<p>(2) 导体表面处电场强度的方向，都与导体表面垂直。</p>"
+   "html": "<p>（2）在光滑导体表面的外侧极限处，电场的切向分量为零；如果当地电场不为零，它沿表面法线。</p>"
   },
   {
    "type": "text",
@@ -82,17 +82,17 @@
   },
   {
    "type": "text",
-   "html": "<p>这说明在空腔的内表面上没有净电荷。然而在空腔内表面上是否有可能出现符号相反的正、负电荷，而使内表面上净电荷为零的情况呢？按静电平衡条件可知，空腔内表面不会出现任何形式的分布电荷。电荷只能全部分布在空腔导体的外表面上。读者试按静电平衡条件给予说明。</p>"
+   "html": "<p>这里假定闭合空腔中没有电荷。高斯定理只告诉我们内表面的总电荷为零；还需用到腔壁是等势面。空腔中没有电荷，而整个边界电势相同，由静电势的唯一性，腔内处处取这个电势，场为零。若腔内另放净电荷，内表面便会出现感应电荷。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_563ad1291615128125cb3d3e1d968ce4e0cc49c5d433069f2a2b1ff37071e212.png",
+   "src": "assets/images/ch06/fig-6-1-trace.svg",
    "caption": "图 6-1 带电导体的电荷分布在导体表面上"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_8d6200a8a8003e426bbbcae586734a716c1390030b5ba92c11a9c801bb2c9b2b.png",
-   "caption": "图 6-2 带电空腔导体的电荷只分布在导体的外表面上"
+   "src": "assets/images/ch06/fig-6-2-trace.svg",
+   "caption": "图 6-2 空腔内无电荷时，导体多余的电荷分布在外表面"
   },
   {
    "type": "text",
@@ -108,16 +108,16 @@
   },
   {
    "type": "formula",
-   "latex": "E = \\frac{\\sigma}{\\varepsilon_0}",
+   "latex": "E_{\\mathrm{out},n}=\\frac{\\sigma}{\\varepsilon_0}",
    "label": "式（6-1）"
   },
   {
    "type": "text",
-   "html": "<p>上式表明，带电导体处于静电平衡时，导体表面之外非常邻近表面处总的电场强度 $\\mathbf{E}$ 虽与其他带电导体有关，但其数值仅与该处电荷面密度 $\\sigma$ 成正比，其方向与导体表面垂直。当表面带正电荷时，$\\mathbf{E}$ 的方向垂直表面向外；当表面带负电荷时，$\\mathbf{E}$ 的方向则垂直表面指向导体。</p>"
+   "html": "<p>这里假设表面外侧是真空，正法线由导体指向真空。外侧电场的法向分量为 $\\sigma/\\varepsilon_0$，大小为 $|\\sigma|/\\varepsilon_0$；$\\sigma<0$ 时电场指向导体。表面电荷密度本身由所有导体、外部电荷和边界条件共同决定。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_c96f4b69e12ecd090545fbb5b18a80329e16de696b9e0779c9dc2506e2f3fcf5.png",
+   "src": "assets/images/ch06/fig-6-3-trace.svg",
    "caption": "图 6-3 带电导体表面外的电场（扁圆柱形高斯面）"
   },
   {
@@ -126,12 +126,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_6a13cbd8a74f68c515821c4389f253a8022355687b61b8bb933e7f3312f6f12b.png",
-   "caption": "图 6-4 带电导体表面曲率半径较小处附近的电场要强些"
+   "src": "assets/images/ch06/fig-6-4-trace.svg",
+   "caption": "图 6-4 图示孤立导体的左端比右端尖，左端表面附近的场线更密，电场较强。表面场强还取决于整个导体的形状和周围环境。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_3f2bde5dd8ae02539ab31c31f4a9db38bb5d68fdc9d25c86372ffb223136f27d.jpg",
+   "src": "assets/images/ch06/fig-6-5.webp",
    "caption": "图 6-5 带电导体尖端附近的电场最强"
   },
   {
@@ -156,12 +156,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_b6a6c8aba6937b13c74d9ddc2b34a895f4764637ead468aafaeec58c76c47a86.png",
+   "src": "assets/images/ch06/fig-6-6-trace.svg",
    "caption": "图 6-6 用空腔导体屏蔽外电场"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_9e688da4fb216cbe11708389ce2e815cdc32d4e2ffbdbc1a3eadac676b7e9376.png",
+   "src": "assets/images/ch06/fig-6-7-trace.svg",
    "caption": "图 6-7 接地空腔导体屏蔽内电场"
   },
   {
@@ -174,7 +174,7 @@
   },
   {
    "type": "text",
-   "html": "<p>利用静电平衡条件下空腔导体是等势体以及静电屏蔽的道理，人们可在高压输电线路上进行带电维修和检测等工作。我们设想若工作人员没有采取防护措施登上数十米高的铁塔，接近特高压直流输电线(如800 kV)时，人体通过铁塔与大地相连接，人体与高压线间有非常大的电势差，因而它们之间存在很强的电场，电场能使人体周围空气电离而放电，从而危及人体安全。然而，利用空腔导体屏蔽外电场的原理，工作人员穿上用细铜丝(或导电纤维)和纤维编织制成的导电性能良好的工作服(通常也叫屏蔽服、均压服），使之构成一导体网壳。这就相当于把人体置于空腔导体内部，使电场不能深入到人体，从而保证了工作人员的人身安全。即使在工作人员接触电线的瞬间，放电也只在手套与电线之间发生。之后，人体与电线便有了相同的电势，检修人员就可以在不停电的情况下，安全地、自由地在特高压输电线上工作了。此外，即使输电线通过的是交流电，在输电线周围存在很强的交变电磁场，但电磁场所产生的感应电流也只在屏蔽服上流过，从而也能避免感应电流对人体的危害。</p>"
+   "html": "<p>一个可直接分析的例子是把静电计放在封闭金属壳中。壳外电荷移动前后，达到新的静电平衡时，外场不会在无源空腔内产生电势差。这个结论针对静电平衡；不能用它推断有孔金属网对任意频率的电磁场都有同样的屏蔽效果。</p>"
   },
   {
    "type": "example",
@@ -199,7 +199,7 @@
     "$$V_O = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_3} - \\frac{1}{R_2} + \\frac{2}{R_1}\\right)$$",
     "将已知数据代入上式，有",
     "$$V_O = 9.0 \\times 10^9 \\times 10^{-8} \\times \\left(\\frac{1}{0.05} - \\frac{1}{0.07} + \\frac{2}{0.10}\\right)\\ \\mathrm{V} \\approx 2.31 \\times 10^3\\ \\mathrm{V}$$",
-    "<img src=\"assets/images/ch06/pages_200_250_e1c4394751143e3006c82f46715d597501a0eb9116f2c039d8850c8a6d470c6a.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch06/fig-6-8-1.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 6-8 例 1 题图（同心金属球与金属球壳）</div>"
    ],
    "answer": null
@@ -252,13 +252,13 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_1c102cceb9be0fddca96331efc9ba54391f5d82e16317ce83be097477a3dc2d2.png",
-   "caption": "图 6-9 甲烷分子正、负电荷中心重合（无极分子）"
+   "src": "assets/images/ch06/methane-tetrahedron.svg",
+   "caption": "图 6-9 甲烷的正四面体构型。四个键的偶极矩矢量和为零，正、负电荷中心重合。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_26dd23175fefcc44f76b2d7f13fec9c2a847de84dc1137ecede722fde3a040bd.png",
-   "caption": "图 6-10 水分子正、负电荷中心不重合，相当于一个电偶极子（有极分子）"
+   "src": "assets/images/ch06/water-dipole.svg",
+   "caption": "图 6-10 水分子的两个 O–H 键成约 104.5° 夹角，分子偶极矩从氧一侧指向两个氢之间。"
   },
   {
    "type": "table",
@@ -304,23 +304,23 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_858342f535908a6b12687ae6b4c0714ce378bb2164f693b8926e0e99531107fc.png",
-   "caption": "图 6-11(b)(c) 无外场时分子电偶极矩无序（Σp = 0）；外场中无极分子产生诱导电偶极矩（Σp ≠ 0）"
+   "src": "assets/images/ch06/fig-6-11b-trace.svg",
+   "caption": "图 6-11(a)(b) 无极分子在无外场时正、负电荷中心重合。外场使两个中心沿场方向发生相对位移。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_11d_redraw.png",
-   "caption": "图 6-11(d) 无极分子介质表面出现极化电荷 ±σ′（重绘）"
+   "src": "assets/images/ch06/fig-6-11d-trace.svg",
+   "caption": "图 6-11(d) 无极分子在外电场中出现诱导偶极矩。各偶极矩的平均方向与外场一致。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_d62bb58499618582beb7df207cef5b03cdca1438785757f06ee3f5eebb7e69f2.png",
-   "caption": "图 6-11(e) 电介质垂直于电场的两个表面上分别出现 ∓σ′ 极化电荷（E 自上而下）"
+   "src": "assets/images/ch06/fig-6-11e-trace.svg",
+   "caption": "图 6-11(e) 外电场向右，均匀极化的介质左表面出现负束缚电荷，右表面出现正束缚电荷。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_11c_redraw.png",
-   "caption": "图 6-11(c) 正、负电荷中心相对位移 r₀，诱导电偶极矩 p = qr₀（重绘）"
+   "src": "assets/images/ch06/fig-6-11c-trace.svg",
+   "caption": "图 6-11(c) 两端相向的尺寸箭头标出正、负电荷中心的距离 r₀。电偶极矩的大小为 qr₀，方向从左侧 −q 指向右侧 +q。"
   },
   {
    "type": "text",
@@ -332,27 +332,27 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_737ab7ebe00177236be38348bf80e8f2cc557fbefa405cd0c76098c8f1a8fc31.png",
+   "src": "assets/images/ch06/fig-6-12a-trace.svg",
    "caption": "图 6-12(a) E = 0 时，有极分子的电偶极矩无序排列"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_12b_redraw.png",
-   "caption": "图 6-12(b) 在外电场中，有极分子受到力矩 M = p×E 的作用（重绘）"
+   "src": "assets/images/ch06/fig-6-12b-trace.svg",
+   "caption": "图 6-12(b) 均匀外电场对有极分子两端施加反向电场力，力矩 p × E 使偶极矩转向外场。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_12c_redraw.png",
-   "caption": "图 6-12(c) 有极分子趋于沿外电场方向排列（重绘）"
+   "src": "assets/images/ch06/fig-6-12c-trace.svg",
+   "caption": "图 6-12(c) 有极分子在外电场中取向极化，热运动使各分子仍有不同朝向。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_12d_redraw.png",
-   "caption": "图 6-12(d) 电介质表面出现极化电荷 ±σ′（重绘）"
+   "src": "assets/images/ch06/fig-6-12d-trace.svg",
+   "caption": "图 6-12(d) 极化介质的左、右表面分别出现负、正束缚电荷。"
   },
   {
    "type": "text",
-   "html": "<p>综上所述，在静电场中，虽然不同电介质极化的微观机理不尽相同，但是在宏观上，都表现为在电介质表面上出现极化面电荷，即产生极化现象(在不均匀电介质内部还会出现极化体电荷).所以，在静电学范围内，我们如果不去更深入地讨论电介质的极化机理，就不需要把这两类电介质分开讨论。</p>"
+   "html": "<p>极化意味着单位体积的电偶极矩矢量和不为零。极化可以在介质表面留下束缚面电荷；若极化强度随位置变化，内部也可能有束缚体电荷，密度为 $\\rho_{\\rm b}=-\\nabla\\cdot\\mathbf P$。均匀介质不等于均匀极化。</p>"
   },
   {
    "type": "text",
@@ -360,7 +360,7 @@
   },
   {
    "type": "text",
-   "html": "<p>在潮湿或阴雨的日子里，高压输电线(如220 kV、550 kV等)附近常可看到有淡蓝色辉光的放电现象，这称为电晕现象。关于电晕现象的产生可作如下定性解释。阴雨天气的大气中存在着较多的水分子，水分子是具有固有电偶极矩的有极分子。此外，由第5-3节的例3可知，长直带电的输电线附近的电场是非均匀电场。水分子在此非均匀电场的作用下，一方面要使其固有电偶极矩转向外电场方向，同时还要向输电线移动(参见第5-8节)，从而凝聚在输电线的表面上形成细小的水滴。由于重力和电场力的共同作用，水滴的形状因而变长并出现尖端。而带电水滴的尖端附近的电场强度特别大，可使大气中的气体分子电离，以致形成放电现象。这就是在阴雨天常看到高压输电线附近有淡蓝色辉光，即出现电晕现象的原因①.</p>"
+   "html": "<p>高压导线附近有时会出现微弱辉光，称为电晕。原因是局部强电场使空气中的自由电子加速，与气体分子碰撞，产生电离和发光。导线表面的水滴、突起可增强局部场。水分子的取向极化本身不是电晕发光的机制。</p>"
   },
   {
    "type": "text",
@@ -401,11 +401,11 @@
   },
   {
    "type": "text",
-   "html": "<p>上式表明，两平行平板间电介质的电极化强度的大小，与电介质表面极化电荷面密度的大小相等。</p>"
+   "html": "<p>这里两端面都垂直于 $\\mathbf P$，所以束缚面电荷密度的绝对值为 $P$。取单位法线 $\\mathbf n$ 从介质指向外部真空，一般关系是 $\\sigma_{\\rm b}=\\mathbf P\\cdot\\mathbf n$；两端面的符号正好相反。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_502bc2acbf9051743be040c5686d4f9788b9a35d26431bb7e9d826619ad0e2ba.png",
+   "src": "assets/images/ch06/fig-6-13-trace.svg",
    "caption": "图 6-13 电极化强度与极化电荷面密度的关系"
   },
   {
@@ -422,8 +422,8 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_14_redraw.png",
-   "caption": "图 6-14 介质中的电场 E = E₀ − E′：E′ 与 E₀ 反向（重绘）"
+   "src": "assets/images/ch06/fig-6-14.svg",
+   "caption": "图 6-14 极化电荷产生的电场 E′ 与自由电荷产生的 E₀ 反向。总电场沿 E₀ 的方向，大小为 E₀ − E′。"
   },
   {
    "type": "text",
@@ -482,7 +482,7 @@
   },
   {
    "type": "text",
-   "html": "<p>尽管这里的式(6-5)是从两平板间电介质的特殊情形下得到的，但它对于各向同性的电介质均适用。式(6-5)表明：电介质中的 $\\mathbf{P}$ 与 $\\mathbf{E}$ 呈线性关系。如取 $\\chi_{\\mathrm{e}} = \\varepsilon_{\\mathrm{r}} - 1$，上式亦为</p>"
+   "html": "<p>对线性、各向同性且无自发极化的电介质，式（6-5）给出宏观极化强度与介质内总电场的关系。取电极化率 $\\chi_{\\rm e}=\\varepsilon_{\\rm r}-1$，便有</p>"
   },
   {
    "type": "formula",
@@ -541,7 +541,7 @@
   },
   {
    "type": "text",
-   "html": "<p>现在不妨令</p>"
+   "html": "<p>定义电位移 $\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$。在此例的线性、各向同性介质中，它简化为</p>"
   },
   {
    "type": "formula",
@@ -572,7 +572,7 @@
   },
   {
    "type": "text",
-   "html": "<p>由式(6-9)可以看出，通过闭合曲面的电位移通量只和自由电荷联系在一起。</p>"
+   "html": "<p>由自由电荷决定的是穿过闭合面的总通量。$\\mathbf D$ 在面上某一点的大小和方向还与介质和边界条件有关；有足够的对称性时才能由一个通量求出场。</p>"
   },
   {
    "type": "text",
@@ -608,24 +608,24 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_b0442456bf980fab1e7f100a8024c098676baea14e6c67fdaaed025994ed4990.png",
+   "src": "assets/images/ch06/fig-6-15.svg",
    "caption": "图 6-15 有电介质时的高斯定理"
   },
   {
    "type": "example",
    "title": "教材例题（6.3 节 · 例 1）",
-   "problem": "把一块相对电容率 $\\varepsilon_{\\mathrm{r}} = 3$ 的电介质，放在间距 $d = 1\\ \\mathrm{mm}$ 的两平行带电平板之间。放入之前，两板间的电势差是 $1000\\ \\mathrm{V}$.若放入电介质后两平板上的电荷面密度保持不变，试求两板间电介质内的电场强度 $E$、电极化强度 $\\mathbf{P}$、平板和电介质的电荷面密度、电介质内的电位移 $\\mathbf{D}$.",
+   "problem": "把一块相对电容率 $\\varepsilon_{\\mathrm{r}} = 3$ 的电介质，完全填入间距 $d = 1\\ \\mathrm{mm}$ 的两平行带电平板之间。放入之前，两板间的电势差是 $1000\\ \\mathrm{V}$.若放入电介质后两平板上的电荷面密度保持不变，试求两板间电介质内的电场强度 $E$、电极化强度 $\\mathbf{P}$、平板和电介质的电荷面密度、电介质内的电位移 $\\mathbf{D}$.",
    "solution_steps": [
     "放入电介质前，两板间的电场强度为",
     "$$E_0 = \\frac{U}{d} = 10^3\\ \\mathrm{kV \\cdot m^{-1}}$$",
     "放入电介质后，电介质中的电场强度为",
     "$$E = \\frac{E_0}{\\varepsilon_{\\mathrm{r}}} = 3.33 \\times 10^2\\ \\mathrm{kV \\cdot m^{-1}}$$",
     "由式(6-5)知，电介质的电极化强度为",
-    "$$P = (\\varepsilon_{\\mathrm{r}} - 1)\\varepsilon_0 E = 5.89 \\times 10^{-6}\\ \\mathrm{C \\cdot m^{-2}}$$",
+    "$$P = (\\varepsilon_{\\mathrm{r}} - 1)\\varepsilon_0 E = 5.90 \\times 10^{-6}\\ \\mathrm{C \\cdot m^{-2}}$$",
     "无论两板间是否放入电介质，两板上自由电荷的电荷面密度的值均为",
     "$$\\sigma_0 = \\varepsilon_0 E_0 = 8.85 \\times 10^{-6}\\ \\mathrm{C \\cdot m^{-2}}$$",
     "由式(6-3)，电介质中极化电荷的电荷面密度的值为",
-    "$$\\sigma' = P = 5.89 \\times 10^{-6}\\ \\mathrm{C \\cdot m^{-2}}$$",
+    "$$\\sigma' = P = 5.90 \\times 10^{-6}\\ \\mathrm{C \\cdot m^{-2}}$$",
     "根据式(6-8)，电介质中的电位移为",
     "$$D = \\varepsilon_0\\varepsilon_{\\mathrm{r}}E = \\varepsilon_0 E_0 = \\sigma_0 = 8.85 \\times 10^{-6}\\ \\mathrm{C \\cdot m^{-2}}$$"
    ],
@@ -634,7 +634,7 @@
   {
    "type": "example",
    "title": "教材例题（6.3 节 · 例 2）",
-   "problem": "<img src=\"assets/images/ch06/pages_200_250_b59e4b8ae377cf6c0c926ea05136871962d85c5ba8187971af3af7e7abb5f833.png\" style=\"max-width:40%\"><br><div class=\"figcap\">图 6-16 同轴圆柱形电容器：内圆柱 R₁、外圆筒 R₂，间充 ε_r 电介质（原被错锚至图 6-17 图槽，已归位）</div><br><img src=\"assets/images/ch06/pages_200_250_5b4c335c9025b290e205479ecac37c3539a90d8dc70a52e3d1345863b441fc01.png\" style=\"max-width:40%\"><br><div class=\"figcap\">图 6-16 截面图：柱形高斯面 S（半径 r、长 l）（原被错锚至图 6-17 图槽，已归位）</div><br>如教材图 6-16 所示，由半径为 $R_1$ 的长直圆柱导体和同轴的半径为 $R_2$ 的薄导体圆筒组成，在长直导体与导体圆筒之间充以相对电容率为 $\\varepsilon_{\\mathrm{r}}$ 的电介质。设长直导体和圆筒沿轴线方向的电荷线密度分别为 $+\\lambda$ 和 $-\\lambda$.求：(1)电介质中的电场强度、电位移和电极化强度；(2)电介质内、外表面的极化电荷的电荷面密度。",
+   "problem": "<img src=\"assets/images/ch06/fig-6-16-1-trace.svg\" style=\"max-width:40%\"><br><div class=\"figcap\">图 6-16 同轴圆柱形电容器：内圆柱 R₁、外圆筒 R₂，间充 ε_r 电介质</div><br><img src=\"assets/images/ch06/fig-6-16-2.svg\" style=\"max-width:40%\"><br><div class=\"figcap\">图 6-16 截面图：柱形高斯面 S（半径 r、长 l）</div><br>如教材图 6-16 所示，由半径为 $R_1$ 的长直圆柱导体和同轴的半径为 $R_2$ 的薄导体圆筒组成，在长直导体与导体圆筒之间充以相对电容率为 $\\varepsilon_{\\mathrm{r}}$ 的电介质。设长直导体和圆筒沿轴线方向的电荷线密度分别为 $+\\lambda$ 和 $-\\lambda$.求：(1)电介质中的电场强度、电位移和电极化强度；(2)电介质内、外表面的极化电荷的电荷面密度。",
    "solution_steps": [
     "(1)由于电荷分布是均匀对称的，所以电介质中的电场也是柱对称的，电场强度的方向沿柱面的径矢方向。作一与圆柱导体同轴的柱形高斯面，其半径为 $r$($R_1 < r < R_2$)、长为 $l$.因为电介质中的电位移 $\\mathbf{D}$ 与柱形高斯面的两底面的法线垂直，所以通过这两底面的电位移通量为零。根据电介质中的高斯定理，有",
     "$$\\oint_S \\mathbf{D} \\cdot \\mathrm{d}\\mathbf{S} = \\lambda l$$",
@@ -649,9 +649,10 @@
     "(2)由式(2)可知，电介质两表面处的电场强度分别为",
     "$$E_1 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{\\mathrm{r}} R_1} \\quad (r = R_1)$$",
     "$$E_2 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{\\mathrm{r}} R_2} \\quad (r = R_2)$$",
-    "所以，电介质两表面的极化电荷的电荷面密度的值分别为",
-    "$$\\sigma_1' = (\\varepsilon_{\\mathrm{r}} - 1)\\varepsilon_0 E_1 = \\frac{\\varepsilon_{\\mathrm{r}} - 1}{2\\pi\\varepsilon_{\\mathrm{r}} R_1}\\lambda$$",
-    "$$\\sigma_2' = (\\varepsilon_{\\mathrm{r}} - 1)\\varepsilon_0 E_2 = \\frac{\\varepsilon_{\\mathrm{r}} - 1}{2\\pi\\varepsilon_{\\mathrm{r}} R_2}\\lambda$$"
+    "取介质的外法线：内表面法线指向轴线，外表面法线背离轴线。对正的内导体线电荷取 $\\lambda>0$，用 $\\sigma_{\\rm b}=\\mathbf P\\cdot\\mathbf n$ 可得",
+    "$$\\sigma'_1=-P(R_1)=-\\frac{\\varepsilon_{\\rm r}-1}{\\varepsilon_{\\rm r}}\\frac{\\lambda}{2\\pi R_1},$$",
+    "$$\\sigma'_2=+P(R_2)=+\\frac{\\varepsilon_{\\rm r}-1}{\\varepsilon_{\\rm r}}\\frac{\\lambda}{2\\pi R_2}.$$",
+    "乘以各自的圆柱面面积 $2\\pi R_i l$，可检验这段介质内、外表面的束缚电荷总量大小相同、符号相反。"
    ],
    "answer": null
   },
@@ -670,7 +671,7 @@
   },
   {
    "type": "text",
-   "html": "<p>电容是电学中的一个重要物理量，它反映了导体贮存电荷和贮存电能的本领。这一节我们先讨论孤立导体①的电容，然后讨论电容器及其电容，最后讨论电容器的连接。</p>"
+   "html": "<p>把同样多的电荷从一个极板移到另一个极板，不同结构的电容器会产生不同的电压。电容 $C$ 衡量的是电荷量与所产生电压的关系；电容大，不等于它在任何情况下储存的电能都大。</p>"
   },
   {
    "type": "text",
@@ -719,7 +720,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_200_250_40a199942894a930133a4f52ea465f6aba633d1033ee1471f1a01dde7772561f.png",
+   "src": "assets/images/ch06/fig-6-17-trace.svg",
    "caption": "图 6-17 两个带有等值异号电荷的导体"
   },
   {
@@ -876,9 +877,9 @@
     "从上式可见，平行平板电容器的电容与极板的面积成正比，与极板间的距离成反比。电容 $C$ 的大小与电容器是否带电无关，只与电容器本身的结构形状有关。",
     "例如，图6-19所示的示波管中，偏转电极可视为平行平板空气电容器。常见的偏转板尺寸为 $3.0\\ \\mathrm{cm} \\times 3.0\\ \\mathrm{cm}$，两板间距为 $5.0\\ \\mathrm{mm}$ 左右，用上面的电容公式计算可得，其电容为",
     "$$C = \\frac{\\varepsilon_0 S}{d} = \\frac{8.85 \\times 10^{-12} \\times 3.0 \\times 3.0 \\times 10^{-4}}{5.0 \\times 10^{-3}}\\ \\mathrm{F} = 1.6 \\times 10^{-12}\\ \\mathrm{F} = 1.6\\ \\mathrm{pF}$$",
-    "<img src=\"assets/images/ch06/fig6_18_redraw.png\" style=\"max-width:50%\">",
-    "<div class=\"figcap\">图 6-18 平行平板电容器：极板 A、B 面积 S、间距 d，间充 ε_r 电介质（原图槽为无关图标，按教材重绘）</div>",
-    "<img src=\"assets/images/ch06/pages_200_250_29a34fd100ecc86d06632070e60da0d67eb99bb4c250f072ee6132cb1781e856.jpg\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch06/fig6_18_redraw-trace.svg\" style=\"max-width:50%\">",
+    "<div class=\"figcap\">图 6-18 平行平板电容器：极板 A、B 面积 S、间距 d，间充 ε_r 电介质</div>",
+    "<img src=\"assets/images/ch06/fig-6-19-2-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 6-19 示波管（偏转电极可视为平行平板空气电容器）</div>"
    ],
    "answer": null
@@ -903,7 +904,7 @@
     "此即本节例1的平行平板电容器的电容。可见，当两圆柱面之间的间隙远小于圆柱面半径即 $d \\ll R_1$ 时，圆柱形电容器可当作平行平板电容器。",
     "例如，一种传输视频信号的同轴电缆(图6-20)中心铜线的半径为 $0.3\\ \\mathrm{mm}$，网状导电层的半径为 $1.9\\ \\mathrm{mm}$，它们之间有相对电容率为 $2.3$ 的塑料绝缘体。运用上面的公式可求得，其单位长度的电容为",
     "$$C_l = \\frac{2\\pi\\varepsilon_0\\varepsilon_{\\mathrm{r}}}{\\ln(R_2/R_1)} = \\frac{2 \\times 3.14 \\times 8.85 \\times 10^{-12} \\times 2.3}{\\ln(1.9/0.3)}\\ \\mathrm{F \\cdot m^{-1}} \\approx 6.9 \\times 10^{-11}\\ \\mathrm{F \\cdot m^{-1}} = 69\\ \\mathrm{pF \\cdot m^{-1}}$$",
-    "<img src=\"assets/images/ch06/pages_200_250_e6397a63cc6102b4618e8d71942782982cacaf5e0e2e28ad9c39e9d906515b65.jpg\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch06/fig-6-20-1.webp\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 6-20 同轴电缆</div>"
    ],
    "answer": null
@@ -911,8 +912,12 @@
   {
    "type": "example",
    "title": "教材例题（6.4 节 · 例 3）",
-   "problem": "<strong>球形电容器</strong>　球形电容器是由半径分别为 $R_1$ 和 $R_2$ 的两个同心金属球壳所组成的(图6-21).设内球壳带正电($+Q$)，外球壳带负电($-Q$)，内、外球壳之间的电势差为 $U$.由高斯定理可求得，两球壳之间点 $P$ 的电场强度为<br>$$\\mathbf{E} = \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\mathbf{e}_r \\quad (R_1 < r < R_2)$$<br>所以，两球壳之间的电势差为<br>$$U = \\int_{R_1}^{R_2} E\\mathrm{d}r = \\frac{Q}{4\\pi\\varepsilon_0}\\int_{R_1}^{R_2}\\frac{\\mathrm{d}r}{r^2} = \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$<br>于是，由电容器电容的定义式(6-11)可求得，球形电容器的电容为<br>$$C = \\frac{Q}{U} = 4\\pi\\varepsilon_0\\frac{R_1 R_2}{R_2- R_1}$$<br>顺便指出，当 $R_2 \\gg R_1$ 时，$C \\approx 4\\pi\\varepsilon_0 R_1$.另如 $R_2 \\to \\infty$，则有<br>$$C = 4\\pi\\varepsilon_0 R_1$$<br>此即前述球形孤立导体的电容。<br>例如，辉光球(图6-22)有时也可看成一个球形电容器，一般情况下其外半径为几十厘米，内半径为厘米量级。由球形电容器公式可算出，其电容为 $10^{-10}\\ \\mathrm{F}$ 的量级。<br><img src=\"assets/images/ch06/pages_200_250_b761bb1f1d0f34eb20c462d8fe9b9328c280dfc91dc4d3305be6eda5ca33069e.png\" style=\"max-width:60%\"><br><div class=\"figcap\">图 6-21 球形电容器</div><br><img src=\"assets/images/ch06/pages_200_250_1d40b245d81a3b76c118603a4c62ec14d3c7ca769dc49f5c615c5022214cba2b.jpg\" style=\"max-width:60%\"><br><div class=\"figcap\">图 6-22 辉光球</div>",
-   "solution_steps": [],
+   "problem": "真空中有两个同心金属球壳，半径为 $R_1\\lt R_2$，分别带 $+Q$ 和 $-Q$。求两壳间的电容，并考察外壳趋于无穷远的极限。<br><img src=\"assets/images/ch06/fig-6-21-1.svg\" style=\"max-width:60%\"><br><div class=\"figcap\">图 6-21 球形电容器</div><br><img src=\"assets/images/ch06/fig-6-22-2.webp\" style=\"max-width:60%\"><br><div class=\"figcap\">图 6-22 辉光球</div>",
+   "solution_steps": [
+    "两球壳之间具有球对称性。以半径 $r$ 作同心高斯球，得 $E_r=Q/(4\\pi\\varepsilon_0r^2)$。",
+    "内壳相对外壳的电压为 $$U=\\int_{R_1}^{R_2}E_r\\,\\mathrm dr=\\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac1{R_1}-\\frac1{R_2}\\right).$$",
+    "于是 $$C=\\frac QU=4\\pi\\varepsilon_0\\frac{R_1R_2}{R_2-R_1}.$$ 外壳趋于无穷远时，$C\\to4\\pi\\varepsilon_0 R_1$，恰为孤立导体球的电容。图 6-22 的辉光球并非理想同心金属壳，不能仅由照片读出其电容。"
+   ],
    "answer": null
   },
   {
@@ -930,7 +935,7 @@
     "$$U \\approx \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\frac{d}{R}$$",
     "于是，两长直导线单位长度的电容为",
     "$$C_1 = \\frac{\\lambda}{U} = \\frac{\\pi\\varepsilon_0}{\\ln(d/R)}$$",
-    "<img src=\"assets/images/ch06/pages_250_300_062eafdd9502c39ce78bedf182c6d8b177c257d5aeaf8de297371c41661fc891.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch06/fig-6-23-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 6-23 例 4 题图（两平行长直导线）</div>"
    ],
    "answer": null
@@ -994,7 +999,7 @@
   },
   {
    "type": "text",
-   "html": "<p>如图6-25所示，将两个电容器的极板首尾相连接，这种连接叫做串联。设加在串联电容器组上的电压为 $U$，则两端的极板分别带有 $+Q$ 和 $-Q$ 的电荷。由于静电感应，虚线框内的两块极板所带的电荷分别为 $-Q$ 和 $+Q$.这就是说，串联电容器组中每个电容器极板上所带的电荷是相等的。根据式(6-11)可得每个电容器的电压为</p>"
+   "html": "<p>如图6-25所示，将两个电容器的极板首尾相连接，这种连接叫做串联。设加在串联电容器组上的电压为 $U$，则两端的极板分别带有 $+Q$ 和 $-Q$ 的电荷。若串联中间节点起初不带净电且与外界绝缘，由于电荷守恒，虚线框内的两块极板所带的电荷分别为 $-Q$ 和 $+Q$.这就是说，串联电容器组中每个电容器极板上所带的电荷是相等的。根据式(6-11)可得每个电容器的电压为</p>"
   },
   {
    "type": "formula",
@@ -1039,12 +1044,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_86dc85981b9e51aa1dd1044c857b65aa5295f19dfd91e2d2c018278735b18857.png",
+   "src": "assets/images/ch06/fig-6-24-capacitors-parallel.svg",
    "caption": "图 6-24 C₁ 和 C₂ 两个电容器并联，C 为它们的等效电容"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_26eb33808fb997df5c1ee882d45545e1c3f7450573ce07aee47c2edf25601ea4.png",
+   "src": "assets/images/ch06/fig-6-25-capacitors-series.svg",
    "caption": "图 6-25 两个电容器 C₁ 和 C₂ 串联，C 为它们的等效电容"
   },
   {
@@ -1057,7 +1062,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_41fa42d1e82122ccd204f1442e3ec4ee7725401c4c81931025c1b40aea06e5af.jpg",
+   "src": "assets/images/ch06/fig-6-26.webp",
    "caption": "图 6-26 平板电脑触摸屏"
   },
   {
@@ -1113,7 +1118,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_55b90b422701bb58416d6c6ec952838eae34d07fe250e5da318a9ceb5aa0edd5.png",
+   "src": "assets/images/ch06/fig-6-27-trace.svg",
    "caption": "图 6-27 把 +dq 电荷从带负电极板移到带正电极板，外力做的功为 dW = u·dq"
   },
   {
@@ -1135,7 +1140,7 @@
   },
   {
    "type": "text",
-   "html": "<p>仔细看来，式(6-14)和式(6-15)的物理意义是不同的。式(6-14)表明，电容器之所以贮存有能量，是因为在外力作用下将电荷 $Q$ 从一个极板移至另一极板，因此电容器能量的携带者是电荷。而式(6-15)却表明，在外力做功的情况下，原来没有电场的电容器两极板间建立了有确定电场强度的静电场，因此电容器能量的携带者应当是电场。我们知道，静电场总是伴随着静止电荷而产生，两者形影不离，所以在静电学范围内，上述两种观点是等效的，没有区别。但对于变化的电磁场来说，情况就不如此了。我们知道电磁波是变化的电场和磁场在空间的传播。电磁波不仅含有电场能量 $W_{\\mathrm{e}}$ 而且含有磁场能量 $W_{\\mathrm{m}}$.理论和实验都已确认，在电磁波的传播过程中，并没有电荷伴随着传播，所以不能说电磁波能量的携带者是电荷，而只能说电磁波能量的携带者是电场和磁场。因此如果某一空间具有电场，那么该空间就具有电场能量。基于上述理由，我们说式(6-15)比式(6-14)更具有普遍的意义。</p>"
+   "html": "<p>两种写法计算的是同一份储能。$W_{\\rm e}=QU/2$ 从把电荷逐步移到极板所需的功出发，$\\varepsilon E^2Sd/2$ 则把能量表示为对两板间场分布的积分。它们不能作为两份能量相加。</p>"
   },
   {
    "type": "text",
@@ -1148,11 +1153,11 @@
   },
   {
    "type": "text",
-   "html": "<p>叫做电场的能量密度。式(6-16)表明，电场的能量密度与电场强度的二次方成正比。电场强度越大的区域，电场的能量密度也越大。式(6-16)虽然是从平板电容器这个特例中求得的，但可以证明，对于任意电场(包括电磁波的电场)，这个结论也是正确的。</p>"
+   "html": "<p>这是固定几何下线性、各向同性、无损且无色散介质的电场能量密度。更一般地，在可逆充电且介质状态固定时，增量为 $\\mathrm dw_{\\rm e}=\\mathbf E\\cdot\\mathrm d\\mathbf D$；非线性情况下不能直接写成 $\\varepsilon E^2/2$。</p>"
   },
   {
    "type": "text",
-   "html": "<p>我们知道，物质与运动是不可分的，凡是物质都在运动，都具有能量。电场具有能量表明，电场确是一种物质。</p>"
+   "html": "<p>如电场不均匀，可以把空间分成小体积元，对局部能量密度求和：$W_{\\rm e}=\\int w_{\\rm e}\\,\\mathrm dV$。下面用这个方法核对球形电容器的储能。</p>"
   },
   {
    "type": "example",
@@ -1171,8 +1176,8 @@
     "$$W_{\\mathrm{e}} = \\frac{1}{2}\\frac{Q^2}{C}$$",
     "也能得到相同的答案。然而大家应明了，电容器的能量是贮存于电容器内的电场之中的。如果 $R_2 \\to \\infty$，此带电系统即为一半径为 $R_1$、电荷为 $Q$ 的球形孤立导体。由上述答案可知，它激发的电场所贮存的能量为",
     "$$W_{\\mathrm{e}} = \\frac{Q^2}{8\\pi\\varepsilon R_1}$$",
-    "<img src=\"assets/images/ch06/fig6_28_redraw.png\" style=\"max-width:45%\">",
-    "<div class=\"figcap\">图 6-28 球形电容器：内、外半径 R₁、R₂，带电 ±Q，球壳间充电介质 ε（原图槽内容与本例题不符，按教材重绘）</div>"
+    "<img src=\"assets/images/ch06/fig-6-28.svg\" style=\"max-width:45%\">",
+    "<div class=\"figcap\">图 6-28 球形电容器。电介质充满两壳间的空隙，深色环带表示半径 r、厚度 dr 的薄球壳截面。</div>"
    ],
    "answer": null
   },
@@ -1221,7 +1226,7 @@
   },
   {
    "type": "text",
-   "html": "<p>在一般的直流电路中，只含有电源和电阻。如果在电路中加入一个电容器，它在电路中将起充放电作用，并使电路中的电流发生变化。这也称为暂态过程。</p>"
+   "html": "<p>直流电源的电压可以恒定，而接通电路后的电流却不一定恒定。电容器上的电荷需要时间建立，这一过渡过程叫做暂态过程。</p>"
   },
   {
    "type": "text",
@@ -1337,22 +1342,22 @@
   },
   {
    "type": "text",
-   "html": "<p>图 6-29 电容器的充电</p>"
+   "html": "<p>读图 6-29 时可先比较两个时刻：初始未充电时电容电压为零；稳态时电容电压等于电源电动势，串联电阻中没有电流。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_6edb22577063fb2d263c9fc9fa1e8584bfe99eecc4e7b33361a310df5a500452.png",
-   "caption": "图 6-29 电容器的充电（原 OCR 锚定在 6-30(a) 槽位，实为充电电路图）"
+   "src": "assets/images/ch06/fig-6-29.svg",
+   "caption": "图 6-29 开关 S 闭合后，充电电流由电源正极经电阻流向电容器上极板。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_30a_redraw.png",
+   "src": "assets/images/ch06/rc-charge.svg",
    "caption": "图 6-30(a) 充电时 q = q₀(1−e^(−t/τ))，t = τ 时 q ≈ 0.63q₀（重绘）"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_30b_redraw.png",
-   "caption": "图 6-30(b) 充电时 I = I₀e^(−t/τ)，按指数衰减（OCR 未提取，按教材重绘）"
+   "src": "assets/images/ch06/rc-charge-current.svg",
+   "caption": "图 6-30(b) 充电时 I = I₀e^(−t/τ)，按指数衰减"
   },
   {
    "type": "text",
@@ -1360,7 +1365,7 @@
   },
   {
    "type": "text",
-   "html": "<p>如图6-31所示，开关闭合前，电容器的电荷为 $q_0$，两极板间的电势差为 $U_0 = q_0/C$.当开关闭合后，电容器放电，有电流通过电阻 $R$.在某一时刻，如以顺时针方向为回路的绕行方向，并沿回路绕行一周，回路上各部分电势降之和应等于零，有</p>"
+   "html": "<p>如图6-31所示，开关闭合前，电容器的电荷为 $q_0$，两极板间的电势差为 $U_0 = q_0/C$.开关闭合后，电流从电容器的正极板经电阻 $R$ 返回负极板。沿图中放电电流的方向（逆时针）绕行一周，电阻的电势降是 $IR$，从负极板回到正极板的电势降是 $-q/C$，因此</p>"
   },
   {
    "type": "formula",
@@ -1406,22 +1411,22 @@
   },
   {
    "type": "text",
-   "html": "<p>图6-31 电容器的放电</p>"
+   "html": "<p>图 6-31 中放电电流从正极板经电阻流出。若仍把充电时的电流方向取为正，放电时的有符号电流为负。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_e2d426667059e4ce934c96030fe886c348209ad3146e8e26bc60429e654ad775.png",
-   "caption": "图 6-31 电容器的放电（原 OCR 锚定在 6-32(a) 槽位，实为放电电路图）"
+   "src": "assets/images/ch06/fig-6-31.svg",
+   "caption": "图 6-31 开关 S 闭合后，放电电流从上极板经电阻流向下极板。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_32a_redraw.png",
+   "src": "assets/images/ch06/rc-discharge.svg",
    "caption": "图 6-32(a) 放电时 q = q₀e^(−t/τ)，t = τ 时 q ≈ 0.37q₀（重绘）"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_32b_redraw.png",
-   "caption": "图 6-32(b) 放电时电流按指数衰减，方向与充电相反（OCR 未提取，按教材重绘）"
+   "src": "assets/images/ch06/rc-discharge-current.svg",
+   "caption": "图 6-32(b) 放电时电流按指数衰减，方向与充电相反"
   },
   {
    "type": "section",
@@ -1458,12 +1463,12 @@
   },
   {
    "type": "text",
-   "html": "<p>如果在金属球壳内放一离子源，离子将被加速而成为高能离子束。近代范德格拉夫静电加速器可将氮和氧的离子加速到具有100 MeV的动能。目前静电加速器除用于核物理的研究外，在医学、化学、生物学和材料的辐射处理等方面都有广泛的应用。</p>"
+   "html": "<p>在静电加速器中，带电粒子从一个电势运动到另一个电势。若其他力做功可忽略，动能改变量为 $\\Delta K=q(V_{\\rm 初}-V_{\\rm 末})$。粒子带电量不同，即便经历同一电势差，获得的动能也可以不同。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/fig6_33_redraw.png",
-   "caption": "图 6-33 范德格拉夫静电起电机原理图（重绘：A 球壳 / B 输电带 / C 支柱 / D、D′ 转轴 / E 喷电针尖 / F 刮电针尖）"
+   "src": "assets/images/ch06/fig-6-33.svg",
+   "caption": "图 6-33 范德格拉夫静电起电机。输电带 B 绕 D、D′ 运转，由支柱 C 支撑的球壳 A 与针尖 F 相连。针尖 E 使带的上行侧带正电，F 将其收集到球壳。"
   },
   {
    "type": "text",
@@ -1471,11 +1476,11 @@
   },
   {
    "type": "text",
-   "html": "<p>图6-34是一种静电除尘装置示意图。它主要由一只金属圆筒B和一根悬挂在圆筒轴线上的多角形的金属细棒A所组成。其工作原理如下：圆筒B接地，金属细棒A接高压负极(一般有几万伏)，于是在圆筒B和金属棒A之间形成很强的径向对称的电场。在细棒附近电场最强，它能使气体电离，产生自由电子和带正电的离子。正离子被吸引到带负电的细棒A上并被中和，而自由电子则被吸引向带正电的圆筒B.电子在向圆筒B运动的过程中与尘埃粒子相碰，使尘埃带负电。在电场力作用下，带负电的尘埃被吸引到圆筒上，并黏附在那里。定期清理圆筒可将尘埃聚集起来并予以处理。在烟道中采用这种装置能净化气流，减少尘埃对大气的污染，还可以从这些尘埃中回收许多重要的原料，如从发电厂的煤尘中可提取半导体材料锗以及橡胶工业所需的炭黑等。所以说，静电除尘的效益是很高的，可以一举数得。</p>"
+   "html": "<p>图 6-34 中细棒接负高压，外筒接地。细棒附近电场强，气体发生电离。电子和负离子可使尘粒带负电，尘粒便在电场力作用下向电势较高的外筒移动，并被收集。接地外筒是相对于细棒电势较高的收集极；不能据此断言整个外筒带正的净电荷。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_0f6cef4755f005df3234cf3240b8cfef9a7e0d669c41d73e988adfb09d8938e5.jpg",
+   "src": "assets/images/ch06/fig-6-34-trace.svg",
    "caption": "图 6-34 静电除尘装置示意图"
   },
   {
@@ -1484,11 +1489,11 @@
   },
   {
    "type": "text",
-   "html": "<p>图6-35是一种分离矿石的装置，它可以将粉碎后的石英和磷酸盐的混合物分开来。当混合物从料斗落入振动筛后，混合物在振动筛中不断地来回振动，石英与磷酸盐彼此不断地发生摩擦，从而使石英颗粒带负电，磷酸盐颗粒带正电，然后它们从如图所示的电场中下落。由于它们所受的电场力方向相反，因此它们彼此能够分隔开来，从而达到分离的目的。我们可作一估算：如电场强度 $E = 5 \\times 10^5\\ \\mathrm{V \\cdot m^{-1}}$，石英颗粒和磷酸盐颗粒的荷质比($q/m$)为 $10^{-5}\\ \\mathrm{C \\cdot kg^{-1}}$，若欲使它们分开的距离不小于 $20\\ \\mathrm{cm}$，它们在电场中下落的竖直距离至少是多少？</p>"
+   "html": "<p>图6-35是一种分离矿石的装置，它可以将粉碎后的石英和磷酸盐的混合物分开来。当混合物从料斗落入振动筛后，混合物在振动筛中不断地来回振动，石英与磷酸盐彼此不断地发生摩擦，从而使石英颗粒带负电，磷酸盐颗粒带正电，然后它们从如图所示的电场中下落。由于它们所受的电场力方向相反，因此它们彼此能够分隔开来，从而达到分离的目的。我们可作一估算：如电场强度 $E = 5 \\times 10^5\\ \\mathrm{V \\cdot m^{-1}}$，石英颗粒和磷酸盐颗粒的荷质比大小相等、符号相反，$|q|/m$ 均为 $10^{-5}\\ \\mathrm{C \\cdot kg^{-1}}$，若欲使它们分开的距离不小于 $20\\ \\mathrm{cm}$，它们在电场中下落的竖直距离至少是多少？</p>"
   },
   {
    "type": "text",
-   "html": "<p>设想石英和磷酸盐颗粒进入电场时的初速度很小，可略去不计。它们在进入电场范围后，将受到重力和电场力作用，且电场力与重力垂直。由以上条件，可得如下方程：</p>"
+   "html": "<p>设两种颗粒从同一点近似由静止出发。忽略空气阻力，它们的竖直加速度都是重力加速度，水平加速度大小相同、方向相反。用 $x$ 表示每种颗粒的水平偏移量，$y$ 表示共同的下落距离。</p>"
   },
   {
    "type": "formula",
@@ -1496,27 +1501,27 @@
   },
   {
    "type": "text",
-   "html": "<p>式中 $a = qE/m$.解以上两式得</p>"
+   "html": "<p>其中 $a=|q|E/m$。因为两种颗粒分别偏向左右，它们之间的距离为 $2x$。消去时间得到</p>"
   },
   {
    "type": "formula",
-   "latex": "y = \\frac{gx}{(q/m)E}"
+   "latex": "y=\\frac{gx}{(|q|/m)E}"
   },
   {
    "type": "text",
-   "html": "<p>代入所设数据，有</p>"
+   "html": "<p>要求两颗粒相距至少 $0.20\\,\\mathrm m$，每颗只需偏移 $x=0.10\\,\\mathrm m$。于是最小下落距离为</p>"
   },
   {
    "type": "formula",
-   "latex": "y = \\frac{9.8 \\times 0.2}{10^{-5} \\times 5 \\times 10^5}\\ \\mathrm{m} = 0.392\\ \\mathrm{m} \\approx 0.4\\ \\mathrm{m}"
+   "latex": "y_{\\min}=\\frac{9.8\\times0.10}{10^{-5}\\times5\\times10^5}\\,\\mathrm m=0.196\\,\\mathrm m\\approx0.20\\,\\mathrm m"
   },
   {
    "type": "text",
-   "html": "<p>即矿石在静电场中至少要竖直下落0.4 m.</p>"
+   "html": "<p>检验：这里的水平加速度大小为 5 m/s²；下落约 0.20 s 时，每颗偏移约 0.10 m，彼此正好相距 0.20 m。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch06/pages_250_300_054b5a5923dd30ba29318af334d2c97265d14c5a2c9b527620b9353fbe721316.jpg",
+   "src": "assets/images/ch06/fig-6-35-trace.svg",
    "caption": "图 6-35 依赖静电力作用使矿石分离"
   },
   {

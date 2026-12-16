@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Section through two concentric conducting shells. The dielectric fills
+% R1<r<R2. The darker band is the integration shell, not another material.
+% Its spherical volume is dV=4*pi*r^2 dr to first order.
+\begin{tikzpicture}
+  \def\innerR{.81}
+  \def\outerR{2.10}
+  \def\sampleR{1.38}
+  \def\sampleWidth{.13}
+  \draw[thick,fill=figblue!8] (0,0) circle (\outerR);
+  \draw[figblue,fill=figblue!29] (0,0) circle ({\sampleR+\sampleWidth});
+  \draw[figblue,fill=figblue!8] (0,0) circle (\sampleR);
+  \draw[thick,fill=white] (0,0) circle (\innerR);
+  \fill[figink] (0,0) circle (1.45pt) node[above right] {$O$};
+  \draw[->] (0,0)--(121:\innerR) node[midway,left] {$R_1$};
+  \draw[->] (0,0)--(205:\outerR) node[pos=.84,below] {$R_2$};
+  \draw[->,figblue] (0,0)--(-53:\sampleR) node[pos=.72,right,text=figblue] {$r$};
+  \draw[fig blue,->] (93:.94)--(93:1.25) node[left=1pt,text=figblue] {$\mathbf E$};
+  \node at (144:1.75) {$\varepsilon$};
+  \draw[figmuted,thin] (30:\innerR)--(1.95,1.52)--(2.31,1.52)
+    node[right,text=figred] {$+Q$};
+  \draw[figmuted,thin] (-28:\outerR)--(2.21,-1.17)--(2.43,-1.17)
+    node[right,text=figblue] {$-Q$};
+  % External and internal pointers meet the two distinct faces of the thin shell.
+  \draw[figblue,thin,->] (0:1.05)--(0:\sampleR);
+  \draw[figblue,thin,->] (0:2.28)--(0:{\sampleR+\sampleWidth});
+  \node[right,text=figblue] at (2.24,0) {$\mathrm dr$};
+  \node[right] at (2.24,-.45) {$\mathrm dV=4\pi r^2\,\mathrm dr$};
+\end{tikzpicture}
+\end{document}

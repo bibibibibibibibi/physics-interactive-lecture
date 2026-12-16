@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "intro",
-   "summary": "本章是电磁学的开篇：从电荷的量子化与电荷守恒定律出发，由库仑定律引入电场的概念，建立描述电场性质的第一个物理量——电场强度（叠加原理）；再借电场线引入电场强度通量，导出静电场的基本定理——高斯定理；随后从电场力做功与路径无关出发建立环路定理，引入电势能与电势，给出电势叠加原理与电势的计算方法；最后建立电场强度与电势梯度的关系，并讨论静电场中的电偶极子。密立根油滴实验（5-4 节）是电荷量子化的实验基础。"
+   "summary": "把一个很小的试验电荷放到不同位置，哪一点受力大？把它从 A 移到 B，电场力做多少功？本章分别用电场强度和电势回答这两个问题。计算场强时，先看电荷分布是否有足够的对称性可用高斯定理；计算功时，则利用静电场中功与路径无关的性质。油滴实验提供了另一个观察尺度：宏观油滴上的电荷也以元电荷为单位改变。"
   },
   {
    "type": "section",
@@ -26,11 +26,11 @@
   },
   {
    "type": "text",
-   "html": "<p>按照原子理论，在每个原子里，电子环绕由中子和质子组成的原子核运动，这些电子的状况可视为如图5-1所示的电子云。原子核的线度比电子云的线度要小得多。一般来说，原子核的线度约为 $5 \\times 10^{-15}\\ \\mathrm{m}$，电子云的线度(即原子的直径)约为 $2 \\times 10^{-10}\\ \\mathrm{m}$.这就是说，原子的线度约为原子核线度的 $10^5$ 倍。原子中的中子不带电，质子带正电，电子带负电，质子与电子所具有的电荷量(简称电荷)的绝对值是相等的。在正常情况下，每个原子中的电子数与质子数相等，故物体呈电中性，当物体经受摩擦等作用而造成物体中的电子过多或不足时，我们说物体带了电。</p>"
+   "html": "<p>原子由带正电的原子核和带负电的电子组成。图 5-1 的电子云表示电子在各处出现的概率分布，并不代表一条绕核运行的轨道。原子的典型线度为 $10^{-10}\\,\\mathrm m$，核的线度约为 $10^{-15}$ 至 $10^{-14}\\,\\mathrm m$。质子与电子的电荷大小相等、符号相反；中子不带电。物体因摩擦失去或得到电子时，原有的电中性就被打破了。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_05f8daaed75c382d3c0302b37789af4c47ac903462421c794b1570762ff5a044.jpg",
+   "src": "assets/images/ch05/fig-5-1.webp",
    "caption": "图 5-1 电子云（原子的电子云模型示意）"
   },
   {
@@ -39,19 +39,19 @@
   },
   {
    "type": "text",
-   "html": "<p>1897年J.J.汤姆孙从实验中测量阴极射线粒子的电荷值与质量之比时，得出阴极射线粒子的电荷值与质量之比较之氢离子要大约2000倍。这种粒子后来被称为电子。所以一般认为J.J.汤姆孙是电子的发现者。电子的电荷 $-e$ 与质量 $m_e$ 之比称为电子的荷质比① $(-e/m)$.通过数年努力，1913年R.A.密立根终于从实验中得出带电体的电荷是 $\\pm e$ 的整数倍的结论②，即 $q = \\pm ne$，$n$ 为1,2,3,….这是自然界存在不连续性(即量子化)的又一个例子。电荷的这种只能取离散的、不连续的量值的性质，叫做电荷的量子化。电子电荷的绝对值 $e$ 称为元电荷，或称为电荷的量子。</p>"
+   "html": "<p>阴极射线实验测得的是电子的荷质比 $-e/m_e$，并未单独测出 $e$。密立根油滴实验比较了许多油滴的电荷，发现每个油滴的净电荷都可以写成 $q=ne$，其中 $n$ 是整数。这里的 $e$ 取正值，电子本身的电荷为 $-e$。</p>"
   },
   {
    "type": "text",
-   "html": "<p>电荷的单位名称为库仑，简称库，符号为C，在通常的计算中，电子电荷的绝对值的近似值为</p>"
+   "html": "<p>电荷的 SI 单位是库仑（C）。元电荷是现行国际单位制的定义常数，其数值为</p>"
   },
   {
    "type": "formula",
-   "latex": "e = 1.602 \\times 10^{-19}\\ \\mathrm{C}"
+   "latex": "e=1.602\\,176\\,634\\times10^{-19}\\,\\mathrm C"
   },
   {
    "type": "text",
-   "html": "<p>现在知道的自然界中的微观粒子，包括电子、质子、中子在内，已有几百种，其中带电粒子所具有的电荷或者是 $+e$、$-e$，或者是它们的整数倍。因此可以说，电荷量子化是一个普遍的量子化规则。量子化是近代物理学中的一个基本概念，当研究的范围达到原子线度大小时，很多物理量如角动量、能量等也都是量子化的。这些内容将在光的量子性、原子结构等章节中再加以介绍。</p>"
+   "html": "<p>上式中固定的是元电荷的单位换算值；油滴实验揭示的则是电荷的离散性。普通物体通过转移电子而带电，净电荷的变化以 $e$ 为单位。不能据此断言所有组成粒子本身都带整数倍元电荷：例如，质子内部的上、下夸克分别带 $+2e/3$ 和 $-e/3$，它们不能作为孤立的自由夸克出现。</p>"
   },
   {
    "type": "text",
@@ -59,7 +59,7 @@
   },
   {
    "type": "text",
-   "html": "<p>前面已指出，在正常状态下，物体是电中性的，物体里正、负电荷的代数和为零。如果在一个系统中有两个电中性的物体，由于某些原因，使一些电子从一个物体移到另一个物体上，则前者带正电，后者带负电，不过两物体正、负电荷的代数和仍为零。总之，不管系统中的电荷如何迁移，系统的电荷的代数和保持不变，这就是电荷守恒定律。电荷守恒定律就像能量守恒定律、动量守恒定律和角动量守恒定律那样，也是自然界的基本守恒定律。无论是在宏观领域里，还是在原子、原子核和粒子范围内，电荷守恒定律都是成立的。</p>"
+   "html": "<p>前面已指出，在正常状态下，物体是电中性的，物体里正、负电荷的代数和为零。如果在一个系统中有两个电中性的物体，由于某些原因，使一些电子从一个物体移到另一个物体上，则前者带正电，后者带负电，不过两物体正、负电荷的代数和仍为零。在与外界没有净电荷交换的系统中，不管电荷如何在内部迁移，系统的电荷的代数和保持不变，这就是电荷守恒定律。电荷守恒定律就像能量守恒定律、动量守恒定律和角动量守恒定律那样，也是自然界的基本守恒定律。无论是在宏观领域里，还是在原子、原子核和粒子范围内，电荷守恒定律都是成立的。</p>"
   },
   {
    "type": "text",
@@ -71,7 +71,7 @@
   },
   {
    "type": "text",
-   "html": "<p>在真空中，两个静止的点电荷之间的相互作用力，其大小与它们电荷的乘积成正比，与它们之间距离的二次方成反比；作用力的方向沿着两点电荷的连线，同号电荷相斥，异号电荷相吸。</p>"
+   "html": "<p>在真空中，两个静止的点电荷之间的相互作用力，其大小与两电荷乘积的绝对值成正比，与它们之间距离的二次方成反比；作用力的方向沿着两点电荷的连线，同号电荷相斥，异号电荷相吸。</p>"
   },
   {
    "type": "text",
@@ -79,7 +79,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_56c8b83619837ca803812526768c8e3930327d12af93a854f51ad21099c685d7.png",
+   "src": "assets/images/ch05/fig-5-2-coulomb.svg",
    "caption": "图 5-2 库仑定律（位矢 r 与单位矢量 e_r）"
   },
   {
@@ -113,17 +113,12 @@
    "caption": "东北大学《大学物理》MOOC 课堂录播（马文蔚《物理学》配套课程），第 1 次课 配套；本讲对应教材 5-2 电场强度（定义·点电荷场强·叠加原理·电偶极子的场强），时长 49:25。注意：视频标题里的 5.x 是该课程的讲次编号，与教材小节号含义不同，请以本卡片标注的教材小节为准。<a href=\"https://www.bilibili.com/video/BV1eK4y1E7Cb?p=20\" target=\"_blank\" rel=\"noopener\">在 B 站打开本讲 ↗</a>（嵌入加载失败、或想看弹幕与讲义时点此）"
   },
   {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_c2b300b78931f7893c9b2066d0c5c075431dc399c7e9165f302a438b639b0492.png",
-   "caption": "图 5-3 试验电荷在电场中不同位置受电场力的情况"
-  },
-  {
    "type": "text",
    "html": "<h4>一、静电场</h4>"
   },
   {
    "type": "text",
-   "html": "<p>任何电荷在其周围都将激发起电场，电荷间的相互作用是通过电场对电荷的作用来实现的。场是一种特殊形态的物质，它和物质的另一种形态——实物一起，构成了物质世界非常丰富的图景。静电场存在于静止电荷的周围，并分布在一定的空间。场和实物的最明显区别在于：场分布范围非常广泛，具有分散性，而实物则集中在有限范围内，具有集中性。所以对场的描述需要逐点进行，不像实物那样只需作整体描述。我们知道，处于万有引力场中的物体要受到万有引力的作用，并且当物体移动时，引力要对它做功。同样，处于静电场中的电荷也要受到电场力的作用，并且当电荷在电场中运动时电场力也要对它做功。我们将从施力和做功这两方面来研究静电场的性质，分别引出描述电场性质的两个物理量——电场强度和电势。</p>"
+   "html": "<p>给定场源后，在不同位置放入同一个小试验电荷，它所受的力可以不同。用矢量场 $\\mathbf E$ 逐点描述这种作用；若场源的电荷分布不随时间改变，又没有感生电场，这里讨论的就是静电场。电场还可以对移动的电荷做功；沿等势面移动时，电场力却不做功。</p>"
   },
   {
    "type": "text",
@@ -131,27 +126,7 @@
   },
   {
    "type": "text",
-   "html": "<p>图 5-5 点电荷的电场具有对称性</p>"
-  },
-  {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_41b608255cde34cec77d41fa66f24fe09f66459e8207ba78393a7e0f5230dac0.png",
-   "caption": "图 5-4 点电荷的电场强度"
-  },
-  {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_0d3ca2f3a8a1ad4178a738c3534bcb3d7e0f037c0341c6d4f7f8e53066455a70.png",
-   "caption": "图 5-5 点电荷的电场具有球对称性"
-  },
-  {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_2f19b2077d984b1f849d1e9ebaf52ac5162d4b1025c2a7b970e2d74a678e6569.png",
-   "caption": "图 5-6(a) 点电荷系对试验电荷 q₀ 的作用力叠加"
-  },
-  {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_a022dfbd2b194b77e6781cce4cc73a19c9c5c07ffd3a1e2ec8de30eec3bc8af5.png",
-   "caption": "图 5-6(b) 电场强度的叠加（矢量合成）"
+   "html": "<p>读图时注意分清场源和场点：改变试验电荷可以改变它受到的力，但不能据此说该点原有的场变了。</p>"
   },
   {
    "type": "text",
@@ -160,6 +135,11 @@
   {
    "type": "text",
    "html": "<p>如图5-3所示，在静止电荷 $Q$ 周围的静电场中，先后将试验电荷 $q_0$ 放到电场中 $A$、$B$ 和 $C$ 三个不同的位置。我们发现，试验电荷 $q_0$ 在电场中不同位置所受到的电场力 $\\mathbf{F}$ 的值和方向均不相同。另一方面，就电场中某一点而言，试验电荷 $q_0$ 在该处所受的电场力 $\\mathbf{F}$ 的值与 $q_0$ 的大小有关；但 $\\mathbf{F}$ 与 $q_0$ 之比，则与 $q_0$ 无关，为一不变的矢量。显然，这个不变的矢量只与该处的电场有关，所以该矢量称为电场强度，用符号 $\\mathbf{E}$ 表示，有</p>"
+  },
+  {
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-3-trace.svg",
+   "caption": "图 5-3 试验电荷在电场中不同位置受电场力的情况"
   },
   {
    "type": "formula",
@@ -183,11 +163,6 @@
    "latex": "\\mathbf{F} = q\\mathbf{E}"
   },
   {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_66b6dad16da102ea0c580723bb9f513e665c566807ad0e24b9083677f51cce93.png",
-   "caption": "图 5-7 带电体的电场强度（电荷元 dq 的积分）"
-  },
-  {
    "type": "text",
    "html": "<h4>三、点电荷的电场强度</h4>"
   },
@@ -201,8 +176,8 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_2ed898dff8395e24fb64046fd28d372ef09446aff90f0bde495ea95ae73742f1.png",
-   "caption": "图 5-8 电偶极子轴线延长线上一点的电场强度"
+   "src": "assets/images/ch05/fig-5-4-trace.svg",
+   "caption": "图 5-4 点电荷的电场强度"
   },
   {
    "type": "formula",
@@ -218,6 +193,11 @@
    "html": "<p>如图5-5所示，若将正点电荷 $Q$ 放在原点 $O$，并以 $r$ 为半径作一球面，则球面上各处 $\\mathbf{E}$ 的大小相等，$\\mathbf{E}$ 的方向均沿径矢 $\\mathbf{r}$，故真空中点电荷的电场是具有对称性的非均匀场。</p>"
   },
   {
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-5-trace.svg",
+   "caption": "图 5-5 点电荷的电场具有球对称性"
+  },
+  {
    "type": "text",
    "html": "<h4>四、电场强度叠加原理</h4>"
   },
@@ -230,13 +210,18 @@
    "html": "<p>设真空中一点电荷系由正电荷 $Q_1$、$Q_2$ 和负电荷 $-Q_3$ 三个点电荷组成[图5-6(a)]，在场点 $P$ 处放置一试验电荷 $q_0$，且 $Q_1$、$Q_2$ 和 $-Q_3$ 到点 $P$ 的矢量为 $\\mathbf{r}_1$、$\\mathbf{r}_2$ 和 $\\mathbf{r}_3$.若试验电荷 $q_0$ 受到 $Q_1$、$Q_2$ 和 $-Q_3$ 的作用力分别为 $\\mathbf{F}_1$、$\\mathbf{F}_2$ 和 $\\mathbf{F}_3$，根据力的叠加原理可得作用在试验电荷 $q_0$ 上的力 $\\mathbf{F}$ 为</p>"
   },
   {
-   "type": "formula",
-   "latex": "\\mathbf{F} = \\mathbf{F}_1 + \\mathbf{F}_2 + \\mathbf{F}_3"
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-6a-trace.svg",
+   "caption": "图 5-6(a) 点电荷系对试验电荷 q₀ 的作用力叠加"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_abbe8ae1df40a6ed9c454420d06b88c520886a1cecae82ab1564a689329a1ecd.png",
-   "caption": "图 5-9 电偶极子轴线中垂线上一点的电场强度"
+   "src": "assets/images/ch05/fig-5-6b-trace.svg",
+   "caption": "图 5-6(b) 电场强度的叠加（矢量合成）"
+  },
+  {
+   "type": "formula",
+   "latex": "\\mathbf{F} = \\mathbf{F}_1 + \\mathbf{F}_2 + \\mathbf{F}_3"
   },
   {
    "type": "text",
@@ -253,11 +238,6 @@
   {
    "type": "formula",
    "latex": "\\mathbf{E} = \\frac{\\mathbf{F}}{q_0} = \\frac{\\mathbf{F}_1}{q_0} + \\frac{\\mathbf{F}_2}{q_0} + \\frac{\\mathbf{F}_3}{q_0}"
-  },
-  {
-   "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_586ce73fa10a5f194ee15aebb6c9b05bf189dc2cd2a6fe45b16fc7cb231f021f.png",
-   "caption": "图 5-10 均匀带电圆环轴线上的电场（5-2 节 例1）"
   },
   {
    "type": "text",
@@ -283,12 +263,12 @@
   },
   {
    "type": "text",
-   "html": "<p>如图5-7所示，有一体积为 $V$，电荷连续分布的带电体，现在来计算点 $P$ 处的电场强度。首先，我们在带电体上取一电荷元 $\\mathrm{d}q$，其线度相对于 $V$ 可视为无限小，从而可将 $\\mathrm{d}q$ 作为一个点电荷对待。于是，$\\mathrm{d}q$ 在点 $P$ 处激发的电场强度为 $\\mathrm{d}\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{\\mathrm{d}q}{r^2}\\mathbf{e}_r$，式中 $\\mathbf{e}_r$ 为由 $\\mathrm{d}q$ 指向点 $P$ 的单位矢量。其次，取各电荷元对点 $P$ 处的电场强度，并求矢量积分。于是可得电荷系在点 $P$ 处激发的电场强度 $\\mathbf{E}$ 为</p>"
+   "html": "<p>如图5-7所示，有一体积为 $V$，电荷连续分布的带电体，现在来计算点 $P$ 处的电场强度。首先，我们在带电体上取一电荷元 $\\mathrm{d}q$，令该电荷元的线度远小于它到场点的距离，从而可将 $\\mathrm{d}q$ 作为一个点电荷对待。于是，$\\mathrm{d}q$ 在点 $P$ 处激发的电场强度为 $\\mathrm{d}\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{\\mathrm{d}q}{r^2}\\mathbf{e}_r$，式中 $\\mathbf{e}_r$ 为由 $\\mathrm{d}q$ 指向点 $P$ 的单位矢量。其次，取各电荷元对点 $P$ 处的电场强度，并求矢量积分。于是可得电荷系在点 $P$ 处激发的电场强度 $\\mathbf{E}$ 为</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_afcd1d407f63e02a97984e1994543473bd5b0d7b90c2bda0fb6d53df9bfbad1e.png",
-   "caption": "图 5-12 均匀带电薄圆盘轴线上的电场（5-2 节 例2）"
+   "src": "assets/images/ch05/fig-5-7-trace.svg",
+   "caption": "图 5-7 带电体的电场强度（电荷元 dq 的积分）"
   },
   {
    "type": "formula",
@@ -309,11 +289,16 @@
   },
   {
    "type": "text",
-   "html": "<p>(1) 如图5-8所示，以电偶极子轴线的中点为坐标原点 $O$，沿轴的延长线为 $Ox$ 轴，轴上任意点 $A$ 到原点 $O$ 的距离为 $x$.由式(5-3)可得点电荷 $+q$ 和 $-q$ 在点 $A$ 激发的电场强度分别为</p>"
+   "html": "<p>(1) 如图5-8所示，以电偶极子轴线的中点为坐标原点 $O$，沿轴的延长线为 $Ox$ 轴，取正电荷外侧的场点 $A$，其坐标为 $x>r_0/2$.由式(5-3)可得点电荷 $+q$ 和 $-q$ 在点 $A$ 激发的电场强度分别为</p>"
+  },
+  {
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-8-trace.svg",
+   "caption": "图 5-8 电偶极子轴线延长线上一点的电场强度"
   },
   {
    "type": "formula",
-   "latex": "E_+ = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{(x - r_0/2)^2}\\mathbf{i},\\quad E_- = -\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{(x + r_0/2)^2}\\mathbf{i}"
+   "latex": "\\mathbf E_+ = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{(x - r_0/2)^2}\\mathbf{i},\\quad \\mathbf E_- = -\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{(x + r_0/2)^2}\\mathbf{i}"
   },
   {
    "type": "text",
@@ -329,7 +314,7 @@
   },
   {
    "type": "formula",
-   "latex": "\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2qr_0}{x^3}\\mathbf{i}"
+   "latex": "\\mathbf{E} \\simeq \\frac{1}{4\\pi\\varepsilon_0}\\frac{2qr_0}{x^3}\\mathbf{i}"
   },
   {
    "type": "text",
@@ -337,16 +322,21 @@
   },
   {
    "type": "formula",
-   "latex": "\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2\\mathbf{p}}{x^3}",
+   "latex": "\\mathbf{E} \\simeq \\frac{1}{4\\pi\\varepsilon_0}\\frac{2\\mathbf{p}}{x^3}",
    "label": "式（5-7）"
   },
   {
    "type": "text",
-   "html": "<p>式(5-7)表明，在电偶极子轴线的延长线上任意点 $A$ 处的电场强度 $\\mathbf{E}$ 的大小与电偶极子的电矩 $\\mathbf{p}$ 的大小成正比，与电偶极子中点 $O$ 到点 $A$ 的距离 $x$ 的三次方成反比；电场强度 $\\mathbf{E}$ 的方向与电矩 $\\mathbf{p}$ 的方向相同。</p>"
+   "html": "<p>这是远场近似。沿轴线两端、离偶极子中心的距离均远大于 $r_0$ 时，场强大小随距离的三次方反比衰减，方向均与 $\\mathbf p$ 相同。靠近某一电荷时须回到两点电荷的场做矢量叠加。</p>"
   },
   {
    "type": "text",
    "html": "<p>(2) 以电偶极子轴线的中点为坐标原点 $O$，并取 $Ox$ 轴和 $Oy$ 轴如图5-9所示。由式(5-3)可得点电荷 $+q$ 和 $-q$ 对中垂线上点 $B$ 的电场强度。根据电场强度叠加原理，可得点 $B$ 处的电场强度 $\\mathbf{E}$ 为</p>"
+  },
+  {
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-9-trace.svg",
+   "caption": "图 5-9 电偶极子轴线中垂线上一点的电场强度"
   },
   {
    "type": "formula",
@@ -358,12 +348,17 @@
   },
   {
    "type": "formula",
-   "latex": "\\mathbf{E} = -\\frac{1}{4\\pi\\varepsilon_0}\\frac{\\mathbf{p}}{y^3}",
+   "latex": "\\mathbf{E} \\simeq -\\frac{1}{4\\pi\\varepsilon_0}\\frac{\\mathbf{p}}{y^3}",
    "label": "式（5-8）"
   },
   {
    "type": "text",
-   "html": "<p>式(5-8)表明，在电偶极子的中垂线上任意点 $B$ 处的电场强度 $\\mathbf{E}$ 的大小与电矩 $\\mathbf{p}$ 的大小成正比，与电偶极子的中点到点 $B$ 的距离 $y$ 的三次方成反比；电场强度 $\\mathbf{E}$ 的方向与电矩 $\\mathbf{p}$ 的方向相反①.</p>"
+   "html": "<p>在中垂线上，横向分量相消，合场始终与 $\\mathbf p$ 反向。只有当点 $B$ 到中点的距离远大于电荷间距时，场强大小才近似按距离的三次方反比衰减。</p>"
+  },
+  {
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-10.svg",
+   "caption": "图 5-10 均匀带电圆环轴线上的电场（5-2 节 例1）"
   },
   {
    "type": "example",
@@ -371,20 +366,25 @@
    "problem": "如图5-10所示，正电荷 $q$ 均匀地分布在半径为 $R$ 的圆环上。计算通过环心点 $O$，并垂直圆环平面的轴线上任一点 $P$ 处的电场强度。",
    "solution_steps": [
     "设坐标原点与环心相重合，点 $P$ 与环心 $O$ 的距离为 $x$.由题意知圆环上的电荷是均匀分布的，故其电荷线密度 $\\lambda = q/(2\\pi R)$.在环上取线元 $\\mathrm{d}l$，其电荷元 $\\mathrm{d}q = \\lambda\\mathrm{d}l$，此电荷元对点 $P$ 处激起的电场强度为 $\\mathrm{d}\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{\\lambda\\mathrm{d}l}{r^2}\\mathbf{e}_r$.",
-    "由于电荷分布的对称性，圆环上各电荷元对点 $P$ 处激起的电场强度 $\\mathrm{d}\\mathbf{E}$ 的分布也具有对称性，且它们在垂直于 $x$ 轴方向上的分量 $\\mathrm{d}E_{\\perp}$ 将互相抵消，即 $\\mathrm{d}E_{\\perp} = 0$；而各电荷元在点 $P$ 的电场强度 $\\mathrm{d}\\mathbf{E}$ 沿 $x$ 轴的分量 $\\mathrm{d}E_x$ 都具有相同的方向，且 $\\mathrm{d}E_x = \\mathrm{d}E\\cos\\theta$.故点 $P$ 的电场强度为",
-    "$$E = \\int \\mathrm{d}E_x = \\int \\mathrm{d}E\\cos\\theta$$",
+    "对称的两个电荷元产生大小相等、方向相反的横向分量，因此 $\\int \\mathrm d\\mathbf E_\\perp=0$，而每个电荷元的横向分量一般不为零。轴向分量 $\\mathrm dE_x=\\mathrm dE\\cos\\theta$ 逐项相加。",
+    "$$E_x = \\int \\mathrm{d}E_x = \\int \\mathrm{d}E\\cos\\theta$$",
     "式中 $r = (x^2 + R^2)^{1/2}$，$\\cos\\theta = x/r$.于是有",
-    "$$E = \\frac{1}{4\\pi\\varepsilon_0}\\frac{qx}{(x^2 + R^2)^{3/2}}$$",
-    "讨论：(1)若 $x \\gg R$，则 $(x^2 + R^2)^{3/2} \\approx x^3$，这时有 $E \\approx \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{x^2}$，即在远离圆环的地方，可把带电圆环看成点电荷。这与前面对点电荷的论述相一致.(2)若 $x \\approx 0$，则 $E \\approx 0$，这表明环心处的电场强度为零.(3)由 $\\mathrm{d}E/\\mathrm{d}x = 0$ 可求得电场强度极大的位置为 $x = \\pm\\frac{\\sqrt{2}}{2}R$.这表明，圆环轴线上具有最大电场强度的位置，位于原点 $O$ 两侧的 $\\frac{\\sqrt{2}}{2}R$ 处。"
+    "$$E_x = \\frac{1}{4\\pi\\varepsilon_0}\\frac{qx}{(x^2 + R^2)^{3/2}}$$",
+    "当 $|x|\\gg R$ 时，场强大小趋近点电荷的结果 $q/(4\\pi\\varepsilon_0 x^2)$。在环心 $x=0$，各方向的场相消。对 $E_x$ 求导可知，场强大小在 $x=\\pm R/\\sqrt2$ 处最大；两处场的方向相反。"
    ],
    "answer": null
+  },
+  {
+   "type": "figure",
+   "src": "assets/images/ch05/fig-5-12.svg",
+   "caption": "图 5-12 均匀带电薄圆盘轴线上的电场（5-2 节 例2）"
   },
   {
    "type": "example",
    "title": "教材例题（5.2 节 · 例 2）",
    "problem": "如图5-12所示，一半径为 $R$，电荷均匀分布的薄圆盘的电荷面密度为 $\\sigma$.求通过盘心且垂直盘面的轴线上任意一点处的电场强度。",
    "solution_steps": [
-    "取如图所示的坐标系，薄圆盘的平面在 $yz$ 平面内，盘心位于坐标原点 $O$.由于圆盘上的电荷分布是均匀的，故圆盘上的电荷为 $q = \\sigma\\pi R^2$.",
+    "取如图所示的坐标系，薄圆盘的平面在 $yz$ 平面内，盘心位于坐标原点 $O$.由于圆盘上的电荷分布是均匀的，故圆盘上的电荷为 $q = \\sigma\\pi R^2$.先取 $x>0$ 的一侧；负半轴上的场由镜面对称性决定，大小相同、方向相反。",
     "我们把圆盘分成许多细圆环带，其中半径为 $r$、宽度为 $\\mathrm{d}r$ 的环带面积为 $2\\pi r\\mathrm{d}r$，此环带上的电荷为 $\\mathrm{d}q = \\sigma \\cdot 2\\pi r\\mathrm{d}r$.由例1可知，环带上的电荷对 $x$ 轴上点 $P$ 处激起的电场强度为",
     "$$\\mathrm{d}E = \\frac{1}{4\\pi\\varepsilon_0}\\frac{x\\mathrm{d}q}{(x^2 + r^2)^{3/2}} = \\frac{\\sigma x}{2\\varepsilon_0}\\frac{r\\mathrm{d}r}{(x^2 + r^2)^{3/2}}$$",
     "由于圆盘上所有带电的环带在点 $P$ 处的电场强度都沿 $x$ 轴同一方向，故由上式积分可得带电圆盘的轴线上点 $P$ 处的电场强度为",
@@ -423,33 +423,33 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_8e1a438906310394c6c184c11977e752cdb366b045b5f16397fc9872ca0ef459.png",
+   "src": "assets/images/ch05/fig-5-13a-trace.svg",
    "caption": "图 5-13(a) 正点电荷的电场线"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_87ae76d521c7c43125066192d8be68de2232b83cf0bb69fe62fe2b508fdf2dbb.png",
+   "src": "assets/images/ch05/fig-5-13b-trace.svg",
    "caption": "图 5-13(b) 负点电荷的电场线"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_3b116667ea7e6e1bcb790019146ebb925374f87c4d12eb380b95192616e94661.png",
+   "src": "assets/images/ch05/fig-5-13c-trace.svg",
    "caption": "图 5-13(c) 两个等量正电荷的电场线"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_0cf94b6183e72916692b06a8d4a8ad89df7d643fb2198d40e6a5f84d67c61e74.png",
+   "src": "assets/images/ch05/fig-5-13d-trace.svg",
    "caption": "图 5-13(d) 两个等量异号电荷（电偶极子）的电场线"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/fig5_13e_redraw.png",
-   "caption": "图 5-13(e) 两个不等量异号电荷的电场线（数值重绘）"
+   "src": "assets/images/ch05/fig-5-13e-trace.svg",
+   "caption": "图 5-13(e) 两个不等量异号电荷的电场线。部分场线从 +2q 连到 −q，其余延伸至远处。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/fig5_13f_redraw.png",
-   "caption": "图 5-13(f) 带等值异号电荷两平行板的电场线（数值重绘）"
+   "src": "assets/images/ch05/fig-5-13f-trace.svg",
+   "caption": "图 5-13(f) 带等量异号电荷的平行板。板间中央的场线近似平行，靠近边缘处发生弯曲。"
   },
   {
    "type": "text",
@@ -457,7 +457,7 @@
   },
   {
    "type": "text",
-   "html": "<p>静电场的电场线有如下特点：①电场线总是始于正电荷，终止于负电荷，不形成闭合曲线；②任何两条电场线都不能相交，这是因为电场中每一点处的电场强度只能有一个确定的方向。</p>"
+   "html": "<p>在电场不为零处，电场线的切线给出唯一的场强方向，所以两条线不相交。静电场线不闭合，可以始于正电荷或来自无穷远，也可以终止于负电荷或延伸到无穷远。</p>"
   },
   {
    "type": "text",
@@ -474,7 +474,7 @@
   },
   {
    "type": "text",
-   "html": "<p>这就是说，通过电场中某点垂直于 $\\mathbf{E}$ 的单位面积的电场线数等于该点处电场强度 $\\mathbf{E}$ 的大小。 $\\mathrm{d}N/\\mathrm{d}S$ 也叫做电场线密度。</p>"
+   "html": "<p>这里为作图选取了比例：垂直截面上每单位面积的线越密，场越强。画多少条线可以选定；实际电通量由 $\\mathbf E$ 的面积分决定，不是可数的物理细线。</p>"
   },
   {
    "type": "text",
@@ -482,7 +482,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_451dcbce90f027164faa2b567828ad88bb8b60276e3cf9af87711ee7bf3b0f7d.png",
+   "src": "assets/images/ch05/fig-5-14-trace.svg",
    "caption": "图 5-14 电场线密度与电场强度"
   },
   {
@@ -491,7 +491,7 @@
   },
   {
    "type": "text",
-   "html": "<p>我们把通过电场中某一个面的电场线数目，叫做通过这个面的电场强度通量，用符号 $\\Phi_{\\mathrm{e}}$ 表示。下面先讨论匀强电场中的电场强度通量 $\\Phi_{\\mathrm{e}}$.设在匀强电场中取一个平面 $S$，并使它和电场强度方向垂直[图5-15(a)].由于匀强电场的电场强度处处相等，所以电场线密度也应处处相等。这样，通过面 $S$ 的电场强度通量为</p>"
+   "html": "<p>电通量是电场对有向曲面的通量，符号为 $\\Phi_{\\mathrm e}$。先考虑面积为 $S$ 的平面，若电场均匀且与正法线同向，如图 5-15(a)，则</p>"
   },
   {
    "type": "formula",
@@ -500,7 +500,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_59b0361579ad2e923952979d78636baa26a361a64118653d6eff7f7169d9fa1a.png",
+   "src": "assets/images/ch05/fig-5-15a-trace.svg",
    "caption": "图 5-15(a) 平面与 E 垂直：Φₑ = ES"
   },
   {
@@ -509,8 +509,8 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_2122127d71a58187a355583e28a8c15cc016ed06a797fe10229aa1f629a5baca.png",
-   "caption": "图 5-15(b) 平面与 E 成 θ 角：Φₑ = E·S"
+   "src": "assets/images/ch05/fig-5-15b-trace.svg",
+   "caption": "图 5-15(b) 面的正法线与电场成 θ 角，电通量为 ES cos θ。"
   },
   {
    "type": "text",
@@ -518,7 +518,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_c27280bf4aa11c66f121004e4505a213bf0e3138202c874402efaada6c65b017.png",
+   "src": "assets/images/ch05/fig-5-15c-trace.svg",
    "caption": "图 5-15(c) 任意曲面：Φₑ = ∫E·dS"
   },
   {
@@ -576,7 +576,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_b3b9394d527528ee8dbaeadefbb58fecda6545680f359a6fa4c36ecb43f58df3.png",
+   "src": "assets/images/ch05/fig-5-16-trace.svg",
    "caption": "图 5-16 闭合曲面上电场强度通量正负的判别"
   },
   {
@@ -599,7 +599,7 @@
     "把它们代入有",
     "$$\\Phi_{\\mathrm{e}} = \\Phi_{\\mathrm{e}1} + \\Phi_{\\mathrm{e}2} + \\Phi_{\\mathrm{e}3} + \\Phi_{\\mathrm{e}4} + \\Phi_{\\mathrm{e}5} = -ES_1 + ES_1 = 0$$",
     "上述结果表明，在匀强电场中穿入三棱柱体的电场线与穿出三棱柱体的电场线相等，即穿过闭合曲面(三棱柱体表面)的电场强度通量为零。",
-    "<img src=\"assets/images/ch05/pages_150_200_0237236fb8cd57580b7c482782340b7e52caf34327d611e36b64fb2451b0dabf.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-17-1.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-17 匀强电场中的三棱柱体（例1）</div>"
    ],
    "answer": null
@@ -647,11 +647,11 @@
   },
   {
    "type": "text",
-   "html": "<p>即通过球面的电场强度通量等于球面所包围的电荷 $q$ 除以真空电容率。于是，从电场线的观点看来，若 $q$ 为正电荷，从 $q$ 穿出球面的电场线数为 $q/\\varepsilon_0$；若 $q$ 为负电荷，则穿入球面并会聚于 $q$ 的电场线数为 $q/\\varepsilon_0$.</p>"
+   "html": "<p>球面的外法线约定了通量的正方向。若 $q>0$，场线向外，通量为正；若 $q<0$，场线向内，通量为负。这一符号不表示有“负数条”电场线。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_d0bd651f9beea5e4779c9be03948ba84e0697fc3eb51d6704d06d256bf4e56b6.png",
+   "src": "assets/images/ch05/fig-5-18-trace.svg",
    "caption": "图 5-18 推导高斯定理用图（点电荷在球面中心）"
   },
   {
@@ -720,12 +720,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_8506d5cb302be97b73db2281d91ee05020b5c593a9f6c3e45fd66feef1c35246.jpg",
+   "src": "assets/images/ch05/fig-5-19-trace.svg",
    "caption": "图 5-19 穿过包围点电荷的任意闭合曲面的通量"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_150_200_df9a602d9637a00a8140b1e144c7317ef8ed868dad7bfb585c23a394c0cbfa45.png",
+   "src": "assets/images/ch05/fig-5-20-trace.svg",
    "caption": "图 5-20 点电荷在闭合曲面之外（通量为零）"
   },
   {
@@ -767,7 +767,7 @@
   },
   {
    "type": "text",
-   "html": "<p>高斯定理的一个应用就是计算带电体周围电场的电场强度①.当所论及的电场是均匀的电场，或者电场的分布是对称的时，这就为我们选取合适的闭合曲面(即高斯面)提供了条件，从而使面积分变得简单易算。所以分析电场的对称性是取高斯面求电场强度的一个重要的问题。下面举几个例子，说明如何应用高斯定理来计算对称分布的电场的电场强度或电荷分布。</p>"
+   "html": "<p>高斯定理总是成立。要由一个通量直接读出场强，还须知道场的方向，以及它在所选高斯面哪些部分大小恒定。例如，没有净电荷的曲面的总通量为零，但面上各处的场可以都不为零。</p>"
   },
   {
    "type": "example",
@@ -775,7 +775,7 @@
    "problem": "设有一半径为 $R$，均匀带电荷量为 $Q$ 的球面。求球面内部和外部任意点的电场强度。",
    "solution_steps": [
     "电荷 $Q$ 可近似认为均匀分布在半径为 $R$ 的球面上。由于电荷分布是球对称的，所以 $\\mathbf{E}$ 的分布也是球对称的。因此，如以半径 $r$ 作一球面，则在同一球面上各点 $\\mathbf{E}$ 的大小相等，且 $\\mathbf{E}$ 与球面上各处的面积元相垂直。",
-    "取点 $P$ 在如图5-21(a)所示的球面内部，以球心到点 $P$ 的距离为 $r(<R)$，以 $r$ 为半径作的球面——高斯面内没有电荷，即 $\\sum q = 0$.由高斯定理式(5-16)可得",
+    "取点 $P$ 在如图5-21(a)所示的球面内部，以球心到点 $P$ 的距离为 $r(\\lt R)$，以 $r$ 为半径作的球面——高斯面内没有电荷，即 $\\sum q = 0$.由高斯定理式(5-16)可得",
     "$$\\oint_S \\mathbf{E} \\cdot \\mathrm{d}\\mathbf{S} = E \\cdot 4\\pi r^2 = 0$$",
     "$$E = 0 \\quad (r < R) \\tag{1}$$",
     "上式表明，均匀带电球面内部的电场强度为零。",
@@ -784,14 +784,14 @@
     "于是点 $P$ 的电场强度为",
     "$$\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{r^2}\\mathbf{e}_r \\quad (r > R) \\tag{2}$$",
     "上式表明，均匀带电球面在其外部的电场强度，与等量电荷全部集中在球心时的电场强度相同。",
-    "由式(1)和式(2)可作图5-21(c)所示的 $E\\!-\\!r$ 曲线。从曲线上可以看出，球面内($r<R$)的 $E$ 为零，球面外($r>R$)的 $E$ 与 $r^2$ 成反比，球面处($r=R$)的电场强度有跃变。",
-    "<img src=\"assets/images/ch05/pages_150_200_de3d15e80b4b0b81cb815d909c74dd9c9a8c8fc3cbbd6968452a88a8459c37f9.png\" style=\"max-width:60%\">",
+    "由式(1)和式(2)可作图5-21(c)所示的 $E\\!-\\!r$ 曲线。从曲线上可以看出，球面内($r\\lt R$)的 $E$ 为零，球面外($r>R$)的 $E$ 与 $r^2$ 成反比，球面处($r=R$)的电场强度有跃变。",
+    "<img src=\"assets/images/ch05/fig-5-21a-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-21(a) 高斯面在带电球面内部（Σq = 0）</div>",
     "(a) 高斯面在带电球面内部，$\\sum q = 0$",
-    "<img src=\"assets/images/ch05/pages_150_200_894d92ad750a0bc37a59bbdde2bdff5f704cbcabf47887186065885de95f6529.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-21b-2-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-21(b) 高斯面在带电球面外部（Σq = Q）</div>",
     "(b) 高斯面在带电球面外部，$\\sum q = Q$",
-    "<img src=\"assets/images/ch05/pages_150_200_1463e39eb873f0ee4353a75342f47d44889d386da8cc365055b505aa2c18967f.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/field-charged-shell.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-21(c) 均匀带电球面 E 随 r 的变化曲线</div>",
     "(c) 均匀带电球面 $E$ 随 $r$ 的变化曲线"
    ],
@@ -807,7 +807,7 @@
     "由此可得",
     "$$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$$",
     "即无限长均匀带电直线外一点的电场强度，与该点到带电直线的垂直距离成反比，与电荷线密度 $\\lambda$ 成正比。",
-    "<img src=\"assets/images/ch05/pages_150_200_0e78513f3a12cce9644c2bacbd1424154aaa8edba7fbc2c2d1559a9ebf874746.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-22-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-22 无限长均匀带电直线的圆柱形高斯面（例3）</div>"
    ],
    "answer": null
@@ -825,7 +825,7 @@
     "利用上述结果，可求得两带等量异号电荷的无限大平行平面之间的电场强度。设两无限大平行平面 $A$ 和 $B$ 的电荷面密度分别为 $+\\sigma$ 和 $-\\sigma$.它们所建立的电场强度分别为 $\\mathbf{E}_A$ 和 $\\mathbf{E}_B$，大小均为 $\\sigma/2\\varepsilon_0$；而它们的方向，在两个平面之间是相同的，在两平面之外则相反，如图5-23(b)所示。由电场强度叠加原理可得两无限大均匀带电平面之外的电场强度 $E = 0$；而两带电平面之间的电场强度 $E$ 的大小为",
     "$$E = \\frac{\\sigma}{\\varepsilon_0} \\tag{2}$$",
     "$\\mathbf{E}$ 的方向由带正电的平面指向带负电的平面。由上述结果可以看出，两无限大均匀带电平面之间的电场是均匀电场。",
-    "<img src=\"assets/images/ch05/pages_200_250_6eaf24b90791bd9292c16144d53c802e60a1808eec6327a61de5b20fbb233124.jpg\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-23-1.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-23 无限大均匀带电平面的高斯面（例4）</div>"
    ],
    "answer": null
@@ -835,14 +835,14 @@
    "title": "教材例题（5.3 节 · 例 5）",
    "problem": "地球大气中电场强度的大小随高度的增加而减小。若在地面上方 $h_1 = 200\\ \\mathrm{m}$ 处，$E_1 = 100\\ \\mathrm{N \\cdot C^{-1}}$；$h_2 = 300\\ \\mathrm{m}$ 处，$E_2 = 50\\ \\mathrm{N \\cdot C^{-1}}$；$\\mathbf{E}$ 的方向均垂直指向地面。试估算在此范围内地球大气中的平均电荷体密度。",
    "solution_steps": [
-    "设地球半径为 $R$，分别取半径为 $R+h_1$ 和 $R+h_2$ 的球形高斯面。若两高斯面包围的总电荷分别为 $Q_1$ 和 $Q_2$，则对两高斯面分别运用高斯定理，有",
-    "$$-E_1 \\cdot 4\\pi(R+h_1)^2 = \\frac{Q_1}{\\varepsilon_0} \\tag{1}$$",
-    "$$-E_2 \\cdot 4\\pi(R+h_2)^2 = \\frac{Q_2}{\\varepsilon_0} \\tag{2}$$",
-    "(1)、(2)两式相减，考虑到 $R \\gg h_1, R \\gg h_2$，有",
-    "$$-4\\pi R^2(E_2- E_1) = \\frac{Q_2- Q_1}{\\varepsilon_0} = \\frac{\\rho \\cdot \\frac{4}{3}\\pi[(R+h_2)^3- (R+h_1)^3]}{\\varepsilon_0} \\approx \\frac{\\rho \\cdot 4\\pi R^2(h_2- h_1)}{\\varepsilon_0}$$",
-    "所以",
-    "$$\\rho = -\\frac{\\varepsilon_0(E_2- E_1)}{h_2- h_1} > 0$$",
-    "$\\rho > 0$，表明大气带正电荷。",
+    "近地面的高度差远小于地球半径。近似取水平场强分布均匀，以底面积 $S$ 的竖直小柱为高斯面，底面外法线向下、顶面外法线向上。",
+    "$$\\Phi_{\\rm 底}=E_1 S,\\qquad \\Phi_{\\rm 顶}=-E_2 S$$",
+    "侧面外法线水平，侧面通量为零。",
+    "柱内电荷为平均密度乘体积，由高斯定理有",
+    "$$\\bar\\rho S(h_2-h_1)=\\varepsilon_0 S(E_1-E_2).$$",
+    "代入两高度的场强大小，得到",
+    "$$\\bar\\rho=\\varepsilon_0\\,\\frac{100-50}{300-200}\\,\\frac{\\mathrm{V}}{\\mathrm{m^2}}\\simeq 4.4\\times10^{-12}\\,\\mathrm{C/m^3}.$$",
+    "正号表示所取空气柱内有少量正的净电荷；不能由此推断整个大气都带正电。",
     "从上面所举的几个例子以及其他类似的问题可以看出，在应用高斯定理求电场强度时，高斯面上的电场分布必须具有对称性。只有在这种情况下，才能用式(5-16)形式的高斯定理较简便地求得电场强度。"
    ],
    "answer": null
@@ -862,7 +862,7 @@
   },
   {
    "type": "text",
-   "html": "<p>式中 $\\mathbf{F}_{\\mathrm{f}} = 6\\pi\\eta r\\mathbf{v}_1$，$r$ 为油滴的半径，$\\eta$ 为气体的黏度。如以 $m$ 代表油滴的质量，于是有</p>"
+   "html": "<p>空气静止、油滴近似球形且雷诺数很小时，斯托克斯阻力为 $\\mathbf F_{\\rm f}=-6\\pi\\eta r\\mathbf v$，方向与油滴相对空气的速度相反。以下先忽略浮力，取竖直向下为正方向；$v_1$ 是无电场时向下的终端速率。</p>"
   },
   {
    "type": "formula",
@@ -871,7 +871,7 @@
   },
   {
    "type": "text",
-   "html": "<p>油滴的质量 $m$ 很小，不能从实验直接测得，但是油滴的终极速度 $v_1$ 和半径 $r$ 可由显微镜观察测得，$\\eta$ 是已知的，所以由式(5-17)可算出油滴的质量。</p>"
+   "html": "<p>显微镜可以测量油滴通过已知距离的时间，从而得到 $v_1$。已知油的密度 $\\rho$，用 $m=4\\pi r^3\\rho/3$ 和式（5-17）便可间接求得半径，而不必直接分辨微小油滴的直径。</p>"
   },
   {
    "type": "text",
@@ -883,7 +883,7 @@
   },
   {
    "type": "text",
-   "html": "<p>即</p>"
+   "html": "<p>下式中的 $v_2$ 是有符号的竖直速度：油滴下落时为正，上升时为负。因此力的竖直分量满足</p>"
   },
   {
    "type": "formula",
@@ -909,7 +909,7 @@
   },
   {
    "type": "text",
-   "html": "<p>由于 $r$、$v_1$、$v_2$ 和 $E$ 均可由实验测定，而 $\\eta$ 是已知的，故可由上式求出油滴所带的电荷。</p>"
+   "html": "<p>式（5-19）的 $q$ 是负油滴所带电荷的大小。若计入浮力，将两次平衡方程中的 $mg$ 都换成 $(\\rho_{\\rm 油}-\\rho_{\\rm 气})Vg$；相减时这项仍然消去，但由终端速率推算半径时必须保留这一修正。</p>"
   },
   {
    "type": "text",
@@ -921,11 +921,11 @@
   },
   {
    "type": "text",
-   "html": "<p>在这以后，人们还做了很多其他实验，都得出了与密立根实验相同的结果。因此，可以认为在自然界中所观察到的电荷均为电子电荷的绝对值 $e$ 的整数倍。这也是自然界中一条基本的定律，它表明电荷是量子化的。直到现在，还没有找到足够的实验证据来否定这条定律.①</p>"
+   "html": "<p>比较多颗油滴以及同一油滴失去或获得电子前后的测量值，发现电荷变化以同一基本单位出现。实验的不确定度使 $q/e$ 不会恰好落在整数上，应看一组测量的共同规律。</p>"
   },
   {
    "type": "text",
-   "html": "<p>最后讲述一些有关油滴实验的事。密立根在实验早期是用水滴进行测量的，因水滴易于蒸发，实验结果很不稳定.1913年密立根的博士生哈维·弗雷彻(Harvey Fletcher)用油滴替代水滴，并改进了实验设备。他们一起进行实验得出较水滴要稳定得多的结果。论文以密立根署名发表，后来弗雷彻以博士论文单独具名发表。</p>"
+   "html": "<p>与容易蒸发的水滴相比，油滴在观测期间的半径比较稳定。若半径显著变化，两次受力平衡中的阻力系数也会改变，就不能再用同一个半径消元。</p>"
   },
   {
    "type": "text",
@@ -933,7 +933,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_ba5be3a5891f6f7bd9be79d57f343f9eb292efb867d85aa5692c05d96796235a.png",
+   "src": "assets/images/ch05/fig-5-24-trace.svg",
    "caption": "图 5-24 密立根油滴实验装置示意图"
   },
   {
@@ -1016,7 +1016,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_2fbab96088c41e364320ce97034e263ff487e75a31300f6366c127b9f1a54223.png",
+   "src": "assets/images/ch05/fig-5-25-trace.svg",
    "caption": "图 5-25 非匀强电场中电场力所做的功"
   },
   {
@@ -1066,7 +1066,7 @@
   },
   {
    "type": "text",
-   "html": "<p>这样，把它们代入式(5-22)得</p>"
+   "html": "<p>把这两段路径的积分代回闭合路径的功，得</p>"
   },
   {
    "type": "formula",
@@ -1096,7 +1096,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_77a992bf580fa0630277bdf26162982df9b30eacbfbed3004ed7bbafa07574ee.png",
+   "src": "assets/images/ch05/fig-5-26-trace.svg",
    "caption": "图 5-26 试验电荷沿闭合路径移动一周电场力做功为零"
   },
   {
@@ -1105,7 +1105,7 @@
   },
   {
    "type": "text",
-   "html": "<p>在力学中，由于重力、弹性力这一类保守力做功具有与路径无关的特点，我们曾引进重力势能和弹性势能。从上面的讨论中我们知道，静电场力也是保守力，它对试验电荷所做的功也具有与路径无关的特性，因此电荷在静电场中的一定位置上具有一定的电势能，这个电势能是属于电荷-电场系统的。这样静电场力对电荷所做的功就等于电荷电势能的改变量。如果以 $E_{\\mathrm{p}A}$ 和 $E_{\\mathrm{p}B}$ 分别表示试验电荷 $q_0$ 在电场中点 $A$ 和点 $B$ 处的电势能，则试验电荷从 $A$ 移动到 $B$，静电场力对它做的功为</p>"
+   "html": "<p>在力学中，由于重力、弹性力这一类保守力做功具有与路径无关的特点，我们曾引进重力势能和弹性势能。从上面的讨论中我们知道，静电场力也是保守力，它对试验电荷所做的功也具有与路径无关的特性，因此电荷在静电场中的一定位置上具有一定的电势能，这个电势能是属于电荷-电场系统的。这样静电场力对电荷所做的功等于电势能的减少量，即电势能改变量的负值。如果以 $E_{\\mathrm{p}A}$ 和 $E_{\\mathrm{p}B}$ 分别表示试验电荷 $q_0$ 在电场中点 $A$ 和点 $B$ 处的电势能，则试验电荷从 $A$ 移动到 $B$，静电场力对它做的功为</p>"
   },
   {
    "type": "formula",
@@ -1256,11 +1256,11 @@
   },
   {
    "type": "text",
-   "html": "<p>顺便指出，在原子物理、核物理中，电子、质子等粒子的能量常以电子伏(符号为 $\\mathrm{eV}$)为单位，$1\\ \\mathrm{eV}$ 表示电子通过 $1\\ \\mathrm{V}$ 电势差时所获得的能量。 $\\mathrm{eV}$ 与 $\\mathrm{J}$ 间的关系为</p>"
+   "html": "<p>电子伏特（$\\mathrm{eV}$）是能量单位。电荷量大小为 $e$ 的粒子经 $1\\,\\mathrm V$ 的电势差加速，电势能减少、动能增加 $1\\,\\mathrm{eV}$。</p>"
   },
   {
    "type": "formula",
-   "latex": "1\\ \\mathrm{eV} = 1.602 \\times 10^{-19}\\ \\mathrm{J}"
+   "latex": "1\\,\\mathrm{eV}=1.602\\,176\\,634\\times10^{-19}\\,\\mathrm J"
   },
   {
    "type": "text",
@@ -1268,11 +1268,11 @@
   },
   {
    "type": "text",
-   "html": "<p>我国于2008年投入运行的长治—荆门 $1000\\ \\mathrm{kV}$ 交流输电系统，仍是目前世界上电压等级最高的交流输电系统。</p>"
+   "html": "<p>输电系统标注的电压也须说明比较哪两个点。例如，三相交流系统通常给出两相导线之间电压的有效值。</p>"
   },
   {
    "type": "text",
-   "html": "<p>2018年，我国自主设计建设的世界首个 $\\pm 1100\\ \\mathrm{kV}$ 特高压直流输电工程淮东—皖南特高压输电工程启用送电。它是目前世界上电压等级最高、输送距离最远的直流输电系统。</p>"
+   "html": "<p>双极直流系统若标为 $\\pm 1100\\,\\mathrm{kV}$，指两极相对于参考地分别为正、负 1100 kV，故正负极之间的电势差为 2200 kV。</p>"
   },
   {
    "type": "text",
@@ -1367,7 +1367,7 @@
   },
   {
    "type": "text",
-   "html": "<p>计算点 $A$ 的电势。但应注意参考点 $B$ 的电势的选取，只有电荷分布在有限空间里，才能选点 $B$ 在无限远处，且其电势为零($V_{\\infty} = 0$)；还应注意，在积分路径上 $\\mathbf{E}$ 的函数表达式必须是知道的。</p>"
+   "html": "<p>选择参考点须使所用的积分收敛。有限范围内的有限电荷分布通常可以取 $V_\\infty=0$；对于无限长、均匀带电的直线，应改用有限距离处为参考。</p>"
   },
   {
    "type": "text",
@@ -1383,12 +1383,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_6d4458281de3de92f3bcf90e0bcae68c663a688e394da825eca8e2bf304ddb9e.png",
+   "src": "assets/images/ch05/fig-5-27-trace.svg",
    "caption": "图 5-27 电势叠加原理用图"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_67cc6a773d9196bfbdda591eeb0c59ec706a39652a88bb709450bc2283f91f9e.png",
+   "src": "assets/images/ch05/fig-5-28-trace.svg",
    "caption": "图 5-28 电荷连续分布带电体的电势"
   },
   {
@@ -1415,16 +1415,16 @@
     "利用上述结果，容易计算出通过一均匀带电圆平面中心且垂直圆平面的轴线上任意点的电势。",
     "如图5-30所示，圆平面的半径为 $R$，其中心与坐标原点 $O$ 相重合，点 $P$ 距原点为 $x$.圆平面的电荷面密度为 $\\sigma = Q/\\pi R^2$.把它分成许多个小圆环，图中画出了一个半径为 $r$、宽为 $\\mathrm{d}r$ 的小圆环，该圆环的电荷为 $\\mathrm{d}q = \\sigma \\cdot 2\\pi r\\mathrm{d}r$.",
     "利用本例式(1)的结果，可得带电圆平面在点 $P$ 的电势为",
-    "$$V = \\frac{1}{4\\pi\\varepsilon_0}\\int_0^R \\frac{\\sigma 2\\pi r\\mathrm{d}r}{\\sqrt{x^2 + r^2}} = \\frac{\\sigma}{2\\varepsilon_0}\\int_0^R \\frac{r\\mathrm{d}r}{\\sqrt{x^2 + r^2}} = \\frac{\\sigma}{2\\varepsilon_0}(\\sqrt{x^2 + R^2} - x) \\tag{2}$$",
+    "$$V = \\frac{1}{4\\pi\\varepsilon_0}\\int_0^R \\frac{\\sigma 2\\pi r\\mathrm{d}r}{\\sqrt{x^2 + r^2}} = \\frac{\\sigma}{2\\varepsilon_0}\\int_0^R \\frac{r\\mathrm{d}r}{\\sqrt{x^2 + r^2}} = \\frac{\\sigma}{2\\varepsilon_0}(\\sqrt{x^2 + R^2} - |x|) \\tag{2}$$",
     "显然，当 $x \\gg R$ 时，$\\sqrt{x^2 + R^2} \\approx x + \\frac{R^2}{2x}$.由式(2)，有",
     "$$V \\approx \\frac{\\sigma}{2\\varepsilon_0}\\frac{R^2}{2x} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{\\sigma\\pi R^2}{x} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{x} \\quad (x \\gg R)$$",
     "式中 $Q = \\sigma\\pi R^2$ 为圆平面所带的电荷。由这个结果可以看出，场点 $P$ 距场源很远时，也可以把带电圆平面视为点电荷。",
-    "<img src=\"assets/images/ch05/pages_200_250_5b2b0da7eb9536cdf98b201df52a3b89c92ce033fe883e1d3a4ff2125bd0a2f6.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-29a-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-29(a) 均匀带电圆环轴线上一点的电势（例2）</div>",
-    "<img src=\"assets/images/ch05/pages_200_250_ecab89f857b13795f6052a28d984654b3adc5ffa2eea990d86ae0745b30f5fb7.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/potential-ring-axis.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-29(b) 圆环轴线上电势 V 随 x 的变化曲线</div>",
     "图5-29 (b)",
-    "<img src=\"assets/images/ch05/pages_200_250_46c200b6c77cad96479f1193090f7cc2ee55a58e8e1fc9278dcbea50b9a8bece.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-30-3-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-30 均匀带电圆平面轴线上一点的电势</div>"
    ],
    "answer": null
@@ -1452,11 +1452,11 @@
     "(4)由于带电球面为一等势体，故球面内的电势应与球面上的电势相等。球面上的电势为",
     "$$V(R) = \\frac{Q}{4\\pi\\varepsilon_0 R} \\tag{6}$$",
     "这也就是球面内各处的电势。由式(5)和式(6)可得均匀带电球面内、外的电势分布曲线，如图5-32所示。",
-    "<img src=\"assets/images/ch05/pages_200_250_bcebb82743df5a1bb1db16c1706269a256ba499e85de5e95baed82c9b7c53261.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-31a-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-31(a) 球面外两点间的电势差（例3）</div>",
-    "<img src=\"assets/images/ch05/pages_200_250_c3710000ba5410f752c4c29fa87e98373218054450fab86b2e4e4a0001222b1c.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-31b-2-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-31(b) 球面内两点间的电势差</div>",
-    "<img src=\"assets/images/ch05/pages_200_250_3f69152469642e59a36b729028f7a28d5ef4802b8c8fc5f0cada49fed074f39c.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/potential-charged-shell.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-32 均匀带电球面内、外的电势分布曲线</div>"
    ],
    "answer": null
@@ -1468,13 +1468,13 @@
    "solution_steps": [
     "由第5-6节的式(5-26)",
     "$$V_A = \\int_{AB} \\mathbf{E} \\cdot \\mathrm{d}\\mathbf{l} + V_B$$",
-    "要确定电场中点 $A$ 的电势，必须要选定参考点 $B$ 的电势 $V_B$.前面在计算电荷分布在有限空间(如带电球面、电偶极子等)的电势时，曾选取\"无限远\"处作为电势为零的参考点，这种选取也是符合实际的。但是，对\"无限长\"带电直导线所建立的电场，其中任意点的电势是不能选取\"无限远\"处为零电势参考点的。因为，我们不能使带电直导线伸至\"无限远\"的同时，又把\"无限远\"处选定为电势为零的参考点，所以必须另选零电势的参考点。从原则上来说，除\"无限远\"处外，其他地方都可选。但就本题而言，可选取图5-33中点 $B$ 处的电势为零电势的参考点，即 $V_B = 0$.则点 $P$ 的电势为",
+    "无限长均匀带电直线的径向场按 $1/r$ 衰减，向无穷远积分 $\\int_r^\\infty \\mathrm dr/r$ 发散，所以不能取有限的 $V_\\infty=0$。选距离直线 $r_B>0$ 的点为零电势点，便可计算有限的电势差。",
     "$$V_P = \\int_{r}^{r_B} \\mathbf{E} \\cdot \\mathrm{d}\\mathbf{r}$$",
     "由第5-3节的例3中已知，\"无限长\"均匀带电直导线的电场强度为",
     "$$\\mathbf{E} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\mathbf{e}_r$$",
     "把它代入上式，可得选点 $B$ 为零电势的参考点时，点 $P$ 的电势为",
     "$$V_P = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\int_{r}^{r_B}\\frac{\\mathrm{d}r}{r} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{r_B}{r} \\quad (V_B = 0)$$",
-    "<img src=\"assets/images/ch05/pages_200_250_026f7984887d014f1bf8174b441fa99dac4574d1ca3506d04d93c3fe02deebaf.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-33-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-33 无限长带电直导线的电势（参考点 B 不在无限远）（例4）</div>"
    ],
    "answer": null
@@ -1514,18 +1514,18 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_896a3aa392874dabc90438b79dfee237757db63bd0089832c5cea3a1f61b5c93.png",
-   "caption": "图 5-34(a) 电场线与等势面（实线为电场线，虚线为等势面）"
+   "src": "assets/images/ch05/fig-5-34a-trace.svg",
+   "caption": "图 5-34(a) 正点电荷的径向场线与同心等势面。实线为电场线，虚线为等势面。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_a22c5ecb6e4375ed82d92231ca4c4419166e34b3fe8e8e6f84be6c459756f286.png",
-   "caption": "图 5-34(b) 电场线与等势面"
+   "src": "assets/images/ch05/fig-5-34b-trace.svg",
+   "caption": "图 5-34(b) 匀强电场的场线与等势面彼此垂直。相同电势差对应相等的间距。"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_3fdf8f90706ebf0034a028ae4389fd7f1aa8b2f07bf6ea4e3a9b2bda697158d0.png",
-   "caption": "图 5-34(c) 电场线与等势面"
+   "src": "assets/images/ch05/fig-5-34c-trace.svg",
+   "caption": "图 5-34(c) 电偶极子的场线与等势面。电场线从正电荷指向负电荷，与等势面正交。"
   },
   {
    "type": "text",
@@ -1537,7 +1537,7 @@
   },
   {
    "type": "formula",
-   "latex": "-\\Delta V = \\mathbf{E} \\cdot \\Delta\\mathbf{l} = E\\Delta l\\cos\\theta",
+   "latex": "-\\Delta V \\simeq \\mathbf E\\cdot\\Delta\\mathbf l = E\\Delta l\\cos\\theta",
    "label": "式（5-33）"
   },
   {
@@ -1546,7 +1546,7 @@
   },
   {
    "type": "formula",
-   "latex": "E_l = -\\frac{\\Delta V}{\\Delta l}",
+   "latex": "E_l \\simeq -\\frac{\\Delta V}{\\Delta l}",
    "label": "式（5-34）"
   },
   {
@@ -1588,15 +1588,15 @@
   },
   {
    "type": "text",
-   "html": "<p>式中 $\\mathrm{d}V/\\mathrm{d}l_{\\mathrm{n}}$ 是沿法线方向单位长度上电势的变化率；而且不难明白，它比任何方向上的空间变化率都大，是电势空间变化率的最大值。此外，因为等势面上任一点电场强度的切向分量为零，所以，电场中任意点 $\\mathbf{E}$ 的大小就是该点 $\\mathbf{E}$ 的法向分量 $E_{\\mathrm{n}}$.于是，有</p>"
+   "html": "<p>这里把法向单位矢量选在电势升高的一侧。该方向上的电势导数为正，电场的有符号分量 $E_{\\rm n}$ 为负，而场强大小为其绝对值。</p>"
   },
   {
    "type": "formula",
-   "latex": "E = -\\frac{\\mathrm{d}V}{\\mathrm{d}l_{\\mathrm{n}}}"
+   "latex": "E=|E_{\\mathrm n}|=\\left|\\frac{\\mathrm dV}{\\mathrm dl_{\\mathrm n}}\\right|"
   },
   {
    "type": "text",
-   "html": "<p>式中负号表示，当 $\\frac{\\mathrm{d}V}{\\mathrm{d}l_{\\mathrm{n}}} < 0$ 时，$E > 0$，即 $\\mathbf{E}$ 的方向总是由高电势指向低电势，$\\mathbf{E}$ 的方向与 $\\mathbf{e}_{\\mathrm{n}}$ 的方向相反。写成矢量式，则有</p>"
+   "html": "<p>例如，两相邻等势面相距 $1\\,\\mathrm{cm}$，沿法向电势从 0 升到 $2\\,\\mathrm V$。若两面之间的场近似均匀，法向分量是 $-200\\,\\mathrm{V/m}$，场强大小是 $200\\,\\mathrm{V/m}$。写成矢量式，则有</p>"
   },
   {
    "type": "formula",
@@ -1651,13 +1651,13 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_658394175613dbcc8e0a9b35475c4ff6f93ce929f27516623bbf5caba19d8428.png",
+   "src": "assets/images/ch05/fig-5-35-trace.svg",
    "caption": "图 5-35 电场强度与电势的关系"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_cf9fa6028563a31b84d7ffc05cbcf0c6d2f19488803f59ff8474f23d16a6f05b.png",
-   "caption": "图 5-36 场强方向与等势面法线方向相反"
+   "src": "assets/images/ch05/fig-5-36-trace.svg",
+   "caption": "图 5-36 电场沿等势面的法线由高电势指向低电势，与电势梯度方向相反。"
   },
   {
    "type": "example",
@@ -1675,7 +1675,7 @@
   {
    "type": "example",
    "title": "教材例题（5.7 节 · 例 2）",
-   "problem": "求电偶极子电场中任意一点 $A$ 的电势和电场强度。",
+   "problem": "求电偶极子电场中远场区域内一点 $A$ 的电势和电场强度。",
    "solution_steps": [
     "图5-37所示的电偶极子的电偶极矩为 $\\mathbf{p} = q\\mathbf{r}_0$.设点 $A$ 与 $-q$ 和 $+q$ 均在 $Oxy$ 平面内，点 $A$ 到点 $O$ 的距离为 $r$. $+q$ 及 $-q$ 在点 $A$ 的电势分别为",
     "$$V_+ = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r_+}$$",
@@ -1698,7 +1698,7 @@
     "当 $x = 0$ 时，即点 $A$ 在电偶极子的中垂线上，有",
     "$$E = \\frac{p}{4\\pi\\varepsilon_0}\\frac{1}{y^3} \\tag{4}$$",
     "式(3)和式(4)与第5-2节所得的结果也是相同的。",
-    "<img src=\"assets/images/ch05/pages_200_250_4f84bae863ff867d083960daeb990feb6f1a51917d52ded244f283aab2373603.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch05/fig-5-37-1-trace.svg\" style=\"max-width:60%\">",
     "<div class=\"figcap\">图 5-37 电偶极子电场中任意点的电势与场强（例2）</div>"
    ],
    "answer": null
@@ -1726,7 +1726,7 @@
   },
   {
    "type": "text",
-   "html": "<p>这表明，在均匀电场中，电偶极子不受电场力的作用。但是，由于力 $\\mathbf{F}_+$ 和 $\\mathbf{F}_-$ 的作用线不在同一直线上，它们构成力矩。根据力矩的定义，电偶极子所受的力矩为</p>"
+   "html": "<p>两个电荷都受力，但合力为零。若 $\\mathbf p$ 和 $\\mathbf E$ 不共线，这两个力的作用线不同，构成力偶。设两矢量的夹角为 $\\theta$，则力矩的大小为</p>"
   },
   {
    "type": "formula",
@@ -1752,15 +1752,15 @@
   },
   {
    "type": "formula",
-   "latex": "\\mathbf{F} = \\mathbf{F}_+ + \\mathbf{F}_- = q\\mathbf{E}_+ - q\\mathbf{E}_- \\neq 0"
+   "latex": "\\mathbf F=q(\\mathbf E_+-\\mathbf E_-)"
   },
   {
    "type": "text",
-   "html": "<p>所以，在非均匀电场中，电偶极子不仅要转动，而且还会在电场力作用下发生移动。</p>"
+   "html": "<p>非均匀电场中两电荷处的场通常不同，因此合力可以不为零。偶极子是否发生平动或转动，还须分别看合力和力矩。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch05/pages_200_250_de4107c3f00db75db2088ccd756cf20001e45dcb019ff96fcfa6f00ba9ec0fbd.png",
+   "src": "assets/images/ch05/fig-5-38-trace.svg",
    "caption": "图 5-38 均匀电场中电偶极子所受的力矩"
   },
   {
@@ -1773,7 +1773,7 @@
   },
   {
    "type": "formula",
-   "latex": "E_{\\mathrm{p}} = qV_+ - qV_- = -q\\left(-\\frac{V_+ - V_-}{r_0\\cos\\theta}\\right)r_0\\cos\\theta = -qr_0E\\cos\\theta"
+   "latex": "E_{\\rm p}=q(V_+-V_-)=-q\\mathbf E\\cdot\\mathbf r_0=-qr_0E\\cos\\theta"
   },
   {
    "type": "text",

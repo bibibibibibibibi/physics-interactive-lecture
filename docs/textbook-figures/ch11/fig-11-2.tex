@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Air/film example: tan i = 1, n_f = 1.5; sin r = sin(45 deg)/1.5.
+% The thickness is 1.4 and the two internal legs each advance d tan r.
+\begin{tikzpicture}[ray/.style={very thick,postaction={decorate},decoration={markings,mark=at position .57 with {\arrow{Stealth}}}}]
+  \pgfmathsetmacro{\stepx}{1.4*tan(asin(sin(45)/1.5))}
+  \fill[figblue!9] (-2.4,-1.4) rectangle (4.2,0);
+  \draw[thick] (-2.4,0) -- (4.2,0) node[right] {$A$};
+  \draw[thick] (-2.4,-1.4) -- (4.2,-1.4) node[right] {$B$};
+  \draw[fig guide] (0,-.5) -- (0,1.65);
+  \draw[ray,figink] (-1.8,1.8) node[above] {入射波列 $W$} -- (0,0);
+  \draw[ray,figblue] (0,0) -- (1.8,1.8) node[above] {$W_1$};
+  \draw[ray,figred] (0,0) -- (\stepx,-1.4);
+  \draw[ray,figred] (\stepx,-1.4) -- (2*\stepx,0);
+  \draw[ray,figred] (2*\stepx,0) -- ++(1.8,1.8) node[above] {$W_2$};
+  \node at (-1.55,-.7) {油膜};
+\end{tikzpicture}
+\end{document}

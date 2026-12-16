@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (7,0);
+  \coordinate (P) at (2.17,-2.17);
+  \draw[figink,very thick,->] (A)--(B) node[pos=.55,above=4pt] {$\dfrac{h\nu_0}{c}\,\mathbf e_0$};
+  \draw[fig red,->] (A)--(P) node[pos=.65,below left=2pt] {$m\mathbf v$};
+  \draw[fig blue,->] (P)--(B) node[pos=.51,below right=4pt] {$\dfrac{h\nu}{c}\,\mathbf e$};
+  \draw (1.05,0) arc[start angle=0,end angle=-45,radius=1.05];
+  \node at (1.35,-.48) {$\varphi$};
+  \draw ($(B)+(-1.13,0)$) arc[start angle=180,end angle={180+atan(2.17/4.83)},radius=1.13];
+  \node at (5.55,-.34) {$\theta$};
+  \fill[figink] (A) circle (1.9pt);
+\end{tikzpicture}
+\end{document}

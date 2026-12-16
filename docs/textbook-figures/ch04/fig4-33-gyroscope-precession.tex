@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Snapshot with the axle along +x; gravity is -mg e_z at C.
+% M_O=(r e_x) x (-mg e_z)=+mgr e_y. In side view +y is into the
+% page; from +z it points upward on the page. The finite triangle magnifies
+% the first-order change dL/L: tip-to-tail dL=M_O dt rotates L toward +y.
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (1.56,0);
+  \draw[fig axis] (O) -- (0,1.17) node[right] {$z$};
+  \draw[fig axis] (O) -- (2.73,0) node[right] {$x$};
+  \filldraw[draw=figmuted,fill=figmuted!15] (-.105,.015)
+    .. controls (-.06,-.17) and (.06,-.17) .. (.105,.015)
+    -- (.14,-.89) -- (-.14,-.89) -- cycle;
+  \draw[figmuted,thick] (-.28,-.89) -- (.28,-.89);
+  \draw[line width=1.8pt] (O) -- (2.06,0);
+  \filldraw[draw=figmuted,fill=figblue!13] (C) ellipse[x radius=.16,y radius=.55];
+  \filldraw[fill=white] (O) circle (2.0pt) node[left] {$O$};
+  \fill (C) circle (1.5pt) node[above right,xshift=2pt] {$C$};
+  \draw[fig blue,->] (.35,.61) -- (1.25,.61) node[midway,above,text=figblue] {$\mathbf L$};
+  \draw[fig red,->] (C) -- ++(0,-.83) node[right,text=figred] {$m\mathbf g$};
+  \node[text=figgold] at (2.37,.86) {$\otimes\,\mathbf M_O$};
+  \node at (1.40,-1.25) {(a) 侧视};
+  \draw[figmuted!40] (3.20,-1.39) -- (3.20,1.15);
+  \begin{scope}[shift={(3.59,-.45)}]
+    \def\Ldraw{2.49}
+    \def\dLdraw{.74}
+    \pgfmathsetmacro{\turnangle}{atan(\dLdraw/\Ldraw)}
+    \coordinate (L) at (\Ldraw,0);
+    \coordinate (Lnew) at (\Ldraw,\dLdraw);
+    \draw[fig blue,->] (0,0) -- (L)
+      node[midway,below,text=figblue] {$\mathbf L\ (+x)$};
+    \draw[figgold,thick,->] (L) -- (Lnew)
+      node[midway,right,text=figgold] {$\mathrm d\mathbf L\ (+y)$};
+    \draw[thick,->] (0,0) -- (Lnew)
+      node[pos=.62,above] {$\mathbf L+\mathrm d\mathbf L$};
+    \draw[figred] (.89,0) arc[start angle=0,end angle=\turnangle,radius=.89];
+    \node[text=figred,inner sep=0pt] at (1.26,.145) {$\scriptstyle \mathrm d\varphi$};
+    \node at (1.64,-.80) {(b) 从 $+z$ 方向俯视};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

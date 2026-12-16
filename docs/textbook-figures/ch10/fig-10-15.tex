@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Huygens construction for a uniformly illuminated finite slit, half-width
+% a. The forward envelope at r=ut is the straight central segment x=r
+% joined tangentially to two quarter circles about the slit edges.
+% Successive fronts differ by one wavelength on both sides of the screen.
+\begin{tikzpicture}
+  \def\lam{.72}\def\a{.36}
+  \foreach \n in {1,2,3,4} {
+    \draw[fig blue] ({-\n*\lam},-2.04)--({-\n*\lam},2.04);
+  }
+  \begin{scope}
+    \clip (0,-2.04) rectangle (3.15,2.04);
+    \foreach \n in {1,2,3,4} {
+      \pgfmathsetmacro{\r}{\n*\lam}
+      \draw[fig red] (0,{\a+\r}) arc[start angle=90,end angle=0,radius=\r cm]
+        --(\r,-\a) arc[start angle=0,end angle=-90,radius=\r cm];
+    }
+  \end{scope}
+  \draw[figink,line width=2.4pt] (0,2.07)--(0,\a) (0,-\a)--(0,-2.07);
+  \draw[<->] (-2.88,-2.24)--(-2.16,-2.24) node[midway,below] {$\lambda$};
+  \draw[<->] (1.44,0)--(2.16,0) node[midway,above] {$\lambda$};
+  \draw[->] (-2.82,2.36)--(-1.75,2.36) node[midway,above] {$u$};
+  \node at (-1.7,-2.98) {入射平面波};
+  \node at (1.7,-2.98) {衍射后的波面};
+\end{tikzpicture}
+\end{document}

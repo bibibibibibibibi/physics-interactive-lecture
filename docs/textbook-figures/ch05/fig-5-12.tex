@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The ring has radius r and width dr, so dS=2*pi*r*dr at first order.
+% Every charge element on this ring lies sqrt(x^2+r^2) from the axial point P.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\diskR{1.95}
+  \def\ringR{1.10}
+  \def\ringWidth{.21}
+  \def\foreshorten{.45}
+  \pgfmathsetmacro{\outerRing}{\ringR+\ringWidth}
+  \pgfmathsetmacro{\outerX}{\foreshorten*\outerRing}
+  \pgfmathsetmacro{\innerX}{\foreshorten*\ringR}
+  \pgfmathsetmacro{\diskX}{\foreshorten*\diskR}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4.55,0);
+  \coordinate (A) at (0,\ringR);
+
+  \draw[fill=figblue!5,thick] (O) ellipse
+    [x radius=\diskX cm,y radius=\diskR cm];
+  \draw[draw=figblue,fill=figblue!33] (O) ellipse
+    [x radius=\outerX cm,y radius=\outerRing cm];
+  \draw[draw=figblue,fill=figblue!5] (O) ellipse
+    [x radius=\innerX cm,y radius=\ringR cm];
+
+  \draw[fig axis] (-1.35,0) -- (5.45,0) node[below right] {$x$};
+  \draw[fig guide] (A) -- (P) node[pos=.58,above=4pt] {$\sqrt{x^2+r^2}$};
+  \draw[fig blue,->] (O) -- (A) node[midway,right,text=figblue] {$r$};
+  % This endpoint is on the projected circumference, not inside the disk.
+  \draw[->,thick] (O) -- ({\foreshorten*\diskR*cos(238)},{\diskR*sin(238)});
+  \node at (-.24,-1.49) {$R$};
+  \draw[figblue,thin] (.23,1.13) -- (.93,1.70) -- (1.20,1.70)
+    node[right,text=figblue] {$\mathrm dr$};
+  \fill[figink] (O) circle (1.7pt) node[below right] {$O$};
+  \fill[figink] (P) circle (1.7pt) node[above] {$P$};
+  \draw[figmuted,thin] (0,-2.10) -- (0,-2.45) (4.55,-.25) -- (4.55,-2.45);
+  \draw[figmuted,<->] (0,-2.30) -- (4.55,-2.30) node[midway,below] {$x$};
+\end{tikzpicture}
+\end{document}

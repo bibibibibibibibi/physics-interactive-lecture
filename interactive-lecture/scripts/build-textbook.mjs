@@ -2,12 +2,11 @@
  * build-textbook.mjs — 课本内容切片构建
  *
  * 输入：
- *   ../../uphys-snapshot/data/chapters/ch*.json   （学习平台章节积木）
+ *   public/learn/data/chapters/ch*.json           （已校订的章节积木）
  *   public/weblec/courses_*.json                  （本站课节清单）
  * 输出：
- *   public/learn/textbook/chXX/<sec>.json         （每小节一个文件，含本章 preamble）
- *   public/learn/textbook/index.json              （章 → 小节目录）
- *   public/learn/assets/...                       （仅拷贝被引用的图片/音视频）
+ *   public/learn/reading/chXX/<sec>.json          （每小节一个文件）
+ *   public/learn/reading/index.json               （章 → 小节目录）
  *   src/lib/textbook-map.json                     （课节 id → 阅读页 URL）
  * 校验：
  *   切片前后块数守恒；课节↔小节映射全量打印，人工核对差异。
@@ -18,9 +17,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SRC = path.resolve(ROOT, '../uphys-snapshot')
+const SRC = path.join(ROOT, 'public/learn')
 const OUT = path.join(ROOT, 'public/learn/reading')
-const ASSET_OUT = path.join(ROOT, 'public/learn/assets')
+const exerciseSections = JSON.parse(fs.readFileSync(path.join(ROOT, 'server/exercise-sections.json'), 'utf8'))
+const sectionOverrides = {
+  'kin7-1':'7.3', 'kin7-2':'7.4', 'kin7-3':'7.5', 'kin7-4':'7.6',
+  'kin7-5':'7.7', 'kin7-6':'7.8', 'kin7-7':'7.8', 'kin7-8':'7.9',
+  'kin8-4':'8.5', 'kin8-5':'8.6',
+  'kin13-7':'13.9', 'kin13-8':'13.10', 'kin13-9':'13.11',
+}
 
 /* ---------- 1. 读本站课节，建 课节id → (章,节) 映射 ---------- */
 const courseMap = {}        // courseId → { ch, sec, url }
@@ -33,7 +38,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'public/weblec'))) {
     const m = /^(\d+)-(\d+)\s*/.exec(c.title ?? '')
     if (!m) { report.push(`SKIP  ${c.id}  「${c.title}」（无节号标题）`); continue }
     const ch = `ch${m[1].padStart(2, '0')}`
-    const sec = `${m[1]}.${Number(m[2])}`
+    const sec = sectionOverrides[c.id] ?? `${m[1]}.${Number(m[2])}`
     const url = `/learn/textbook.html?ch=${ch}&sec=${sec}`
     courseMap[c.id] = { ch, sec, url, title: c.title }
     ;(secSeen[ch] ??= new Set()).add(sec)
@@ -43,13 +48,9 @@ for (const f of fs.readdirSync(path.join(ROOT, 'public/weblec'))) {
 /* ---------- 2. 逐章切片 ---------- */
 /* (章,节) → 课节 id 反查：让阅读页能给出「交互课堂/静态幻灯片」并行入口 */
 const secToCourse = {}
-for (const [id, m] of Object.entries(courseMap)) secToCourse[`${m.ch}@${m.sec}`] = id
+for (const [id, m] of Object.entries(courseMap)) (secToCourse[`${m.ch}@${m.sec}`] ??= []).push(id)
 
-/* 输出文件名是确定性的：原地覆盖写，再按清单清掉不再产生的旧文件。
-   不做整目录 rm——dev 服务器的文件监视会在 Windows 上锁住目录句柄。 */
 fs.mkdirSync(OUT, { recursive: true })
-const written = new Set()
-const keepFile = f => { written.add(path.resolve(f)); return f }
 const index = {}            // chId → { title, chapter, subject, sections: [{sec,title,blocks}] }
 const assetRefs = new Set() // 被引用的 assets/ 路径
 let totalIn = 0, totalOut = 0, droppedHomework = 0
@@ -112,9 +113,13 @@ for (const f of fs.readdirSync(path.join(SRC, 'data/chapters')).sort()) {
     const outBlocks = [s.head, ...s.blocks].map(b => rewriteAssets(JSON.parse(JSON.stringify(b))))
     totalOut += outBlocks.length
     const file = `${String(s.sec).replace('.', '-')}.json`
-    fs.writeFileSync(keepFile(path.join(OUT, chId, file)), JSON.stringify({
+    const ids = secToCourse[`${chId}@${s.sec}`] ?? []
+    const readingLesson = 'reading-' + chId + '-' + String(s.sec).split('.')[1]
+    fs.writeFileSync(path.join(OUT, chId, file), JSON.stringify({
       id: chId, chapter: data.chapter, title: data.title, subject: data.subject,
-      sec: s.sec, secTitle: s.title, courseId: secToCourse[`${chId}@${s.sec}`] ?? null,
+      sec: s.sec, secTitle: s.title, courseId: ids[0] ?? null,
+      ...(!ids.length && Object.hasOwn(exerciseSections, readingLesson) ? { homeworkLessonId: readingLesson } : {}),
+      ...(ids.length > 1 ? { courseIds: ids } : {}),
       blocks: outBlocks,
     }))
     index[chId].sections.push({ sec: s.sec, title: s.title, blocks: outBlocks.length })
@@ -122,7 +127,7 @@ for (const f of fs.readdirSync(path.join(SRC, 'data/chapters')).sort()) {
   /* 章 preamble 单独成文件（「本章导学」页） */
   if (preambleOut.length) {
     totalOut += preambleOut.length
-    fs.writeFileSync(keepFile(path.join(OUT, chId, 'intro.json')), JSON.stringify({
+    fs.writeFileSync(path.join(OUT, chId, 'intro.json'), JSON.stringify({
       id: chId, chapter: data.chapter, title: data.title, subject: data.subject,
       sec: null, secTitle: '本章导学', blocks: preambleOut.map(b => rewriteAssets(JSON.parse(JSON.stringify(b)))),
     }))
@@ -134,40 +139,28 @@ for (const f of fs.readdirSync(path.join(SRC, 'data/chapters')).sort()) {
   for (const s of platSecs) if (!siteSecs.has(s)) report.push(`NOTE  ${chId} §${s} 平台有小节，本站无对应课节`)
   for (const s of siteSecs) if (!platSecs.has(s)) report.push(`WARN  ${chId} §${s} 本站有课节，平台无对应小节！`)
 }
-fs.writeFileSync(keepFile(path.join(OUT, 'index.json')), JSON.stringify(index, null, 1))
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 1))
 
-/* 清掉本次未再产生的旧小节文件（容错：被占用就跳过，不影响本次产物） */
-function prune(dir) {
-  let entries
-  try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch { return }
-  for (const e of entries) {
-    const p = path.join(dir, e.name)
-    if (e.isDirectory()) { prune(p); try { if (!fs.readdirSync(p).length) fs.rmdirSync(p) } catch {} }
-    else if (!written.has(path.resolve(p))) { try { fs.unlinkSync(p) } catch {} }
-  }
-}
-prune(OUT)
-
-/* ---------- 3. 按需拷贝 assets ---------- */
-let copied = 0, missing = 0
+let missing = 0
 for (const ref of assetRefs) {
   const from = path.join(SRC, ref)
-  const to = path.join(ASSET_OUT, path.relative('assets', ref))
-  if (!fs.existsSync(from)) { missing++; report.push(`WARN  缺失资源 ${ref}`); continue }
-  fs.mkdirSync(path.dirname(to), { recursive: true })
-  fs.copyFileSync(from, to)
-  copied++
+  if (!fs.existsSync(from)) { missing++; report.push(`WARN  缺失资源 ${ref}`) }
 }
 
 /* ---------- 4. 写课节映射表 ---------- */
 const mapOut = {}
-for (const [id, m] of Object.entries(courseMap)) mapOut[id] = m.url
+for (const [id, m] of Object.entries(courseMap)) {
+  if (!index[m.ch]?.sections.some(s => String(s.sec) === m.sec)) throw new Error(`无课本小节：${id} → ${m.sec}`)
+  const ids = secToCourse[`${m.ch}@${m.sec}`]
+  mapOut[id] = ids.length > 1 ? m.url + '&from=' + encodeURIComponent(id) : m.url
+}
 fs.writeFileSync(path.join(ROOT, 'src/lib/textbook-map.json'), JSON.stringify(mapOut, null, 1))
 
 /* ---------- 5. 报告 ---------- */
 const secCount = Object.values(index).reduce((n, c) => n + c.sections.length, 0)
 console.log(`切片：${Object.keys(index).length} 章 / ${secCount} 小节，块 ${totalIn} → ${totalOut}（剔除 homework ${droppedHomework}）`)
-console.log(`资源：引用 ${assetRefs.size}，已拷 ${copied}，缺失 ${missing}`)
+console.log(`资源：引用 ${assetRefs.size}，缺失 ${missing}`)
+if (missing || totalIn !== totalOut + droppedHomework) process.exitCode = 1
 console.log(`映射：${Object.keys(mapOut).length} 节课节 → 课本小节`)
 console.log('\n== 映射核对 ==')
 report.forEach(r => console.log(r))

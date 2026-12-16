@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Each line is a snapshot y_n(x,t)=A sin(n*pi*x/l) cos(omega_n*t).
+\begin{tikzpicture}[x=6cm,y=1cm]
+  \draw[fig blue] (.20,.62)--(.28,.62);
+  \node[anchor=west] at (.29,.62) {$t=0$};
+  \draw[figmuted,dashed] (.56,.62)--(.64,.62);
+  \node[anchor=west] at (.65,.62) {$t=T_n/2$};
+  \foreach \mode/\row in {1/0,2/-1.03,3/-2.06}{
+    \begin{scope}[shift={(0,\row)}]
+      \node[anchor=east] at (-.035,0) {$n=\mode$};
+      \draw[figmuted,thin] (0,0)--(1,0);
+      \foreach \endX in {0,1}{
+        \draw[figink,very thick] (\endX,-.34)--(\endX,.34);
+      }
+      \draw[figmuted,dashed,domain=0:1,samples=91]
+        plot (\x,{-.34*sin(180*\mode*\x)});
+      \draw[fig blue,domain=0:1,samples=91]
+        plot (\x,{.34*sin(180*\mode*\x)});
+      \foreach \j in {0,...,\mode}{
+        \fill[figink] ({\j/\mode},0) circle[radius=1.45pt];
+      }
+    \end{scope}
+  }
+  \draw[figmuted,thin] (0,-2.48)--(0,-2.76) (1,-2.48)--(1,-2.76);
+  \draw[figmuted,thin,<->] (0,-2.64)--(1,-2.64);
+  \node[below] at (.5,-2.68) {$\ell=n\lambda_n/2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% At x=1.65 the path y=.20x^2 has dy/dx=.66. dr is exactly tangent
+% there. F is a force applied at that same point; theta gives F dot dr.
+\begin{tikzpicture}
+  \def\xp{1.65}\def\thetforce{73}
+  \pgfmathsetmacro{\tangent}{atan(.4*\xp)}
+  \coordinate (P) at (\xp,{.2*\xp*\xp});
+  \draw[thick,domain=.20:3.90,samples=45] plot(\x,{.2*\x*\x});
+  \node[left] at (.20,.008) {$A$};
+  \node[right] at (3.90,{.2*3.90*3.90}) {$B$};
+  \begin{scope}[shift={(P)}]
+    \draw[fig blue,->] (0,0)--(\tangent:1.55) node[below right] {$\mathrm d\mathbf r$};
+    \draw[fig red,->] (0,0)--(\thetforce:1.52) node[above] {$\mathbf F$};
+    \draw (\tangent:.64) arc[start angle=\tangent,end angle=\thetforce,radius=.64];
+    \node at ({(\tangent+\thetforce)/2}:.85) {$\theta$};
+    \fill (0,0) circle (1.3pt);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

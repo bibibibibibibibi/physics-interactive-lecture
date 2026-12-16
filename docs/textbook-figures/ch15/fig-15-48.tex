@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Use a single propagation direction throughout. The red beam gains
+% intensity in the same spatial mode as it crosses the gain medium.
+\begin{tikzpicture}
+  \draw[figblue,fill=figblue!10,thick] (0,0) rectangle (4.1,2.2);
+  \node[above,text=figblue] at (2.05,2.2) {增益介质};
+  \node[text=figblue] at (2.05,.48) {粒子数反转};
+  \draw[figred,line width=1.05pt,->] (-2.45,1.27)--(-.12,1.27);
+  \path[fill=figred] (0,1.25)--(4.1,1.18)--(4.1,1.36)--(0,1.29)--cycle;
+  \draw[figred,line width=2.3pt,->] (4.1,1.27)--(6.55,1.27);
+  \node[text=figred,above] at (-1.25,1.27) {入射光};
+  \node[text=figred,above] at (5.3,1.27) {放大后的光};
+  \node[text=figink,below] at (-1.25,1.27) {$I_{\mathrm{in}}$};
+  \node[text=figink,below] at (5.3,1.27) {$I_{\mathrm{out}}>I_{\mathrm{in}}$};
+\end{tikzpicture}
+\end{document}

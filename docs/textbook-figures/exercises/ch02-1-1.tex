@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (L) at (0,0);
+  \coordinate (H) at (0,2.4);
+  \coordinate (D) at (4.8,0);
+  \draw[thick] (L)--(H)--(D);
+  \draw[thick] (-1.8,0)--(6.15,0);
+  \foreach \x in {-1.1,-.91,...,5.29} {\draw (\x,0)--++(-.32,-.32);}
+  % Rotate the block and its tether together so the tether is parallel to the slope.
+  \begin{scope}[shift={(H)},rotate=-26.565051]
+    \draw (.57,0)--(.57,.86);
+    \draw (.57,.39)--(1.82,.39);
+    \draw[thick] (1.82,0) rectangle (2.6,.76);
+    \node[right] at (2.61,.62) {$m$};
+  \end{scope}
+  \draw[fig axis] (0,.97)--(-1.22,.97) node[above right] {$\mathbf a$};
+  \draw ($(D)+(153.434949:1.06)$) arc[start angle=153.434949,end angle=180,radius=1.06];
+  \node at ($(D)+(167:1.44)$) {$\theta$};
+\end{tikzpicture}
+\end{document}

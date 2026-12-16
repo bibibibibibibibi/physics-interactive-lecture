@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% S1=(0,+d/2), S2=(0,-d/2), B=(D,x). Exact r_i are drawn to B.
+% Far field: r2-r1 approx d sin(theta). Small x/D is a separate approximation.
+\begin{tikzpicture}
+  \coordinate (S1) at (0,.64); \coordinate (S2) at (0,-.64);
+  \coordinate (B) at (6.1,1.85); \coordinate (O1) at (0,0);
+  \draw[thick] (0,1.35)--(0,.72) (0,.56)--(0,-.56) (0,-.72)--(0,-1.28);
+  \draw[very thick] (6.1,-1.28)--(6.1,2.3) node[above] {屏 $P$};
+  \draw[fig guide] (0,0)--(6.1,0) (0,0)--(B);
+  \draw[fig blue] (S1)--(B) node[pos=.48,above,sloped] {$r_1$};
+  \draw[fig red] (S2)--(B) node[pos=.56,below,sloped] {$r_2$};
+  \foreach \p/\lab in {S1/S_1,S2/S_2,O1/O_1}
+    \fill (\p) circle(1.3pt) node[left] {$\lab$};
+  \fill (6.1,0) circle(1.3pt) node[below left] {$O$};
+  \fill (B) circle(1.5pt) node[above left] {$B$};
+  \draw[<->] (-.95,-.64)--node[left] {$d$}(-.95,.64);
+  \draw[<->] (6.48,0)--node[right] {$x$}(6.48,1.85);
+  \draw[<->] (0,-1.52)--node[below] {$d'$}(6.1,-1.52);
+  \draw (1.24,0) arc[start angle=0,end angle={atan(1.85/6.1)},radius=1.24];
+  \node at (1.52,.19) {$\theta$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+% Shared preamble for textbook diagrams. Compile with XeLaTeX.
+\usepackage{amsmath}
+\usepackage{xeCJK}
+\setmainfont{texgyreheros-regular.otf}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\tracinglostchars=3
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,decorations.pathmorphing,intersections,patterns,positioning}
+\definecolor{figink}{HTML}{273D3A}
+\definecolor{figblue}{HTML}{216B70}
+\definecolor{figred}{HTML}{A54035}
+\definecolor{figgold}{HTML}{91602E}
+\definecolor{figmuted}{HTML}{506761}
+\tikzset{
+  every picture/.append style={
+    line cap=round,line join=round,text=figink,draw=figink,
+    >={Stealth[length=2.05mm,width=1.5mm]}
+  },
+  every node/.append style={font=\sffamily\small,inner sep=2pt,text=figink},
+  fig axis/.style={figink,thick,->},
+  fig blue/.style={figblue,very thick},
+  fig red/.style={figred,very thick},
+  fig guide/.style={figmuted,densely dashed,thin}
+}
+\pgfplotsset{
+  textbook axes/.style={
+    axis lines=left, axis line style={figink,-{Stealth[length=2.05mm]}},
+    xlabel style={font=\small,text=figink},
+    ylabel style={font=\small,text=figink},
+    tick label style={font=\scriptsize,text=figink},
+    legend style={font=\small,draw=none,fill=none},
+    every axis plot/.append style={line width=1pt},
+    unbounded coords=jump
+  }
+}

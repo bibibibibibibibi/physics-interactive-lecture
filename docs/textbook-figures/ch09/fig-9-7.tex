@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\input{phase-comparison.tikz}
+\begin{document}
+% The initial phase of A1 is pi/4 in both rows. Let A2=0.72 A1 so
+% that phasor lengths and curve amplitudes visibly agree.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \phaseComparison{(a) 同相}{45}{45}{.72}
+  \phaseLegend
+  \begin{scope}[shift={(0,-3.22)}]
+    \phaseComparison{(b) 反相}{45}{225}{.72}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

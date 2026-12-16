@@ -1,0 +1,50 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% At the top of the loop dl points along +z, out of the xy plane.
+% With r=(x,-R,0), dl cross r is proportional to (R,x,0). Thus
+% dB is perpendicular to r and its transverse/axial ratio equals x/R.
+\begin{tikzpicture}
+  \def\loopR{1.50}
+  \def\axialX{3.30}
+  \def\fieldX{.54}
+  \pgfmathsetmacro{\fieldY}{\fieldX*\axialX/\loopR}
+  \pgfmathsetmacro{\alphaB}{atan(\axialX/\loopR)}
+  \pgfmathsetmacro{\phiR}{90-\alphaB}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,\loopR);
+  \coordinate (P) at (\axialX,0);
+  \coordinate (B) at ($(P)+(\fieldX,\fieldY)$);
+
+  \draw[thick] (O) ellipse [x radius=.60cm,y radius=\loopR cm];
+  \draw[fig axis] (O)--(5.05,0) node[below] {$x$};
+  \draw[fig axis] (A)--(0,2.07) node[right] {$y$};
+  \draw[fig axis] (O)--(-1.06,-.97) node[below left] {$z$};
+  \draw[fig guide] (O)--(A) node[pos=.41,right] {$R$};
+  \draw[fig blue,->] ({.60*cos(138)},{\loopR*sin(138)})
+    arc[start angle=138,end angle=171,x radius=.60cm,y radius=\loopR cm];
+  \node[text=figblue] at (-.86,.85) {$I$};
+  \draw[thick,->] (A)--(P) node[pos=.54,above] {$\mathbf r$};
+  \draw[fig blue,->] (A)--($(A)!.23!(P)$) node[above right,text=figblue] {$\mathbf e_r$};
+  \draw[figblue,fill=white,thick] (A) circle (.105);
+  \fill[figblue] (A) circle (.037);
+  \draw[figmuted,thin] (-.12,\loopR)--(-.60,\loopR)--(-.81,1.67);
+  \node[left,text=figblue] at (-.79,1.68) {$I\,\mathrm d\boldsymbol\ell$};
+  \node[left] at (-.70,1.30) {$\theta=90^\circ$};
+  \fill[figink] (O) circle (1.5pt) node[below right,inner sep=1pt] {$O$};
+
+  \draw[fig guide] (P |- B)--(B)--(B |- P);
+  \draw[figblue,thick,->] (P)--(P |- B)
+    node[above left,text=figblue,inner sep=1pt] {$\mathrm dB_\perp$};
+  \draw[figblue,thick,->] (P)--(B |- P)
+    node[below right,text=figblue] {$\mathrm dB_\parallel$};
+  \draw[fig red,->] (P)--(B) node[above right,text=figred] {$\mathrm d\mathbf B$};
+  \draw[figgold] ($(P)+(.39,0)$) arc[start angle=0,end angle=\alphaB,radius=.39];
+  \node[text=figgold] at ($(P)+(30:.56)$) {$\alpha$};
+  \draw[figgold] ($(P)+(-.47,0)$) arc[start angle=180,end angle=180-\phiR,radius=.47];
+  \node[text=figgold] at ($(P)+(169:.69)$) {$\varphi$};
+  \fill[figink] (P) circle (1.6pt) node[below left] {$P$};
+  \draw[figmuted,thin] (0,-1.65)--(0,-1.88) (\axialX,-.40)--(\axialX,-1.88);
+  \draw[figmuted,<->] (0,-1.78)--(\axialX,-1.78) node[midway,above] {$x$};
+\end{tikzpicture}
+\end{document}

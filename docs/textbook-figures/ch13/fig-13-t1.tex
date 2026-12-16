@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[phase/.style={draw=figmuted,thick,rounded corners=3pt,fill=figmuted!8,minimum width=1.4cm,minimum height=.56cm},
+    absorb/.style={figred,very thick,->},release/.style={figblue,very thick,->}]
+  \node[phase] at (0,3.22) {固相};
+  \node[phase] at (-3.53,0) {液相};
+  \node[phase] at (3.53,0) {气相};
+  \draw[absorb] (-.68,2.90)--(-3.38,.42) node[pos=.56,above,sloped,text=figred] {熔化（吸热）};
+  \draw[release] (-2.83,.40)--(-.17,2.84) node[pos=.45,below,sloped,text=figblue] {凝固（放热）};
+  \draw[absorb] (.68,2.90)--(3.38,.42) node[pos=.56,above,sloped,text=figred] {升华（吸热）};
+  \draw[release] (2.83,.40)--(.17,2.84) node[pos=.45,below,sloped,text=figblue] {凝华（放热）};
+  \draw[absorb] (-2.74,.17)--(2.74,.17) node[midway,above,text=figred] {汽化（吸热）};
+  \draw[release] (2.74,-.17)--(-2.74,-.17) node[midway,below,text=figblue] {液化（放热）};
+\end{tikzpicture}
+\end{document}

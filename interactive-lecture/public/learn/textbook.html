@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>课本内容 · 物理课堂</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/learn/css/style.css">
-<link rel="stylesheet" href="/learn/css/blocks.css">
+<title>课本内容 · 物含妙理</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/blocks.css">
+<script type="module" src="../assets/course-account.js"></script>
 <style>
   /* ===== 阅读页骨架：与主站「格物」浅色体系一致；内容区排版归 blocks.css ===== */
   :root {
@@ -22,7 +23,8 @@
   .tb-bar { width: min(1080px, calc(100% - 40px)); margin-inline: auto;
             display: flex; align-items: center; gap: 14px; min-height: 60px; flex-wrap: wrap; padding-block: 8px; }
   .tb-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-  .tb-brand img { width: 44px; height: auto; display: block; }
+  .tb-brand-name { flex: none; font: 650 15px/1.3 var(--c-serif); letter-spacing: .04em;
+                   padding-inline-end: 10px; border-inline-end: 1px solid var(--c-rule); }
   .tb-title { font: 500 18px/1.3 var(--c-serif); color: var(--c-ink); }
   .tb-title small { display: block; font: 11px/1.4 sans-serif; color: var(--c-faint); letter-spacing: .06em; }
   .tb-links { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -30,17 +32,53 @@
                 color: var(--c-body); background: #fff; border: 1px solid var(--c-rule);
                 border-radius: 8px; padding: 6px 12px; text-decoration: none; }
   .tb-links a:hover { background: var(--c-hover); }
+  .tb-links a[hidden] { display: none; }
   .tb-links a.tb-live { background: var(--c-accent); border-color: var(--c-accent); color: #faf8e9; }
   .tb-wrap { width: min(860px, calc(100% - 40px)); margin-inline: auto; padding: 26px 0 10px; }
-  .tb-pagenav { width: min(860px, calc(100% - 40px)); margin: 18px auto 46px;
-                display: flex; justify-content: space-between; gap: 12px; }
-  .tb-pagenav a { font-size: 13px; color: var(--c-accent); text-decoration: none;
-                  border: 1px solid var(--c-rule); border-radius: 8px; padding: 8px 14px; background: #fff; }
-  .tb-pagenav a:hover { background: var(--c-hover); }
-  .tb-pagenav span { visibility: hidden; }
+  .tb-chapter-navigation, .tb-pagenav { width: min(860px, calc(100% - 40px)); margin-inline: auto; }
+  .tb-chapter-navigation { margin-top: 18px; border: 1px solid var(--c-rule); border-radius: 9px; background: #fffefa; }
+  .tb-chapter-navigation summary { min-height: 44px; padding: 8px 14px; color: var(--c-accent); cursor: pointer; }
+  .tb-location { margin-inline-start: 10px; font-size: 13px; color: var(--c-mute); }
+  .tb-chapter-navigation ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px;
+                             margin: 0; padding: 0 10px 10px; list-style: none; }
+  .tb-chapter-navigation li > * { display: block; min-height: 44px; padding: 8px 10px; border-radius: 6px;
+                                  color: var(--c-accent); font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+  .tb-chapter-navigation [aria-current="page"] { background: var(--c-hover); color: var(--c-ink); font-weight: 650; }
+  .tb-pagenav { margin-block: 18px 46px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tb-pagenav a { display: grid; gap: 4px; font-size: 14px; color: var(--c-ink); text-decoration: none; overflow-wrap: anywhere;
+                  border: 1px solid var(--c-rule); border-radius: 8px; padding: 9px 14px; background: #fffefa; }
+  .tb-pagenav .tb-next { grid-column: 2; text-align: end; }
+  .tb-pagenav a:only-child { grid-column: 1 / -1; }
+  .tb-pagenav span { color: var(--c-mute); font-size: 12px; }
+  .tb-pagenav[hidden] { display: none; }
+  .tb-pagenav a:hover, .tb-chapter-navigation a:hover { background: var(--c-hover); }
+  :is(.tb-pagenav, .tb-chapter-navigation) :is(a, summary):focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
   .tb-loading { text-align: center; color: var(--c-faint); padding: 80px 0; font-size: 14px; }
+  .tb-catalog { display: grid; gap: 22px; padding: 10px 0 40px; }
+  .tb-catalog h1, .tb-recovery h1 { margin: 0; font: 600 clamp(27px, 4vw, 39px)/1.3 var(--c-serif); }
+  .tb-catalog p, .tb-recovery p { margin: 6px 0 0; color: var(--c-mute); }
+  .tb-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .tb-chapter, .tb-recovery { background: #fffefa; border: 1px solid var(--c-rule); border-radius: 10px; padding: 15px 18px; }
+  .tb-chapter h2 { margin: 0 0 8px; font: 600 19px/1.45 var(--c-serif); }
+  .tb-chapter small { display: block; margin-bottom: 3px; font: 13px/1.4 sans-serif; color: var(--c-mute); }
+  .tb-chapter a, .tb-chapter summary { color: var(--c-accent); }
+  .tb-chapter a { text-decoration: underline; text-underline-offset: 4px; }
+  .tb-chapter summary { width: fit-content; cursor: pointer; }
+  .tb-chapter ul { display: grid; gap: 5px; margin: 9px 0 0; padding-left: 20px; }
+  .tb-recovery { padding: clamp(20px, 5vw, 42px); }
+  .tb-recovery > a { display: inline-flex; margin-top: 18px; padding: 7px 14px; border-radius: 7px;
+                     background: var(--c-accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .tb-wrap a:focus-visible, .tb-wrap summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
   /* 阅读页正文排版微調：让 blocks.css 的内容在纸本底上更贴合 */
   .tb-wrap .b-section { scroll-margin-top: 76px; }
+  #tb-content .tb-concept-target {
+    scroll-margin-top: var(--tb-anchor-offset, 84px);
+    outline: 2px solid #957326; outline-offset: 4px;
+    background-color: #f4eacb; border-radius: 2px;
+  }
+  .tb-concept-status { width: min(860px, calc(100% - 40px)); margin: 14px auto 0; color: var(--c-body); }
+  .tb-wrap .reveal { opacity: 1; transform: none; transition: none; }
+  .tb-wrap details.b-media > summary { cursor: pointer; padding: 12px 18px; }
 
   /* ===== 课本排版：纸本阅读感（仅本页生效，不影响其他学习页） ===== */
   .tb-wrap .b-text { font-size: 16.5px; }
@@ -71,15 +109,43 @@
     font-size: 13px; color: var(--c-faint); letter-spacing: .04em;
   }
   .tb-wrap .katex-display { margin: .35em 0; }
-  /* 插图：嵌入式小图，控制幅面，图注紧贴 */
-  .tb-wrap .b-figure { margin: 20px 0; }
-  .tb-wrap .b-figure img {
-    max-width: min(460px, 92%); max-height: 400px; object-fit: contain;
-    border-radius: 6px; box-shadow: 0 1px 5px rgba(39, 61, 58, .07);
+  /* 以高度控制简图在段落间的占地，横向的曲线与多栏图可以使用更大宽度。 */
+  #tb-content { --figure-width: 520px; --figure-height: 220px; }
+  .tb-wrap .b-example { --figure-width: 360px; --figure-height: 176px; }
+  .tb-wrap .b-figure { display: grid; justify-items: center; gap: 5px; margin: 0; }
+  .tb-wrap > .block:has(> .b-figure) { margin-block: 12px; }
+  .tb-wrap > .block:has(+ .block > .b-figure) { margin-bottom: 12px; }
+  .tb-wrap > .block:has(> .b-figure) + .block { margin-top: 12px; }
+  .tb-wrap .b-figure figcaption, .tb-wrap .figcap {
+    color: var(--c-mute); font-size: 12.5px; line-height: 1.55; text-align: center; text-indent: 0;
   }
-  .tb-wrap .b-figure figcaption { font-size: 12.5px; color: var(--c-mute); margin-top: 8px; }
-  /* 例题解答等内联图片同样收敛 */
-  .tb-wrap .b-text img, .tb-wrap .b-example img { max-width: min(440px, 100%); }
+  .tb-wrap .b-figure figcaption { max-width: 52ch; margin: 0; }
+  .tb-wrap .b-example figure { margin: 8px 0 0; text-align: center; }
+  .tb-wrap .b-example figcaption { margin-top: 5px; }
+  .tb-figure-link { display: inline-block; vertical-align: middle; max-width: min(100%, var(--figure-width));
+    line-height: 0; text-indent: 0; cursor: zoom-in; }
+  .tb-vector-link { width: min(100%, var(--figure-width)); }
+  .tb-wrap :is(.b-figure, .b-text, .b-example) img {
+    display: block; width: auto; height: auto; max-width: min(100%, var(--figure-width)); max-height: var(--figure-height);
+    margin-inline: auto; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+    mix-blend-mode: darken;
+  }
+  @media (min-width: 720px) {
+    .tb-wrap > .tb-paired-panel { display: inline-block; width: 50%; vertical-align: top; }
+    .tb-paired-panel .b-figure { padding-inline: 8px; }
+  }
+  .tb-figure-link:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+  .tb-viewer { box-sizing: border-box; width: min(96vw, 1320px); height: 91vh; height: 91dvh;
+    padding: 0; max-height: 96vh; border: 1px solid var(--c-rule); border-radius: 12px; color: var(--c-ink); background: white; }
+  .tb-viewer[open] { display: flex; flex-direction: column; }
+  .tb-viewer::backdrop { background: rgba(22, 33, 32, .75); }
+  .tb-viewer header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--c-rule); }
+  .tb-viewer header strong { margin-right: auto; }
+  .tb-viewer button { padding: 6px 12px; border: 1px solid var(--c-rule); border-radius: 6px; background: white; color: inherit; cursor: pointer; }
+  .tb-image-area { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); padding: 8px; }
+  .tb-image-area img { max-height: 100%; max-width: 100%; width: auto; height: auto; margin: auto; }
+  .tb-image-area.enlarged { display: block; }
+  .tb-image-area.enlarged img { display: block; max-height: none; max-width: none; width: max(160%, var(--figure-width)); }
   /* 表格随正文走衬线 */
   .tb-wrap .b-table table { font-family: var(--c-serif); }
   .tb-wrap .b-table caption { font-family: var(--c-serif); }
@@ -89,8 +155,14 @@
     color: var(--c-body); text-align: justify; text-indent: 2em;
   }
   @media (max-width: 640px) {
+    #tb-content { --figure-width: 100%; --figure-height: 180px; }
+    .tb-wrap .b-example { --figure-width: 100%; --figure-height: 150px; }
     .tb-title { font-size: 16px; }
     .tb-links a { font-size: 12px; padding: 5px 9px; }
+    .tb-links .tb-experiment { min-height: 44px; }
+    .tb-chapters { grid-template-columns: minmax(0, 1fr); }
+    .tb-chapter-navigation ol { grid-template-columns: minmax(0, 1fr); }
+    .tb-pagenav a { padding-inline: 10px; }
   }
 </style>
 </head>
@@ -98,27 +170,41 @@
 <header class="tb-head">
   <div class="tb-bar">
     <a class="tb-brand" href="/">
-      <img src="/assets/gewu-header.svg" alt="">
-      <span class="tb-title" id="tb-title">课本内容<small>物理课堂 · 暨南大学物理学系</small></span>
+      <span class="tb-brand-name">物含妙理</span>
+      <span class="tb-title" id="tb-title">课本内容<small>暨南大学物理学系</small></span>
     </a>
-    <nav class="tb-links" id="tb-links">
-      <a href="/" id="tb-back">← 课程目录</a>
+    <nav class="tb-links" id="tb-links" aria-label="教材导航">
+      <a href="/classroom/" id="tb-discussion" hidden>本章讨论</a>
+      <a href="/learn/knowledge-map.html" id="tb-concept-back" hidden>返回知识图谱</a>
+      <a href="./textbook.html" id="tb-catalog-link" hidden>课本目录</a>
+      <a href="/?menu=physics#catalog" id="tb-back">← 课程目录</a>
+      <a href="/classroom/" id="tb-login" data-course-account>登录</a>
     </nav>
   </div>
 </header>
+<p class="tb-concept-status" id="tb-concept-status" role="status" hidden></p>
+<details class="tb-chapter-navigation" id="tb-chapter-navigation" hidden>
+  <summary>本章目录<span class="tb-location" id="tb-location"></span></summary>
+  <nav aria-label="本章小节"><ol id="tb-section-links"></ol></nav>
+</details>
 <main class="tb-wrap" id="tb-content"><div class="tb-loading">正在加载课本内容…</div></main>
-<nav class="tb-pagenav" id="tb-pagenav" style="display:none">
-  <a id="tb-prev" href="#">← 上一节</a>
-  <a id="tb-intro" href="#" style="margin-left:auto;margin-right:auto">本章导学</a>
-  <a id="tb-next" href="#">下一节 →</a>
-</nav>
+<nav class="tb-pagenav" id="tb-pagenav" aria-label="相邻教材小节" hidden></nav>
 
-<script src="/vendor/katex/katex.min.js"></script>
-<script src="/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="/learn/js/renderer.js"></script>
-<script src="/learn/js/media.js"></script>
-<script src="/learn/js/anims/presets.js"></script>
-<script src="/learn/js/textbook-ask.js"></script>
+<dialog id="tb-viewer" class="tb-viewer" aria-labelledby="tb-viewer-title">
+  <header><strong id="tb-viewer-title">插图大图</strong>
+    <button type="button" id="tb-viewer-zoom" aria-pressed="false">放大</button>
+    <button type="button" id="tb-viewer-close" autofocus>关闭</button>
+  </header>
+  <div class="tb-image-area"><img alt=""></div>
+</dialog>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="./js/renderer.js"></script>
+<script src="./js/media.js"></script>
+<script src="./js/anims/presets.js"></script>
+<script src="./js/textbook-ask.js"></script>
+<script src="./js/textbook-knowledge.js"></script>
 <script>
 (function () {
   'use strict';
@@ -126,10 +212,187 @@
   var ch = q.get('ch'), sec = q.get('sec');
   var host = document.getElementById('tb-content');
 
-  function fail(msg) {
-    host.innerHTML = '<div class="tb-loading">' + msg + ' · <a href="/">返回课程目录</a></div>';
+  function enableFigureViewer() {
+    var dialog = document.getElementById('tb-viewer');
+    var area = dialog.querySelector('.tb-image-area');
+    var preview = area.querySelector('img');
+    var zoom = document.getElementById('tb-viewer-zoom');
+    // 仅并排同图号的相邻分图，保持每个图注及其对应的正文位置。
+    var previousPanel = null;
+    Array.from(host.children).forEach(function (block) {
+      var caption = block.querySelector(':scope > .b-figure > figcaption');
+      var panel = caption && /^图\s*(\d+[-－–]\d+)\s*[(（]([a-z])[)）]/i.exec(caption.textContent);
+      if (panel && previousPanel && panel[1] === previousPanel.number && panel[2] !== previousPanel.letter) {
+        previousPanel.block.classList.add('tb-paired-panel');
+        block.classList.add('tb-paired-panel');
+        previousPanel = null;
+      } else {
+        previousPanel = panel && { number: panel[1], letter: panel[2], block: block };
+      }
+    });
+    function imageDescription(img) {
+      if (img.alt.trim()) return img.alt.trim();
+      var next = img.nextSibling;
+      while (next && (next.nodeName === 'BR' || !next.textContent.trim()) && next.nodeName !== 'IMG') next = next.nextSibling;
+      if (!next && img.parentElement.tagName === 'LI') next = img.parentElement.nextElementSibling;
+      if (next) {
+        var caption = next.textContent.trim();
+        if ((next.matches && next.matches('.figcap, figcaption')) || /^图\s*\d/.test(caption)) {
+          return caption.slice(0, 120);
+        }
+      }
+      var example = img.closest('details.b-example');
+      return example ? example.querySelector('summary').textContent.trim() + ' 插图' : '本节插图';
+    }
+    host.querySelectorAll('.b-figure img, .b-text img, .b-example img').forEach(function (img) {
+      if (img.closest('a')) return;
+      img.style.removeProperty('max-width');
+      var description = imageDescription(img);
+      var link = document.createElement('a');
+      link.href = img.currentSrc || img.src;
+      link.className = 'tb-figure-link';
+      if (/\.svg(?:[?#]|$)/i.test(link.href)) link.classList.add('tb-vector-link');
+      link.title = '查看大图';
+      link.setAttribute('aria-label', '查看大图，' + description);
+      img.before(link);
+      link.appendChild(img);
+      link.addEventListener('click', function (e) {
+        if (!dialog.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        area.classList.remove('enlarged');
+        zoom.textContent = '放大';
+        zoom.setAttribute('aria-pressed', 'false');
+        preview.alt = description;
+        preview.src = link.href;
+        area.style.setProperty('--figure-width', img.naturalWidth + 'px');
+        dialog.showModal();
+        area.scrollTo(0, 0);
+      });
+    });
+    zoom.onclick = function () {
+      var enlarged = area.classList.toggle('enlarged');
+      zoom.textContent = enlarged ? '适应窗口' : '放大';
+      zoom.setAttribute('aria-pressed', String(enlarged));
+      if (!enlarged) area.scrollTo(0, 0);
+    };
+    document.getElementById('tb-viewer-close').onclick = function () { dialog.close(); };
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
   }
-  if (!ch || !sec) { fail('缺少章节参数'); return; }
+
+  function node(tag, text) {
+    var element = document.createElement(tag);
+    if (text != null) element.textContent = text;
+    return element;
+  }
+
+  function link(text, url) {
+    var element = node('a', text);
+    element.href = url;
+    return element;
+  }
+
+  function recovery(title, message, action, url) {
+    var panel = node('section');
+    panel.className = 'tb-recovery';
+    panel.append(node('h1', title), node('p', message), link(action, url));
+    host.replaceChildren(panel);
+  }
+
+  function readingUrl(chapter, section) {
+    return './textbook.html?' + new URLSearchParams({ ch: chapter, sec: section });
+  }
+
+  function renderReadingNavigation(index) {
+    var path = Object.entries(index).sort(function (a, b) { return a[1].chapter - b[1].chapter; })
+      .flatMap(function (entry) {
+        var id = entry[0], chapter = entry[1];
+        return [{ id: id, sec: 'intro', title: '第 ' + chapter.chapter + ' 章 · ' + chapter.title }]
+          .concat(chapter.sections.map(function (section) {
+            return { id: id, sec: String(section.sec), title: '§' + section.sec + ' ' + section.title };
+          }));
+      });
+    var current = path.findIndex(function (page) { return page.id === ch && page.sec === sec; });
+    if (current < 0) return;
+    var pages = path.filter(function (page) { return page.id === ch; });
+    var position = pages.indexOf(path[current]);
+    var locationLabel = position ? '第 ' + position + ' 节，共 ' + (pages.length - 1) + ' 节' : '本章导学';
+    document.getElementById('tb-location').textContent = locationLabel;
+    var sectionLinks = document.getElementById('tb-section-links');
+    pages.forEach(function (page, pageIndex) {
+      var currentPage = pageIndex === position;
+      var title = pageIndex ? page.title : '本章导学';
+      var label = currentPage ? node('span', title) : link(title, readingUrl(page.id, page.sec));
+      if (currentPage) label.setAttribute('aria-current', 'page');
+      var item = node('li');
+      item.append(label);
+      sectionLinks.append(item);
+    });
+    document.getElementById('tb-chapter-navigation').hidden = false;
+
+    var nav = document.getElementById('tb-pagenav');
+    function appendAdjacent(page, next) {
+      if (!page) return;
+      var direction = next ? '下一节 →' : '← 上一节';
+      var title = page.title;
+      if (page.sec === 'intro') {
+        direction = next ? '下一章导学 →' : '← 本章导学';
+        if (page.id === ch) title = index[ch].title;
+      } else if (page.id !== ch) {
+        direction = '← 上一章末节';
+      }
+      var target = link(null, readingUrl(page.id, page.sec));
+      if (next) target.className = 'tb-next';
+      target.rel = next ? 'next' : 'prev';
+      target.append(node('span', direction), node('strong', title));
+      nav.append(target);
+    }
+    appendAdjacent(path[current - 1], false);
+    appendAdjacent(path[current + 1], true);
+    nav.hidden = false;
+  }
+
+  function showCatalog(index, message) {
+    document.title = '课本目录 · 物含妙理';
+    var catalog = node('section');
+    catalog.className = 'tb-catalog';
+    var heading = node('header');
+    heading.append(node('h1', '课本目录'), node('p', message || '选择一章阅读导学，或展开本章小节。'));
+    var chapters = node('div');
+    chapters.className = 'tb-chapters';
+    Object.entries(index).sort(function (a, b) { return a[1].chapter - b[1].chapter; })
+      .forEach(function (entry) {
+        var id = entry[0], chapter = entry[1];
+        var card = node('article');
+        card.className = 'tb-chapter';
+        var title = node('h2');
+        title.append(node('small', '第 ' + chapter.chapter + ' 章'),
+          link(chapter.title, readingUrl(id, 'intro')));
+        var contents = node('details');
+        var sections = node('ul');
+        chapter.sections.forEach(function (section) {
+          var item = node('li');
+          item.append(link('§' + section.sec + ' ' + section.title, readingUrl(id, section.sec)));
+          sections.append(item);
+        });
+        contents.append(node('summary', '查看小节（' + chapter.sections.length + '）'), sections);
+        card.append(title, contents);
+        chapters.append(card);
+      });
+    catalog.append(heading, chapters);
+    host.replaceChildren(catalog);
+  }
+
+  if (location.protocol === 'file:') {
+    var localSite = 'http://127.0.0.1:8787';
+    document.querySelector('.tb-brand').href = localSite + '/';
+    document.getElementById('tb-back').href = localSite + '/?menu=physics#catalog';
+    document.getElementById('tb-login').href = localSite + '/classroom/';
+    recovery('从课程网站打开课本', '教材章节由课程网站加载。打开本机演示站的课本目录，或使用课程启动器显示的网址。',
+      ch ? '在课程网站打开本页' : '打开课本目录', localSite + '/learn/textbook.html' + location.search + location.hash);
+    return;
+  }
 
   /* 按需加载：只有当本小节确实含仿真/3D 场景时才拉 three 与 sims */
   function loadScript(src) {
@@ -140,49 +403,71 @@
     });
   }
 
-  var sectionUrl = '/learn/reading/' + ch + '/' + String(sec).replace('.', '-') + '.json';
-  Promise.all([
-    fetch(sectionUrl).then(function (r) { if (!r.ok) throw new Error('section'); return r.json(); }),
-    fetch('/learn/reading/index.json').then(function (r) { return r.json(); }),
-  ]).then(function (pair) {
+  function readJson(url) {
+    return fetch(url).then(function (response) {
+      if (!response.ok) throw new Error(url);
+      return response.json();
+    });
+  }
+
+  readJson('./reading/index.json').then(function (index) {
+    if (!ch) return showCatalog(index, sec ? '请选择小节所在的章节。' : '');
+    var chapter = Object.hasOwn(index, ch) ? index[ch] : null;
+    sec = sec || 'intro';
+    if (!chapter || (sec !== 'intro' && !chapter.sections.some(function (section) { return String(section.sec) === sec; }))) {
+      return showCatalog(index, '没有找到链接所指的章节。请从目录重新选择。');
+    }
+    var sectionUrl = './reading/' + ch + '/' + sec.replace('.', '-') + '.json';
+    return readJson(sectionUrl).then(function (data) { return [data, index]; });
+  }).then(function (pair) {
+    if (!pair) return;
     var data = pair[0], index = pair[1];
 
     /* 页头标题 + 并行入口（交互课堂 / 静态幻灯片）；导学页 data.sec 为 null，不拼 § 号 */
     var chapterLabel = '第 ' + data.chapter + ' 章 · ' + data.title;
     var secLabel = data.sec ? '§' + data.sec + ' ' + data.secTitle : data.secTitle;
-    document.title = secLabel + ' · ' + data.title;
+    document.title = secLabel + ' · ' + data.title + ' · 物含妙理';
     document.getElementById('tb-title').innerHTML =
       secLabel + '<small>' + chapterLabel + '</small>';
+    document.getElementById('tb-catalog-link').hidden = false;
     var links = document.getElementById('tb-links');
     if (data.courseId) {
+      var from = q.get('from');
+      var course = data.courseIds && data.courseIds.includes(from) ? from : data.courseId;
       var live = document.createElement('a');
       live.className = 'tb-live';
-      live.href = '/?course=' + data.courseId;
+      live.href = '/?course=' + encodeURIComponent(course);
       live.textContent = '▶ 交互课堂';
       var slides = document.createElement('a');
-      slides.href = '/slides.html?course=' + data.courseId;
+      slides.href = '/slides.html?course=' + encodeURIComponent(course);
       slides.textContent = '📑 静态幻灯片';
+      var homework = link('作业', '/classroom/?lesson=' + encodeURIComponent(course));
       links.insertBefore(slides, links.firstChild);
       links.insertBefore(live, links.firstChild);
+      slides.after(homework);
+    } else if (data.homeworkLessonId) {
+      links.prepend(link('作业', '/classroom/?lesson=' + encodeURIComponent(data.homeworkLessonId)));
     }
 
-    /* 上一节 / 下一节 / 本章导学 */
-    var chInfo = index[ch];
-    if (chInfo) {
-      var secs = chInfo.sections.map(function (s) { return String(s.sec); });
-      var i = secs.indexOf(String(sec));
-      var nav = document.getElementById('tb-pagenav');
-      nav.style.display = '';
-      var prev = document.getElementById('tb-prev');
-      var next = document.getElementById('tb-next');
-      var intro = document.getElementById('tb-intro');
-      if (i > 0) { prev.href = '/learn/textbook.html?ch=' + ch + '&sec=' + secs[i - 1]; }
-      else { var p = document.createElement('span'); prev.replaceWith(p); }
-      if (i >= 0 && i < secs.length - 1) { next.href = '/learn/textbook.html?ch=' + ch + '&sec=' + secs[i + 1]; }
-      else if (String(sec) === 'intro' && secs.length) { next.href = '/learn/textbook.html?ch=' + ch + '&sec=' + secs[0]; }
-      else { var n2 = document.createElement('span'); next.replaceWith(n2); }
-      intro.href = '/learn/textbook.html?ch=' + ch + '&sec=intro';
+    var discussion = document.getElementById('tb-discussion');
+    discussion.href = '/classroom/?chapter=' + encodeURIComponent(ch);
+    discussion.hidden = false;
+    if (data.sec) {
+      import('/labs/lab-experiments.js').then(function (catalog) {
+        var section = String(data.sec);
+        var experiments = catalog.labExperiments.filter(function (entry) {
+          return entry.section === section || entry.related?.includes(section);
+        });
+        var multiple = experiments.length > 1;
+        experiments.forEach(function (experiment) {
+          var view = experiment.sectionViews?.[section];
+          var entry = link(multiple ? experiment.title : '三维实验', catalog.experimentUrl(experiment.id, view));
+          if (multiple) entry.className = 'tb-experiment';
+          discussion.before(entry);
+        });
+      }).catch(function () { /* 教材可独立于实验目录加载。 */ });
     }
+    renderReadingNavigation(index);
 
     /* 按需加载仿真/3D 依赖，然后渲染 */
     var jobs = [];
@@ -202,19 +487,7 @@
     return Promise.all(jobs.map(function (j) { return j.catch(function () {}); })).then(function () {
       host.innerHTML = '';
       window.Renderer.render(data, host);
-      /* 滚动渐显：渲染器给内容块加 .reveal（opacity:0），要靠 IntersectionObserver
-         在进入视口时补 .visible；观察器不可用时直接全部显示，保证内容兜底可见 */
-      var revealEls = host.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-          });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        revealEls.forEach(function (n) { io.observe(n); });
-      } else {
-        revealEls.forEach(function (n) { n.classList.add('visible'); });
-      }
+      enableFigureViewer();
       if (window.renderMathInElement) {
         window.renderMathInElement(host, { throwOnError: false, delimiters: [
           { left: '\\[', right: '\\]', display: true },
@@ -227,8 +500,12 @@
       window.TextbookAsk && window.TextbookAsk.attach(host, {
         chapter: chapterLabel, section: secLabel,
       });
+      window.TextbookKnowledge.attach(data, host);
     });
-  }).catch(function () { fail('本小节内容加载失败'); });
+  }).catch(function () {
+    if (ch) recovery('教材小节加载失败', '可以回到课本目录重新选择。', '返回课本目录', './textbook.html');
+    else recovery('课本目录加载失败', '请确认课程网站正在运行，再试一次。', '重新加载目录', './textbook.html');
+  });
 })();
 </script>
 </body>

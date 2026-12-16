@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% For a bound inverse-square orbit r=p/(1+e cos theta). The Sun is at
+% the focus O, not at the geometric center. v follows dr/dtheta; a is
+% radial inward (a_theta=0) even when the velocity has two components.
+\begin{tikzpicture}
+  \def\p{2.35}\def\ecc{.48}\def\thetaP{35}
+  \pgfmathsetmacro{\radiusP}{\p/(1+\ecc*cos(\thetaP))}
+  \pgfmathsetmacro{\drdt}{\p*\ecc*sin(\thetaP)/(1+\ecc*cos(\thetaP))^2}
+  \pgfmathsetmacro{\vx}{\drdt*cos(\thetaP)-\radiusP*sin(\thetaP)}
+  \pgfmathsetmacro{\vy}{\drdt*sin(\thetaP)+\radiusP*cos(\thetaP)}
+  \pgfmathsetmacro{\directionV}{atan2(\vy,\vx)}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (\thetaP:\radiusP);
+  \draw[fig axis] (0,0)--(2.78,0) node[below] {$x$};
+  \draw[thick,domain=-28:86,samples=59,variable=\t]
+    plot ({\p*cos(\t)/(1+\ecc*cos(\t))},{\p*sin(\t)/(1+\ecc*cos(\t))});
+  \draw[fig guide] (O)--(P);
+  \draw[figblue,thick,->] (O)--($(O)!.58!(P)$) node[midway,above left] {$\mathbf r$};
+  \draw[fig red,->] (P)--++({\thetaP+180}:.54) node[below right] {$\mathbf a$};
+  \draw[fig blue,->] (P)--++(\directionV:.92) node[above right] {$\mathbf v$};
+  \draw (.44,0) arc[start angle=0,end angle=\thetaP,radius=.44];
+  \node at (17.5:.66) {$\theta$};
+  \fill (O) circle(1.5pt) node[below left] {$O,\ m'$};
+  \fill (P) circle(1.6pt) node[right] {$P,\ m$};
+  \begin{scope}[shift={(3.44,.62)}]
+    \draw[figmuted,thick,->] (0,0)--(\thetaP:.78) node[right] {$\mathbf e_r$};
+    \draw[figmuted,thick,->] (0,0)--({\thetaP+90}:.78) node[above] {$\mathbf e_\theta$};
+    \node at (.18,-.57) {$a_\theta=0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

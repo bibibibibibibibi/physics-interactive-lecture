@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Both diagrams use N=6 equal phasors of length A0. A full-turn phase
+% step keeps all six parallel. A pi/3 step gives a closed regular hexagon.
+% In general exact cancellation requires k' not divisible by N.
+\begin{tikzpicture}[line width=.8pt]
+  \begin{scope}
+    \node at (2.22,1.33) {(a) $\Delta\varphi=2k\pi$};
+    \foreach \i in {0,...,5}{
+      \draw[fig blue,->] ({.74*\i},.47) -- ({.74*(\i+1)},.47);
+    }
+    \draw[fig red,->] (0,-.03) -- (4.44,-.03);
+    \node[below,text=figred] at (2.22,-.04) {$A=6A_0$};
+  \end{scope}
+  \begin{scope}[shift={(6.25,-.49)}]
+    \node at (.37,1.82) {(b) $\Delta\varphi=\pi/3$};
+    \coordinate (v0) at (0,0);
+    \foreach \i in {0,...,5}{
+      \pgfmathtruncatemacro{\j}{\i+1}
+      \coordinate (v\j) at ($(v\i)+(60*\i:.74)$);
+      \draw[fig blue,->] (v\i) -- (v\j);
+    }
+    \fill[figred] (v0) circle[radius=1.75pt] node[below left] {$O$};
+    \node[right,text=figred] at (1.18,.64) {$A=0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

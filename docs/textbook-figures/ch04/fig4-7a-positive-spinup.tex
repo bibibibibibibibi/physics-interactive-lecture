@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Axis +z is upward; positive rotation moves the near rim to the right.
+% omega_2>omega_1>0, with both vectors drawn on parallel copies of the axis.
+\begin{tikzpicture}
+  \draw[figmuted] (0,0) ellipse[x radius=1.50,y radius=.38];
+  \draw[fig blue,->] ({1.5*cos(206)},{.38*sin(206)})
+    arc[start angle=206,end angle=325,x radius=1.50,y radius=.38];
+  \draw[fig axis] (0,-.53)--(0,1.68) node[above] {$z$};
+  \draw[figblue,very thick,->] (-.67,.06)--++(0,.76)
+     node[above left] {$\omega_1$};
+  \draw[figblue,very thick,->] (.67,.06)--++(0,1.34)
+     node[above right] {$\omega_2$};
+  \node at (0,-.83) {$\omega_2>\omega_1>0,\quad \alpha>0$};
+\end{tikzpicture}
+\end{document}

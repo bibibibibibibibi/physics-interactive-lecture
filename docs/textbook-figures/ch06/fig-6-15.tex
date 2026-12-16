@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% A closed pillbox crosses the upper plate and polarized interface.
+% The outward D flux equals enclosed FREE charge; in a linear isotropic
+% dielectric D, P and E are parallel. The three arrows indicate direction only.
+\begin{tikzpicture}
+  \draw[thick,fill=figmuted!13] (0,0) rectangle (5.30,.23);
+  \draw[thick,fill=figmuted!13] (0,2.10) rectangle (5.30,2.33);
+  \draw[figmuted,fill=figblue!9] (0,.26) rectangle (5.30,2.07);
+  \foreach \x in {.27,1.21,2.15,3.09,4.03,4.97}{
+    \node[text=figred,inner sep=0pt] at (\x,2.22) {$+$};
+    \node[text=figblue,inner sep=0pt] at (\x,1.91) {$-$};
+    \node[text=figred,inner sep=0pt] at (\x,.43) {$+$};
+    \node[text=figblue,inner sep=0pt] at (\x,.11) {$-$};
+  }
+  \foreach \y/\s/\c in {2.23/{+\sigma_0}/figred,1.90/{-\sigma'}/figblue,
+                        .43/{+\sigma'}/figred,.09/{-\sigma_0}/figblue}{
+    \node[right,text=\c] at (5.36,\y) {$\s$};
+  }
+  \draw[fig blue,dash pattern=on 3pt off 2pt] (2.75,1.20) rectangle (4.47,3.00);
+  \node[above,text=figblue] at (3.61,3.00) {高斯面 $S$};
+  \foreach \x/\v in {.56/D,1.46/P,2.36/E}{
+    \draw[fig blue,->] (\x,1.74)--(\x,.72) node[right,text=figblue] {$\mathbf{\v}$};
+  }
+\end{tikzpicture}
+\end{document}

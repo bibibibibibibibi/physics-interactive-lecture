@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=2.60cm,y=.77cm]
+  \def\shift{.20}
+  \draw[fig axis] (-.06,0)--(2.97,0) node[right] {$x$};
+  \draw[fig axis] (0,-1.36)--(0,1.50) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[fig blue,domain=0:2.88,samples=131,smooth,variable=\x]
+    plot ({\x},{cos(360*(\x-.25))});
+  \draw[fig red,densely dashed,domain=0:2.88,samples=131,smooth,variable=\x]
+    plot ({\x},{cos(360*(\x-.25-\shift))});
+  \draw[fig guide] (1.25,1)--(1.25,1.76)
+    ({1.25+\shift},1)--({1.25+\shift},1.76);
+  \draw[figmuted,<->] (1.25,1.66)--({1.25+\shift},1.66)
+    node[midway,above] {$\Delta x=u\,\Delta t$};
+  \draw[fig guide] (.75,-1)--(.75,-1.72) (1.75,-1)--(1.75,-1.72);
+  \draw[figmuted,<->] (.75,-1.62)--(1.75,-1.62) node[midway,below] {$\lambda$};
+  \draw[fig blue] (.23,2.74)--(.45,2.74) node[right] {$t_0$};
+  \draw[fig red,densely dashed] (1.02,2.74)--(1.24,2.74) node[right] {$t_0+\Delta t$};
+\end{tikzpicture}
+\end{document}

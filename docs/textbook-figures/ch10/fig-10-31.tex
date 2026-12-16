@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% At t=T the first front has radius uT about S1. The next front has
+% just been emitted at S2, displaced by v_s T. The spacing along +x
+% is the distance from S2 to the forward intersection A.
+\begin{tikzpicture}[x=.87cm,y=.87cm]
+  \def\front{2.18}
+  \def\shift{.94}
+  \coordinate (S1) at (0,0);
+  \coordinate (S2) at (\shift,0);
+  \coordinate (A) at (\front,0);
+  \draw[figmuted,thin,densely dashed] (-1.96,0)--(3.98,0);
+  \draw[figblue,thick] (S1) circle[radius={\front*.87cm}];
+  \draw[figblue,thin,->] (S1)--(132:\front) node[midway,above left,text=figblue] {$uT$};
+  \node[above right,text=figblue] at (49:\front) {第一道波前};
+  \draw[figred,thick,->] (S2)--(2.97,0) node[right,text=figred] {波源前进方向};
+  \fill (S1) circle[radius=1.6pt] node[below left] {$S_1$};
+  \fill[figred] (S2) circle[radius=1.8pt] node[above,text=figred] {$S_2$};
+  \fill[figblue] (A) circle[radius=1.8pt] node[above right,text=figblue] {$A$};
+  \draw[fig guide] (S1)--(0,-1.35) (S2)--(\shift,-1.35) (A)--(\front,-1.35);
+  \draw[figmuted,thin,<->] (0,-1.35)--(\shift,-1.35) node[midway,below] {$v_{\rm s}T$};
+  \draw[figred,thick,<->] (\shift,-1.35)--(\front,-1.35)
+    node[right,text=figred] {$\lambda'=(u-v_{\rm s})T$};
+\end{tikzpicture}
+\end{document}

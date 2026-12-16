@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Same crystal and incident field as Fig. 11-68; the analyzer now transmits +y.
+\begin{tikzpicture}
+  \def\amplitude{2.75}
+  \def\angleToAxis{33}
+  \coordinate (base) at (0,0);
+  \coordinate (total) at (0,\amplitude);
+  \coordinate (e) at ({-\amplitude*sin(\angleToAxis)*cos(\angleToAxis)},
+                       {\amplitude*cos(\angleToAxis)^2});
+  \coordinate (o) at ({\amplitude*sin(\angleToAxis)*cos(\angleToAxis)},
+                       {\amplitude*sin(\angleToAxis)^2});
+  \coordinate (baseE) at (2.35,0);
+  \coordinate (baseO) at (3.20,0);
+  \coordinate (pe) at (baseE|-e);
+  \coordinate (po) at (baseO|-o);
+  \draw[fig guide] ({90+\angleToAxis}:3.30) node[above left] {$Z$}
+    --({\angleToAxis-90}:.94) node[below right] {$Z'$（光轴）};
+  \draw[fig guide] (base)--(0,3.26) node[above] {$N,\,N'$};
+  \draw[fig guide] (e)--(total)--(o) (e)--(pe) (o)--(po)
+    (base)--(3.42,0);
+  \draw[figink,thick,->] (base)--(total) node[above left] {$A$};
+  \draw[fig blue,->] (base)--(e) node[left,text=figblue] {$A_{\mathrm e}$};
+  \draw[fig red,->] (base)--(o) node[above right,text=figred] {$A_{\mathrm o}$};
+  \draw[figink,thin] (90:.52) arc[start angle=90,delta angle=\angleToAxis,radius=.52];
+  \node at ({90+\angleToAxis/2}:.77) {$\theta$};
+  % Offset the two parallel arrows laterally so that neither hides the other.
+  \draw[fig blue,->] (baseE)--(pe);
+  \draw[fig red,->] (baseO)--(po);
+  \node[below,text=figblue] at (baseE) {$A_{2\mathrm e}$};
+  \node[below,text=figred] at (baseO) {$A_{2\mathrm o}$};
+\end{tikzpicture}
+\end{document}

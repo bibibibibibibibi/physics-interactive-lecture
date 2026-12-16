@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Uniform slit of width b, Fraunhofer observation, u=b sin(theta)/lambda.
+\begin{tikzpicture}
+  \begin{axis}[
+    textbook axes, width=9.4cm,height=4.85cm,
+    xmin=-3.2,xmax=3.2,ymin=0,ymax=1.08,
+    xtick={-3,-2,-1,0,1,2,3},ytick={0,.5,1},
+    xlabel={$b\sin\theta/\lambda$},ylabel={$I/I(0)$},
+    domain=-3.2:3.2,samples=321,
+    declare function={slit(\u)=ifthenelse(abs(\u)<.0001,1,
+      (sin(180*abs(\u))/(pi*max(.0001,abs(\u))))^2);},
+  ]
+    \addplot[figblue,thick] {slit(x)};
+    % The first secondary maximum solves tan(pi*u)=pi*u.
+    \fill[figred] (axis cs:1.43030,.04719) circle[radius=1.35pt];
+    \draw[figmuted,thin] (axis cs:1.45,.08)--(axis cs:1.73,.29);
+    \node[anchor=south,align=center,font=\footnotesize] at (axis cs:1.85,.29)
+      {第一旁瓣\\$4.72\%$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

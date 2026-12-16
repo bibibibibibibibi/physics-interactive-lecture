@@ -1,0 +1,37 @@
+% #1 label at the top of the row, #2 phi1, #3 phi2 in degrees,
+% #4 second amplitude relative to the first. Both panels use t=0.
+\newcommand{\phaseComparison}[4]{%
+  \node[anchor=west,font=\sffamily\small\bfseries] at (-1.38,1.52) {#1};
+  \draw[figmuted!50,thin] (0,0) circle[radius=1.05cm];
+  \draw[fig axis] (-1.19,0) -- (1.39,0) node[right] {$x$};
+  \draw[fig axis] (0,-1.17) -- (0,1.21);
+  \node[below left] at (0,0) {$O$};
+  \coordinate (first) at ({1.05*cos(#2)},{1.05*sin(#2)});
+  \coordinate (second) at ({1.05*#4*cos(#3)},{1.05*#4*sin(#3)});
+  \draw[fig blue,->] (0,0) -- (first);
+  \draw[figred,thick,dashed,->] (0,0) -- (second);
+  \fill[figblue] (first) circle[radius=1.2pt];
+  \fill[figred] (second) circle[radius=1.2pt];
+  \draw[figblue,thin,densely dotted] (first) -- ({1.05*cos(#2)},0);
+  \draw[figred,thin,densely dotted] (second) -- ({1.05*#4*cos(#3)},0);
+  \draw[fig axis] (2.12,-1.15) -- (2.12,1.13) node[above] {$x$};
+  \draw[fig axis] (2.12,0) -- (8.15,0) node[right] {$t$};
+  \node[below left,inner sep=1pt] at (2.12,0) {$0$};
+  \foreach \phaseTick/\timeLabel in {90/\tfrac{T}{4},180/\tfrac{T}{2},270/\tfrac{3T}{4},360/T} {
+    \draw[figmuted,thin] ({2.12+5.68*\phaseTick/360},.045) -- ++(0,-.09);
+    \node[below=1pt,inner sep=1pt,font=\footnotesize]
+      at ({2.12+5.68*\phaseTick/360},0) {$\timeLabel$};
+  }
+  \draw[fig blue] plot[domain=0:360,variable=\degrees,samples=181]
+    ({2.12+5.68*\degrees/360},{1.05*cos(\degrees+#2)});
+  \draw[figred,thick,dashed] plot[domain=0:360,variable=\degrees,samples=181]
+    ({2.12+5.68*\degrees/360},{1.05*#4*cos(\degrees+#3)});
+  \fill[figblue] (2.12,{1.05*cos(#2)}) circle[radius=1.4pt];
+  \fill[figred] (2.12,{1.05*#4*cos(#3)}) circle[radius=1.4pt];
+}
+\newcommand{\phaseLegend}{%
+  \draw[fig blue,->] (2.4,1.64)--(2.81,1.64);
+  \node[anchor=west] at (2.87,1.64) {$\boldsymbol A_1$, $x_1(t)$};
+  \draw[figred,thick,dashed,->] (4.77,1.64)--(5.18,1.64);
+  \node[anchor=west] at (5.24,1.64) {$\boldsymbol A_2$, $x_2(t)$};
+}

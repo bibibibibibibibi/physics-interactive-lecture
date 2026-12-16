@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[thick] (0,-1.5)--(0,-.65) (0,-.51)--(0,.51) (0,.65)--(0,1.5);
+\draw[thick] (3,-1.5)--(3,1.5);
+\fill[figred] (-1.85,0) circle (.045) node[left] {$S$};
+\fill[figred] (-1.85,-.85) circle (.045) node[left] {$S'$};
+\draw[fig guide] (-1.85,0)--(3,0) node[right] {$O$};
+\node[right] at (0,.65) {$S_1$};\node[right] at (0,-.73) {$S_2$};
+\end{tikzpicture}
+\end{document}

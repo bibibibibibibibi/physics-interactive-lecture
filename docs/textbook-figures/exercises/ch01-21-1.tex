@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (39:2.1);
+  \coordinate (B) at (-18:2.1);
+  \draw[thick] (O) circle[radius=2.1];
+  \draw (A)--(O)--(B);
+  \draw (-18:.71) arc[start angle=-18,end angle=39,radius=.71];
+  \node[right] at (10.5:.72) {$\Delta\theta$};
+  \node[left] at (O) {$O$};
+  \node[above right] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  % The body turns clockwise from A to B at constant speed.
+  \draw[fig axis] (A)--++(-51:2.1) node[below] {$\mathbf v_1$};
+  \draw[fig axis] (B)--++(-108:2.1) node[below right] {$\mathbf v_2$};
+\end{tikzpicture}
+\end{document}

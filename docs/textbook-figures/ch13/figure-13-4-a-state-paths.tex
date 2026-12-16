@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[
+  process/.style={postaction={decorate},decoration={markings,
+    mark=at position .58 with {\arrow{Stealth}}}}]
+  \coordinate (A) at (0,3.1);
+  \coordinate (B) at (3.2,0);
+  \draw[fig blue,process] (A) .. controls (1.55,2.96) and (2.91,1.53) .. (B);
+  \draw[fig red,process] (A) .. controls (.38,1.52) and (1.66,.18) .. (B);
+  \node[above right,text=figblue] at (2.32,2.00) {$C$};
+  \node[below left,text=figred] at (1.27,.94) {$D$};
+  \fill[figink] (A) circle (1.85pt) node[above left] {$A$};
+  \fill[figink] (B) circle (1.85pt) node[below right] {$B$};
+\end{tikzpicture}
+\end{document}

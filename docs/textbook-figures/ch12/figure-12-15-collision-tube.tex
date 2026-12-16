@@ -1,0 +1,56 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \def\diameter{0.52}
+  \pgfmathsetmacro{\radius}{\diameter/2}
+  \pgfmathsetlengthmacro{\tubewidth}{2*\diameter cm}
+  \pgfmathsetlengthmacro{\outlinedwidth}{\tubewidth+0.9pt}
+  \coordinate (start) at (-4.10,-1.65);
+  \coordinate (first) at (-1.35,0.75);
+  \coordinate (second) at (2.30,-1.68);
+  \coordinate (finish) at (3.10,2.25);
+
+  % The moving center defines a broken path. Other centers within distance d
+  % of the path are in the collision region's planar projection.
+  \draw[figblue,line cap=butt,line join=round,line width=\outlinedwidth]
+    (start) -- (first) -- (second) -- (finish);
+  \draw[figblue!11,line cap=butt,line join=round,line width=\tubewidth]
+    (start) -- (first) -- (second) -- (finish);
+  \draw[fig guide,line width=0.6pt]
+    (start) -- (first) -- (second) -- (finish);
+  \foreach \from/\to in {start/first,first/second,second/finish} {
+    \draw[fig blue,->] ($(\from)!0.21!(\to)$) -- ($(\from)!0.4!(\to)$);
+  }
+
+  \foreach \x/\y in {-4.15/1.86,-3.35/0.88,-2.75/2.05,-0.46/2.05,
+      0.85/0.92,1.28/0.27,2.21/2.02,3.82/1.72,3.83/-0.68,
+      4.34/-0.12,3.62/-2.26,0.72/-2.49,-0.48/-2.35,
+      -1.37/-1.88,-1.41/-0.82,-2.59/-2.22,-4.55/-0.67} {
+    \filldraw[fill=figmuted!16,draw=figmuted,line width=0.65pt]
+      (\x,\y) circle[radius=\radius];
+  }
+  \foreach \center/\dx/\dy in {first/0/0.52,second/0.46/-0.24249} {
+    \filldraw[fill=figred!19,draw=figred,line width=0.84pt]
+      ($(\center)+(\dx,\dy)$) circle[radius=\radius];
+    \draw[figred,densely dashed,line width=0.84pt]
+      (\center) circle[radius=\radius];
+  }
+  \filldraw[fill=figblue!27,draw=figblue,line width=0.95pt]
+    (start) circle[radius=\radius] node[below left=1.8pt] {$\alpha$};
+
+  % Mark both sides of the tube measured perpendicular to a straight segment.
+  \coordinate (midpoint) at ($(first)!0.48!(second)$);
+  \coordinate (upper) at ($(midpoint)+(56.34:\diameter)$);
+  \coordinate (lower) at ($(midpoint)+(-123.66:\diameter)$);
+  \draw[<->,figink,thin] (midpoint) -- node[left=1pt] {$d$} (upper);
+  \draw[<->,figink,thin] (midpoint) -- node[right=1pt] {$d$} (lower);
+
+  % A separate diameter marker for a background molecule.
+  \draw[figmuted,thin] ($(-1.37,-1.88)+(-\radius,0)$) -- +(0,-0.92);
+  \draw[figmuted,thin] ($(-1.37,-1.88)+(\radius,0)$) -- +(0,-0.92);
+  \draw[<->,figink,thin]
+    ($(-1.37,-2.67)+(-\radius,0)$) -- node[below=1pt] {$d$}
+    ($(-1.37,-2.67)+(\radius,0)$);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% A uniform rectangular lamina swings about a horizontal axle through O.
+% Its centroid C is the geometric centre; mg is vertical in the lab frame.
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \begin{scope}[rotate=29]
+    \path[draw=figblue,thick,fill=figblue!9] (-.54,.30) rectangle (.54,-2.90);
+    \coordinate (C) at (0,-1.30);
+    \draw[figmuted,densely dashed] (O)--(C) node[midway,right] {$\ell$};
+  \end{scope}
+  \draw[fig guide] (O)--(0,-3.0);
+  \draw[figgold,->] (0,-.71) arc[start angle=-90,end angle=-61,radius=.71];
+  \node[figgold] at (-.34,-.91) {$\theta$};
+  \draw[fill=white,thick] (O) circle[radius=.08];
+  \fill (O) circle[radius=.027];
+  \node[above left] at (-.24,.08) {$O$};
+  \fill[figred] (C) circle[radius=1.7pt] node[above right] {$C$};
+  \draw[fig red,->] (C)--++(0,-1.18);
+  \node[right,text=figred] at ($(C)+(.04,-.83)$) {$m\boldsymbol g$};
+\end{tikzpicture}
+\end{document}

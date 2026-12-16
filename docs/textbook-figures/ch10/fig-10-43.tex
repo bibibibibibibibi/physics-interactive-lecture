@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Wavelength boundaries use the adjacent textbook table's convention.
+% The horizontal coordinate measures orders of magnitude in vacuum.
+% Microwave/THz wavelengths may overlap the near end of the infrared.
+\begin{tikzpicture}[x=.59cm,y=1cm]
+  \pgfmathsetmacro{\redEdge}{12-log10(760)}
+  \pgfmathsetmacro{\violetEdge}{12-log10(400)}
+  \pgfmathsetmacro{\uvEdge}{12-log10(5)}
+  \pgfmathsetmacro{\xrayEdge}{12-log10(.04)}
+  \path[draw=figmuted,fill=figblue!15] (0,0) rectangle (6,.63);
+  \path[draw=figmuted,fill=figred!14] (6,0) rectangle (\redEdge,.63);
+  \path[draw=figmuted,fill=orange!65] (\redEdge,0) rectangle (\violetEdge,.63);
+  \path[draw=figmuted,fill=violet!13] (\violetEdge,0) rectangle (\uvEdge,.63);
+  \path[draw=figmuted,fill=figblue!23] (\uvEdge,0) rectangle (\xrayEdge,.63);
+  \path[draw=figmuted,fill=figgold!18] (\xrayEdge,0) rectangle (17,.63);
+  \draw[figblue,densely dashed,thin] (6,.63)--(7,.63);
+  \node at (3,.31) {无线电波};
+  \node at ({(6+\redEdge)/2},.31) {红外};
+  \node[inner sep=0] at ({(\violetEdge+\uvEdge)/2},.31) {紫外};
+  \node at ({(\uvEdge+\xrayEdge)/2},.31) {X 射线};
+  \node at ({(\xrayEdge+17)/2},.31) {$\gamma$ 射线};
+  \draw[figmuted,thin] (\redEdge,.65)--(8.3,1.08) (\violetEdge,.65)--(10.5,1.08);
+  \node[align=center] at (9.4,1.40) {可见光\quad $400$–$760\,\mathrm{nm}$};
+  \draw[fig axis] (0,-.24)--(17.3,-.24);
+  \foreach \decade/\label in {0/1\,\mathrm{km},3/1\,\mathrm{m},6/1\,\mathrm{mm},9/1\,\mathrm{\mu m},12/1\,\mathrm{nm},15/1\,\mathrm{pm}} {
+    \draw (\decade,-.24)--(\decade,-.33) node[below,inner sep=1pt,font=\footnotesize] {$\label$};
+  }
+  \node at (8.5,-.94) {真空波长递减\quad 频率递增};
+\end{tikzpicture}
+\end{document}

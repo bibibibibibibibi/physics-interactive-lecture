@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Angular extent is exaggerated. Upper/lower tensions follow the distinct
+% tangents at +delta/2 and -delta/2. Both have an inward normal component.
+% At impending counterclockwise slip, tangent +x points up and friction down.
+\begin{tikzpicture}
+  \def\rad{1.73}\def\half{13}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-\half:\rad);
+  \coordinate (B) at (\half:\rad);
+  \coordinate (M) at (0:\rad);
+  \draw[figmuted] (-48:\rad) arc[start angle=-48,end angle=48,radius=\rad];
+  \draw[fig guide] (A)--(O)--(B);
+  \draw (-\half:.68) arc[start angle=-\half,end angle=\half,radius=.68];
+  \node[right] at (.70,0) {$\mathrm d\theta$};
+  \fill (O) circle(1.2pt) node[left] {$O$};
+  \draw[very thick] (A) arc[start angle=-\half,end angle=\half,radius=\rad];
+  \draw[fig blue,->] (A)--++({270-\half}:.89) node[below left] {$F_{\mathrm T}(\theta)$};
+  \draw[fig blue,->] (B)--++({90+\half}:1.10) node[above] {$F_{\mathrm T}(\theta+\mathrm d\theta)$};
+  \draw[fig red,->] (M)--++(.91,0) node[right] {$F_{\mathrm N}$};
+  \draw[figgold,thick,->] (M)--++(0,-.72) node[below right] {$F_{\mathrm f}$};
+  \draw[figmuted,->] (3.23,.39)--++(0,.61) node[above] {$x$};
+  \draw[figmuted,->] (3.23,.39)--++(.66,0) node[right] {$y$};
+\end{tikzpicture}
+\end{document}

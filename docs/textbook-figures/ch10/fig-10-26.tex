@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% A longitudinal-displacement graph: xi(0)=0 and dxi/dx(l)=0.
+% The two extreme time snapshots have opposite signs.
+\begin{tikzpicture}[x=5.5cm,y=1cm]
+  \node[anchor=west] at (0,.65) {封闭端：位移波节};
+  \node[anchor=east] at (1,.65) {开口端：位移波腹};
+  \foreach \harmonic/\row in {1/0,3/-1.10,5/-2.20}{
+    \begin{scope}[shift={(0,\row)}]
+      \draw[figmuted,thin] (1,.43)--(0,.43)--(0,-.43)--(1,-.43);
+      \draw[figink,very thick] (0,-.43)--(0,.43);
+      \draw[figmuted,thin] (0,0)--(1,0);
+      \draw[figmuted,dashed,domain=0:1,samples=101]
+        plot (\x,{-.32*sin(90*\harmonic*\x)});
+      \draw[fig blue,domain=0:1,samples=101]
+        plot (\x,{.32*sin(90*\harmonic*\x)});
+      \pgfmathtruncatemacro{\lastNode}{(\harmonic-1)/2}
+      \foreach \j in {0,...,\lastNode}{
+        \fill[figink] ({2*\j/\harmonic},0) circle[radius=1.4pt];
+      }
+      \ifnum\harmonic=1
+        \node[anchor=west] at (1.035,0) {$\ell=\lambda/4$};
+      \else
+        \node[anchor=west] at (1.035,0) {$\ell=\harmonic\lambda/4$};
+      \fi
+    \end{scope}
+  }
+  \node[below] at (.56,-2.70) {实、虚线为相隔半周期的纵向位移分布};
+\end{tikzpicture}
+\end{document}

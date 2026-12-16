@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Both speeds are relative to stationary air; sound from A travels right,
+% sound from B travels left. The observer moves right between A and B.
+\begin{tikzpicture}
+  \draw[fig guide] (-.3,0)--(7.65,0);
+  \foreach \x/\label in {.25/A,3.73/O,7.13/B}{
+    \fill (\x,0) circle[radius=2.2pt] node[below] {$\label$};
+  }
+  \node[above] at (.25,.06) {静止汽笛};
+  \node[below] at (.25,-.45) {$500\,\mathrm{Hz}$};
+  \node[below] at (3.73,-.45) {观察者};
+  \node[below] at (7.13,-.45) {$500\,\mathrm{Hz}$};
+  \draw[figred,thick,->] (3.73,.43)--(4.63,.43) node[midway,above] {$30\,\mathrm{m/s}$};
+  \draw[figred,thick,->] (7.13,.43)--(8.48,.43) node[midway,above] {$60\,\mathrm{m/s}$};
+  \draw[fig blue,->] (.92,0)--(2.80,0) node[midway,above,text=figblue] {$u$};
+  \draw[fig blue,->] (6.60,0)--(4.72,0) node[midway,below,text=figblue] {$u$};
+  \node at (3.7,-1.13) {$u=330\,\mathrm{m/s}$};
+\end{tikzpicture}
+\end{document}

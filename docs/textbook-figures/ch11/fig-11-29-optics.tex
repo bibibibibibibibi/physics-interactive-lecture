@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% (a) Each sampled aperture point contributes a secondary wave to a finite-distance P.
+% (b) lens x=4.4, focal length 2.5, incident diffraction slope 0.18,
+% so the screen point is (6.9,0.45), including the undeflected central ray.
+\begin{tikzpicture}[ray/.style={thick,postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth}}}}]
+  \foreach \y in {0,-3.16}{
+    \begin{scope}[yshift=\y cm]
+      \draw[very thick] (2,-.94)--(2,-.54) (2,.54)--(2,.94);
+      \draw[very thick] (6.9,-.94)--(6.9,.94);
+      \node[below] at (2,-.95) {孔径};
+    \end{scope}
+  }
+  \node[anchor=west] at (-.62,1.25) {(a) 菲涅耳衍射};
+  \coordinate (S) at (-.35,0); \coordinate (P) at (6.9,.35);
+  \foreach \h in {-.41,0,.41}{
+    \draw[ray,figblue] (S)--(2,\h); \draw[ray,figred] (2,\h)--(P);
+  }
+  \fill (S) circle(1.5pt) node[below] {$S$};
+  \fill (P) circle(1.5pt) node[right] {$P$};
+  \node[below] at (6.9,-.95) {观察屏};
+  \begin{scope}[yshift=-3.16cm]
+    \node[anchor=west] at (-.62,1.22) {(b) 夫琅禾费衍射};
+    \draw[fig guide] (1.88,0)--(7.05,0);
+    \draw[figblue,thick,fill=figblue!10] (4.4,-1) .. controls (4.18,-.48) and (4.18,.48) .. (4.4,1)
+       .. controls (4.62,.48) and (4.62,-.48) .. cycle;
+    \foreach \h in {-.432,0,.432}{
+      \draw[ray,figink] (-.35,\h)--(2,\h);
+      \draw[ray,figblue] (2,\h)--(4.4,{\h+.432});
+      \draw[ray,figblue] (4.4,{\h+.432})--(6.9,.45);
+    }
+    \fill (6.9,.45) circle(1.5pt) node[right] {$Q$};
+    \node[below] at (4.4,-1) {会聚透镜};
+    \node[below] at (6.9,-.95) {后焦面};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

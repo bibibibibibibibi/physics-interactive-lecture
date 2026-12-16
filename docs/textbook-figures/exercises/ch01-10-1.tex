@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=.56cm,y=.56cm]
+  % The radius is 3 m and the path touches the x axis at the initial point O.
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,3);
+  \coordinate (P) at ($(C)+(34:3)$);
+  \draw[fig axis] (-4.15,0)--(4.35,0) node[below left] {$x/\mathrm m$};
+  \draw[fig axis] (0,-1.65)--(0,7.9) node[right] {$y/\mathrm m$};
+  \draw[thick] (C) circle[radius=3];
+  \draw[->] (C)--(P) node[midway,above left] {$R$};
+  \node[anchor=east] at (C) {$3$};
+  \node[below right] at (O) {$O$};
+  \fill (P) circle[radius=1.45pt] node[above right] {$P$};
+  \node at (0,-2.65) {(a)};
+\end{tikzpicture}
+\end{document}

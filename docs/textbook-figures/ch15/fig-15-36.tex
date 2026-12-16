@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=.78cm,y=.78cm]
+  \foreach \quantum/\origin in {1/0,2/5.05} {
+    \begin{scope}[shift={(\origin,0)}]
+      \pgfmathtruncatemacro{\lengthSquared}{\quantum*(\quantum+1)}
+      \pgfmathtruncatemacro{\minProjection}{-\quantum}
+      \pgfmathsetmacro{\radius}{sqrt(\lengthSquared)}
+      \draw[figmuted,thin] (0,-\radius) arc[start angle=-90,end angle=90,radius={\radius*.78cm}];
+      \draw[fig axis] (0,-2.65)--(0,2.73) node[above] {$L_z/\hbar$};
+      \foreach \projection in {\minProjection,...,\quantum} {
+        \pgfmathsetmacro{\abscissa}{sqrt(\lengthSquared-(\projection)^2)}
+        \draw[fig guide] (0,\projection)--(\abscissa,\projection);
+        \draw[figblue,thick,->] (0,0)--(\abscissa,\projection);
+        \draw[figmuted] (-.08,\projection)--(.08,\projection);
+        \node[left] at (-.10,\projection) {$\projection$};
+      }
+      \node[below] at (1.15,-2.77) {$l=\quantum,\quad |\mathbf L|=\sqrt{\lengthSquared}\,\hbar$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{document}

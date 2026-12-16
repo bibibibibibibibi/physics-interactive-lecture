@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Series step response, initially unenergized:
+% E = L dI/dt + RI after closure. Both switch contacts and both battery
+% plates are physically separate; the open blade is joined only to its pivot.
+\begin{tikzpicture}[line width=.8pt]
+  \coordinate (pivot) at (0,1.68);
+  \coordinate (contact) at (0,2.37);
+  \draw (0,.99)--(0,1.68) (0,2.37)--(0,2.84)--(1.68,2.84);
+  \draw (1.68,2.64) rectangle (2.71,3.04);
+  \node[above] at (2.20,3.06) {$R$};
+  \draw (2.71,2.84)--(4.52,2.84)--(4.52,0)--(3.14,0);
+  \draw[fig red,->] (3.14,2.84)--(4.03,2.84) node[midway,above,text=figred] {$I$};
+  \draw (pivot)--(.39,2.23);
+  \fill[figink] (pivot) circle (1.45pt);
+  \draw[fill=white] (contact) circle (1.45pt);
+  \node[left] at (-.11,1.99) {$S$};
+  \draw[thick] (-.31,.99)--(.31,.99);
+  \draw[very thick] (-.16,.74)--(.16,.74);
+  \node[left] at (-.40,.91) {$\mathcal E$};
+  \draw (0,.74)--(0,0)--(1.38,0);
+  \foreach \i in {0,...,3}{
+    \draw ({1.38+.44*\i},0) arc[start angle=180,end angle=0,radius=.22];
+  }
+  \node[below] at (2.26,-.02) {$L$};
+\end{tikzpicture}
+\end{document}

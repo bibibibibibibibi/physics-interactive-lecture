@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[wire/.style={figink,thick},
+    coil/.style={wire,decorate,decoration={coil,aspect=.50,segment length=2.6mm,amplitude=1.65mm}}]
+  \draw[wire] (-2.60,.135)--(-2.60,1.17)--(-.60,1.17)--(-.60,.56)
+    (-.60,-.56)--(-.60,-1.17)--(-2.60,-1.17)--(-2.60,-.135);
+  \draw[wire] (-2.88,.135)--(-2.32,.135) (-2.88,-.135)--(-2.32,-.135);
+  \node[left] at (-2.98,0) {$C$};
+  \draw[coil] (-.60,-.56)--(-.60,.56);
+  \node[left] at (-.86,0) {$L$};
+  \node[below=4pt] at (-1.60,-1.17) {$LC$ 振荡源};
+
+  \draw[coil] (.60,-.56)--(.60,.56);
+  \draw[wire] (.60,.56)--(2.26,.56)--(2.26,1.72)
+    (.60,-.56)--(2.26,-.56)--(2.26,-1.72);
+  \draw[figblue,line width=1.4pt] (2.26,.56)--(2.26,1.72)
+    (2.26,-.56)--(2.26,-1.72);
+  \node[right=4pt,text=figblue] at (2.26,0) {偶极天线};
+  \draw[fig guide,<->] (-.32,0)--(.32,0);
+  \node[above] at (0,1.30) {磁耦合};
+\end{tikzpicture}
+\end{document}

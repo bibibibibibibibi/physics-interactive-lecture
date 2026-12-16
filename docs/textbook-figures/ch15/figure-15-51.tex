@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% Three-level ruby model: pump E1 -> E3, nonradiative E3 -> E2,
+% and stimulated E2 -> E1. Vertical separations are schematic.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[fig axis] (2,2) -- (2,42) node[above] {能量};
+  \draw[thick] (13,39) -- (34,39) node[pos=0,above right] {$E_3$ 激发态};
+  \draw[thick] (47,25) -- (84,25) node[pos=.52,above] {$E_2$ 亚稳态};
+  \draw[thick] (13,4) -- (84,4) node[pos=0,below right] {$E_1$ 基态};
+  \draw[fig blue,->] (22,5) -- (22,38) node[midway,right,text=figblue] {光泵浦};
+  \draw[fig guide,->] (35,38) -- (46,26) node[near start,right=2mm,text=figmuted] {无辐射跃迁};
+  \draw[fig red,->] (61,24) -- (61,5);
+  \draw[figred,thick,->,decorate,decoration={snake,amplitude=.66mm,segment length=3.5mm,post length=1.8mm}]
+    (64,14) -- (80,14);
+  \node[text=figred] at (75,19) {受激辐射};
+\end{tikzpicture}
+\end{document}

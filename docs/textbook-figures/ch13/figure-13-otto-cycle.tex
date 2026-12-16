@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\tikzset{process arrow/.style={
+  postaction={decorate},
+  decoration={markings,mark=at position .52 with {\arrow{Stealth}}},
+}}
+
+\begin{document}
+% Nondimensional schematic. The two adiabats share gamma and differ
+% only in the constant p V^gamma. Volumes and temperatures are illustrative.
+\newcommand{\gammaOtto}{1.4}
+\newcommand{\minV}{.45}
+\newcommand{\hotScale}{2.25}
+\pgfmathsetmacro{\pB}{\minV^(-\gammaOtto)}
+\pgfmathsetmacro{\pC}{\hotScale*\pB}
+\begin{tikzpicture}
+  \begin{axis}[
+    textbook axes, width=9.7cm,height=5.15cm,
+    xmin=.22,xmax=1.2,ymin=0,ymax=8.4,
+    xlabel={$V$},ylabel={$p$},xtick={.45,1},
+    xticklabels={$V_2$,$V_1$},ytick=\empty, clip=false,
+  ]
+    \draw[fig guide] (axis cs:\minV,0)--(axis cs:\minV,\pB);
+    \draw[fig guide] (axis cs:1,0)--(axis cs:1,1);
+    \addplot[figink,thick,process arrow,domain=1:\minV,samples=111] {x^(-\gammaOtto)};
+    \addplot[figink,thick,process arrow,domain=\minV:1,samples=111] {\hotScale*x^(-\gammaOtto)};
+    \draw[figred,thick,process arrow] (axis cs:\minV,\pB) -- (axis cs:\minV,\pC)
+      node[midway,left,text=figred] {吸热};
+    \draw[figblue,thick,process arrow] (axis cs:1,\hotScale) -- (axis cs:1,1)
+      node[midway,right,text=figblue] {放热};
+    \fill (axis cs:1,1) circle[radius=1.4pt] node[below right] {$A$};
+    \fill (axis cs:\minV,\pB) circle[radius=1.4pt] node[left] {$B$};
+    \fill (axis cs:\minV,\pC) circle[radius=1.4pt] node[above left] {$C$};
+    \fill (axis cs:1,\hotScale) circle[radius=1.4pt] node[above right] {$D$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "intro",
-   "summary": "本章是经典力学的入门章：从参考系与质点模型出发，用位置矢量、运动方程、位移、速度、加速度定量描述质点的运动；掌握抛体运动等典型曲线运动的分析方法；引入圆周运动的角量描述与切向、法向加速度；最后讨论运动描述的相对性与伽利略速度变换。"
+   "summary": "站在站台和行驶的列车上，同一物体的位置和速度会怎样变化？先选定参考系，再用位置随时间的变化定义位移、速度和加速度。本章用抛体运动和圆周运动练习分解速度与加速度，最后用伽利略速度变换比较不同参考系中的观测结果。"
   },
   {
    "type": "section",
@@ -20,7 +20,7 @@
    "type": "simulation",
    "simId": "projectile",
    "title": "抛体运动模拟器",
-   "hint": "拖动初速度箭头（或调节 v₀ 与抛射角 α）发射抛体，实时观察轨迹、射高、射程与飞行时间；可叠加多条轨迹对比不同角度，验证 45° 射程最大。"
+   "hint": "抛出小球，比较同一初速下不同角度的轨迹。落点与抛出点等高、忽略空气阻力且重力加速度恒定时，45° 对应最远的水平落点。"
   },
   {
    "type": "video",
@@ -52,7 +52,7 @@
   },
   {
    "type": "text",
-   "html": "<p>一般说来，物体的大小和形状的变化，对物体运动的影响是很大的。但在有些问题中，如能忽略这些影响，就可以把物体当作一个有质量的点(即质点)来处理。这将使所研究的问题大大简化。所以说，质点是一个理想模型。</p>"
+   "html": "<p>研究物体整体的位置变化时，如果它的大小、形状和转动对所求结果影响很小，就可以把质量集中在一个点上。这就是质点模型。研究同一物体的转动时，往往不能作这种简化。</p>"
   },
   {
    "type": "text",
@@ -206,12 +206,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_4a6218c96ef59b567240e03eec8af119b602a637491b679591a4da65bf865205.png",
+   "src": "assets/images/ch01/fig1-1-position-vector.svg",
    "caption": "图 1-1 位置矢量"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_a79763321c816691b7173d61a159bbeec463bcd680ebb492ff0b2a3a57ddf08e.png",
+   "src": "assets/images/ch01/pages_0_50_a79763321c816691b7173d61a159bbeec463bcd680ebb492ff0b2a3a57ddf08e-trace.svg",
    "caption": "图 1-2 位矢随时间变化（运动方程的几何意义）"
   },
   {
@@ -220,16 +220,16 @@
   },
   {
    "type": "text",
-   "html": "<p>在如图1-3(a)所示的 $Oxy$ 平面直角坐标系中，有一质点沿曲线从时刻 $t_{1}$ 的点 $A$ 运动到时刻 $t_{2}$ 的点 $B$，质点由相对原点 $O$ 的位矢 $\\mathbf{r}_{A}$ 变化到 $\\mathbf{r}_{B}$.显然，在时间间隔 $\\Delta t (= t_{2} - t_{1})$ 内，位矢的长度和方向都发生了变化。我们将 $\\mathbf{r}_{B} - \\mathbf{r}_{A} = \\Delta \\mathbf{r}$ 称为在时间 $\\Delta t$ 内质点的位移矢量，简称位移。它反映了在时间 $\\Delta t$ 内质点位矢的变化。</p>"
+   "html": "<p>在如图1-3(a)所示的 $Oxy$ 平面直角坐标系中，有一质点沿曲线从时刻 $t_{1}$ 的点 $A$ 运动到时刻 $t_{2}$ 的点 $B$，质点由相对原点 $O$ 的位矢 $\\mathbf{r}_{A}$ 变化到 $\\mathbf{r}_{B}$.显然，在时间间隔 $\\Delta t (= t_{2} - t_{1})$ 内，位矢发生了变化，其长度和方向不一定同时改变。我们将 $\\mathbf{r}_{B} - \\mathbf{r}_{A} = \\Delta \\mathbf{r}$ 称为在时间 $\\Delta t$ 内质点的位移矢量，简称位移。它反映了在时间 $\\Delta t$ 内质点位矢的变化。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_fd8f78f46d46eec56108c6f996dfca5859e4f2fcdc6e95146b5676d54d4063f2.png",
+   "src": "assets/images/ch01/pages_0_50_fd8f78f46d46eec56108c6f996dfca5859e4f2fcdc6e95146b5676d54d4063f2-trace.svg",
    "caption": "图 1-3(a) 位移矢量：Δr = r_B − r_A"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_92cc698ffc93467efd085aeb6a307ae740a8981541e154649d881929be28b36c.png",
+   "src": "assets/images/ch01/pages_0_50_92cc698ffc93467efd085aeb6a307ae740a8981541e154649d881929be28b36c-trace.svg",
    "caption": "图 1-3(b) 位移沿坐标轴的分解"
   },
   {
@@ -263,7 +263,7 @@
   },
   {
    "type": "text",
-   "html": "<p>应当注意，位移是描述质点位置变化的物理量，并非是指质点所经历的路程。如在图1-3(a)中，质点作曲线运动，从点 $A$ 运动到点 $B$，所经历的路程为 $\\Delta s$，而位移则是 $\\Delta \\mathbf{r}$.显然，在一般情况下 $\\Delta s \\neq |\\Delta \\mathbf{r}|$.当质点经一闭合路径回到原来的起始位置时，其位移为零，而路程则不为零。所以，质点的位移和路程是两个完全不同的概念。只有在 $\\Delta t \\to 0$ 的极限情况下，两者的大小才视为相同。</p>"
+   "html": "<p>应当注意，位移是描述质点位置变化的物理量，并非是指质点所经历的路程。如在图1-3(a)中，质点作曲线运动，从点 $A$ 运动到点 $B$，所经历的路程为 $\\Delta s$，而位移则是 $\\Delta \\mathbf{r}$.显然，在一般情况下 $\\Delta s \\neq |\\Delta \\mathbf{r}|$.当质点经一闭合路径回到原来的起始位置时，其位移为零，而路程则不为零。所以，质点的位移和路程是两个完全不同的概念。路程总不小于位移的大小；沿直线且不折返时，两者在有限时间内也相等。沿光滑曲线运动时，弧长微元满足 $\\mathrm ds=|\\mathrm d\\mathbf r|$。</p>"
   },
   {
    "type": "text",
@@ -287,7 +287,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_13da3d0b39c9c6a9e76488fb385f154ef2d4c2b0e0550487fc21d7f18dbd73f2.png",
+   "src": "assets/images/ch01/fig1-4-average-velocity.svg",
    "caption": "图 1-4 平均速度：位移 Δr 与位矢 r₁、r₂ 的关系"
   },
   {
@@ -347,11 +347,11 @@
   },
   {
    "type": "text",
-   "html": "<p>通常把速度 $\\mathbf{v}$ 的值，即 $|\\mathbf{v}|$ 或 $v$ 称为速率②.由式(1-4a)可见，速度 $\\mathbf{v}$ 的方向与 $\\Delta \\mathbf{r}$ 在 $\\Delta t \\to 0$ 时的极限方向一致。从图1-4(a)可见，当 $\\Delta t \\to 0$ 时，$\\Delta \\mathbf{r}$ 趋于和轨道相切，即与点 $A$ 的切线重合，所以当质点作曲线运动时，质点在某一点的速度方向就是沿该点曲线的切线方向。这在日常生活中是经常可以观察到的。拴在绳子上作圆周运动的小球，如果绳子突然断开，小球就会沿切线方向飞出去。</p>"
+   "html": "<p>通常把速度 $\\mathbf{v}$ 的值，即 $|\\mathbf{v}|$ 或 $v$ 称为速率②.由式(1-4a)可见，速度 $\\mathbf{v}$ 的方向与 $\\Delta \\mathbf{r}$ 在 $\\Delta t \\to 0$ 时的极限方向一致。从图1-4可见，当 $\\Delta t \\to 0$ 时，$\\Delta \\mathbf{r}$ 趋于和轨道相切，即与点 $A$ 的切线重合，所以当质点作曲线运动时，质点在某一点的速度方向就是沿该点曲线的切线方向。这在日常生活中是经常可以观察到的。拴在绳子上作圆周运动的小球，如果绳子突然断开，小球就会沿切线方向飞出去。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_ebf793c5888632286c1b7f67b19812899d85b6952e2fadb34656a9e44e3cdba2.png",
+   "src": "assets/images/ch01/fig1-5-velocity-components.svg",
    "caption": "图 1-5 速度、分速度及其速度分量"
   },
   {
@@ -381,7 +381,7 @@
     "(2)已知运动方程 $x = 1.0t + 2.0$，$y = 0.25t^{2} + 2.0$，消去 $t$ 可得轨迹方程",
     "$$y = 0.25x^{2} - x + 3.0$$",
     "并可作如图1-6所示的质点运动轨迹图。",
-    "<img src=\"assets/images/ch01/pages_0_50_4d97a0f673caa6926c25b47cbd5d1c9abca3e3857bfed06c112e7dd5903fce34.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch01/fig1-6-parametric-trajectory.svg\" alt=\"运动方程给出的抛物线及五个时刻的位置\">",
     "图1-6"
    ],
    "answer": null
@@ -397,7 +397,7 @@
     "$$\\mathbf{v}_{B} = v_{y}\\mathbf{j} = \\frac{\\mathrm{d}y}{\\mathrm{d}t}\\mathbf{j} \\tag{2}$$",
     "由于 $\\triangle OAB$ 为一直角三角形，因此有 $x^{2} + y^{2} = l^{2}$.考虑到细杆是刚性的，其长度 $l$ 为一常量，但 $x$、$y$ 是时间的函数，故有",
     "$$2x\\frac{\\mathrm{d}x}{\\mathrm{d}t} + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}t} = 0$$",
-    "<img src=\"assets/images/ch01/pages_0_50_b3f082a2824e501e2f29a889d92c34cec285089b8208c8bc59e22be275923c7e.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch01/pages_0_50_b3f082a2824e501e2f29a889d92c34cec285089b8208c8bc59e22be275923c7e-trace.svg\" style=\"max-width:60%\">",
     "图1-7",
     "可得",
     "$$\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -\\frac{x}{y}\\frac{\\mathrm{d}x}{\\mathrm{d}t}$$",
@@ -428,7 +428,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_4933a5b9df346f758b94d4cac4947e893717173266bdddecd1e6aa1d700d2311.png",
+   "src": "assets/images/ch01/pages_0_50_4933a5b9df346f758b94d4cac4947e893717173266bdddecd1e6aa1d700d2311-trace.svg",
    "caption": "图 1-8 曲线运动的加速度：加速度方向指向轨迹凹侧"
   },
   {
@@ -450,7 +450,7 @@
   },
   {
    "type": "text",
-   "html": "<p>应当注意，加速度 $\\mathbf{a}$ 既反映了速度方向的变化，又反映了速度数值的变化。所以质点作曲线运动时，任一时刻质点的加速度方向并不与速度方向相同，即加速度方向不沿曲线的切线方向。由图1-8中可以看出，在曲线运动中，加速度的方向指向曲线的凹侧。</p>"
+   "html": "<p>速率变化对应切向加速度，速度方向变化对应法向加速度。在速率和曲率均非零处，加速度有指向凹侧的法向分量；只有切向分量为零时，合加速度才沿法线。</p>"
   },
   {
    "type": "text",
@@ -488,32 +488,25 @@
   },
   {
    "type": "example",
-   "title": "教材例题（1.1 节 · 例 3）",
-   "problem": "一个球体在某液体中竖直下落，球体的初速度为 $\\mathbf{v}_{0} = 10\\mathbf{j}\\ \\mathrm{m \\cdot s^{-1}}$，它在液体中的加速度为 $\\mathbf{a} = -1.0\\mathbf{v}$，式中 $\\mathbf{a}$ 的单位为 $\\mathrm{m \\cdot s^{-2}}$，$\\mathbf{v}$ 的单位为 $\\mathrm{m \\cdot s^{-1}}$.问：(1)经多少时间后可以认为小球已停止运动？(2)此球体在停止前经历的路程有多长？",
+   "title": "例 3 · 指数衰减的小球何时算停下？",
+   "problem": "取竖直向下为正方向。设液体对小球的浮力与重力抵消，阻力与速度成正比。小球刚进入这段运动时 $v_0=10\\,\\mathrm{m/s}$，随后满足 $\\dot v=-kv$，$k=1.0\\,\\mathrm{s^{-1}}$。速率降至初值的万分之一需要多久？这时走了多远？",
    "solution_steps": [
-    "由题意知，球体作变加速直线运动，加速度 $\\mathbf{a}$ 的方向与球体的速度 $\\mathbf{v}$ 的方向相反。由加速度的定义，有",
-    "$$a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = -1.0v$$",
-    "$$\\int_{v_{0}}^{v} \\frac{\\mathrm{d}v}{v} = -1.0\\int_{0}^{t} \\mathrm{d}t$$",
-    "$$v = v_{0}\\mathrm{e}^{-1.0t} \\tag{1}$$",
-    "上式表明，球体的速率 $v$ 随时间 $t$ 的增长而减小。又由速度的定义，有",
-    "$$v = \\frac{\\mathrm{d}y}{\\mathrm{d}t} = v_{0}\\mathrm{e}^{-1.0t}$$",
-    "$$\\int_{0}^{y} \\mathrm{d}y = v_{0}\\int_{0}^{t} \\mathrm{e}^{-1.0t}\\mathrm{d}t$$",
-    "$$y = 10\\left[1- \\mathrm{e}^{-1.0t}\\right] \\tag{2}$$",
-    "从题意知道，球体停下来时其速度应当为零，而从式(1)可以看出，要使球体的速度为零，即 $v = 0$，时间须无限长。从式(2)可知在 $t \\to \\infty$ 时 $y = 10\\ \\mathrm{m}$.下面作一些近似计算和分析。我们不妨利用式(1)，先试求球体的速率 $v$ 分别达到 $v_{0}/10$、$v_{0}/100$、$v_{0}/1000$ 和 $v_{0}/10000$ 时所经历的时间，然后再利用式(2)求出球体所经历的路程。我们把依据这个想法所得的计算结果列表如下。",
-    "<table><thead><tr><th>$v$</th><th>$v_{0}/10$</th><th>$v_{0}/100$</th><th>$v_{0}/1000$</th><th>$v_{0}/10000$</th></tr></thead><tbody><tr><td>$t$/s</td><td>2.3</td><td>4.6</td><td>6.9</td><td>9.2</td></tr><tr><td>$y$/m</td><td>8.9974</td><td>9.8995</td><td>9.9899</td><td>9.9990</td></tr></tbody></table>",
-    "从上表可以看出，事实上，在 $t = 6.9\\,\\mathrm{s}$ 或 $t = 9.2\\,\\mathrm{s}$ 时，球体已几乎不再运动，而所经历的路程已显示出其极限值为 $10\\,\\mathrm{m}$ 了。故本题的答案完全可以写成：小球运动了 $9.2\\,\\mathrm{s}$，几乎接近停止，所经历的路程 $y \\approx 10\\,\\mathrm{m}$.这种近似处理的方法是很重要的，也是足够准确的。"
+    "分离变量并用初始条件积分，得 $v(t)=v_0e^{-kt}$。指数 $kt$ 没有量纲。",
+    "令 $v/v_0=10^{-4}$，得 $t=\\ln(10^4)/k\\approx9.21\\,\\mathrm{s}$。",
+    "从零时刻累计路程：$s(t)=v_0(1-e^{-kt})/k$。此时 $s=9.999\\,\\mathrm m$，距极限路程 $10\\,\\mathrm m$ 还差 $1\\,\\mathrm{mm}$。",
+    "模型中任何有限时刻的速率都不为零。只有说明测量阈值，“近似停止”才有确定的时间。"
    ],
    "answer": null
   },
   {
    "type": "example",
-   "title": "教材例题（1.1 节 · 例 4）",
-   "problem": "如图1-9所示，一抛体在地球表面附近，从原点 $O$ 以初速度 $\\mathbf{v}_{0}$ 沿与水平面上 $Ox$ 轴正<br>图1-9<br>向成角度 $\\alpha$ 的方向抛出。如略去抛体在运动过程中空气的阻力作用，求抛体的轨迹方程和最大射程。",
+   "title": "例 4 · 球落回出手高度时的水平距离",
+   "problem": "在近地匀强重力场中，球从原点以给定初速 $v_0$、与水平正向成 $\\alpha$ 角抛出，落回同一高度。忽略空气阻力，求轨迹方程及最大水平距离。",
    "solution_steps": [
     "由题意知，抛体运动过程中的加速度 $\\mathbf{a} = \\mathbf{g} = -g\\mathbf{j}$，且 $a_{x} = 0$，故抛体以恒定加速度 $\\mathbf{a} = \\mathbf{g}$ 作斜抛运动。在 $t = 0$ 时抛体位于原点 $O$，其位矢 $\\mathbf{r}_{0} = 0$.在时刻 $t$，抛体位于点 $P$，其位移为 $\\mathbf{r}$.",
-    "从图1-9可以看出，在时间 $t$ 内，抛体的位移 $\\mathbf{r}$ 为两矢量之和，即沿与 $Ox$ 轴成 $\\alpha$ 角方向的匀速直线运动所产生的位移 $\\mathbf{v}_{0}t$ 与同时沿 $Oy$ 轴的匀加速直线运动所产生的位移 $\\frac{1}{2}\\mathbf{g}t^{2}$ 之和。于是，斜抛物体的运动方程为",
+    "按水平、竖直方向分解，在时间 $t$ 内，抛体的位移 $\\mathbf{r}$ 为两矢量之和，即沿与 $Ox$ 轴成 $\\alpha$ 角方向的匀速直线运动所产生的位移 $\\mathbf{v}_{0}t$ 与同时沿 $Oy$ 轴的匀加速直线运动所产生的位移 $\\frac{1}{2}\\mathbf{g}t^{2}$ 之和。于是，斜抛物体的运动方程为",
     "$$\\mathbf{r} = \\mathbf{v}_{0}t + \\frac{1}{2}\\mathbf{g}t^{2}$$",
-    "按图1-9所选定的坐标轴及起始条件，在 $t = 0$ 时，有",
+    "取水平向右、竖直向上为正，由初始条件，在 $t = 0$ 时，有",
     "$$\\begin{cases} x_{0} = 0, & v_{0x} = v_{0}\\cos\\alpha \\\\ y_{0} = 0, & v_{0y} = v_{0}\\sin\\alpha \\end{cases}$$",
     "和",
     "$$a_{x} = 0,\\quad a_{y} = -g$$",
@@ -522,7 +515,7 @@
     "消去方程中的 $t$，有",
     "$$y = x\\tan\\alpha - \\frac{g}{2v_{0}^{2}\\cos^{2}\\alpha}\\,x^{2} \\tag{3}$$",
     "这就是斜抛物体的轨迹方程。它表明在略去空气阻力的情况下，抛体在空间所经历的路径为一抛物线(图1-10).",
-    "<img src=\"assets/images/ch01/pages_0_50_114c7e145e74527b7861f8554822720b21702a8b78ab9586bd843e143f705534.png\" style=\"max-width:60%\">",
+    "<img src=\"assets/images/ch01/pages_0_50_114c7e145e74527b7861f8554822720b21702a8b78ab9586bd843e143f705534-trace.svg\" style=\"max-width:60%\">",
     "图1-10",
     "从图1-10可以看出，当抛体落回水平面上时 $y = 0$.若把抛体落地点与原点 $O$ 间的距离 $d_{0}$ 称为射程，那么由式(3)可得",
     "$$d_{0} = \\frac{2v_{0}^{2}}{g}\\sin\\alpha\\cos\\alpha = \\frac{v_{0}^{2}}{g}\\sin 2\\alpha$$",
@@ -530,30 +523,25 @@
     "$$\\frac{\\partial d_{0}}{\\partial\\alpha} = \\frac{2v_{0}^{2}}{g}\\cos 2\\alpha = 0$$",
     "得",
     "$$2\\alpha = \\pi/2,\\qquad \\alpha = \\pi/4$$",
-    "这就是说，当 $\\alpha = \\pi/4$ 时，抛体的射程最大①，其值为",
-    "$$d_{0\\mathrm{max}} = \\frac{v_{0}^{2}}{g}$$",
-    "在上述的讨论中，忽略了空气阻力。若空气阻力较大，则物体经过的路径为一不对称的曲线②，实际射程 $d$ 往往比真空中射程 $d_{0}$ 小很多(图1-11).表1-2给出了弹丸在真空中和在空气中射程的情况。",
-    "<img src=\"assets/images/ch01/pages_0_50_ffab2a98eecaafe03513ddce9c4c07c80e8ae26e8daed5592eb3b14e43883d7d.png\" style=\"max-width:60%\">",
-    "图1-11",
-    "**表1-2 弹丸在真空和空气中射程的情况**",
-    "<table><thead><tr><th>弹丸</th><th>初速度 $v_{0}/(\\mathrm{m\\cdot s^{-1}})$</th><th>抛射角 $\\alpha$</th><th>真空中射程 $d_{0}$/m</th><th>实际射程 $d$/m</th></tr></thead><tbody><tr><td>7.6 mm 枪弹</td><td>800</td><td>15°</td><td>32700</td><td>3970</td></tr><tr><td>85 mm 炮弹</td><td>700</td><td>45°</td><td>50000</td><td>16000</td></tr><tr><td>82 mm 迫击炮弹</td><td>60</td><td>45°</td><td>367</td><td>350</td></tr></tbody></table>"
+    "这就是说，当 $\\alpha = \\pi/4$ 时，抛体的射程最大，其值为",
+    "$$d_{0\\mathrm{max}} = \\frac{v_{0}^{2}}{g}$$"
    ],
-   "answer": null
+   "answer": "在给定初速、忽略空气阻力且返回出手高度的条件下，水平距离在 $\\alpha=45^\\circ$ 时达到最大值 $v_0^2/g$。"
   },
   {
    "type": "text",
-   "html": "<p>利用斜抛物体的运动方程式(2)，经适当修正，可粗略估算出洲际导弹的射程③.</p>"
+   "html": "<p>若落点高度改变，或空气阻力不可忽略，就要重新写出运动方程或落点条件，不能直接沿用上面的最远距离结论。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_98060b17afd6e048a189349660ef5ba73c721c22d2821bfe9f3a48b435c111cf.jpg",
-   "caption": "伽利略画像（原书页边插图）"
+   "src": "assets/images/ch01/galileo-sustermans-bhc2700.jpg",
+   "caption": "伽利略画像。格林尼治国家海事博物馆藏，BHC2700。© National Maritime Museum, Greenwich, London，CC BY-NC-ND。"
   },
   {
    "type": "callout",
    "calloutType": "info",
    "title": "人物小传：伽利略 Galileo Galilei（1564—1642）",
-   "body": "<p>伽利略(Galileo Galilei，1564—1642)，杰出的意大利物理学家和天文学家，实验物理学的先驱者，提出著名的相对性原理、惯性原理、抛体的运动定律、摆振动的等时性等。伽利略捍卫哥白尼的日心学说.《关于两门新科学的对话》一书，总结了他最成熟的科学思想以及在物理学和天文学方面的研究成果。</p>"
+   "body": "<p>伽利略（Galileo Galilei，1564—1642）是意大利物理学家和天文学家。他研究了惯性、抛体运动和单摆的小幅振动。小幅摆动的周期近似不随振幅改变；振幅较大时，这一近似会失去精度。他还用望远镜开展天文观测，支持哥白尼的日心说。</p>"
   },
   {
    "type": "section",
@@ -590,12 +578,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_18afa3cfde68b3c104610ead986304cb8e2f25d3055c813b5868e9e8de76124a.png",
+   "src": "assets/images/ch01/pages_0_50_18afa3cfde68b3c104610ead986304cb8e2f25d3055c813b5868e9e8de76124a-trace.svg",
    "caption": "图 1-12 平面极坐标"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_cb91e15e5a2cdb292fef2882a322dfe7fc4a2b24fe00dcfb795058208c9b96c2.png",
+   "src": "assets/images/ch01/pages_0_50_cb91e15e5a2cdb292fef2882a322dfe7fc4a2b24fe00dcfb795058208c9b96c2-trace.svg",
    "caption": "图 1-13 质点在平面上作圆周运动"
   },
   {
@@ -613,7 +601,7 @@
   },
   {
    "type": "text",
-   "html": "<p>如果在时间 $\\Delta t$ 内，质点由图上的点 $A$ 运动到点 $B$，所经过的圆弧则为 $\\Delta s = r\\Delta\\theta$，$\\Delta\\theta$ 为时间 $\\Delta t$ 内位矢 $\\mathbf{r}$ 所转过的角度。当 $\\Delta t \\to 0$ 时，$\\Delta s/\\Delta t$ 的极限值为</p>"
+   "html": "<p>先选定角坐标的正方向。以下推导取该方向与当前运动方向一致，并讨论小球未反向的一段；此时弧长增量为 $\\Delta s=r\\Delta\\theta$（角度用弧度）。若正方向已固定而转向任意，一般应写 $v=r|\\omega|$。</p>"
   },
   {
    "type": "formula",
@@ -652,12 +640,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_e6dacc1305b682f38eb04b4fe68b282fc2c1e7fb8bbce1a0d1de0548b8ed89ff.png",
+   "src": "assets/images/ch01/pages_0_50_e6dacc1305b682f38eb04b4fe68b282fc2c1e7fb8bbce1a0d1de0548b8ed89ff-trace.svg",
    "caption": "图 1-14 切向单位矢量 e_t"
   },
   {
    "type": "text",
-   "html": "<p>从上式可以看出，加速度 $\\mathbf{a}$ 具有两个分矢量，式中第一项 $\\frac{\\mathrm{d}v}{\\mathrm{d}t}\\mathbf{e}_{\\mathrm{t}}$ 是由于速度大小变化而引起的，其方向为 $\\mathbf{e}_{\\mathrm{t}}$ 的方向，即与速度 $\\mathbf{v}$ 的方向相同。因此，此项加速度分矢量称为切向加速度，用 $\\mathbf{a}_{\\mathrm{t}}$ 表示，有</p>"
+   "html": "<p>第一项是切向加速度，反映速率变化：加速时沿 $\\mathbf e_{\\mathrm t}$，减速时与它相反，速率不变时这一项为零。</p>"
   },
   {
    "type": "formula",
@@ -696,7 +684,7 @@
   },
   {
    "type": "text",
-   "html": "<p>至于式(1-11)中的第二项 $v\\frac{\\mathrm{d}\\mathbf{e}_{\\mathrm{t}}}{\\mathrm{d}t}$，则表示切向单位矢量随时间的变化率。这一点从图1-15(a)中可以看出。设在时刻 $t$，质点位于圆周上点 $A$，其速度为 $\\mathbf{v}_{1}$，切向单位矢量为 $\\mathbf{e}_{\\mathrm{t}1}$；在时刻 $t + \\Delta t$，质点位于圆周上点 $B$，速度为 $\\mathbf{v}_{2}$，切向单位矢量为 $\\mathbf{e}_{\\mathrm{t}2}$.在时间间隔 $\\Delta t$ 内，$\\mathbf{r}$ 转过的角度为 $\\Delta\\theta$，切向单位矢量的增量则为 $\\Delta\\mathbf{e}_{\\mathrm{t}} = \\mathbf{e}_{\\mathrm{t}2} - \\mathbf{e}_{\\mathrm{t}1}$.由于切向单位矢量的值为1，即 $|\\mathbf{e}_{\\mathrm{t}1}| = |\\mathbf{e}_{\\mathrm{t}2}| = 1$，因而，从图1-15(b)可以知道 $|\\Delta\\mathbf{e}_{\\mathrm{t}}| = \\Delta\\theta \\times 1 = \\Delta\\theta$.当 $\\Delta t \\to 0$ 时，$\\Delta\\theta$ 亦趋于零，这时 $\\Delta\\mathbf{e}_{\\mathrm{t}}$ 的方向趋于与 $\\mathbf{e}_{\\mathrm{t}1}$ 垂直，且趋于指向圆心。如果我们在指向圆心的法线方向上取单位矢量 $\\mathbf{e}_{\\mathrm{n}}$，称为法向单位矢量(图1-16)，那么当 $\\Delta t \\to 0$ 时，$\\Delta\\mathbf{e}_{\\mathrm{t}}/\\Delta t$ 的极限值为</p>"
+   "html": "<p>第二项来自切向单位矢量的转动。图 1-15 中，两个单位矢量之差对应单位圆的一条弦，长度为 $2|\\sin(\\Delta\\theta/2)|$，只有在小角度极限才近似等于 $|\\Delta\\theta|$。当时间间隔趋近于零，单位矢量的变化率指向圆心。取向内的单位矢量为 $\\mathbf e_{\\mathrm n}$，按上面选定的正向，有</p>"
   },
   {
    "type": "formula",
@@ -704,17 +692,17 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_c56d47be01e9f16c34473a0d14baf2696fec879c6aff8a172463dfa79b5ebc73.png",
+   "src": "assets/images/ch01/fig1-15a-tangent-turn.svg",
    "caption": "图 1-15(a) 切向单位矢量随位置的变化（A→B）"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/fig1_15b.png",
-   "caption": "图 1-15(b) Δe_t 矢量图（本站按 e_t2−e_t1 关系重绘）：|Δe_t| = 2sin(Δθ/2) → Δθ（Δt→0）"
+   "src": "assets/images/ch01/fig1_15b-trace.svg",
+   "caption": "图 1-15(b) 两单位切向量之差的长度等于单位圆的弦长"
   },
   {
    "type": "text",
-   "html": "<p>图1-15 切向单位矢量随时间的变化率 $\\mathrm{d}\\mathbf{e}_{\\mathrm{t}}/\\mathrm{d}t$</p>"
+   "html": "<p>弦长与弧长的差别在有限角度时不能略去。除以同一时间间隔再取极限，得到上面的单位切向量变化率。</p>"
   },
   {
    "type": "text",
@@ -765,7 +753,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_e5bfe0b7c7b81297915b4c7ad60f5576a26debebe8e802c11f4261698cc18970.png",
+   "src": "assets/images/ch01/fig1-16-natural-basis.svg",
    "caption": "图 1-16 法向单位矢量 e_n 与切向单位矢量 e_t 相垂直"
   },
   {
@@ -774,7 +762,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_c0f597a70e08768a4ee5b7ae52c1d2e8c35181f4eb1b6d9ac739254a7989a0a5.png",
+   "src": "assets/images/ch01/pages_0_50_c0f597a70e08768a4ee5b7ae52c1d2e8c35181f4eb1b6d9ac739254a7989a0a5-trace.svg",
    "caption": "图 1-17 变速圆周运动的加速度"
   },
   {
@@ -858,30 +846,16 @@
   },
   {
    "type": "text",
-   "html": "<p>从以上对加速度的讨论中可以看出，速度的变化要用加速度来描述。加速度也是可以变化的，为什么不用某个物理量来描述其变化呢？这个问题单从质点运动学的角度是找不出答案的，学过了质点动力学，读者就会明白其中的道理了。</p>"
+   "html": "<p>加速度也可能随时间变化。它的时间导数有时称为加加速度，例如电梯启动时，加速度变化得越突然，乘客感受到的冲击越明显。这里描述圆周运动，只需用到速度和加速度。</p>"
   },
   {
    "type": "example",
-   "title": "教材例题（1.2 节 · 例 5）",
-   "problem": "如图1-18所示，一超声速歼击机在高空点 $A$ 时的水平速率为 $1940\\ \\mathrm{km \\cdot h^{-1}}$，沿近似于圆弧的曲线俯冲到点 $B$ 时速率为 $2192\\ \\mathrm{km \\cdot h^{-1}}$，所经历的时间为 $3\\ \\mathrm{s}$.设圆弧 $AB$ 的半径约为 $3.5\\ \\mathrm{km}$，且飞机从 $A$ 到 $B$ 的俯冲过程可视为匀变速率圆周运动。求：(1)飞机在点 $B$ 的加速度；(2)飞机由点 $A$ 到达点 $B$ 所经历的路程。",
+   "title": "例 5 · 圆弧轨道上的小车",
+   "problem": "小车沿半径 $4.0\\,\\mathrm m$ 的圆弧运动，速率在 $2.0\\,\\mathrm s$ 内从 $2.0$ 均匀增至 $4.0\\,\\mathrm{m/s}$。末时刻加速度多大？这段时间走了多远？",
    "solution_steps": [
-    "(1)由于飞机在 $AB$ 之间作匀变速率圆周运动，因此切向加速度 $a_{\\mathrm{t}}$ 的值为常量，有",
-    "$$a_{\\mathrm{t}} = \\frac{v_{B} - v_{A}}{t}$$",
-    "<img src=\"assets/images/ch01/pages_0_50_f7b9931131f2edfb3a32b69c71b8d7698d9ae9c1e4b9238f384c3d910f3eb29f.png\" style=\"max-width:60%\">",
-    "图1-18",
-    "而在点 $B$ 时的法向加速度为",
-    "$$a_{\\mathrm{n}} = \\frac{v_{B}^{2}}{r}$$",
-    "由题意知 $v_{A} = 1940\\ \\mathrm{km \\cdot h^{-1}} = 539\\ \\mathrm{m \\cdot s^{-1}}$，$v_{B} = 2192\\ \\mathrm{km \\cdot h^{-1}} = 609\\ \\mathrm{m \\cdot s^{-1}}$，$t = 3\\ \\mathrm{s}$，$r = 3.5 \\times 10^{3}\\ \\mathrm{m}$.将它们代入上两式，可得飞机在点 $B$ 的切向加速度和法向加速度分别为 $a_{\\mathrm{t}} = 23.3\\ \\mathrm{m \\cdot s^{-2}}$，$a_{\\mathrm{n}} = 106\\ \\mathrm{m \\cdot s^{-2}}$.",
-    "故飞机在点 $B$ 时的加速度的值为",
-    "$$a = \\bigl(a_{\\mathrm{t}}^{2} + a_{\\mathrm{n}}^{2}\\bigr)^{1/2} = 109\\ \\mathrm{m \\cdot s^{-2}}$$",
-    "而 $\\mathbf{a}$ 与 $\\mathbf{a}_{\\mathrm{n}}$ 之间夹角 $\\beta$ 为",
-    "$$\\beta = \\arctan\\frac{a_{\\mathrm{t}}}{a_{\\mathrm{n}}} = 12.4^{\\circ}$$",
-    "(2)在时间 $t$ 内，$\\mathbf{r}$ 所转过的角度 $\\theta$ 为",
-    "$$\\theta = \\omega_{A}t + \\frac{1}{2}\\alpha t^{2}$$",
-    "其中 $\\omega_{A}$ 是飞机在点 $A$ 的角速度。故在此时间内，飞机经过的路程为",
-    "$$s = r\\theta = r\\omega_{A}t + \\frac{1}{2}r\\alpha t^{2} = v_{A}t + \\frac{1}{2}a_{\\mathrm{t}}t^{2}$$",
-    "代入已知数据，有",
-    "$$s = \\left(539 \\times 3 + \\frac{1}{2} \\times 23.3 \\times 3^{2}\\right) = 1722\\ \\mathrm{m}$$"
+    "切向加速度为 $a_{\\mathrm t}=(4.0-2.0)/2.0=1.0\\,\\mathrm{m/s^2}$，沿运动方向。末时刻法向加速度为 $a_{\\mathrm n}=4.0^2/4.0=4.0\\,\\mathrm{m/s^2}$，指向圆心。",
+    "两分量垂直，合加速度大小为 $\\sqrt{1.0^2+4.0^2}\\approx4.1\\,\\mathrm{m/s^2}$。",
+    "速率随时间线性增加，所以路程等于平均速率乘时间：$s=(2.0+4.0)\\times2.0/2=6.0\\,\\mathrm m$。"
    ],
    "answer": null
   },
@@ -904,7 +878,7 @@
   },
   {
    "type": "text",
-   "html": "<p>在图1-19中，小车以通常的速度 $v$ 沿水平轨道先后通过点 $A$ 和点 $B$.如站在地面的人测得通过点 $A$ 和点 $B$ 的时间为 $\\Delta t = t_{B} - t_{A}$；而站在车上的人测得通过 $A$、$B$ 两点的时间为 $\\Delta t' = t'_{B} - t'_{A}$.两者是相等的，即 $\\Delta t = \\Delta t'$.也就是说，在两个作相对直线运动的参考系(地面和小车)中，时间的测量是绝对的，与参考系无关。</p>"
+   "html": "<p>小车沿轨道先后经过 $A$、$B$ 两点。经典力学使用共同的时间：若两参考系的钟已校准，经过同一对事件的时间间隔取作 $\\Delta t=\\Delta t^{\\prime}$。这是低速问题的近似。</p>"
   },
   {
    "type": "text",
@@ -912,8 +886,8 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_148e5b8d9eda6e191d24a82bef05601f5059985b7f12890705d8ea72e52ff078.jpg",
-   "caption": "图 1-19 低速运动时，时间和空间的测量是绝对的"
+   "src": "assets/images/ch01/pages_0_50_148e5b8d9eda6e191d24a82bef05601f5059985b7f12890705d8ea72e52ff078-trace.svg",
+   "caption": "图 1-19 经典近似下，车上与地面对同一对事件使用相同的时间间隔"
   },
   {
    "type": "text",
@@ -925,12 +899,12 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_66280cce9b5104a55667a09ea6b1f9df739a58fc209a4a36432b3a63a26cdb80.png",
+   "src": "assets/images/ch01/fig1-20a-cart-frame.svg",
    "caption": "图 1-20(a) 车上观察者看到钢球竖直上升下落"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_c22580a85445cc19a868dc68f9352e55cbee3a369157c699155939be89f3364c.png",
+   "src": "assets/images/ch01/fig1-20b-ground-frame.svg",
    "caption": "图 1-20(b) 地面观察者看到钢球作抛物线运动"
   },
   {
@@ -977,7 +951,7 @@
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_fig1_21_coordinate_displacement.png",
+   "src": "assets/images/ch01/pages_0_50_fig1_21_coordinate_displacement-trace.svg",
    "caption": "图 1-21 质点在相对作匀速直线运动的两个坐标系中的位移"
   },
   {
@@ -986,16 +960,16 @@
   },
   {
    "type": "text",
-   "html": "<p>习惯上，常把视为静止的参考系 $S$ 作为基本参考系，把相对 $S$ 系运动的参考系 $S'$ 作为运动参考系。这样，质点相对基本参考系 $S$ 的速度 $\\mathbf{v}$ 就叫做绝对速度，质点相对运动参考系 $S'$ 的速度 $\\mathbf{v}'$ 叫做相对速度，而运动参考系 $S'$ 相对基本参考系 $S$ 的速度 $\\mathbf{u}$ 叫做牵连速度。于是式(1-20)可理解为：质点相对基本参考系的绝对速度 $\\mathbf{v}$，等于运动参考系相对基本参考系的牵连速度 $\\mathbf{u}$ 与质点相对运动参考系的相对速度 $\\mathbf{v}'$ 之和。例如，在匀速前进的平板车上，一人在车上行走。取地面为基本参考系，车为运动参考系，若车相对地的速度(即牵连速度)为 $\\mathbf{v}_{\\mathrm{TG}}$，人对车的速度(即相对速度)</p>"
+   "html": "<p>取地面为基本参考系、匀速行驶的车为运动参考系，人在车上行走。“绝对速度”是旧称，在这里仅指相对所选地面的速度，并非脱离一切参考系的速度。</p>"
   },
   {
    "type": "figure",
-   "src": "assets/images/ch01/pages_0_50_90207eb45d1bca65a4743ec6f6ad6c632bb146548805aba58fa207c614326287.png",
+   "src": "assets/images/ch01/fig1-22-velocity-sum.svg",
    "caption": "图 1-22 速度的相对性：v = v′ + u"
   },
   {
    "type": "text",
-   "html": "<p>为 $\\mathbf{v}_{\\mathrm{MT}}$，那么人对地的速度(即绝对速度) $\\mathbf{v}_{\\mathrm{MG}}$ 为</p>"
+   "html": "<p>用第一下标表示运动物体，第二下标表示参考物。人对车的速度加车对地的速度，就是人对地的速度：</p>"
   },
   {
    "type": "formula",
@@ -1011,21 +985,11 @@
   },
   {
    "type": "example",
-   "title": "教材例题（1.3 节 · 例 6）",
-   "problem": "如图1-23所示，一实验者 $A$ 在以 $10\\ \\mathrm{m \\cdot s^{-1}}$ 的速率沿水平轨道前进的平板车上控制一台弹射器。此弹射器以与车前进的反方向呈 $60^{\\circ}$ 角斜向上射出一弹丸。此时站在地面上的另一实验者 $B$ 看到弹丸竖直向上运动。求弹丸上升的高度。<br><img src=\"assets/images/ch01/pages_0_50_88fa6d3b02e477a00a9038b0d86d32f1c9caae24361fdeb6ae4fd035d577ebc3.png\" style=\"max-width:60%\"><br>图1-23",
+   "title": "例 6 · 传送带上小车的速度",
+   "problem": "取向右为正，传送带相对地面以 $1.5\\,\\mathrm{m/s}$ 向右运动。小车相对带面以 $0.5\\,\\mathrm{m/s}$ 向左运动。地面上的人看到小车怎样运动？若地面上的人看到小车恰好静止，小车相对带面的速度又是多少？",
    "solution_steps": [
-    "设地面参考系为 $S$ 系，其坐标系为 $Oxy$，平板车参考系为 $S'$ 系，其坐标系为 $O'x'y'$，且 $S'$ 系以速率 $u = 10\\ \\mathrm{m \\cdot s^{-1}}$ 沿 $Ox$ 轴正向相对 $S$ 系运动。由图中所选定的坐标系可知，在 $S'$ 系中的实验者 $A$ 射出弹丸的速度 $\\mathbf{v}'$ 在 $x'$、$y'$ 轴上的分量分别为 $v'_{x}$ 和 $v'_{y}$，它们与抛出角 $\\alpha$ 的关系为",
-    "$$\\tan\\alpha = \\frac{v'_{y}}{v'_{x}} \\tag{1}$$",
-    "若以 $\\mathbf{v}$ 代表弹丸相对 $S$ 系的速度，那么它在 $x$、$y$ 轴上的分量则为 $v_{x}$ 和 $v_{y}$.由速度变换式(1-20)及题意可得",
-    "$$v_{x} = v'_{x} + u \\tag{2}$$",
-    "$$v_{y} = v'_{y} \\tag{3}$$",
-    "由于 $S$ 系(地面)的实验者 $B$ 看到弹丸是竖直向上运动的，故 $v_{x} = 0$.于是，由式(2)有",
-    "$$v'_{x} = -u = -10\\ \\mathrm{m \\cdot s^{-1}}$$",
-    "另由式(3)和式(1)可得",
-    "$$v'_{y} = v'_{x}\\tan 60^{\\circ} = 10 \\times \\sqrt{3} = 17.3\\ \\mathrm{m \\cdot s^{-1}}$$",
-    "即 $v_{y} = v'_{y} = 17.3\\ \\mathrm{m \\cdot s^{-1}}$.",
-    "由匀变速直线运动公式可得弹丸上升的高度为",
-    "$$y = \\frac{v_{y}^{2}}{2g} = \\frac{17.3^{2}}{2 \\times 9.8} = 15.3\\ \\mathrm{m}$$"
+    "把速度写成带参考物的量：$v_{\\text{车/地}}=v_{\\text{车/带}}+v_{\\text{带/地}}$。向左的分量是负数，故 $v_{\\text{车/地}}=-0.5+1.5=1.0\\,\\mathrm{m/s}$，向右。",
+    "若 $v_{\\text{车/地}}=0$，则 $v_{\\text{车/带}}=-1.5\\,\\mathrm{m/s}$。同一个物体相对带面在运动，相对地面却可以静止。"
    ],
    "answer": null
   },

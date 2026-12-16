@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% l=1 m, theta_0=30 degrees and theta=10 degrees, measured from downward
+% vertical. At theta=10 degrees the bob travels toward decreasing theta.
+% On the right the directions e_T=(-sin theta,cos theta) and
+% e_ds=(-cos theta,-sin theta) are perpendicular; P points vertically down.
+\begin{tikzpicture}[scale=1.25,transform shape]
+  \def\lengthdraw{2.35}
+  \def\startangle{30}
+  \def\anglecurrent{10}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at ({-90+\startangle}:\lengthdraw);
+  \coordinate (B) at ({-90+\anglecurrent}:\lengthdraw);
+  \draw[thick] (-.33,.06) -- (.35,.06);
+  \draw[fig guide] (0,0) -- (0,-2.65);
+  \draw[fig guide] (O) -- (A);
+  \draw[thick] (O) -- (B);
+  \draw[fig blue,->] (A) arc[start angle={-90+\startangle},
+                             end angle={-90+\anglecurrent},radius=\lengthdraw];
+  \fill (O) circle (1.4pt) node[above] {$O$};
+  \filldraw[draw=figmuted,fill=white] (A) circle (2.7pt);
+  \fill[figblue] (B) circle (2.7pt);
+  \node[above right] at (A) {$\theta_0=30^\circ$};
+  \node[below] at (B) {$\theta=10^\circ$};
+  \draw[thin] (0,-.62) arc[start angle=-90,end angle={-90+\startangle},radius=.62];
+  \node[left] at (0,-1.05) {$l$};
+  \begin{scope}[shift={(4.05,-1.40)}]
+    \coordinate (P) at (0,0);
+    \draw[fig blue,->] (P) -- ({90+\anglecurrent}:1.15)
+      node[above,text=figblue] {$\mathbf F_{\mathrm T}$};
+    \draw[fig red,->] (P) -- (0,-.97)
+      node[right,text=figred] {$\mathbf P$};
+    \draw[thick,figgold,->] (P) -- ({180+\anglecurrent}:.95)
+      node[below,text=figgold] {$\mathrm d\mathbf s$};
+    \begin{scope}[rotate=\anglecurrent]
+      \draw[thin,figmuted] (-.15,0) -- (-.15,.15) -- (0,.15);
+    \end{scope}
+    \draw[thin] (270:.47) arc[start angle=270,end angle={180+\anglecurrent},radius=.47];
+    \node at (227:.67) {$\varphi$};
+    \fill (P) circle (1.6pt);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \draw[thick] (0,2)--(1.45,2) (1.65,2)--(4.35,2) (4.55,2)--(6,2);
+  \foreach \x/\i in {1.55/1,4.45/2} {
+    \draw[line width=1pt] (\x-.10,1.75)--(\x-.10,2.25) (\x+.10,1.75)--(\x+.10,2.25);
+    \node[above] at (\x,2.29) {$C_{\i}$};
+    \node[below left,text=figred] at (\x-.12,1.83) {$+Q$};
+    \node[below right,text=figblue] at (\x+.12,1.83) {$-Q$};
+  }
+  \foreach \x in {0,6} {\draw[fill=white] (\x,2) circle (1.7pt);}
+  \node[above] at (0,2) {$+$}; \node[above] at (6,2) {$-$};
+  \draw[fig blue,<->] (.15,1.15)--(2.90,1.15) node[midway,fill=white] {$U_1$};
+  \draw[fig blue,<->] (3.10,1.15)--(5.85,1.15) node[midway,fill=white] {$U_2$};
+  \draw[fig blue,<->] (.15,.65)--(5.85,.65) node[midway,fill=white] {$U$};
+  \draw[figmuted,thick,->] (3,.20)--(3,-.40);
+  \draw[thick] (0,-1.35)--(2.9,-1.35) (3.1,-1.35)--(6,-1.35);
+  \draw[line width=1pt] (2.9,-1.60)--(2.9,-1.10) (3.1,-1.60)--(3.1,-1.10);
+  \node[above] at (3,-1.10) {$C$};
+  \foreach \x in {0,6} {\draw[fill=white] (\x,-1.35) circle (1.7pt);}
+  \node[above] at (0,-1.35) {$+$}; \node[above] at (6,-1.35) {$-$};
+  \draw[fig blue,<->] (.15,-2.00)--(5.85,-2.00) node[midway,fill=white] {$U$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% For a finite-aperture plane-mirror cavity, near-axis rays can pass
+% repeatedly through the gain medium. Only a fraction exits the output mirror.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[fill=figblue!11,draw=figblue!45,rounded corners=.8mm] (14,13) rectangle (73,24);
+  \node[text=figblue] at (44,27) {增益介质};
+  \draw[fill=figblue!13,thick] (7,8) rectangle (10,32);
+  \draw[fill=figgold!14,draw=figgold,thick] (77,8) rectangle (80,32);
+  \draw[fig blue,->] (11,21) -- (76,21);
+  \draw[fig blue,->] (76,16) -- (11,16);
+  \draw[figred,very thick,->] (81,21) -- (94,21) node[right,text=figred] {激光输出};
+  \draw[fig guide,->] (25,21) -- (49,35) -- (60,38);
+  \node[right,text=figmuted] at (60,38) {斜向光逸出};
+  \node[below] at (8.5,8) {全反射镜};
+  \node[below] at (78.5,8) {部分透光镜};
+  \draw[figmuted,thin] (8.5,-.5) -- (8.5,-6) (78.5,-.5) -- (78.5,-6);
+  \draw[figmuted,<->] (8.5,-4) -- (78.5,-4) node[midway,fill=white!90!figblue,fill opacity=0,text opacity=1,above] {$\ell$};
+\end{tikzpicture}
+\end{document}

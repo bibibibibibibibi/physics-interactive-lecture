@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% At this instant y=A sin(kX) for a transverse wave. A longitudinal
+% displacement xi=a sin(kX) maps equilibrium sites X to X+xi.
+% Their local spacing is proportional to 1+ak cos(kX), with ak<1.
+\begin{tikzpicture}
+  \node[left] at (-.14,1.65) {横波};
+  \draw[fig guide] (0,1.65)--(7.38,1.65);
+  \draw[fig blue] plot[domain=0:7.28,samples=160] (\x,{1.65+.52*sin(360*\x/3.2)});
+  \fill[figblue] (.8,2.17) circle[radius=1.35pt] node[above] {波峰};
+  \fill[figblue] (2.4,1.13) circle[radius=1.35pt] node[below] {波谷};
+  \draw[figred,thick,<->] (4.8,1.20)--(4.8,2.10) node[above,text=figred] {质元振动};
+  \draw[figmuted,thick,->] (6.12,2.45)--(7.15,2.45) node[midway,above] {$u$};
+  \node[left] at (-.14,0) {纵波};
+  \foreach \i in {0,...,60}{
+    \pgfmathsetmacro{\pos}{.12*\i+.32*sin(360*.12*\i/3.2)}
+    \fill[figblue] (\pos,0) circle[radius=1.25pt];
+  }
+  \draw[figmuted,thin,->] (1.60,-.39)--(1.60,-.08);
+  \node[below] at (1.60,-.37) {密部};
+  \draw[figmuted,thin,->] (3.20,-.39)--(3.20,-.08);
+  \node[below] at (3.20,-.37) {疏部};
+  \draw[figred,thick,<->] (4.60,-.38)--(5.68,-.38) node[midway,below,text=figred] {质元振动};
+  \draw[figmuted,thick,->] (6.12,.41)--(7.15,.41) node[midway,above] {$u$};
+\end{tikzpicture}
+\end{document}

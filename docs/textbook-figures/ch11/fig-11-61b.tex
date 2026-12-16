@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Negative uniaxial calcite, optic axis +45 deg, normal incidence along +x.
+% For n_o=1.658 and n_e=1.486, tan(rho)=(n_o^2-n_e^2)/(n_o^2+n_e^2).
+% Extraordinary energy walks away from the optic axis, exits parallel to o in air.
+\begin{tikzpicture}[ray/.style={very thick,postaction={decorate},decoration={markings,mark=at position .51 with {\arrow{Stealth}}}}]
+  \pgfmathsetmacro{\shiftE}{5.4*(1.658^2-1.486^2)/(1.658^2+1.486^2)}
+  \filldraw[fill=figblue!9,draw=figink,thick] (0,-1.3)--(5.4,-.91)--(5.4,1.68)--(0,1.29)--cycle;
+  \draw[fig guide] (0,.12)--(5.4,.12);
+  \draw[ray,figink] (-1.55,.12) node[above right] {自然光}--(0,.12);
+  \draw[ray,figblue] (0,.12)--(5.4,.12);
+  \draw[ray,figblue] (5.4,.12)--(7.24,.12) node[right] {$o$ 光};
+  \draw[ray,figred] (0,.12)--(5.4,{.12-\shiftE});
+  \draw[ray,figred] (5.4,{.12-\shiftE})--(7.24,{.12-\shiftE}) node[right] {$e$ 光};
+  \draw[figgold,thick,dashed] (1.04,.28)--++(.96,.96) node[right] {光轴};
+  \draw[figblue,thick,fill=white] (6.68,.12) circle(.08);
+  \fill[figblue] (6.68,.12) circle(.025);
+  \draw[figred,thick,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}]
+    (6.68,{.12-\shiftE-.24})--(6.68,{.12-\shiftE+.24});
+  \node at (2.87,-1.55) {纸面为主截面};
+\end{tikzpicture}
+\end{document}

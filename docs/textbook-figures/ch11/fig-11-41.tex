@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Four coherent slits with equal amplitude. The single-slit envelope is omitted.
+% sin(4*pi*u)/(4*sin(pi*u))=cos(pi*u)*cos(2*pi*u), including removable limits.
+\begin{tikzpicture}
+  \begin{axis}[
+    textbook axes, width=9.4cm,height=4.85cm,
+    xmin=-2.09,xmax=2.09,ymin=0,ymax=1.12,
+    xtick={-2,-1,0,1,2},ytick={0,.5,1},
+    xlabel={光程差与波长之比 $d\sin\theta/\lambda$},ylabel={$I/I_{\max}$},
+    domain=-2.08:2.08,samples=417,clip=false,
+  ]
+    \addplot[figblue,thick] {(cos(180*x)*cos(360*x))^2};
+    \addplot[only marks,mark=*,mark size=1.3pt,figred]
+      coordinates {(.25,0) (.5,0) (.75,0)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The reference position x=0 is the unstretched spring, not the center
+% of the pulled block. For x>0 the force on that block is F=-kx e_x.
+\begin{tikzpicture}
+  \draw[very thick,figmuted] (0,.05)--(0,.99);
+  \draw[figmuted] (0,.12)--(4.85,.12);
+  \draw[thick,decorate,decoration={coil,aspect=.40,segment length=3.0pt,
+                                  amplitude=3.2pt}] (.02,.45)--(3.14,.45);
+  \draw[draw=figmuted,densely dashed] (1.81,.12) rectangle (2.40,.78);
+  \filldraw[fill=figmuted!12] (3.14,.12) rectangle (3.73,.78);
+  \node at (3.435,.45) {$m$};
+  \draw[fig guide] (2.105,.10)--(2.105,-.44) (3.435,.1)--(3.435,-.44);
+  \draw[figmuted,->] (1.01,-.39)--(4.68,-.39) node[right] {$x$};
+  \node[below] at (2.105,-.39) {$O$};
+  \draw[<->] (2.105,-.12)--(3.435,-.12) node[midway,above] {$x$};
+  \draw[fig red,->] (3.14,.60)--(2.55,.60) node[midway,above] {$\mathbf F$};
+  \draw[fig blue,->] (3.73,.46)--(4.58,.46) node[above] {$\mathbf F'$};
+\end{tikzpicture}
+\end{document}

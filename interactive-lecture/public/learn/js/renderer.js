@@ -99,7 +99,9 @@ window.Renderer = (function () {
     },
 
     text: function (b) {
-      return el('div', 'b-text', '<p>' + b.html + '</p>');
+      var html = b.html || '';
+      var hasBlock = /^\s*<(?:p|h[1-6]|ul|ol|div|table|blockquote)\b/i.test(html);
+      return el('div', 'b-text', hasBlock ? html : '<p>' + html + '</p>');
     },
 
     formula: function (b, ctx) {

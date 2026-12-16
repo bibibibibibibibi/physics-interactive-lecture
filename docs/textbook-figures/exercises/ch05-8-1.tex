@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (h) at (.92,.65);
+\draw[thick] (0,0) rectangle (2.4,2.4);
+\draw[thick] (h) rectangle (3.32,3.05);
+\foreach \x in {0,2.4}{\foreach \y in {0,2.4}{
+ \draw (\x,\y)--++(.92,.65);
+ \draw[fill=white] (\x,\y) circle (.09);
+ \draw[fill=white] (\x+.92,\y+.65) circle (.09);
+}}
+\fill[figblue] (1.66,1.525) circle (.10);
+\draw[->,figred,thick] (.48,3.67) node[above] {缺陷位置} -- (.89,3.17);
+\draw[<->] (3.75,.65)--node[right] {$0.40\,\mathrm{nm}$}(3.75,3.05);
+\fill[figblue] (.35,-.5) circle (.10); \node[right] at (.50,-.5) {$\mathrm{Cl}^{-}$};
+\draw[fill=white] (1.9,-.5) circle (.09); \node[right] at (2.08,-.5) {$\mathrm{Cs}^{+}$};
+\end{tikzpicture}
+\end{document}

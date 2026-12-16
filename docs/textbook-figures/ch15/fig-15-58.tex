@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Shading distinguishes occupied and empty one-electron states (T=0);
+% the interval between the semiconductor bands has no allowed states.
+\begin{tikzpicture}
+  \draw[fig axis] (-.45,-.08)--(-.45,3.3) node[above] {$E$};
+  \fill[figblue!30] (0,0) rectangle (2.8,.63);
+  \draw[thick] (0,0) rectangle (2.8,1.55);
+  \draw[figred,dashed] (-.10,.63)--(2.90,.63) node[right] {$E_{\mathrm F}$};
+  \node at (1.4,.28) {已占据};
+  \node at (1.4,1.07) {空态};
+  \draw[thick] (0,2.35) rectangle (2.8,2.95);
+  \node at (1.4,2.65) {较高空带};
+  \node[below] at (1.4,-.18) {(a) 有部分填充的能带};
+  \begin{scope}[shift={(4.45,0)}]
+    \filldraw[fill=figblue!30,thick] (0,0) rectangle (2.85,1.1);
+    \draw[thick] (0,2.1) rectangle (2.85,2.95);
+    \draw[<->] (.48,1.1)--(.48,2.1) node[midway,right] {$E_g$};
+    \node at (1.92,1.59) {禁带};
+    \node at (1.42,.53) {价带（满）};
+    \node at (1.42,2.52) {导带（空）};
+    \node[below] at (1.42,-.18) {(b) 本征半导体，$T=0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

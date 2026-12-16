@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Unpolarized light: averaged diagonal coherency-matrix entries equal, off-diagonal zero.
+% The symbols encode transverse directions, not simultaneous instantaneous amplitudes.
+\begin{tikzpicture}
+  \draw[fig axis] (-.3,0)--(6.7,0) node[right] {$\boldsymbol{k}$};
+  \foreach \x in {.3,1.75,3.2,4.65} {
+    \draw[figblue,thick,<->] (\x,-.43)--(\x,.43);
+    \draw[figred,thick,fill=white] (\x+.67,0) circle(.085);
+    \fill[figred] (\x+.67,0) circle(.03);
+  }
+  \node at (3.2,-.97) {两个正交分量平均等强，彼此不相干};
+\end{tikzpicture}
+\end{document}

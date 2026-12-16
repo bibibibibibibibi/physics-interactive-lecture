@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[wire/.style={figink,thick}]
+  \draw[wire] (-.13,0)--(-1.03,0)--(-1.03,1.30)--(-.52,1.30)
+    (.52,1.30)--(1.03,1.30)--(1.03,0)--(.13,0);
+  \draw[wire,decorate,decoration={coil,aspect=.40,segment length=2.6mm,amplitude=1.4mm}]
+    (-.52,1.30)--(.52,1.30);
+  \draw[wire] (-.13,-.33)--(-.13,.33) (.13,-.33)--(.13,.33);
+  \node[above=4pt] at (0,1.30) {$L$};
+  \node[below] at (0,-.38) {$C$};
+  \node at (0,-.98) {集总 $LC$ 回路};
+  \draw[figmuted,thick,->] (1.45,.66)--(2.08,.66);
+
+  \begin{scope}[xshift=3.65cm]
+    \draw[wire] (-1.09,-.33)--(-.87,.28)--(-.36,.81)
+      (.36,.81)--(.87,.28)--(1.09,-.33);
+    \draw[wire,decorate,decoration={coil,aspect=.40,segment length=3mm,amplitude=.95mm}]
+      (-.36,.81)--(.36,.81);
+    \draw[wire] (-1.33,-.33)--(-.85,-.33) (.85,-.33)--(1.33,-.33);
+    \node[align=center] at (0,-.98) {极板分开，线圈展开};
+  \end{scope}
+  \draw[figmuted,thick,->] (5.13,.66)--(5.76,.66);
+
+  \begin{scope}[xshift=7.27cm]
+    \draw[wire,line width=1.1pt] (-1.12,.48)--(1.12,.48);
+    \fill[figred] (-1.12,.48) circle[radius=2.1pt] node[above=3pt] {$+q$};
+    \fill[figblue] (1.12,.48) circle[radius=2.1pt] node[above=3pt] {$-q$};
+    \node at (0,-.98) {振荡电偶极子};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

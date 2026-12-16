@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Air/glass n=1.5. tan(iB)=1.5 and tan(rB)=1/1.5 so iB+rB=90 deg.
+% Parallel horizontal plates: each primary transmitted ray returns to the same
+% air direction. Only selected s-polarized surface reflections are drawn.
+\begin{tikzpicture}[ray/.style={very thick,postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth}}}}]
+  \def\tg{.54} \def\gap{.65}
+  \pgfmathsetmacro{\dxg}{\tg/1.5}
+  \pgfmathsetmacro{\pitch}{\tg+\gap}
+  \pgfmathsetmacro{\dxpitch}{\dxg+1.5*\gap}
+  \foreach \j in {0,1,2}{
+    \pgfmathsetmacro{\xx}{\j*\dxpitch}
+    \pgfmathsetmacro{\yy}{-\j*\pitch}
+    \fill[figblue!11] (-1.46,\yy) rectangle (4.42,{\yy-\tg});
+    \draw[thick] (-1.46,\yy)--(4.42,\yy) (-1.46,{\yy-\tg})--(4.42,{\yy-\tg});
+  }
+  \draw[ray,figink] (-1.65,1.1) node[above] {自然光}--(0,0);
+  \draw[fig guide] (0,-.43)--(0,1.05);
+  \draw (.0,.58) arc[start angle=90,end angle={90+atan(1.5)},radius=.58];
+  \node at (-.35,.82) {$i_{\rm B}$};
+  \foreach \j in {0,1,2}{
+    \pgfmathsetmacro{\xx}{\j*\dxpitch}
+    \pgfmathsetmacro{\yy}{-\j*\pitch}
+    \draw[ray,figblue] (\xx,\yy)--({\xx+\dxg},{\yy-\tg});
+    \ifnum\j<2
+      \draw[ray,figblue] ({\xx+\dxg},{\yy-\tg})--({\xx+\dxpitch},{\yy-\pitch});
+    \fi
+    \ifnum\j=0
+      \draw[ray,figred] (\xx,\yy)--++(1.5,1) node[above] {$s$ 偏振反射光};
+    \else
+      \draw[figred,thick,->] (\xx,\yy)--++(.7,{.7/1.5});
+    \fi
+  }
+  \draw[ray,figblue] ({2*\dxpitch+\dxg},{-2*\pitch-\tg})--++(1.65,-1.1)
+    node[below] {透射光以 $p$ 分量为主};
+\end{tikzpicture}
+\end{document}

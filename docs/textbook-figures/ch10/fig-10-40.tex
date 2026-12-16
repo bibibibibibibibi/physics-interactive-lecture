@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% At the illustrated instant E is in the meridional plane. Choose its
+% direction clockwise by 90 degrees from r in that plane. Therefore
+% H points into the page and E x H points outward along r.
+\begin{tikzpicture}[x=.92cm,y=.92cm]
+  \coordinate (O) at (0,0);
+  \coordinate (Q) at (48:3.28);
+  \draw[fig axis] (0,-.26)--(0,3.38) node[above] {电偶极子轴};
+  \draw[fig guide] (O)--(Q);
+  \draw[figmuted,thin] (90:.65) arc[start angle=90,end angle=48,radius=.65];
+  \node[text=figmuted] at (69:.87) {$\theta$};
+  \node[below left] at (O) {$O$};
+  \fill (O) circle[radius=1.5pt];
+  \fill (Q) circle[radius=1.7pt];
+  \node[above left] at ($(Q)+(-.10,.14)$) {$Q$};
+  \draw[fig blue,->] (Q)--++(-42:1.58) node[right,text=figblue] {$\mathbf E$};
+  \draw[figred,thick,->] (Q)--++(48:1.58) node[right,text=figred] {$\mathbf E\times\mathbf H$};
+  \node[anchor=west,text=figred] at (3.37,.75) {$\otimes$ $\mathbf H$ 指向纸内};
+\end{tikzpicture}
+\end{document}

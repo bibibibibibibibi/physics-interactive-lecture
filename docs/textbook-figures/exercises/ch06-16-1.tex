@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[thick,fill=figblue!9] (0,0) circle (1.04);
+\fill (0,0) circle (.035) node[left] {$O$};
+\fill[figred] (3.25,0) circle (.065) node[above right] {$q$};
+\draw[->] (0,0)--node[above left] {$R$}(50:1.04);
+\draw[<->] (0,-.36)--node[below] {$r$}(3.25,-.36);
+\draw (3.25,0)--(3.25,-.51);
+\draw (-1.04,0)--(-1.55,0)--(-1.55,-.65);
+\foreach \w/\y in {.30/-.65,.19/-.74,.08/-.83}{\draw (-1.55-\w,\y)--(-1.55+\w,\y);}
+\end{tikzpicture}
+\end{document}

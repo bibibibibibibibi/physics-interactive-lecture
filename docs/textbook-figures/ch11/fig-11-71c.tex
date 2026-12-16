@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% director n(z)=(cos(qz),sin(qz),0), pitch p=2pi/q. The sign of n is equivalent;
+% an arrowhead is used on the director pair only via a symmetric double arrow.
+% Axonometric projection of transverse planes: y contracts to .28 on the page.
+\begin{tikzpicture}
+  \draw[fig axis] (-1.72,.0)--(-1.72,3.68) node[above] {$z$};
+  \foreach \j in {0,...,6}{
+    \pgfmathsetmacro{\level}{.54*\j}
+    \pgfmathsetmacro{\angleval}{60*\j}
+    \filldraw[fill=figblue!5,draw=figmuted!65,thin] (0,\level) ellipse (1.32 and .25);
+    \draw[figblue,thick,<->]
+      ({-1.13*cos(\angleval)},{\level-.23*sin(\angleval)})
+      --({1.13*cos(\angleval)},{\level+.23*sin(\angleval)});
+  }
+  \draw[<->] (1.76,0)--node[right] {螺距 $p$}(1.76,3.24);
+  \node[anchor=west] at (2.12,3.22) {$360^\circ$};
+  \node[anchor=west] at (2.12,.0) {$0^\circ$};
+\end{tikzpicture}
+\end{document}

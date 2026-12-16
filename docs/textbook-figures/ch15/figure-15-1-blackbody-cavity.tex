@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+ray/.style={draw=black!70,line width=.55pt,postaction={decorate},
+decoration={markings,mark=at position .56 with {\arrow{Stealth[length=2.4mm]}}}}]
+  % The mouth interrupts the thick wall; a single ray enters and reflects
+  % from the inner surface at the same qualitative sites as in the source.
+  \filldraw[fill=gray!29,draw=black,line width=.9pt]
+    (-24:1.9) arc[start angle=-24,end angle=324,radius=1.9] -- (324:1.46)
+    arc[start angle=324,end angle=-24,radius=1.46] -- cycle;
+  \coordinate (A) at (132:1.46);
+  \coordinate (B) at (226:1.46);
+  \coordinate (C) at (71:1.46);
+  \coordinate (D) at (12:1.46);
+  \draw[ray] (3.0,-2.3)--(A);
+  \draw[ray] (A)--(B);
+  \draw[ray] (B)--(C);
+  \draw[ray] (C)--(D);
+  \draw[ray] (D)--(-.3,-.91);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Pressure and volume are in units of their values at A. With
+% gamma=5/3 and Tc/Th=1/2, each adiabat changes V by the same factor.
+\pgfmathsetmacro{\exponent}{5/3}
+\pgfmathsetmacro{\volumeB}{1.6}
+\pgfmathsetmacro{\volumeD}{2^(1/(\exponent-1))}
+\pgfmathsetmacro{\volumeC}{\volumeB*\volumeD}
+\begin{tikzpicture}[flow/.style={thick,postaction={decorate},
+    decoration={markings,mark=at position .60 with {\arrow{Stealth}}}}]
+  \begin{axis}[textbook axes,width=9.5cm,height=5.8cm,
+    xmin=0,xmax=5.15,ymin=0,ymax=1.19,clip=false,
+    xlabel={$V/V_A$},ylabel={$p/p_A$},xtick={0,1,2,3,4,5},
+    ytick={0,.5,1},legend pos=north east]
+    \addplot[figred,flow,domain=1:\volumeB,samples=68] {1/x};
+    \addlegendentry{高温等温线 $T_1$}
+    \addplot[figblue,flow,domain=\volumeC:\volumeD,samples=68] {.5/x};
+    \addlegendentry{低温等温线 $T_2=T_1/2$}
+    \addplot[figmuted,flow,densely dashed,domain=\volumeB:\volumeC,samples=80] {\volumeB^(\exponent-1)/x^\exponent};
+    \addlegendentry{可逆绝热线}
+    \addplot[figmuted,flow,densely dashed,domain=\volumeD:1,samples=80,forget plot] {1/x^\exponent};
+    \fill[figred] (axis cs:1,1) circle[radius=1.45pt] node[above right] {$A$};
+    \fill[figred] (axis cs:\volumeB,{1/\volumeB}) circle[radius=1.45pt] node[above right] {$B$};
+    \fill[figblue] (axis cs:\volumeC,{.5/\volumeC}) circle[radius=1.45pt] node[above right] {$C$};
+    \fill[figblue] (axis cs:\volumeD,{.5/\volumeD}) circle[radius=1.45pt] node[below left] {$D$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,55 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% No slip: a=R alpha. T_1=m_A a and m_B g-T_2=m_B a. String forces
+% on the pulley act at its upper and right tangent points, so that the
+% clockwise torque is R(T_2-T_1). Force arrows show directions schematically.
+\begin{tikzpicture}
+  \def\wheelradius{.34}
+  \coordinate (H) at (1.62,.25);
+  \coordinate (top) at ($(H)+(0,\wheelradius)$);
+  \coordinate (rim) at ($(H)+(\wheelradius,0)$);
+  \draw[thick,figmuted] (-.26,.44) -- (1.20,.44) -- (1.20,-.88);
+  \draw[very thick,figmuted] (1.20,.03) -- (H);
+  \filldraw[fill=figmuted!12] (H) circle (\wheelradius);
+  \fill (H) circle (1.2pt);
+  \draw[thick] (.59,.59) -- (top)
+    arc[start angle=90,end angle=0,radius=\wheelradius] -- (1.96,-.44);
+  \draw[fill=figmuted!8] (-.04,.44) rectangle (.59,.78);
+  \node at (.27,.61) {$A$};
+  \draw[fill=figmuted!8] (1.73,-.87) rectangle (2.19,-.44);
+  \node at (1.96,-.66) {$B$};
+  \node[above] at (1.58,.64) {$C$};
+  \node at (.92,-1.21) {装置};
+  \draw[figmuted!40] (2.4,-1.34) -- (2.4,1.58);
+  % Blocks: separated forces act on each named body.
+  \foreach \xpos/\mass in {3.02/A,4.58/B}{
+    \draw[fill=figmuted!8] (\xpos-.16,-.12) rectangle (\xpos+.16,.20);
+    \node at (\xpos,.04) {$\mass$};
+  }
+  \draw[figblue,thick,->] (3.02,.20) -- ++(0,.70)
+    node[above,text=figblue] {$N$};
+  \draw[fig red,->] (3.02,-.12) -- ++(0,-.70)
+    node[below,text=figred] {$m_Ag$};
+  \draw[figblue,thick,->] (3.18,.04) -- ++(.56,0)
+    node[above,text=figblue] {$F_{\mathrm T1}$};
+  \draw[figblue,thick,->] (4.58,.20) -- ++(0,.77)
+    node[above,text=figblue] {$F_{\mathrm T2}$};
+  \draw[fig red,->] (4.58,-.12) -- ++(0,-.89)
+    node[below,text=figred] {$m_Bg$};
+  % Bearing force cancels the sum of both rope forces and the pulley's weight.
+  \begin{scope}[shift={(6.57,.04)}]
+    \filldraw[fill=figmuted!9] (0,0) circle (\wheelradius);
+    \draw[figblue,thick,->] (0,\wheelradius) -- ++(-.56,0)
+      node[above,text=figblue] {$F'_{\mathrm T1}$};
+    \draw[figblue,thick,->] (\wheelradius,0) -- ++(0,-.77)
+      node[right,text=figblue] {$F'_{\mathrm T2}$};
+    \draw[figgold,thick,->] (0,0) -- (.29,1.03)
+      node[right,text=figgold] {$F_C$};
+    \draw[fig red,->] (0,0) -- (0,-.96)
+      node[below,text=figred] {$P_C$};
+    \fill (0,0) circle (1.2pt);
+    \node[below left] at (-.15,-.14) {$C$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

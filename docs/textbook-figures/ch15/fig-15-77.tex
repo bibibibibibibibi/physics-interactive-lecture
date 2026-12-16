@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Constant-current STM. The z-piezo changes the tip-sample separation,
+% closing the negative feedback loop. The image records the control
+% height at each lateral scan coordinate, at a specified sample bias.
+\begin{tikzpicture}[unit/.style={draw=figink,thick,rounded corners=2pt,
+    align=center,minimum width=2.53cm,minimum height=.81cm}]
+  \node[unit] (j) at (0,0) {针尖与样品};
+  \node[unit] (a) at (4.05,0) {电流前置放大器};
+  \node[unit] (f) at (4.05,-1.8) {反馈控制器};
+  \node[unit] (z) at (0,-1.8) {$z$ 压电驱动};
+  \node[unit] (c) at (8.15,-1.8) {计算机成像};
+  \draw[figblue,thick,->] (j)--(a) node[midway,above] {$I_T$};
+  \draw[figblue,thick,->] (a)--(f);
+  \draw[figblue,thick,->] (f)--(z);
+  \draw[figblue,thick,->] (z)--(j) node[midway,left] {间距};
+  \draw[figred,thick,->] (f)--(c) node[midway,above] {$z(x,y)$};
+  \draw[figmuted,->] (6.25,-.77)--(5.03,-1.37) node[pos=.1,above] {电流设定值};
+\end{tikzpicture}
+\end{document}

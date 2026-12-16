@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \draw[thick,fill=figblue!13] (0,0) circle (1);
+  \foreach \side in {-1,1}{
+    \begin{scope}[xscale=\side]
+      \foreach \x in {.18,.47,.76,1.05}{
+        \draw[figblue,thin,->] (\x,-2.45)--(\x,-1.48)
+          .. controls (\x,-1.08) and (\x+1.14,-.87) .. (\x+1.14,0)
+          .. controls (\x+1.14,.87) and (\x,1.08) .. (\x,1.48)--(\x,2.45);
+      }
+    \end{scope}
+  }
+  \node[text=figblue,right] at (1.18,2.33) {$\mathbf B$};
+  \node[below] at (0,-2.51) {$T<T_{\mathrm c}$};
+\end{tikzpicture}
+\end{document}

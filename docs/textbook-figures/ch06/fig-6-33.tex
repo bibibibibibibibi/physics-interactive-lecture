@@ -1,0 +1,50 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The right-hand run carries positive charge upward from E to F.
+% F is electrically connected to the dome, E to the positive supply.
+% The two runs pass through the dome aperture without touching the shell.
+\begin{tikzpicture}
+  \coordinate (dome) at (0,3.12);
+  \def\domeR{1.20}
+  \draw[line width=1.3pt] ($(dome)+(289:\domeR)$)
+    arc[start angle=289,end angle=611,radius=\domeR];
+  \node at (0,3.80) {$A$};
+  \foreach \angle in {12,38,64,90,116,142,168,194}{
+    \node[text=figred,inner sep=0pt] at ($(dome)+(\angle:1.31)$) {$+$};
+  }
+  % Separate insulating columns; the dark path between them is the closed belt.
+  \foreach \x in {-.56,.52}{
+    \draw[figmuted,fill=figmuted!15] (\x,-.72) rectangle ++(.075,2.70);
+  }
+  \draw[thick] (-.214,-.42)--(-.214,2.95)
+    arc[start angle=180,end angle=0,radius=.214] -- (.214,-.42)
+    arc[start angle=0,end angle=-180,radius=.214];
+  \foreach \y/\tag in {2.95/{D},-.42/{D'}}{
+    \draw (0,\y) circle (.166);
+    \fill[figink] (0,\y) circle (1.3pt);
+    \node[left] at (-.255,\y) {$\tag$};
+  }
+  \draw[figmuted,->] (-.214,1.58)--(-.214,.97);
+  \draw[figred,->] (.214,.83)--(.214,1.47);
+  \foreach \y in {.36,.66,1.64,1.91,2.20}
+    \node[text=figred,inner sep=.2pt,anchor=west] at (.216,\y) {$+$};
+  \node[left] at (-.251,.57) {$B$};
+  \node[left] at (-.60,1.50) {$C$};
+  % Lower comb E: tips approach the ascending belt, without electrical contact.
+  \draw[thick] (.71,-.16)--(.71,.17) (.71,.01)--(1.58,.01);
+  \foreach \y in {-.15,.01,.17} \draw[->,thin] (.71,\y)--(.33,\y);
+  \node[below] at (.72,-.18) {$E$};
+  \node[right,text=figred] at (1.59,.01) {$+$};
+  \node[right] at (1.92,-.24) {直流电源};
+  \node[right] at (1.59,-.50) {$-$};
+  \draw[thick] (1.58,-.50)--(1.58,-.81);
+  \draw (1.44,-.81)--(1.72,-.81) (1.49,-.86)--(1.67,-.86) (1.54,-.91)--(1.62,-.91);
+  % Upper comb F: a continuous conductor terminates on the metal dome.
+  \coordinate (shellcontact) at ($(dome)+(-23:\domeR)$);
+  \draw[thick] (.73,2.49)--(.73,2.78) (.73,2.64)--(shellcontact);
+  \fill[figink] (shellcontact) circle (1.3pt);
+  \foreach \y in {2.50,2.64,2.78} \draw[->,thin] (.73,\y)--(.33,\y);
+  \node[above] at (.74,2.80) {$F$};
+\end{tikzpicture}
+\end{document}

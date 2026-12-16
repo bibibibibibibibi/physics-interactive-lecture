@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The horizontal and vertical components and the resultant all share a tail.
+% Coordinates enforce v=v_x i+v_y j; scalar components are shown on the axes.
+\begin{tikzpicture}
+  \coordinate (A) at (.55,.44);
+  \coordinate (X) at (3.25,.44);
+  \coordinate (Y) at (.55,1.95);
+  \coordinate (V) at (3.25,1.95);
+  \draw[fig axis] (0,0)--(3.8,0) node[right] {$x$};
+  \draw[fig axis] (0,0)--(0,2.4) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[fig guide] (X)--(V)--(Y);
+  \draw[fig blue,->] (A)--(X) node[midway,below] {$v_x\mathbf i$};
+  \draw[fig blue,->] (A)--(Y) node[midway,left] {$v_y\mathbf j$};
+  \draw[fig red,->] (A)--(V) node[pos=.59,above left] {$\mathbf v$};
+  \fill (A) circle (1.2pt);
+\end{tikzpicture}
+\end{document}

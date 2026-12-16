@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% For rigid rotation about z, each particle contributes r_i^2 dm_i omega
+% to the axial component L_z. The total vector need not be along that axis.
+\begin{tikzpicture}
+  \draw[thick,fill=figmuted!9] (-1.14,-.86)--(-1.39,.65)--(.24,1.00)
+                       --(1.46,.45)--(1.28,-.80)--cycle;
+  \draw[fig axis] (0,-1.13)--(0,1.51) node[above] {$z$};
+  \draw[fig guide] (0,.45)--(-.87,.45) node[midway,above] {$r_j$};
+  \draw[fig guide] (0,-.30)--(.82,-.30) node[midway,above] {$r_i$};
+  \fill[figred] (-.87,.45) circle(1.8pt) node[below] {$\Delta m_j$};
+  \fill[figred] (.82,-.30) circle(1.8pt) node[below] {$\Delta m_i$};
+  \draw[fig blue,->] (-.55,1.22) arc[start angle=180,end angle=350,
+          x radius=.55,y radius=.15] node[right] {$\omega$};
+  \node at (0,-1.50) {$L_z=\sum_i\Delta m_i r_i^2\omega=J_z\omega$};
+\end{tikzpicture}
+\end{document}

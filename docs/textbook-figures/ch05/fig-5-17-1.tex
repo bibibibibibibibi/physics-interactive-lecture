@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% E points along +x.  The end triangles span x,y and have zero flux.
+% With slope -h/b in the physical xy plane, the outward normal is (h,b,0).
+% Its positive horizontal component balances the incoming flux at x=0.
+\begin{tikzpicture}
+  \def\base{3.25}
+  \def\height{1.85}
+  \def\depthX{-.85}
+  \def\depthY{-.82}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (0,\height);
+  \coordinate (R) at (\base,0);
+  \coordinate (M) at (\depthX,\depthY);
+  \coordinate (N) at ($(P)+(M)$);
+  \coordinate (Q) at ($(R)+(M)$);
+  \coordinate (F) at ($(N)!.60!(R)$);
+  \pgfmathsetmacro{\normalangle}{atan(\base/\height)}
+
+  \fill[figblue!5] (M)--(N)--(P)--(O)--cycle;
+  \fill[figblue!16] (N)--(P)--(R)--(Q)--cycle;
+  \foreach \y in {1.30,-.49}{
+    \draw[->,figblue,semithick] (-1.58,\y) -- (4.45,\y);
+  }
+  \draw[->,figblue,semithick] (F -| -1.58,0) -- (F -| 4.45,0)
+    node[right,text=figblue] {$\mathbf E$};
+  \draw[thick] (M)--(N)--(P)--(R)--(Q)--cycle (N)--(Q) (M)--(O)--(R);
+  \draw[fig guide] (O)--(P);
+  \draw[fig axis] (P)--(0,2.32) node[right] {$y$};
+  \draw[fig axis] (R)--(4.68,0) node[below right] {$x$};
+  \draw[fig axis] (M)--(-1.45,-1.40) node[left] {$z$};
+  \draw[fig red,->] (-.37,.48)--(-1.46,.48) node[above,text=figred] {$\mathbf e_n$};
+  \draw[fig red,->] (1.23,-.53)--(1.23,-1.64) node[right,text=figred] {$\mathbf e_n$};
+  \fill[figred] (F) circle (1.55pt);
+  \draw[fig red,->] (F)--++(\normalangle:1.26) node[above right,text=figred] {$\mathbf e_n$};
+  \draw[figred] ($(F)+(.49,0)$) arc[start angle=0,end angle=\normalangle,radius=.49];
+  \node[text=figred] at ($(F)+(29:.88)$) {$\theta$};
+  \node[below right,inner sep=2pt] at (O) {$O$};
+  \node[above right,inner sep=2pt] at (P) {$P$};
+  \node[left,inner sep=2pt] at (N) {$N$};
+  \node[left,inner sep=1pt] at (M) {$M$};
+  \node[below] at (Q) {$Q$};
+  \node[below right] at (R) {$R$};
+\end{tikzpicture}
+\end{document}

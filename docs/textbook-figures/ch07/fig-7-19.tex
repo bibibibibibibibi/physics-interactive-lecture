@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The wire points right and up, B points right, so I l cross B points
+% into the page. The measured length l follows the wire, not its projection.
+\begin{tikzpicture}
+  \def\tilt{42}
+  \def\wireL{3.65}
+  \foreach \y in {.0,.69,1.38,2.07,2.76}{
+    \draw[figblue!65,semithick,->] (-.55,\y)--(4.85,\y);
+  }
+  \node[above,text=figblue] at (4.64,2.76) {$\mathbf B$};
+  \coordinate (A) at (.47,.18);
+  \begin{scope}[shift={(A)},rotate=\tilt]
+    \draw[figink,line width=1.5pt] (0,0)--(\wireL,0);
+    \draw[fig blue,->] (1.45,0)--(2.33,0) node[midway,below right,text=figblue] {$I$};
+    \draw[figmuted,thin] (0,.08)--(0,.49) (\wireL,.08)--(\wireL,.49);
+    \draw[figmuted,<->] (0,.37)--(\wireL,.37)
+      node[pos=.52,above left,fill=white,inner sep=1pt] {$l$};
+  \end{scope}
+  \draw[fig guide] (A)--++(1.48,0);
+  \draw[figgold] ($(A)+(.69,0)$) arc[start angle=0,end angle=\tilt,radius=.69];
+  \node[text=figgold] at ($(A)+(17:1.0)$) {$\theta$};
+  \node[text=figred,fill=white,inner sep=2pt] at (3.97,.93) {$\otimes\;\mathbf F$};
+\end{tikzpicture}
+\end{document}

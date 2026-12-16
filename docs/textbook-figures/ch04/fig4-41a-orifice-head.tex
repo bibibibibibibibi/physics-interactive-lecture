@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The locally horizontal outlet speed is evaluated at the jet section B.
+% Bernoulli is applied from the free surface A to B with an elevation
+% difference h. The remote downstream free-fall trajectory is not used.
+\begin{tikzpicture}
+  \fill[figblue!12] (0,0) rectangle (2.7,2.05);
+  \draw[thick] (0,2.41)--(0,0)--(2.7,0)--(2.7,.50)
+               (2.7,.71)--(2.7,2.41);
+  \draw[figblue,thick] (0,2.05)--(2.7,2.05);
+  \fill (1.05,2.05) circle (1.35pt) node[above] {$A$};
+  \node[below] at (1.05,2.02) {$S_1$};
+  \draw[figblue,thick] (2.70,.71)..controls (2.83,.69) and (2.89,.68)..(3.10,.68)
+           (2.70,.50)..controls (2.83,.52) and (2.89,.53)..(3.10,.53);
+  \draw[fig blue,->] (3.0,.605)--(3.98,.605) node[above] {$v_2$};
+  \node[below] at (3.07,.49) {$B$};
+  \node[left] at (2.67,.60) {$S_2$};
+  \draw[fig guide] (2.70,2.05)--(3.90,2.05) (3.45,.605)--(3.45,2.05);
+  \draw[<->] (3.45,.64)--(3.45,2.02) node[midway,right] {$h$};
+\end{tikzpicture}
+\end{document}

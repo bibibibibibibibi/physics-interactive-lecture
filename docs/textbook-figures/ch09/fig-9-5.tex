@@ -1,0 +1,66 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% Use the same vertical displacement scale in both panels.
+% From the upward +x axis, a counterclockwise phase theta puts the
+% vector tip at (-A sin(theta), A cos(theta)) on the drawing plane.
+% For u=t/T, theta=360*u+45 degrees. Evaluate the curve in integer
+% degrees to sample the intercepts, extrema, and endpoint exactly.
+\newcommand{\phase}{45}
+\newcommand{\radiusA}{1.35}
+\newcommand{\timeOrigin}{2.27}
+\newcommand{\timeWidth}{6.28}
+\pgfmathdeclarefunction{displacement}{1}{%
+  \pgfmathparse{\radiusA*cos(#1+\phase)}%
+}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (O) at (0,0);
+  \coordinate (a) at ({-\radiusA*sin(\phase)},{displacement(0)});
+  \coordinate (b) at ({-\radiusA*sin(45+\phase)},{displacement(45)});
+  \coordinate (pa) at (\timeOrigin,{displacement(0)});
+  \coordinate (pb) at ({\timeOrigin+\timeWidth/8},0);
+  \coordinate (pmin) at ({\timeOrigin+3*\timeWidth/8},{displacement(135)});
+  \coordinate (pmax) at ({\timeOrigin+7*\timeWidth/8},{displacement(315)});
+  \coordinate (pT) at ({\timeOrigin+\timeWidth},{displacement(360)});
+
+  % The left auxiliary line and the right time axis both have displacement zero.
+  \draw[figmuted!70,thin] (O) circle[radius=\radiusA cm];
+  \draw[fig guide] (-1.51,0) -- (\timeOrigin,0);
+  \draw[fig guide] (a) -- (pa);
+  \draw[fig axis] (0,-1.55) -- (0,1.78) node[above] {$x$};
+  \node[below right] at (O) {$O$};
+  \draw[fig blue,->] (O) -- (a);
+  \draw[figred,thick,->] (O) -- (b);
+  \fill[figblue] (a) circle[radius=1.45pt] node[above left,text=figblue] {$a$};
+  \fill[figred] (b) circle[radius=1.45pt] node[below left,text=figred] {$b$};
+  \draw[figgold,thick,->] (90:.55) arc[start angle=90,end angle=135,radius=.55];
+  \node[text=figgold] at (113:.76) {$\varphi$};
+  \draw[figink,thin,->] (145:1.54) arc[start angle=145,end angle=174,radius=1.54];
+  \node[left] at (160:1.54) {$\omega$};
+
+  \draw[fig axis] (\timeOrigin,-1.55) -- (\timeOrigin,1.78) node[above] {$x(t)$};
+  \draw[fig axis] (\timeOrigin,0) -- ({\timeOrigin+\timeWidth+.42},0) node[right] {$t$};
+  \node[below left] at (\timeOrigin,0) {$0$};
+  \foreach \sign/\label in {1/A,-1/-A} {
+    \draw ({\timeOrigin-.044},{\sign*\radiusA}) --
+          ({\timeOrigin+.044},{\sign*\radiusA});
+    \node[left] at (\timeOrigin,{\sign*\radiusA}) {$\label$};
+  }
+  \node[above,text=figblue,font=\footnotesize] at (1.33,{displacement(0)}) {$A/\sqrt{2}$};
+  \draw[fig guide] (pmin) -- ({\timeOrigin+3*\timeWidth/8},0);
+  \draw[fig guide] (pmax) -- ({\timeOrigin+7*\timeWidth/8},0);
+  \draw[fig guide] (pT) -- ({\timeOrigin+\timeWidth},0);
+  \draw[fig blue] plot[variable=\turn,domain=0:360,samples=361]
+    ({\timeOrigin+\timeWidth*\turn/360},{displacement(\turn)});
+  \fill[figblue] (pa) circle[radius=1.6pt] node[above right,text=figblue] {$a'$};
+  \fill[figred] (pb) circle[radius=1.6pt] node[above right,text=figred] {$b'$};
+  \fill[figblue] (pmin) circle[radius=1.35pt] (pmax) circle[radius=1.35pt]
+    (pT) circle[radius=1.35pt];
+  \foreach \fraction/\label in {1/\frac{T}{8},3/\frac{3T}{8},7/\frac{7T}{8},8/T} {
+    \draw ({\timeOrigin+\timeWidth*\fraction/8},.044) --
+          ({\timeOrigin+\timeWidth*\fraction/8},-.044);
+    \node[below=2pt,font=\footnotesize] at ({\timeOrigin+\timeWidth*\fraction/8},0) {$\label$};
+  }
+\end{tikzpicture}
+\end{document}

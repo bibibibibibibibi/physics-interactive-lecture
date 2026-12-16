@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Paraxial ideal thin lens: theta_out = theta_in - y_L/f.
+% Therefore all rays arrive at y=f*theta_in at the back focal plane.
+% The incident wavefront obeys x+s*y=const, perpendicular to (1,s).
+\begin{tikzpicture}
+  \def\slope{-.245}
+  \def\focus{3.5}
+  \coordinate (F) at (\focus,{\focus*\slope});
+  \draw[figmuted,thin,->] (-3.76,0)--(4.32,0) node[right] {光轴};
+  \fill[figblue!10,draw=figblue,thick] (0,-1.55) to[out=72,in=-72]
+    (0,1.55) to[out=-108,in=108] cycle;
+  \node[above,text=figblue] at (0,1.60) {透镜 $L$};
+  \draw[fig guide] (\focus,-1.37)--(\focus,1.42) node[above] {后焦平面};
+  \foreach \height/\letter in {.98/C,.30/B,-.38/A}{
+    \pgfmathsetmacro{\waveX}{(-3.12-\slope*\height)/(1+\slope^2)}
+    \coordinate (\letter) at (\waveX,{\height+\slope*\waveX});
+    \draw[figblue,thick,->] (\letter)--(0,\height);
+    \draw[figblue,thick,->] (0,\height)--(F);
+    \fill[figblue] (\letter) circle[radius=1.3pt] node[left] {$\letter$};
+  }
+  \draw[fig guide] (A)--(C) node[above left] {入射波面};
+  \fill[figred] (F) circle[radius=1.6pt] node[below right] {$F'$};
+\end{tikzpicture}
+\end{document}

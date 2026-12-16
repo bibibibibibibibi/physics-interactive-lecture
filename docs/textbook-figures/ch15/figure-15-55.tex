@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% The flashlamp pumps the ruby gain medium optically. The rod is
+% between a high reflector and a partially transmitting output mirror.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[fill=figblue!6,draw=figmuted,rounded corners=2mm] (4,8) rectangle (85,32);
+  \draw[fill=figgold!14,draw=figgold,rounded corners=2.3mm] (14,23) rectangle (69,29);
+  \node at (41.5,26) {脉冲氙灯};
+  \draw[figmuted] (19,29) -- (19,38) -- (29,38) (65,29) -- (65,38) -- (54,38);
+  \node[text=figmuted] at (41.5,38) {脉冲电源};
+  \foreach \x in {25,41.5,58} {
+    \draw[figgold,thick,->] (\x,22) -- (\x,17);
+  }
+  \node[text=figgold] at (72,20) {泵浦光};
+  \draw[fill=figred!12,draw=figred] (14,10) rectangle (69,16);
+  \node[text=figred] at (41.5,13) {红宝石棒};
+  \draw[fill=figblue!17,thick] (12.5,9) rectangle (14,17);
+  \draw[fill=figgold!18,draw=figgold,thick] (69,9) rectangle (71,17);
+  \draw[fig red,->] (72,13) -- (89,13) node[right,text=figred] {输出};
+  \draw[figmuted,thin] (13.25,9) -- (13.25,4) (70,9) -- (70,4);
+  \node[below] at (13.25,4) {全反射镜};
+  \node[below] at (70,4) {部分透光镜};
+\end{tikzpicture}
+\end{document}

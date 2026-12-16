@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+% U = epsilon [(r0/r)^12 - 2(r0/r)^6]. Differentiate with respect
+% to r to obtain F; r0 is the equilibrium separation, not a fit.
+\begin{tikzpicture}
+  \begin{axis}[
+    textbook axes, width=9.15cm, height=4.65cm,
+    axis lines=middle, xmin=.81, xmax=3.10, ymin=-.34, ymax=.62,
+    xlabel={$r/r_0$},
+    xtick={1,2,3}, ytick=\empty,
+    clip=false
+  ]
+    \addplot[figblue, very thick, domain=.949:2.98, samples=181]
+      {x^(-13)-x^(-7)};
+    \fill[figblue] (axis cs:1,0) circle[radius=1.25pt];
+    \node[anchor=south east] at (axis cs:.81,.62) {$F/F_*$};
+    \draw[figblue,thin] (axis cs:.971,.235) -- (axis cs:1.17,.38)
+      node[right,text=figblue] {斥力};
+    \node[text=figblue,anchor=north] at (axis cs:1.42,-.12) {引力};
+    \node[anchor=north east,font=\footnotesize] at (rel axis cs:.99,.97)
+      {$F_*=12\varepsilon/r_0$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

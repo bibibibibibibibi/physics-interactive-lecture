@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The spanning disk cuts the N inner wire segments (+z), but none of
+% the outer return segments (-z). Its positively oriented rim is CCW.
+\begin{tikzpicture}
+  \def\inner{1.02}
+  \def\outer{1.84}
+  \def\pathR{1.43}
+  \fill[even odd rule,figblue!7] (0,0) circle (\outer) (0,0) circle (\inner);
+  \draw[figink] (0,0) circle (\inner) (0,0) circle (\outer);
+  \foreach \a in {0,24,...,336}{
+    \draw[figink,fill=white] (\a:\inner) circle (.069);
+    \fill[figink] (\a:\inner) circle (.025);
+    \begin{scope}[shift={(\a:\outer)}]
+      \draw[figink,fill=white] (0,0) circle (.069);
+      \draw[thin] (-.042,-.042)--(.042,.042) (-.042,.042)--(.042,-.042);
+    \end{scope}
+  }
+  \draw[figblue,dash pattern=on 3pt off 2pt] (0,0) circle (\pathR);
+  \draw[fig blue,->] (147:\pathR) arc[start angle=147,end angle=175,radius=\pathR];
+  \draw[fig blue,->] (327:\pathR) arc[start angle=327,end angle=355,radius=\pathR];
+  \node[text=figblue] at (135:1.66) {$l$};
+  \coordinate (P) at (36:\pathR);
+  \draw[figmuted,->] (0,0)--(P) node[pos=.43,below right,inner sep=1pt] {$r$};
+  \fill[figink] (0,0) circle (1.2pt) node[below left,inner sep=1pt] {$O$};
+  \fill[figblue] (P) circle (1.1pt);
+  \node[anchor=west] at (2.15,.52) {$\odot\; I$ 出纸面};
+  \node[anchor=west] at (2.15,-.00) {$\otimes\; I$ 入纸面};
+  \node[anchor=west,text=figblue] at (2.15,-.57) {$l$ 逆时针};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Oblique projection of the right-handed (x,y,z) frame. P=(3,2,1.4);
+% each basis arrow spans exactly one coordinate unit before projection.
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,.86cm)},z={(-.60cm,-.44cm)}]
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at (3,2,1.4);
+  \draw[fig axis] (O)--(3.8,0,0) node[right] {$x$};
+  \draw[fig axis] (O)--(0,2.7,0) node[above] {$y$};
+  \draw[fig axis] (O)--(0,0,2.4) node[left] {$z$};
+  \draw[fig guide] (0,0,1.4)--(3,0,1.4)--(3,0,0)
+                   (3,0,1.4)--(P)--(0,2,1.4)--(0,2,0)
+                   (0,2,1.4)--(0,0,1.4);
+  \draw[fig blue,->] (O)--(1,0,0) node[below] {$\mathbf i$};
+  \draw[fig blue,->] (O)--(0,1,0) node[left] {$\mathbf j$};
+  \draw[fig blue,->] (O)--(0,0,1) node[below right] {$\mathbf k$};
+  \draw[fig red,->] (O)--(P) node[pos=.70,above left] {$\mathbf r$};
+  \fill (O) circle(1pt) node[above left] {$O$};
+  \fill (P) circle(1.4pt) node[above right] {$P(x,y,z)$};
+\end{tikzpicture}
+\end{document}

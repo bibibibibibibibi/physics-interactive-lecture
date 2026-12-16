@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% A is tied to a vibrating fork tine, B touches the knife edge and
+% has exactly zero displacement. y~sin(k(L-x)) keeps a small, nonzero
+% driven amplitude at A. Two profiles are shown a half-period apart.
+\begin{tikzpicture}
+  \draw[figink,line width=2pt] (0,0)--(-.88,0)
+    arc[start angle=90,end angle=270,radius=.34] --(0,-.68);
+  \draw[figink,line width=2pt] (-1.22,-.34)--(-1.85,-.34);
+  \node[above] at (-.75,.13) {音叉};
+  \draw[figink,thin] (0,0)--(6,0);
+  \draw[fig blue] plot[domain=0:6,samples=145] (\x,{.50*sin(727*(1-\x/6))});
+  \draw[figblue,densely dashed,thick] plot[domain=0:6,samples=145] (\x,{-.50*sin(727*(1-\x/6))});
+  \fill (0,0) circle[radius=1.6pt] node[below left] {$A$};
+  \draw[fill=figmuted!14,thick] (6,0)--(5.61,-.72)--(6.28,-.72)--cycle;
+  \draw[thick] (5.49,-.74)--(6.38,-.74);
+  \node[below] at (5.98,-.76) {劈尖};
+  \fill (6,0) circle[radius=1.6pt] node[above right] {$B$};
+  % The free segment leaves B at a downward angle and is redirected at
+  % a pulley. Its straight portions meet the pulley circle tangentially.
+  \draw[figmuted] (6.85,-.95) circle[radius=.25];
+  \fill[figmuted] (6.85,-.95) circle[radius=1pt];
+  \draw[thick] (6,0)--(7,-.75) arc[start angle=53.13,end angle=0,radius=.25]--(7.1,-1.56);
+  \draw[fill=figmuted!15,thick] (6.84,-1.56) rectangle (7.36,-2.1);
+  \node[right] at (7.38,-1.83) {砝码};
+  \node at (3.03,.97) {弦上相隔半周期的两条波形};
+\end{tikzpicture}
+\end{document}

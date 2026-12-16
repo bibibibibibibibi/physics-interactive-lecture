@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Free charge on the plates is fixed. Polarization induces opposite charge
+% on the adjacent dielectric surface. E = E_0 + E' as vectors; E=E_0-E' in magnitude.
+\begin{tikzpicture}
+  \draw[thick,fill=figmuted!13] (0,0) rectangle (4.90,.24);
+  \draw[thick,fill=figmuted!13] (0,2.67) rectangle (4.90,2.91);
+  \draw[figmuted,fill=figblue!9] (0,.28) rectangle (4.90,2.63);
+  \foreach \x in {.28,1.15,2.02,2.89,3.76,4.63}{
+    \node[text=figred,inner sep=0pt] at (\x,2.79) {$+$};
+    \node[text=figblue,inner sep=0pt] at (\x,2.44) {$-$};
+    \node[text=figred,inner sep=0pt] at (\x,.47) {$+$};
+    \node[text=figblue,inner sep=0pt] at (\x,.12) {$-$};
+  }
+  \foreach \y/\s/\c in {2.79/{+\sigma_0}/figred,2.44/{-\sigma'}/figblue,
+                         .47/{+\sigma'}/figred,.12/{-\sigma_0}/figblue}{
+    \node[right,text=\c] at (4.98,\y) {$\s$};
+  }
+  \draw[figmuted,thin] (-.50,.25)--(-.07,.25) (-.50,2.66)--(-.07,2.66);
+  \draw[figmuted,<->] (-.33,.25)--(-.33,2.66) node[midway,left] {$d$};
+  \node at (.39,1.32) {$\varepsilon_r$};
+  % Equal arrow scale: 1.58 - .63 = .95 in drawing coordinates.
+  \draw[fig blue,->] (1.18,2.10)--++(0,-.95) node[midway,right,text=figblue] {$\mathbf E$};
+  \draw[fig blue,->] (2.55,2.20)--++(0,-1.58) node[midway,right,text=figblue] {$\mathbf E_0$};
+  \draw[fig red,->] (3.82,.98)--++(0,.63) node[midway,right,text=figred] {$\mathbf E'$};
+\end{tikzpicture}
+\end{document}

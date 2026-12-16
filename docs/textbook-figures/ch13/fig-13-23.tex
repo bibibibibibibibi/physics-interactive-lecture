@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Reduced ideal-gas variables, with pV=T. Each adiabat has constant
+% K=V*T^(1/(gamma-1)), with gamma=1.4. All endpoints are intersections.
+\begin{tikzpicture}[x=.95cm,y=3.20cm,
+    flow/.style={line width=.88pt,postaction={decorate},
+      decoration={markings,mark=at position .60 with {\arrow{Stealth}}}}]
+  \def\tempI{1.43}
+  \def\tempII{1.16}
+  \def\tempIII{.99}
+  \def\tempIV{.77}
+  \def\kA{1.73}
+  \def\kB{2.63}
+  \def\kC{3.84}
+  \def\kD{5.10}
+  \foreach \id/\K/\T in {A/\kA/\tempII,B/\kB/\tempII,C/\kB/\tempI,Cp/\kC/\tempI,D/\kD/\tempI,E/\kD/\tempIII,F/\kC/\tempIII,G/\kC/\tempIV,Gp/\kB/\tempIV,H/\kA/\tempIV} {
+    \pgfmathsetmacro{\vol}{\K*pow(\T,-2.5)}
+    \expandafter\xdef\csname volume\id\endcsname{\vol}
+    \coordinate (\id) at (\vol,{\T/\vol});
+  }
+  \draw[fig axis] (0,0)--(9.26,0) node[right] {$V$};
+  \draw[fig axis] (0,0)--(0,1.55) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+  \foreach \from/\to/\T in {A/B/\tempII,C/D/\tempI,E/F/\tempIII,G/H/\tempIV} {
+    \draw[figred,flow,domain=\csname volume\from\endcsname:\csname volume\to\endcsname,samples=58,variable=\v]
+      plot (\v,{\T/\v});
+  }
+  \foreach \from/\to/\K in {B/C/\kB,D/E/\kD,F/G/\kC,H/A/\kA} {
+    \draw[figblue,flow,domain=\csname volume\from\endcsname:\csname volume\to\endcsname,samples=58,variable=\v]
+      plot (\v,{pow(\K,.4)*pow(\v,-1.4)});
+  }
+  \foreach \from/\to/\K in {B/Gp/\kB,Cp/F/\kC} {
+    \draw[figblue,densely dashed,thin,domain=\csname volume\from\endcsname:\csname volume\to\endcsname,samples=58,variable=\v]
+      plot (\v,{pow(\K,.4)*pow(\v,-1.4)});
+  }
+  \foreach \pt/\name/\side in {A/A/above left,B/B/left,C/C/above,Cp/C'/above,D/D/above,E/E/above right,F/F/below right,G/G/below right,Gp/G'/below,H/H/below left} {
+    \fill (\pt) circle[radius=1.2pt] node[\side,inner sep=1.4pt] {$\name$};
+  }
+  \draw[figred,line width=.88pt] (4.80,1.13)--(5.45,1.13) node[right] {等温过程};
+  \draw[figblue,line width=.88pt] (4.80,.97)--(5.45,.97) node[right] {外边界绝热过程};
+  \draw[figblue,densely dashed,thin] (4.80,.81)--(5.45,.81) node[right] {分割用绝热线};
+\end{tikzpicture}
+\end{document}

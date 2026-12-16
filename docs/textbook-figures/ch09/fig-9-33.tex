@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Harmonic oscillator: v^2 + omega^2 x^2 = 2E/m. At P in quadrant I
+% (v > 0, dv/dt = -omega^2 x < 0), the state moves right and down.
+% The inner and outer ellipses have the same axis ratio and E1 > E2.
+\begin{tikzpicture}[line width=.8pt]
+  \def\amp{2.30}
+  \def\vamp{1.42}
+  \coordinate (P) at ({\amp*cos(54)},{\vamp*sin(54)});
+  \draw[fig guide] (P |- 0,0) -- (P) -- (P -| 0,0);
+  \draw[fig axis] (-2.7,0) -- (2.85,0) node[right] {$x$};
+  \draw[fig axis] (0,-1.70) -- (0,1.95) node[above] {$v$};
+  \draw[figblue,thick] (0,0) ellipse[x radius=\amp,y radius=\vamp];
+  \draw[figred,dashed,thick] (0,0) ellipse[x radius=1.38,y radius=.852];
+  \draw[figblue,thick,->] ({\amp*cos(39)},{\vamp*sin(39)})
+    arc[start angle=39,end angle=21,x radius=\amp,y radius=\vamp];
+  \fill[figblue] (P) circle[radius=1.7pt] node[above right] {$P(x_P,v_P)$};
+  \node[below] at (P |- 0,0) {$x_P$};
+  \node[left] at (P -| 0,0) {$v_P$};
+  \node[below left] at (0,0) {$O$};
+  \node[figblue,below left] at (-1.55,-1.02) {$E_1$};
+  \node[figred,below right] at (.65,-.72) {$E_2$};
+\end{tikzpicture}
+\end{document}

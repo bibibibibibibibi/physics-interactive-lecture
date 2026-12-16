@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% B is into the page and the rod rotates clockwise. The instantaneous v
+% is tangent to the orbit, so v cross B points radially from O toward P.
+% Integrating B*omega*r dr from 0 to L gives B*omega*L^2/2.
+\begin{tikzpicture}
+  \def\rodL{1.93}
+  \def\sampleR{1.10}
+  \def\tilt{57}
+  \draw[figmuted,fill=figblue!4] (0,0) circle (\rodL);
+  \foreach \i in {-2,...,2}{
+    \foreach \j in {-2,...,2}{
+      \pgfmathtruncatemacro{\includeSymbol}{(\i*\i+\j*\j<8) && (\i*\i+\j*\j>0)}
+      \ifnum\includeSymbol=1
+        \begin{scope}[shift={({.62*\i},{.62*\j})}]
+          \draw[figblue!55,thin] (-.058,-.058)--(.058,.058) (-.058,.058)--(.058,-.058);
+        \end{scope}
+      \fi
+    }
+  }
+  % Draw in a frame whose x-axis runs along the conductor. Negative local
+  % y is the instantaneous tangent for clockwise rotation.
+  \begin{scope}[rotate=\tilt]
+    \draw[thick,fill=figmuted!30] (0,-.055) rectangle (\rodL,.055);
+    \draw[figmuted,thin] (0,.25)--(0,.88) (\rodL,.73)--(\rodL,.88)
+      (\sampleR,.29)--(\sampleR,.46);
+    \draw[figmuted,<->] (0,.78)--(\rodL,.78)
+      node[midway,above left,fill=figblue!4,inner sep=1pt] {$L$};
+    \draw[figmuted,<->] (0,.37)--(\sampleR,.37)
+      node[midway,above left,fill=figblue!4,inner sep=1pt] {$r$};
+    \draw[figred,line width=3.0pt] ({\sampleR-.105},0)--({\sampleR+.105},0);
+    \draw[fig blue,->] (\sampleR,-.07)--(\sampleR,-1.00)
+      node[right,text=figblue] {$\mathbf v$};
+    \coordinate (sample) at (\sampleR,0);
+    \coordinate (P) at (\rodL,0);
+  \end{scope}
+  \draw[figred,thin] ($(sample)+(.06,.05)$)--++(.43,.41)--++(.23,0)
+    node[right,text=figred] {$\mathrm d\ell$};
+  \draw[fig blue,->] (83:2.48) arc[start angle=83,end angle=45,radius=2.48]
+    node[pos=.48,above,text=figblue] {$\omega$};
+  \fill[figink] (0,0) circle (1.7pt) node[below left,fill=figblue!4,inner sep=1pt] {$O$};
+  \node[above right,inner sep=1pt] at (P) {$P$};
+  \node[right,text=figblue] at (2.18,.12) {$\otimes\;\mathbf B$};
+\end{tikzpicture}
+\end{document}

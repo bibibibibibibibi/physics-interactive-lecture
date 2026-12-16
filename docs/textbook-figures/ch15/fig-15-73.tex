@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The right electrode is biased positive: its electron electrochemical
+% potential lies eU below that on the left. An occupied state on the left
+% can tunnel elastically into an empty right-electrode state at the same E.
+\begin{tikzpicture}
+  \draw[fig axis] (-.4,-.4)--(-.4,3.5) node[above] {$E$};
+  \draw[fig axis] (-.18,-.2)--(7,-.2) node[right] {$x$};
+  \fill[figblue!17] (0,0) rectangle (2.4,1.4);
+  \fill[figblue!17] (4.5,0) rectangle (6.85,.78);
+  \draw[fig blue] (0,1.4)--(2.4,1.4) node[pos=.30,above] {$\mu_L$};
+  \draw[fig blue] (4.5,.78)--(6.85,.78) node[pos=.75,below] {$\mu_R$};
+  \fill[figgold!12] (2.4,0)--(2.4,3.2)--(4.5,2.58)--(4.5,0)--cycle;
+  \draw[figink,thick] (2.4,0)--(2.4,3.2)--(4.5,2.58)--(4.5,0);
+  \node at (3.45,2.28) {真空间隙};
+  \draw[figred,thick,->] (1.59,1.13)--(5.27,1.13) node[midway,above] {$e^-$};
+  \fill[figred] (1.59,1.13) circle[radius=1.6pt];
+  \draw[<->] (2.4,.22)--(4.5,.22) node[midway,above] {$l$};
+  \node[below] at (1.17,-.30) {负极};
+  \node[below] at (5.64,-.30) {正极};
+  \node at (5.83,2.1) {$\mu_L-\mu_R=eU$};
+\end{tikzpicture}
+\end{document}

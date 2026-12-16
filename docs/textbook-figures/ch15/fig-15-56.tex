@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Nonrelativistic hydrogen energies depend on n alone. Ignore fine
+% structure and the Lamb shift. Each separated atom has the same spectrum.
+\begin{tikzpicture}
+  \draw[fig axis] (0,-.2)--(0,3.3) node[above] {$E$};
+  \foreach \cx/\atom in {1.65/A,5.45/B} {
+    \draw[fig blue] (\cx-.85,0)--(\cx+.85,0) node[right] {$1s$};
+    \draw[fig blue] (\cx-.85,2.4)--(\cx+.85,2.4) node[right] {$2s,\,2p$};
+    \draw[fig guide] (\cx-.85,3.2)--(\cx+.85,3.2) node[right] {$0$};
+    \node[below] at (\cx,-.18) {氢原子 $\atom$};
+  }
+  \node[left] at (0,0) {$-13.6\,\mathrm{eV}$};
+  \node[left] at (0,2.4) {$-3.4\,\mathrm{eV}$};
+\end{tikzpicture}
+\end{document}

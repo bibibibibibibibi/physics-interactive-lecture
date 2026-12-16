@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The isolated charged capacitor discharges after S closes. Current
+% leaves the upper positive plate, so it goes left through R.
+% With this counterclockwise current reference, IR-q/C=0 and I=-dq/dt.
+\begin{tikzpicture}
+  \draw[thick] (1.46,0)--(0,0)--(0,2.22)--(1.44,2.22)
+    (2.51,2.22)--(4.13,2.22)--(4.13,1.25)
+    (4.13,1.03)--(4.13,0)--(2.45,0);
+  \draw[thick,fill=white] (1.44,2.04) rectangle (2.51,2.40);
+  \node[above] at (1.98,2.40) {$R$};
+  \draw[line width=1pt] (3.75,1.25)--(4.51,1.25) (3.75,1.03)--(4.51,1.03);
+  \node[right] at (4.52,1.14) {$C$};
+  \node[text=figred] at (3.60,1.51) {$+$};
+  \node[text=figblue] at (3.60,.78) {$-$};
+  \draw[fig blue,->] (3.57,2.22)--(2.90,2.22) node[midway,above,text=figblue] {$I$};
+  \draw[line width=1.25pt] (1.46,0)--(2.45,0);
+  \foreach \x in {1.46,2.45}{\draw[fill=white] (\x,0) circle (.046);}
+  \node[below] at (1.96,-.08) {$S$（已闭合）};
+\end{tikzpicture}
+\end{document}

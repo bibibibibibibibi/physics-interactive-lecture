@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (6.4,1.06);
+  \draw[figmuted,thick] (a)--(b) node[pos=.62,above=2pt] {$r$};
+  \draw[fig blue,->] ($(a)!.05!(b)$)--($(a)!.29!(b)$) node[below=2pt] {$\mathbf e_r$};
+  \fill (a) circle (2pt) node[above left] {$q_1$};
+  \fill (b) circle (2pt) node[above right] {$q_2$};
+\end{tikzpicture}
+\end{document}

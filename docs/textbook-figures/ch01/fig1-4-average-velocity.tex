@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% On y=.38+.27*(x-.32)^2 the tangent at A has slope .54*(x_A-.32).
+% The finite displacement is the chord r_B-r_A, not the arc length.
+\begin{tikzpicture}[x=1.1cm,y=.9cm]
+  \def\xa{1.15}\def\xb{2.72}
+  \coordinate (A) at (\xa,{.38+.27*(\xa-.32)*(\xa-.32)});
+  \coordinate (B) at (\xb,{.38+.27*(\xb-.32)*(\xb-.32)});
+  \draw[fig axis] (0,0)--(3.9,0) node[right] {$x$};
+  \draw[fig axis] (0,0)--(0,3.18) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[thick,domain=.48:3.5,samples=45] plot(\x,{.38+.27*(\x-.32)*(\x-.32)});
+  \node[above left] at (.48,{.38+.27*.16*.16}) {$C$};
+  \node[right] at (3.5,{.38+.27*3.18*3.18}) {$D$};
+  \draw[fig blue,->] (0,0)--(A);
+  \node[inner sep=.7pt] at (.66,.12) {$\mathbf r_1$};
+  \draw[fig blue,->] (0,0)--(B) node[pos=.43,above left] {$\mathbf r_2$};
+  \draw[fig red,->] (A)--(B) node[pos=.75,below right] {$\Delta\mathbf r$};
+  \draw[figmuted,dashed] (A)--++(1.51,{1.51*.54*(\xa-.32)});
+  \fill (A) circle (1.4pt) node[below right] {$A$};
+  \fill (B) circle (1.4pt) node[above left] {$B$};
+\end{tikzpicture}
+\end{document}

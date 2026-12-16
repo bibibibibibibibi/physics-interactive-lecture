@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \draw[fig axis] (-3.15,0)--(3.32,0) node[below left] {$x$};
+  \draw[fig axis] (0,-.61)--(0,2.27) node[left] {$y$};
+  \foreach \x/\i in {-1.85/1,0/2,1.85/3} {
+    \fill (\x,0) circle[radius=1.5pt];
+    \draw[thin] (\x,-.02)--(\x,-.61);
+  }
+  \node[above] at (-1.85,0) {$Q_1$};
+  \node[above right] at (0,0) {$Q_2$};
+  \node[above] at (1.85,0) {$Q_3$};
+  \node[above left] at (0,0) {$O$};
+  \draw[<->] (-1.85,-.44)--(0,-.44) node[midway,above] {$d$};
+  \draw[<->] (0,-.44)--(1.85,-.44) node[midway,above] {$d$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% The upper node is common to L, capacitor plate A, and battery positive.
+% The lower plate B is the moving contact of a single-pole double-throw
+% switch. Contact 1 charges C; contact 2 isolates the battery and closes LC.
+\begin{tikzpicture}[line width=.85pt]
+  \coordinate (pivot) at (0,.48);
+  \coordinate (lc) at (-.60,0);
+  \coordinate (supply) at (.60,0);
+  \draw (-2.15,1.94) -- (-2.15,2.65) -- (2.15,2.65) -- (2.15,1.63);
+  \draw (-2.15,.58) -- (-2.15,0) -- (lc);
+  \foreach \i in {0,...,3}{
+    \draw (-2.15,{.58+.34*\i}) arc[start angle=-90,end angle=-270,radius=.17];
+  }
+  \node[right] at (-2.06,1.27) {$L$};
+  \draw (0,2.65) -- (0,1.68) (0,1.38) -- (pivot);
+  \draw[thick] (-.38,1.68) -- (.38,1.68) (-.38,1.38) -- (.38,1.38);
+  \node[left] at (-.40,1.53) {$C$};
+  \node[above right] at (.23,1.68) {$A$};
+  \node[below right] at (.23,1.38) {$B$};
+  \draw[thick] (1.80,1.63) -- (2.50,1.63);
+  \draw[very thick] (1.97,1.43) -- (2.33,1.43);
+  \draw (2.15,1.43) -- (2.15,0) -- (supply);
+  \node[right] at (2.54,1.54) {$\mathcal E$};
+  \node[above left] at (1.97,1.64) {$+$};
+  \node[below left] at (1.97,1.43) {$-$};
+  \draw[figblue,very thick] (pivot) -- (lc);
+  \fill[figblue] (pivot) circle[radius=1.55pt];
+  \foreach \p in {lc,supply}
+    \draw[draw=figink,fill=white] (\p) circle[radius=1.7pt];
+  \node[left] at (-.13,.49) {$S$};
+  \node[below] at (lc) {$2$};
+  \node[below] at (supply) {$1$};
+\end{tikzpicture}
+\end{document}

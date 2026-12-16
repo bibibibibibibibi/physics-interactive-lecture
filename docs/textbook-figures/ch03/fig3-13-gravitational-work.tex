@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% An arbitrary path y=2.25-.28(x-1)^2, A to B. At P, e_r points away
+% from m', F points toward m', and dr is tangent toward B. The labeled
+% angle is between e_r and dr, so dr_scalar = e_r dot dr_vector.
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1,2.25);
+  \coordinate (P) at (2.35,{2.25-.28*1.35*1.35});
+  \coordinate (B) at (3.6,{2.25-.28*2.6*2.6});
+  \pgfmathsetmacro{\polar}{atan((2.25-.28*1.35*1.35)/2.35)}
+  \pgfmathsetmacro{\tangent}{atan(-.56*1.35)}
+  \draw[fig guide] (A)--(O)--(B);
+  \node[left] at ($(O)!.58!(A)$) {$r_A$};
+  \node[below] at ($(O)!.65!(B)$) {$r_B$};
+  \draw[thick,domain=1:3.6,samples=45] plot(\x,{2.25-.28*(\x-1)*(\x-1)});
+  \draw[fig blue,->] (O)--(P) node[pos=.49,below right] {$\mathbf r$};
+  \draw[figblue,thick,->] (P)--++(\polar:.90) node[above right] {$\mathbf e_r$};
+  \draw[figgold,thick,->] (P)--++(\tangent:1.03) node[right] {$\mathrm d\mathbf r$};
+  \draw[fig red,->] (P)--++({\polar+180}:.65) node[above left] {$\mathbf F$};
+  \draw (P) ++(\tangent:.44) arc[start angle=\tangent,end angle=\polar,radius=.44];
+  \node at ($(P)+(.59,.01)$) {$\theta$};
+  \fill (P) circle (1.5pt);
+  \fill (O) circle (1.4pt) node[below left] {$O,\ m'$};
+  \fill (A) circle(1pt) node[above] {$A$};
+  \fill (B) circle(1pt) node[right] {$B$};
+\end{tikzpicture}
+\end{document}

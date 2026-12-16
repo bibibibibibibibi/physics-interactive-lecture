@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[thick] (0,-1.2)--(0,-.28) (0,.28)--(0,1.2);
+\draw[<->] (-.30,-.28)--node[left] {$b$}(-.30,.28);
+\draw[<->,very thick,figblue] (1.1,-1.18)--(1.1,1.18);
+\draw[thick] (4,-1.2)--(4,1.2);
+\draw[fig guide] (-.65,0)--(4,0) node[right] {$O$};
+\fill[figred] (4,.80) circle (.045) node[right] {$P$};
+\draw[<->] (3.67,0)--node[left] {$x$}(3.67,.80);
+\draw[<->] (1.1,-1.4)--node[below] {$f$}(4,-1.4);
+\foreach \y in {-.16,.16}{\draw[->] (-1.6,\y)--(-.6,\y);}
+\end{tikzpicture}
+\end{document}

@@ -13,9 +13,9 @@ window.MediaBlocks = (function () {
   }
 
   /* 统一外壳 */
-  function shell(block, defaultTitle) {
-    var n = el('div', 'b-media');
-    n.appendChild(el('div', 'media-head', block.title || defaultTitle));
+  function shell(block, defaultTitle, collapsible) {
+    var n = el(collapsible ? 'details' : 'div', 'b-media');
+    n.appendChild(el(collapsible ? 'summary' : 'div', 'media-head', block.title || defaultTitle));
     var body = el('div', 'media-body');
     n.appendChild(body);
     if (block.caption) n.appendChild(el('div', 'media-cap', block.caption));
@@ -41,8 +41,9 @@ window.MediaBlocks = (function () {
   return {
     /* 视频：local / bilibili / youtube */
     video: function (b) {
-      var s = shell(b, '视频');
-      lazy(s.root, function () {
+      var external = b.source === 'bilibili' || b.source === 'youtube';
+      var s = shell(b, '视频', external);
+      function loadVideo() {
         try {
           if (b.source === 'local') {
             var v = el('video');
@@ -54,6 +55,7 @@ window.MediaBlocks = (function () {
             s.body.appendChild(v);
           } else if (b.source === 'bilibili') {
             var ifr = el('iframe');
+            ifr.title = b.title || 'B 站视频';
             ifr.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(b.bvid) +
                       '&page=' + (b.page || 1) + '&autoplay=0';
             ifr.allowFullscreen = true;
@@ -62,6 +64,7 @@ window.MediaBlocks = (function () {
             s.body.appendChild(ifr);
           } else if (b.source === 'youtube') {
             var ify = el('iframe');
+            ify.title = b.title || 'YouTube 视频';
             ify.src = 'https://www.youtube.com/embed/' + encodeURIComponent(b.videoId) +
                       (b.startAt ? '?start=' + b.startAt : '');
             ify.allowFullscreen = true;
@@ -72,7 +75,16 @@ window.MediaBlocks = (function () {
             fallback(s.body, '未知视频来源：' + b.source);
           }
         } catch (e) { fallback(s.body, '视频初始化异常：' + e.message); }
-      });
+      }
+      if (external) {
+        s.root.addEventListener('toggle', function onToggle() {
+          if (!s.root.open) return;
+          s.root.removeEventListener('toggle', onToggle);
+          loadVideo();
+        });
+      } else {
+        lazy(s.root, loadVideo);
+      }
       return s.root;
     },
 
