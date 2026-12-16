@@ -1,11 +1,11 @@
 import { createAngularRig } from './angular-momentum-rig.js';
 import { createAngularPanel } from './angular-momentum-panel.js';
 import { createSkatingDemo } from './angular-skating-demo.js';
-import { advanceRotor, gatePass, radiusLimits, sampleRotor, startRotor, turn } from './angular-momentum-physics.js';
+import { advanceRotor, gatePass, radiusLimits, readGateTime, reduceMeasurement, sampleRotor, startRotor, turn, withUncertainty } from './angular-momentum-physics.js';
 
 const initialRadius = .27;
 const cameraPoses = {
-  rig:{position:[5.3,3.9,11.2],target:[.15,-2.03,.08],zoom:1.18,framingAspect:1.18},
+  rig:{position:[3.1,2.5,5.3],target:[.15,-.05,.08],zoom:1.35,framingAspect:1.18},
   skater:{position:[2.82,1.24,5.47],target:[0,.90,0],zoom:2.15,framingAspect:.74},
 };
 const sceneCamera=()=>cameraPoses[document.body.dataset.angularView] ?? cameraPoses.rig;
@@ -55,8 +55,8 @@ export default {
   id:'angular-momentum-conservation',
   presentation:{environment:false},
   camera:{...cameraPoses.rig,zoom:()=>sceneCamera().zoom,framingAspect:()=>sceneCamera().framingAspect},
-  task:'选「自由转动」，先测一周，再将两个配重向内移并重测。对照角速度、角动量和动能。保持半径，分别施加顺、逆时针外力矩，观察角动量–时间图的斜率。',
-  model:'花滑演示用本体惯量和两块等效质量来描述姿态。收臂并拢自由腿时，质量更靠近转轴，等效转动半径减小。短时忽略冰面对竖直转轴的阻力矩，角动量 L 保持不变，角速度 ω = L/I 随转动惯量 I 减小而增大。演示中的数值是模型值。\n实验转台把旋转部分和两个对称滑块作为同一个系统。从转轴上方看，逆时针为正。将滑块近似为质点，转动惯量 I = I₀ + 2mr²。滑块受到沿径向的驱动。模型随时间积分 dL/dt = τ − bω，τ 是电机的有符号外力矩，−bω 是轴承阻力矩。初始角速度、配重质量或本体惯量改变时，开始一轮新实验。\n自由转动时，配重内移使转动动能 K = L²/(2I) 增加，增加的动能来自径向驱动机构做功。光电门记录轮缘标记连续两次同向通过的时间差，由 2π/T 测得该周平均角速度的大小。',
+  task:'选「自由转动」，先测一周，点「记录测量」填入数据表；再将两个配重向内移并重测记录。比较两次测得的 L 及其不确定度，判断角动量是否在测量误差内守恒。保持半径，分别施加顺、逆时针外力矩，观察角动量–时间图的斜率。',
+  model:'花滑演示用本体惯量和两块等效质量来描述姿态。收臂并拢自由腿时，质量更靠近转轴，等效转动半径减小。短时忽略冰面对竖直转轴的阻力矩，角动量 L 保持不变，角速度 ω = L/I 随转动惯量 I 减小而增大。演示中的数值是模型值。\n实验转台把旋转部分和两个对称滑块作为同一个系统。从转轴上方看，逆时针为正。将滑块近似为质点，转动惯量 I = I₀ + 2mr²。滑块受到沿径向的驱动。模型随时间积分 dL/dt = τ − bω，τ 是电机的有符号外力矩，−bω 是轴承阻力矩。初始角速度、配重质量或本体惯量改变时，开始一轮新实验。\n自由转动时，配重内移使转动动能 K = L²/(2I) 增加，增加的动能来自径向驱动机构做功。光电门记录轮缘标记连续两次同向通过的时间差，由 2π/T 测得该周平均角速度的大小。计时器分辨率 0.1 ms、触发抖动约 0.05 ms，配重半径按导轨刻度读到 1 mm；数据表按这些仪器精度给出测量值及其合成不确定度。',
   controls:[
     { key:'mode',label:'转台条件',value:'isolated',options:[
       {value:'isolated',label:'自由转动 · 无外力矩'},
@@ -88,6 +88,19 @@ export default {
     let timing={active:false,message:'光电门计时'};
     let firstPass=null;
     let lastGate=null, tachometerOmega=null;
+    // The most recent COMPLETED photogate measurement, reduced like a lab
+    // report (instrument readings + uncertainties), and the recorded runs.
+    let lastMeasurement=null;
+    let records=[];
+
+    function syncRecords() { panel?.syncRecords(records, Boolean(lastMeasurement && !lastMeasurement.recorded)); }
+    function recordMeasurement() {
+      if (!lastMeasurement || lastMeasurement.recorded) return;
+      lastMeasurement={...lastMeasurement,recorded:true};
+      records=[...records,lastMeasurement];
+      syncRecords();
+    }
+    function clearRecords() { records=[]; syncRecords(); }
 
     function render() {
       current=sampleRotor(state,config);
@@ -143,19 +156,27 @@ export default {
     }
     function recordGate(pass) {
       pulseUntil=state.time+.105;
+      // The timer never sees the exact crossing: it reports a quantised,
+      // jittered trigger time, just like the physical photogate.
+      const measuredTime=readGateTime(pass.time);
+      const trigger={...pass,measuredTime};
       if (lastGate?.sign===pass.sign && pass.index-lastGate.index===pass.sign) {
-        tachometerOmega=pass.sign*turn/(pass.time-lastGate.time);
+        tachometerOmega=pass.sign*turn/(measuredTime-lastGate.measuredTime);
       } else tachometerOmega=null;
-      lastGate=pass;
+      lastGate=trigger;
       if (!timing.active) return;
       if (!firstPass || firstPass.sign!==pass.sign || pass.index-firstPass.index!==pass.sign) {
-        firstPass=pass;
+        firstPass=trigger;
         timing.message='计时中 · 等待下一次同向通过';
         return;
       }
-      const duration=pass.time-firstPass.time;
-      timing={active:false,message:'上次实测 · '+duration.toFixed(3)+' s/圈 · '+
-        (pass.sign*turn/duration).toFixed(2)+' rad/s（周平均）'};
+      const duration=measuredTime-firstPass.measuredTime;
+      lastMeasurement={...reduceMeasurement({radius:state.radius,period:duration,
+        sign:pass.sign,mass:config.mass,baseInertia:config.baseInertia}),recorded:false};
+      const m=lastMeasurement;
+      timing={active:false,message:'实测 T = '+withUncertainty(duration,m.uT)+' s · '+
+        'ω = '+withUncertainty(m.omega,m.uOmega)+' rad/s（周平均）'};
+      syncRecords();
     }
     function setReference() {
       if (sceneMode==='skater') skating.reference();
@@ -192,6 +213,7 @@ export default {
         host.controls.maxPolarAngle=Math.PI*.48;
         panel=createAngularPanel(host,{
           move:radius=>startMove([radius]), radius:setRadius, measure, reference:setReference,
+          record:recordMeasurement, clearRecords,
           marker(key,visible) { markers[key]=visible; render(); api.invalidate(); },
           sweep:()=>startMove([.11,.27]),
           chartMode:requestedModes[entry.get('view')],
@@ -221,6 +243,9 @@ export default {
           plan=null;
           firstPass=null;
           lastGate=tachometerOmega=null;
+          lastMeasurement=null;
+          records=[];
+          syncRecords();
           pulseUntil=-1;
           if (resetPending) {
             markers={...defaultMarkers};

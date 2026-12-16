@@ -1,5 +1,5 @@
 import { createAngularChart } from './angular-momentum-chart.js';
-import { radiusLimits } from './angular-momentum-physics.js';
+import { radiusLimits, withUncertainty } from './angular-momentum-physics.js';
 
 const signed = (value, digits=3) => (value > 0 ? '+' : '') + value.toFixed(digits);
 
@@ -124,11 +124,16 @@ export function createAngularPanel(api, actions) {
   const measure = button('测一周',actions.measure);
   const reference = button('设为对照',actions.reference);
   reference.title='用当前半径和读数作为对照';
+  const record = button('记录测量',actions.record);
+  record.title='把最近一次光电门测量（含不确定度）填入数据表';
+  record.disabled=true;
+  const clear = button('清空记录',actions.clearRecords);
+  clear.disabled=true;
   const period = node('output','angular-timing');
   period.setAttribute('aria-live','polite');
   const auto = button('播放收臂演示',actions.demo);
   const demoGuide=node('span','angular-skate-guide','看收臂前后，哪条曲线变了？');
-  measurement.append(measure,auto,reference,period,demoGuide);
+  measurement.append(measure,auto,reference,record,clear,period,demoGuide);
   const readout = node('dl','angular-readout angular-baseline');
   const comparison = ['角动量 L','角速度 ω','转动动能 K'].map(label=>{
     const column = node('div');
@@ -140,6 +145,23 @@ export function createAngularPanel(api, actions) {
   });
   console.append(run,radiusRow,poseRow,measurement,readout);
   stage.querySelector('.lab-stage-controls').before(console);
+
+  // Lab-report data table: measured values with instrument uncertainties.
+  const recordsSection=node('section','angular-records');
+  recordsSection.setAttribute('aria-label','测量数据表');
+  const recordsTitle=node('h3','','测量数据表 · 光电门与导轨刻度读数');
+  const recordsTable=node('table','angular-records-table');
+  const head=node('thead');
+  const headRow=node('tr');
+  ['#','r / mm','T / s','ω / (rad/s)','I / (kg·m²)','L / (kg·m²/s)'].forEach(label=>headRow.append(node('th','',label)));
+  head.append(headRow);
+  const recordsBody=node('tbody');
+  recordsTable.append(head,recordsBody);
+  const recordsEmpty=node('p','angular-records-empty','完成一次「测一周」后点「记录测量」，再移动配重重测，检验角动量守恒。');
+  const verdict=node('p','angular-records-verdict');
+  verdict.setAttribute('aria-live','polite');
+  recordsSection.append(recordsTitle,recordsTable,recordsEmpty,verdict);
+  readings.after(recordsSection);
 
   const presets = node('fieldset','angular-controls');
   presets.append(node('legend','','工况切换'));
@@ -199,7 +221,7 @@ export function createAngularPanel(api, actions) {
       skater=mode==='skater';
       sceneButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String(skater===(index===0))));
       for (const item of [fold,extend,poseRow,auto,demoNote,demoGuide]) item.hidden=!skater;
-      for (const item of [...allRows,inward,outward,radiusRow,measure,period,presets,visibility,reset,heading]) {
+      for (const item of [...allRows,inward,outward,radiusRow,measure,record,clear,period,recordsSection,presets,visibility,reset,heading]) {
         if (item) item.hidden=skater;
       }
       if (!skater && labConfig) fixedRows.forEach(row=>{ row.hidden=labConfig.mode==='isolated'; });
@@ -223,6 +245,28 @@ export function createAngularPanel(api, actions) {
     },
     resetMarkers() {
       checks.forEach(({check,initial})=>{ check.checked=initial; });
+    },
+    syncRecords(list, canRecord) {
+      record.disabled=!canRecord;
+      clear.disabled=list.length===0;
+      recordsEmpty.hidden=list.length>0;
+      recordsTable.hidden=list.length===0;
+      recordsBody.replaceChildren(...list.map((m,i)=>{
+        const row=node('tr');
+        [String(i+1),(m.radius*1000).toFixed(0),m.period.toFixed(4),
+          withUncertainty(m.omega,m.uOmega),m.inertia.toFixed(4),
+          withUncertainty(m.L,m.uL)].forEach(value=>row.append(node('td','',value)));
+        return row;
+      }));
+      if (list.length>=2) {
+        const a=list[0], b=list[list.length-1];
+        const delta=b.L-a.L;
+        const combined=Math.hypot(a.uL,b.uL);
+        verdict.textContent='ΔL = '+delta.toFixed(4)+' kg·m²/s，合成标准不确定度 '+combined.toFixed(4)+
+          (Math.abs(delta)<=2*combined
+            ? '：在 2 倍不确定度内一致，测量支持角动量守恒。'
+            : '：超出 2 倍不确定度，请检查测量，或考虑轴承阻力矩的影响。');
+      } else verdict.textContent=list.length===1 ? '已记录第 1 次测量。移动配重后再测一次，即可检验 L 是否守恒。' : '';
     },
     show(sample, snapshot, history, timing, running, amount=0) {
       if (skater) {

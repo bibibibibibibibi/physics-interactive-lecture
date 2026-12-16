@@ -76,7 +76,7 @@ export default {
   camera: {
     position: [5.4, 3.0, 11.7], target: [0.45, 0.05, 0], framingAspect: 1.23, minDistance: 5, maxDistance: 35,
     zoom: ({ shell, mode }) => mode === 'population'
-      ? 1.17 * 6 / Math.max(6, shell + 2.65)
+      ? 1.45 * 6 / Math.max(6, shell + 2.65)
       : Math.min(2.15, 1.86 * START.shell / shell),
   },
   controls: [
