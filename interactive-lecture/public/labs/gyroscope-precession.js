@@ -1,4 +1,6 @@
+import { railDrag } from './mechanics-drag.js';
 import { createLabel, createTube } from './lab-visuals.js';
+import { quantize, rectangularUncertainty, withUncertainty } from './measurement.js';
 
 const TAU = Math.PI * 2;
 const ROTOR_RADIUS = 0.34;
@@ -10,14 +12,30 @@ export function gyroQuantities({ spin, spinDirection, arm, gravity, tilt }) {
   const spinRate = (spinDirection === 'reverse' ? -1 : 1) * spin;
   const momentum = SPIN_INERTIA * spinRate;
   const torque = ROTOR_MASS * gravity * arm * Math.sin(angle);
-  const precession = ROTOR_MASS * gravity * arm / momentum;
-  return { angle, spinRate, momentum, torque, precession,
-    period: precession === 0 ? Infinity : TAU / Math.abs(precession) };
+  const approximate = ROTOR_MASS * gravity * arm / momentum;
+  // Steady precession of a symmetric top, including the small contribution of
+  // precession to angular momentum. The slow root reduces to mgl/(I3ω).
+  const transverseInertia = ROTOR_MASS * (arm * arm + ROTOR_RADIUS * ROTOR_RADIUS / 4);
+  const cosine = Math.cos(angle);
+  const discriminant = momentum * momentum - 4 * transverseInertia * ROTOR_MASS * gravity * arm * cosine;
+  let precession = approximate;
+  if (gravity > 0 && cosine > 1e-8 && discriminant >= 0) {
+    const root = Math.sqrt(discriminant);
+    const slow = (momentum - Math.sign(momentum) * root) / (2 * transverseInertia * cosine);
+    // Evaluate the equivalent stable form near the fast-spin limit.
+    precession = 2 * ROTOR_MASS * gravity * arm / (momentum + Math.sign(momentum) * root);
+    if (!Number.isFinite(precession)) precession = slow;
+  } else if (gravity > 0) {
+    precession = NaN;
+  }
+  return { angle, spinRate, momentum, torque, precession, approximate, discriminant,
+    correction: Number.isFinite(precession) && approximate !== 0 ? precession / approximate - 1 : 0,
+    period: precession === 0 || !Number.isFinite(precession) ? Infinity : TAU / Math.abs(precession) };
 }
 
 export function gyroVectors(values, elapsed) {
   const quantities = gyroQuantities(values);
-  return vectorsAtAzimuth(values, quantities, quantities.precession * elapsed);
+  return vectorsAtAzimuth(values, quantities, Number.isFinite(quantities.precession) ? quantities.precession * elapsed : 0);
 }
 
 function vectorsAtAzimuth(values, { angle, momentum }, azimuth) {
@@ -34,8 +52,8 @@ export default {
   id: 'gyroscope-precession',
   title: '陀螺的进动',
   summary: '调节陀螺自转速度和支点位置，观察重力力矩怎样改变角动量的方向。',
-  task: '选“从上方看进动”，在数据面板开始测量 90° 进动时间。保持支点位置，增大自转角速度，再测一次。反转自转方向，观察计时弧沿哪一侧展开。',
-  model: '一端支承的对称匀质圆盘，质量 1 kg，半径 0.34 m，支承杆质量忽略。快自转、稳态进动近似下，Ω = mgl/(I₃ω)，忽略章动、摩擦及进动本身对总角动量的修正。轮面的自转标记慢放，进动按模型时间显示。作图把现在和稍后的角动量移到同一起点，虚线按当前参数外推，绿箭头连接两个矢量的末端。',
+  task: '拖动轴端调节倾角，沿轴移动转轮调节力臂。选“从上方看进动”，在数据面板测量 90° 进动时间，再增大自转角速度重测。反转自转方向，观察计时弧沿哪一侧展开。',
+  model: '一端支承的对称匀质圆盘，质量 1 kg，半径 0.34 m，支承杆质量忽略。采用无摩擦对称陀螺的稳态慢进动根，包含横向转动惯量 I₁ = m(l² + R²/4) 的修正，并与快自转近似 mgl/(I₃ω) 对照。仍忽略章动和摩擦。轮面自转标记慢放；90° 计时器分辨率为 1 ms。',
   legend: [
     { color: '#78bbfc', label: '角动量 Lₛ' },
     { color: '#ffba77', label: '重力力矩 τ' },
@@ -93,7 +111,18 @@ export default {
 
     const assembly = new THREE.Group();
     assembly.position.copy(pivot);
-    const spindle = cylinder(0.071, 0.071, 1, 0, postMaterial, 24);
+    const axleLength = 0.67 * displayScale;
+    const spindle = cylinder(0.071, 0.071, axleLength, axleLength / 2, postMaterial, 32);
+    // The rotor slides on a fixed shaft. The end collar controls the tilt.
+    const handle = cylinder(.131, .131, .21, axleLength, accentMetal);
+    handle.add(cylinder(.100, .100, .047, .115, graphite));
+    for (const y of [-.068, -.033, .002, .037, .072]) {
+      handle.add(cylinder(.132, .132, .009, y, graphite));
+    }
+    for (let cm = 20; cm <= 60; cm += 5) {
+      assembly.add(cylinder(.072, .072, cm % 10 === 0 ? .026 : .012, cm / 100 * displayScale, graphite));
+    }
+    assembly.add(handle);
     assembly.add(cylinder(0.095, 0.095, 0.16, 0.21, accentMetal, 26));
     assembly.add(spindle);
     const rotor = new THREE.Group();
@@ -168,7 +197,7 @@ export default {
     const axisDirection = new THREE.Vector3();
     const vector = new THREE.Vector3();
     const center = new THREE.Vector3();
-    let azimuth = 0;
+    let azimuth = 0, adjusting = false;
     let spinPhase = 0;
     let measurement, measurementConditions, startMeasurement;
     const arcPoints = new THREE.BufferAttribute(new Float32Array(3 * 65), 3);
@@ -229,13 +258,11 @@ export default {
       assembly.quaternion.setFromUnitVectors(up, axisDirection);
       rotor.position.y = displayArm;
       rotor.rotation.y = spinPhase;
-      spindle.position.y = (displayArm + 0.19) / 2;
-      spindle.scale.y = displayArm + 0.45;
       center.copy(pivot).addScaledVector(axisDirection, displayArm);
       placeArrow(momentumArrow, center, spinMomentum, 0.24);
       placeArrow(torqueArrow, center, torque, 0.23);
       placeArrow(gravityArrow, center, [0, -ROTOR_MASS * values.gravity, 0], 0.075);
-      nextLine.visible = values.interval !== 'off' && quantities.precession !== 0;
+      nextLine.visible = values.interval !== 'off' && Boolean(quantities.precession);
       if (!nextLine.visible) {
         changeArrow.arrow.visible = changeArrow.label.visible = false;
         return;
@@ -262,24 +289,58 @@ export default {
       const readings = [
         { label: '自转角动量大小', value: Math.abs(momentum).toFixed(2) + ' kg·m²/s' },
         { label: '重力力矩大小', value: torque.toFixed(2) + ' N·m' },
-        { label: '进动角速度 Ω', value: signed + Math.abs(precession).toFixed(2) + ' rad/s' },
-        { label: '从上向下观察', value: precession === 0 ? '无进动' : precession > 0 ? '逆时针' : '顺时针' },
+        { label: '进动角速度 Ω（含 I₁ 修正）', primary: true, value: Number.isFinite(precession) ? signed + Math.abs(precession).toFixed(3) + ' rad/s' : '当前参数无稳态慢进动根' },
+        { label: '快自转近似 mgl/(I₃ω)', value: Math.abs(quantities.approximate).toFixed(3) + ' rad/s' },
+        { label: '近似相对修正', value: !Number.isFinite(precession) || !quantities.approximate ? '—' : (100 * quantities.correction).toFixed(2) + '%' },
+        { label: '从上向下观察', value: !Number.isFinite(precession) ? '无稳态进动' : precession === 0 ? '无进动' : precession > 0 ? '逆时针' : '顺时针' },
         { label: '进动一周用时', value: Number.isFinite(period) ? period.toFixed(2) + ' s' : '—' },
-        { label: '进动与自转速率之比', value: (100 * Math.abs(precession / spinRate)).toFixed(2) + '%' },
+        { label: '进动与自转速率之比', value: Number.isFinite(precession) ? (100 * Math.abs(precession / spinRate)).toFixed(2) + '%' : '—' },
       ];
-      if (values.interval !== 'off') {
+      if (values.interval !== 'off' && Number.isFinite(precession)) {
         const interval = Number(values.interval);
         const change = 2 * Math.abs(momentum * Math.sin(angle) * Math.sin(precession * interval / 2));
         readings.push({ label: '|ΔL| / Δt', value: (change / interval).toFixed(3) + ' N·m' });
       }
       if (measurement) {
-        readings.push({ label: '本次计时', value: measurement.seconds.toFixed(3) + ' s' },
+        const complete = measurement.sweep >= Math.PI / 2 - 1e-9;
+        const timer = complete ? withUncertainty(quantize(measurement.seconds, 0.001), rectangularUncertainty(0.001), 3)
+          : measurement.seconds.toFixed(3);
+        readings.push({ label: complete ? '光电计时器读数（1 ms 分度）' : '本次计时', value: timer + ' s' },
           { label: '本次扫过角度', value: (measurement.sign * measurement.sweep * 180 / Math.PI).toFixed(1) + '°' });
       }
       return readings;
     }
     return {
-      connect({ data, getValues, applyValues }) {
+      connect(api) {
+        const { data, getValues, applyValues, instrument } = api;
+        instrument({
+          name: '转轮', object: rotor, key: 'arm',
+          anchor: () => center,
+          hint: '沿转轴滑动，调整支点到质心的距离',
+          onStart({hit}) {
+            adjusting = true;
+            return railDrag(api, hit?.point ?? center, axisDirection.clone().multiplyScalar(displayScale), getValues().arm);
+          },
+          onDrag: ({start, dx, dy}) => applyValues({arm: Math.round(start(dx, dy) * 100) / 100}),
+          onEnd() { adjusting = false; },
+        });
+        instrument({
+          name: '轴端', object: [handle, spindle], key: 'tilt',
+          anchor: () => handle.getWorldPosition(new THREE.Vector3()),
+          hint: '沿转轴末端的圆弧拖动，调节倾角',
+          onStart() {
+            adjusting = true;
+            const angle = getValues().tilt * Math.PI / 180;
+            const tangent = new THREE.Vector3(Math.cos(angle) * Math.cos(azimuth), -Math.sin(angle), -Math.cos(angle) * Math.sin(azimuth));
+            const shift = railDrag(api, handle.getWorldPosition(new THREE.Vector3()), tangent.multiplyScalar(axleLength), 0, [0,1]);
+            return {angle, shift};
+          },
+          onDrag({start, dx, dy}) {
+            const delta = Math.asin(THREE.MathUtils.clamp(start.shift(dx, dy), -1, 1));
+            applyValues({tilt: Math.round((start.angle + delta) * 180 / Math.PI)});
+          },
+          onEnd() { adjusting = false; },
+        });
         startMeasurement = document.createElement('button');
         startMeasurement.className = 'lab-control gyro-clock';
         startMeasurement.type = 'button';
@@ -307,7 +368,7 @@ export default {
         orbit.position.y = height;
         sweptCone.position.y = (pivot.y + height) / 2;
         sweptCone.scale.set(radius, height - pivot.y, radius);
-        orbit.visible = sweptCone.visible = quantities.precession !== 0;
+        orbit.visible = sweptCone.visible = Boolean(quantities.precession);
         if (startMeasurement) startMeasurement.disabled = !quantities.precession;
         drawMeasurement(radius, height);
         draw(values, quantities);
@@ -317,6 +378,9 @@ export default {
       reset() { azimuth = spinPhase = 0; measurement = null; },
       frame(dt, _elapsed, values) {
         const quantities = gyroQuantities(values);
+        // A low spin can fall outside the steady-precession regime. Keep
+        // the last orientation finite so raising the speed restores motion.
+        if ((adjusting && dt > 0) || !Number.isFinite(quantities.precession)) return false;
         if (measurement && measurement.sweep < Math.PI / 2) {
           const speed = Math.abs(quantities.precession);
           const sweep = Math.min(Math.PI / 2 - measurement.sweep, speed * dt);

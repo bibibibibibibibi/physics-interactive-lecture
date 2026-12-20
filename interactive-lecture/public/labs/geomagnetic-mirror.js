@@ -1,4 +1,4 @@
-import { atmosphericLatitude, buildMirrorOrbit } from './geomagnetic-mirror-physics.js';
+import { atmosphericLatitude, buildMirrorOrbit, particleQuantities, PARTICLES } from './geomagnetic-mirror-physics.js';
 import { buildMirrorPopulation } from './geomagnetic-mirror-population.js';
 import { createMirrorScene } from './geomagnetic-mirror-scene.js';
 import { createMirrorSwarm } from './geomagnetic-mirror-swarm.js';
@@ -14,20 +14,22 @@ const START = { shell: 3.2, pitch: 45, direction: 'north' };
 const ON_OFF = [{ value: 'on', label: '显示' }, { value: 'off', label: '隐藏' }];
 const MODES = [{ value: 'population', label: '多粒子来流' }, { value: 'single', label: '单粒子测量' }];
 const SWARM_LEGEND = [
+  { color: '#ffda89', label: '赤道参考速度方向' },
   { color: '#a9d8ff', label: '外部来流' },
   { color: '#65edcc', label: '进入磁镜区' },
   { color: '#ffb47d', label: '向大气沉降' },
   { color: '#779dbd', label: '参考磁力线' },
 ];
 const SINGLE_LEGEND = [
+  { color: '#ffda89', label: '赤道初速度方向' },
   { color: '#779dbd', label: '背景磁力线' },
   { color: '#57dbc6', label: '所选磁力线' },
   { color: '#ffd684', label: '粒子' },
   { color: '#ffba79', label: '镜点' },
   { color: '#a6c5ef', label: '大气截止点' },
 ];
-const SINGLE_TASK = '先点「捕获示例」，再用「北镜点」暂停观察。比较镜点和磁赤道的沿场速度。随后点「沉降示例」，观察粒子何时到达大气。';
-const SWARM_TASK = '点「重放来流」，跟着粒子从远区进入磁镜区。用「来流与俘获」定格，找出仍在接近、已折返和正在沉降的粒子。';
+const SINGLE_TASK = '拖动金色箭头改变发射俯仰角。先点「捕获示例」，再用「北镜点」暂停观察。比较镜点和磁赤道的沿场速度。随后点「沉降示例」，观察粒子何时到达大气。';
+const SWARM_TASK = '拖动金色箭头设置代表性俯仰角，拖动绿色磁力线选择磁壳。点「重放来流」，跟着粒子从远区进入磁镜区。用「来流与俘获」定格，找出仍在接近、已折返和正在沉降的粒子。';
 const SINGLE_MODEL = '采用理想偶极磁场与导引中心近似，画面中地理轴与理想磁轴对齐。B₀ 为所选磁力线在磁赤道的场强。总速率和第一绝热不变量保持不变，所以沿场速度在强场区减小。大气边界取距地心 1.02 个地球半径。回旋和时间尺度为演示而调整。';
 const SWARM_MODEL = '来流段示意外部粒子经磁层输运注入内磁层。进入磁镜区后，每个粒子按理想偶极场计算轨道。已俘获数只计发生过至少一次反射的粒子。本批比例由示例初始条件决定。地理轴与理想磁轴在画面中对齐。';
 
@@ -84,6 +86,8 @@ export default {
     { key: 'count', label: '本批粒子数', value: '36', options: ['18', '36', '60'].map(value => ({ value, label: value + ' 个' })) },
     { key: 'pitch', label: '赤道俯仰角 α', value: START.pitch, min: 1, max: 89, step: 0.5, unit: '°' },
     { key: 'shell', label: '磁赤道交点半径', value: START.shell, min: 2.2, max: 5.2, step: 0.1, digits: 1, unit: 'Rₑ' },
+    { key: 'particle', label: '粒子种类', value: 'electron', options: [{ value: 'electron', label: '电子' }, { value: 'proton', label: '质子' }] },
+    { key: 'energy', label: '粒子动能', value: 20, min: 1, max: 100, step: 1, unit: 'keV' },
     { key: 'direction', label: '初始方向', value: START.direction, options: [{ value: 'north', label: '向磁北半球' }, { value: 'south', label: '向磁南半球' }] },
     { key: 'field', label: '背景磁力线', value: 'on', options: ON_OFF },
     { key: 'gyro', label: '回旋运动（放大）', value: 'on', options: ON_OFF },
@@ -106,7 +110,8 @@ export default {
     let trailVersion = 0;
     let ui;
 
-    function read() {
+    function read(values) {
+      const physical = particleQuantities(values);
       if (populationMode) {
         const { counts } = populationFrame;
         return [
@@ -124,6 +129,12 @@ export default {
         { label: '轨道状态', value: trajectoryStatus(orbit, current) },
         { label: '当前磁纬', value: latitudeLabel(current.latitude) },
         { label: '磁场强度 B/B₀', value: current.fieldRatio.toFixed(2) + ' 倍' },
+        { label: '粒子与动能', value: PARTICLES[values.particle].label + ' · ' + values.energy + ' keV' },
+        { label: '赤道磁场 B₀', value: (physical.equatorialField * 1e9).toFixed(1) + ' nT' },
+        { label: '粒子速率', value: (physical.speed / 299792458).toFixed(3) + ' c' },
+        { label: '第一绝热不变量 μ', value: physical.magneticMoment.toExponential(3) + ' J/T' },
+        { label: '当前局地俯仰角', value: (Math.atan2(current.perpendicular, Math.abs(current.parallel)) * TO_DEGREES).toFixed(1) + '°' },
+        { label: '完整弹跳周期（换算）', value: orbit.trapped ? (orbit.duration * physical.secondsPerOrbitUnit).toFixed(2) + ' s' : '不形成弹跳' },
         { label: '沿场速度 v∥/v', value: parallel.toFixed(3) },
         { label: '垂直速度 v⊥/v', value: current.perpendicular.toFixed(3) },
         { label: '镜点磁纬', value: orbit.trapped ? '±' + (orbit.mirrorLatitude * TO_DEGREES).toFixed(1) + '°' : '大气边界前无镜点' },
@@ -218,7 +229,7 @@ export default {
     }
 
     return {
-      connect({ viewport, data, settings, getValues, applyValues }) {
+      connect({ viewport, data, settings, getValues, applyValues, instrument }) {
         const styles = document.createElement('link');
         styles.rel = 'stylesheet';
         styles.href = './geomagnetic-mirror.css';
@@ -293,6 +304,24 @@ export default {
           trailVersion++;
           applyValues({});
         }
+        instrument({
+          name: '赤道俯仰角', hint: '向右拖动金色箭头增大俯仰角，向左减小',
+          object: view.v0, anchor: () => view.head.getWorldPosition(new THREE.Vector3()),
+          key: 'pitch', pixels: 180,
+        });
+        instrument({
+          name: '磁壳半径', hint: '沿磁赤道拖动，改变入射磁力线',
+          object: [view.pivot, view.activeField], anchor: () => view.pivot.getWorldPosition(new THREE.Vector3()),
+          key: 'shell', axis: [1,0,0], pixels: 190,
+        });
+        for (const [point,name,button] of [[view.northMirror,'北镜点',ui.north], [view.southMirror,'南镜点',ui.south]]) {
+          instrument({
+            name, hint: '点击定格，检查沿场速度是否为零', object: point.group,
+            anchor: () => point.dot.getWorldPosition(new THREE.Vector3()),
+            enabled: () => !populationMode && orbit?.trapped && point.label.visible,
+            onClick: () => button.click(),
+          });
+        }
         toolbar.querySelector('#mirror-trapped').addEventListener('click', () => launch(START));
         toolbar.querySelector('#mirror-loss').addEventListener('click', () => launch({ ...START, pitch: 5 }));
         toolbar.querySelector('#mirror-relaunch').addEventListener('click', () => launch());
@@ -326,7 +355,7 @@ export default {
           restart();
         }
         sample();
-        return read();
+        return read(values);
       },
       frame(dt, _elapsed, values) {
         if (dt && (populationMode || !current.finished)) {

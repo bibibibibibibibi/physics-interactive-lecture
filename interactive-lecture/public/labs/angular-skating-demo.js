@@ -97,7 +97,7 @@ export function createSkatingDemo(context) {
     return true;
   }
   return {
-    setVisible, reset, update, setAmount, move, demo,
+    setVisible, reset, update, setAmount, move, demo, athlete:athlete.group, hand:athlete.hand,
     reference() { reference=current; },
     sample() { return {current,reference,history,amount:amount()}; },
     dispose() {

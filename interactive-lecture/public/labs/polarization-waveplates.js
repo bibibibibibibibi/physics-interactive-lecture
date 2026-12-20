@@ -1,6 +1,6 @@
 import { createLabel, createTube } from './lab-visuals.js';
 import { createDetector, line } from './optics-detector.js';
-import { addRailScale, makeRotationMount, connectRotationMounts } from './optics-rotation.js';
+import { addRailScale, makeRotationMount, connectRotationMounts, sourceCollar } from './optics-rotation.js';
 
 const DEGREES = Math.PI / 180;
 const HEIGHT = 1;
@@ -11,24 +11,27 @@ const SAMPLE_COUNT = 94;
 const WAVE_NUMBER = (2 * Math.PI) / 1.6;
 const PHASE_DELAY = { none: 0, quarter: Math.PI / 2, half: Math.PI };
 
-function throughAnalyzer(fast, slow, delay, relativeAngle) {
+export function throughAnalyzer(fast, slow, delay, relativeAngle, leak = 0) {
   const f = fast * Math.cos(relativeAngle);
   const s = slow * Math.sin(relativeAngle);
-  return Math.max(0, Math.min(1, f * f + s * s + 2 * f * s * Math.cos(delay)));
+  const ideal = Math.max(0, Math.min(1, f * f + s * s + 2 * f * s * Math.cos(delay)));
+  return (1 - leak) * ideal + leak * (1 - ideal);
 }
 
-function settings({ inputAngle, plateAxis, plate, analyzerAngle }) {
+export function settings({ inputAngle, plateAxis, plate, analyzerAngle, extinction = 'ideal' }) {
   const phi = inputAngle * DEGREES;
   const alpha = plateAxis * DEGREES;
   const beta = analyzerAngle * DEGREES;
   const delta = PHASE_DELAY[plate];
   const fast = Math.cos(phi - alpha);
   const slow = Math.sin(phi - alpha);
-  const intensity = throughAnalyzer(fast, slow, delta, beta - alpha);
+  const leak = extinction === 'ideal' ? 0 : 1 / Number(extinction);
+  const idealIntensity = throughAnalyzer(fast, slow, delta, beta - alpha);
+  const intensity = throughAnalyzer(fast, slow, delta, beta - alpha, leak);
   const eigenGap = Math.hypot(fast ** 2 - slow ** 2, 2 * fast * slow * Math.cos(delta));
   const axisRatio = Math.sqrt(Math.max(0, 1 - eigenGap) / (1 + eigenGap));
   return {
-    phi, alpha, beta, delta, fast, slow, axisRatio,
+    phi, alpha, beta, delta, fast, slow, axisRatio, leak, idealIntensity,
     intensity,
     cosAlpha: Math.cos(alpha), sinAlpha: Math.sin(alpha),
     cosBeta: Math.cos(beta), sinBeta: Math.sin(beta),
@@ -39,8 +42,8 @@ export default {
   id: 'polarization-waveplates',
   title: '光的偏振与波片',
   summary: '沿传播轴查看电场的两个横向分量，在固定截面描出偏振椭圆，并转动检偏器观察透射强度。',
-  task: '转动检偏器的刻度环，观察默认圆偏振的透射强度。换半波片再转动，寻找消光方向。可以沿实物圆环拖动，也可以左右拖动角度标签。',
-  model: '计算单色平面波经过理想波片和线偏振检偏器后的电场。波片只改变快、慢轴分量的相对相位，忽略吸收和反射。图中缩短了空间波长并放慢了动画，椭圆表示固定位置电场端点随时间的轨迹。透射强度以入射强度为基准。',
+  task: '拖动光源的起偏器调节入射方向。转动检偏器的刻度环，观察默认圆偏振的透射强度。换半波片再转动，寻找消光方向。可以沿实物圆环拖动，也可以左右拖动角度标签。',
+  model: '计算单色平面波经过理想波片和非理想线偏振检偏器后的光强。波片只改变快、慢轴分量的相对相位，忽略吸收和反射。检偏器可设消光比；非理想透射写为 (1−ε)I∥ + εI⊥，两个正交方向之和仍等于入射强度。图中缩短了空间波长并放慢动画。',
   legend: [
     { color: '#63dec9', label: '电场 y 分量' },
     { color: '#bca7fa', label: '电场 z 分量' },
@@ -57,6 +60,9 @@ export default {
     ] },
     { key: 'plateAxis', label: '波片快轴方向', value: 0, min: 0, max: 180, step: 1, unit: '°' },
     { key: 'analyzerAngle', label: '检偏轴方向', value: 0, min: 0, max: 180, step: 1, unit: '°' },
+    { key: 'extinction', label: '检偏器消光比', value: 'ideal', options: [
+      { value: 'ideal', label: '理想检偏器' }, { value: '10000', label: '10 000 : 1' }, { value: '1000', label: '1 000 : 1' },
+    ] },
   ],
   mount({ THREE, scene }) {
     const existing = new Set(scene.children);
@@ -112,6 +118,7 @@ export default {
     );
     for (let i=0; i<5; i++) source.add(cylinder(.203,.021,steel,-2.84+i*.054,HEIGHT,0));
     scene.add(source);
+    const polarizer = sourceCollar(THREE, scene, -2.55, HEIGHT);
 
     function opticalPlate(x, glassColor, axisColor, metal) {
       const group = new THREE.Group();
@@ -137,7 +144,7 @@ export default {
       );
       group.add(opticalStand(0, 0.14, metal), firstRim, secondRim, highlight, glass, stripe);
       scene.add(group);
-      return { group, stripe, dial };
+      return { group, stripe, dial, glass };
     }
     const plate = opticalPlate(0, '#6e9dd4', '#8bc7ff', steel);
     const analyzer = opticalPlate(ANALYZER_X, '#e4a666', '#ffba77', amberMetal);
@@ -347,15 +354,16 @@ export default {
         }
         controls.addEventListener('change',showSamplingSection);
         updateDials = connectRotationMounts(THREE, workspace, [
-          {mount:plate.dial,key:'plateAxis',name:'波片快轴',accent:'#96d8ef',period:180,max:180,available:v=>v.plate !== 'none'},
-          {mount:analyzer.dial,key:'analyzerAngle',name:'检偏器',accent:'#ffcf93',period:180,max:180},
+          {mount:polarizer,extra:source.children.slice(1),key:'inputAngle',name:'起偏器',accent:'#78ebd1',period:180,max:180},
+          {mount:plate.dial,extra:[plate.glass],key:'plateAxis',name:'波片快轴',accent:'#96d8ef',period:180,max:180,available:v=>v.plate !== 'none'},
+          {mount:analyzer.dial,extra:[analyzer.glass],key:'analyzerAngle',name:'检偏器',accent:'#ffcf93',period:180,max:180},
         ]);
         const left = 41, right = 264, top = 14, bottom = 97;
         detector = createDetector(data, {
           title: '检偏器角扫描', height: 126,
           description: '实心点是当前读数，空心点是正交方向。点选曲线设置角度，方向键微调。',
           draw(ctx) {
-            const { fast, slow, delta, alpha, intensity } = polarization;
+            const { fast, slow, delta, alpha, intensity, leak } = polarization;
             for (const level of [0, 0.5, 1]) {
               const y = bottom - level * (bottom - top);
               line(ctx, left, y, right, y, '#385369');
@@ -372,7 +380,7 @@ export default {
             }
             ctx.beginPath();
             for (let angle = 0; angle <= 180; angle++) {
-              const value = throughAnalyzer(fast, slow, delta, angle * DEGREES - alpha);
+              const value = throughAnalyzer(fast, slow, delta, angle * DEGREES - alpha, leak);
               const x = left + angle * (right - left) / 180;
               const y = bottom - value * (bottom - top);
               if (angle === 0) ctx.moveTo(x, y);
@@ -430,8 +438,10 @@ export default {
           { label: '波片相对相位延迟', value: (polarization.delta / DEGREES).toFixed(0) + '°' },
           { label: '检偏前的偏振态', value: kind },
           { label: '偏振椭圆短轴 / 长轴', value: ratio.toFixed(3) },
-          { label: '检偏器透射强度', value: (100 * polarization.intensity).toFixed(1) + '%' },
-          { label: '正交方向透射强度', value: (100 * (1 - polarization.intensity)).toFixed(1) + '%' },
+          { label: '检偏器透射强度', value: (100 * polarization.intensity).toFixed(2) + '%' },
+          { label: '正交方向透射强度', value: (100 * (1 - polarization.intensity)).toFixed(2) + '%' },
+          { label: '漏光系数 ε', value: polarization.leak === 0 ? '0（理想）' : polarization.leak.toExponential(1) },
+          { label: '理想检偏器透射强度', value: (100 * polarization.idealIntensity).toFixed(2) + '%' },
         ];
       },
       frame(dt) {

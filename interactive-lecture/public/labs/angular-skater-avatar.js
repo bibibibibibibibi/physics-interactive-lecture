@@ -167,7 +167,7 @@ export async function loadImportedSkater(T) {
   }
   pose();
   return {
-    group,pose,
+    group,pose,hand:()=>bones.leftHand.getWorldPosition(new T.Vector3()),
     dispose() {
       const resources=new Set();
       group.traverse(node=>{

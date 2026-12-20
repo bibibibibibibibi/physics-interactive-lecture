@@ -36,10 +36,35 @@ export function buildCarnotCycle({ hotTemperature, coldTemperature, volumeRatio 
   });
   const paths = strokes.map(({ start, mode, target }) =>
     Array.from({ length: 41 }, (_, index) => sampleProcess(start, mode, target, index / 40)));
+  const loopWork = integrateCycleWork(paths);
   return {
     hotTemperature, coldTemperature, efficiency: 1 - coldTemperature / hotTemperature,
-    heatIn, heatOut, work, corners, paths, strokes,
+    heatIn, heatOut, work, loopWork, loopResidual: loopWork - work, corners, paths, strokes,
   };
+}
+
+export function integrateCycleWork(paths, subdivisions = 40) {
+  let work = 0;
+  for (const leg of cycleLegs(paths, subdivisions)) {
+    let previous = leg[0];
+    for (let i = 1; i < leg.length; i++) {
+      const next = leg[i];
+      work += (previous.pressure + next.pressure) * (next.volume - previous.volume) / 2;
+      previous = next;
+    }
+  }
+  return work;
+}
+
+function cycleLegs(paths, subdivisions) {
+  // A cycle built at lower display resolution can be resampled exactly from
+  // its thermodynamic strokes by passing the same four path arrays.
+  if (subdivisions === 40) return paths;
+  return paths.map(path => {
+    const start = path[0], end = path.at(-1);
+    const mode = Math.abs(end.temperature - start.temperature) < 1e-8 ? 'isothermal' : 'adiabatic';
+    return Array.from({ length: subdivisions + 1 }, (_, i) => sampleProcess(start, mode, end.volume, i / subdivisions));
+  });
 }
 
 export function sampleCarnotStroke(cycle, stroke, fraction) {

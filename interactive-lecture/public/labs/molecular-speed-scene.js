@@ -126,7 +126,7 @@ export function createSpeedSelector(THREE, scene) {
     foot(x, beamZ, beamY - 0.36, 0.15, 0.33);
     block(x, beamY - 0.365, beamZ, 0.20, 0.12, 0.53, ceramic);
   }
-  turned(furnaceX, beamY, beamZ, [
+  const furnace = turned(furnaceX, beamY, beamZ, [
     [-0.47, 0], [-0.47, 0.32], [-0.443, 0.358], [-0.41, 0.358],
     [-0.41, 0.326], [0.33, 0.326], [0.33, 0.37], [0.386, 0.37],
     [0.40, 0.33], [0.40, 0.27],
@@ -139,7 +139,7 @@ export function createSpeedSelector(THREE, scene) {
     coil.push([furnaceX - 0.39 + t * 0.70, beamY + 0.344 * Math.sin(angle),
       beamZ + 0.344 * Math.cos(angle)]);
   }
-  cable(coil, 0.023, coal);
+  const heater = cable(coil, 0.023, coal);
   // A half-shell behind the winding leaves the heater visible from the front.
   const shield = new THREE.CylinderGeometry(0.448, 0.448, 0.91, 64, 1, true, 1.30, 3.4);
   const shieldMesh = add(scene, shield, copper, furnaceX - 0.027, beamY, beamZ);
@@ -233,7 +233,7 @@ export function createSpeedSelector(THREE, scene) {
     const angle = TAU * i / 6;
     screw(motorMount, 0.205 * Math.cos(angle), 0, 0.205 * Math.sin(angle));
   }
-  shaft(4.216, axisY, axisZ, 0.51, 0.243, slate);
+  const motor = shaft(4.216, axisY, axisZ, 0.51, 0.243, slate);
   for (let i = 0; i < 6; i++) {
     shaft(4.01 + i * 0.073, axisY, axisZ, 0.033, 0.276, titanium);
   }
@@ -348,7 +348,7 @@ export function createSpeedSelector(THREE, scene) {
   const slideHeight = 1.05, slideWidth = 0.91;
   const film = new THREE.MeshPhysicalMaterial({ color: 0xd2e1d4, transparent: true,
     opacity: 0.49, metalness: 0.13, roughness: 0.23, clearcoat: 1, depthWrite: false });
-  block(screenX, beamY, beamZ, 0.035, slideHeight, slideWidth, film);
+  const collector = block(screenX, beamY, beamZ, 0.035, slideHeight, slideWidth, film);
   // Four etched registration marks frame the active deposition area.
   const targetMarks = [];
   for (const sY of [-1, 1]) for (const sZ of [-1, 1]) {
@@ -459,5 +459,7 @@ export function createSpeedSelector(THREE, scene) {
     chamber.setCutaway(show);
   }
   setCutaway(true);
-  return { update, frame, setCutaway, setDeposit };
+  return { update, frame, setCutaway, setDeposit,
+    furnace: [furnace, heater, shieldMesh], motor, rotors: [first, second], collector,
+  };
 }

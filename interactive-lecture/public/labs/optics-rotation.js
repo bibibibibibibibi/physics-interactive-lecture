@@ -68,11 +68,23 @@ export function makeRotationMount(THREE, parent, { x, y, radius, accent, directe
     rotor.add(needle);
   }
   group.add(rotor);
-  const pick = new THREE.Mesh(new THREE.RingGeometry(inner*0.94, radius*1.08, 80),
-    new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
-  pick.rotation.y = Math.PI/2; pick.visible = false;
-  group.add(pick);
-  return { group, rotor, ridges, pick, radius };
+  return { group, rotor, ridges, radius, grip: [barrel, edge, ...group.children.filter(o=>o.geometry===annulus)] };
+}
+
+// A direction index and an engraved input collar on the laser barrel. Its scale
+// is calibrated to the incident polarisation after the source, before the sample.
+export function sourceCollar(THREE, parent, x, y) {
+  const dial = makeRotationMount(THREE, parent, { x, y, radius: 0.285, accent: '#78ebd1' });
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(.246, .246, .128, 64, 1, true),
+    new THREE.MeshStandardMaterial({color:0x426775, metalness:.67, roughness:.32, side:THREE.DoubleSide}));
+  sleeve.rotation.z = Math.PI/2;
+  const index = new THREE.Mesh(new THREE.BoxGeometry(.142,.014,.038),
+    new THREE.MeshBasicMaterial({ color:0x78ebd1, toneMapped:false }));
+  index.position.y=.248;
+  dial.rotor.add(index);
+  dial.group.add(sleeve);
+  dial.grip.push(sleeve);
+  return dial;
 }
 
 export function addRailScale(THREE, scene, start, end, y, z) {
@@ -87,7 +99,7 @@ export function addRailScale(THREE, scene, start, end, y, z) {
   scene.add(new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({color: 0xb4c7c9})));
 }
 
-export function connectRotationMounts(THREE, { canvas, camera, controls, viewport, getValues, applyValues }, stations) {
+export function connectRotationMounts(THREE, { canvas, camera, controls, viewport, getValues, applyValues, instrument }, stations) {
   const layer = document.createElement('div');
   layer.className = 'optical-dials';
   viewport.append(layer);
@@ -104,50 +116,37 @@ export function connectRotationMounts(THREE, { canvas, camera, controls, viewpor
     const centre = station.mount.group.getWorldPosition(new THREE.Vector3());
     plane.setFromNormalAndCoplanarPoint(axis, centre);
     if (Math.abs(ray.ray.direction.x) < .15 || !ray.ray.intersectPlane(plane,point)) return null;
+    if (point.distanceTo(centre) < station.mount.radius * .48) return null;
     return Math.atan2(point.z-centre.z,point.y-centre.y)/DEG;
   }
-  function picked() {
-    if(viewport.classList.contains('optical-section-view'))return null;
-    const hits = ray.intersectObjects(stations.filter(active).map(station=>station.mount.pick), false);
-    return hits.length ? stations.find(station => station.mount.pick === hits[0].object) : null;
-  }
-  let drag;
   function bind(surface, station) {
-    surface.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || drag) return;
-      mapPointer(event);
-      const target = station || picked();
-      if (!target || !active(target)) return;
-      event.stopImmediatePropagation(); event.preventDefault();
-      target.label.focus({ preventScroll:true });
-      surface.setPointerCapture(event.pointerId);
-      drag = {
-        target, surface, id:event.pointerId, x:event.clientX, start:getValues()[target.key],
-        angle:station ? null : ringAngle(target),
-      };
-    }, true);
-    surface.addEventListener('pointermove', event => {
-      if (!drag || drag.surface !== surface || drag.id !== event.pointerId) {
-        if (surface === canvas && !drag && !event.buttons && event.pointerType === 'mouse') {
-          mapPointer(event); canvas.style.cursor = picked() ? 'ew-resize' : '';
-        }
-        return;
-      }
-      event.stopImmediatePropagation();
-      mapPointer(event);
-      const angle = drag.angle === null ? null : ringAngle(drag.target);
-      const delta = angle === null ? (event.clientX-drag.x)*.8 : angle-drag.angle;
-      applyValues({ [drag.target.key]:wrap(drag.start + delta, drag.target.period) });
-    }, true);
-    const finish = event => {
-      if (!drag || drag.id !== event.pointerId || drag.surface !== surface) return;
-      event.stopImmediatePropagation();
-      drag = null;
-      if (surface.hasPointerCapture(event.pointerId)) surface.releasePointerCapture(event.pointerId);
-    };
-    surface.addEventListener('pointerup',finish,true);
-    surface.addEventListener('pointercancel',finish,true);
-    surface.addEventListener('lostpointercapture',finish);
+    const { key, mount } = station;
+    instrument({
+      name: station.name, key, object: [...mount.grip, ...(station.extra ?? [])],
+      enabled: () => active(station) && !viewport.classList.contains('optical-section-view'),
+      hint: '沿刻度环旋转，也可左右拖动标签',
+      anchor: () => mount.group.localToWorld(new THREE.Vector3(0, mount.radius * .7, mount.radius * .59)),
+      onStart({event, hit}) {
+        mapPointer(event);
+        return { initial: getValues()[key], angle: hit ? ringAngle(station) : null };
+      },
+      onDrag({ event, start, delta }) {
+        mapPointer(event);
+        const next = start.angle === null ? null : ringAngle(station);
+        const change = next === null ? delta * .8 : next - start.angle;
+        applyValues({ [key]: wrap(start.initial + change, station.period) });
+      },
+    });
+    let drag;
+    surface.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || !active(station)) return;
+      surface.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, x: e.clientX, initial: getValues()[key] };
+    });
+    surface.addEventListener('pointermove', e => {
+      if (drag?.id === e.pointerId) applyValues({ [key]:wrap(drag.initial + (e.clientX - drag.x) * .8, station.period) });
+    });
+    surface.addEventListener('lostpointercapture', () => { drag = null; });
   }
   for (const station of stations) {
     const label = document.createElement('span');
@@ -167,7 +166,7 @@ export function connectRotationMounts(THREE, { canvas, camera, controls, viewpor
     });
     bind(label,station);
   }
-  bind(canvas,null);
+
   function positionLabels() {
     const w=viewport.clientWidth, h=viewport.clientHeight;
     if (!w || !h) return;

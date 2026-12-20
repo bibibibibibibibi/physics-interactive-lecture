@@ -214,7 +214,9 @@ export function createInstruments(THREE, bench, {materials}) {
     const band=barrel(bench,.052,.052,.035,steel,xEnd,yEnd,-.389); band.rotation.x=Math.PI/2;
   }
   let lastTemperature = null, lastPaint = -Infinity;
-  return { update(pressure, celsius, immediate) {
+  return { unit, knob, update(pressure, celsius, immediate) {
+    // A 270° dial with its zero mark at the lower left.
+    knob.rotation.z = 1.5 * Math.PI * (0.5 - (celsius - 5) / 45) - 0.48;
     hand.rotation.z=dialSweep*(.5 - THREE.MathUtils.clamp(pressure/maxPressure,0,1));
     const reading=celsius.toFixed(2);
     const now=performance.now();

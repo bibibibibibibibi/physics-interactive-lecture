@@ -1,4 +1,4 @@
-import { instrumentHandle, presetView } from './standalone-instrument.js';
+import { instrumentHandle, presetView, standaloneControls } from './standalone-instrument.js';
 
 function dialTexture(THREE) {
   const c = document.createElement('canvas');
@@ -21,8 +21,26 @@ function dialTexture(THREE) {
   return map;
 }
 
-export function rotationInstrument(THREE,{scene,rotor,camera,controls,state}) {
-  const viewport=document.querySelector('[data-lab-viewport]');
+export function connectWeights(THREE,{viewport,camera,controls,state,weights,setPaused,enabled}) {
+  const direct=standaloneControls(THREE,{camera,controls,viewport},['s-r']);
+  let playing=false;
+  for (const [i,weight] of weights.entries()) {
+    const position=()=>weight.getWorldPosition(new THREE.Vector3());
+    const axis=()=>position().setY(0).normalize().toArray();
+    direct.instrument({
+      name: i===0?'右手配重':'左手配重', hint:'向转轴收拢或向外展开', object:weight, key:'s-r',
+      axis, anchor:position, enabled, pixels:110, value:()=>state.r.toFixed(2)+' m',
+      onStart() { playing=!state.paused; setPaused(true); },
+      onEnd() { if (playing) setPaused(false); },
+    });
+  }
+  return direct;
+}
+
+export function rotationInstrument(THREE,options) {
+  const { scene,rotor,camera,controls,state } = options;
+  const viewport = document.querySelector('[data-lab-viewport]');
+  const direct = connectWeights(THREE,{ ...options,viewport });
   const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(1.58,1.53,.10,128),
     new THREE.MeshStandardMaterial({color:0x30434d,metalness:.68,roughness:.38}));
   pedestal.position.y=.276;pedestal.castShadow=true;scene.add(pedestal);
@@ -70,6 +88,7 @@ export function rotationInstrument(THREE,{scene,rotor,camera,controls,state}) {
   return {
     resetTimer,
     update(dt, previous){
+      direct.refresh();
       probe.position.x=state.r;
       ruler.visible=probe.visible=state.showRing;
       place('r '+state.r.toFixed(2)+' m');

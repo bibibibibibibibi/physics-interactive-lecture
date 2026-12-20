@@ -106,6 +106,21 @@ export function createMirrorScene({ THREE, scene }) {
     return tangent.set(-3 * cosine * sine, cosine * cosine - 2 * sine * sine, 0).normalize();
   }
 
+  // Reference vector at the magnetic equator, separate from the gyrating
+  // particle. Its length is fixed so only the direction encodes pitch.
+  const launch = new THREE.Group();
+  const pivot = new THREE.Mesh(new THREE.SphereGeometry(.064, 20, 12),
+    new THREE.MeshBasicMaterial({color:ACTIVE_FIELD, toneMapped:false}));
+  const v0 = new THREE.Group();
+  const headingInk = new THREE.MeshBasicMaterial({color:0xffda89, toneMapped:false});
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.6,12), headingInk);
+  shaft.position.y = .30;
+  const head = new THREE.Mesh(new THREE.ConeGeometry(.065,.18,24), headingInk);
+  head.position.y = .68;
+  const caption = createLabel(THREE, 'α', {color:'#ffe6ae',height:.22});
+  v0.add(shaft, head);
+  launch.add(pivot, v0, caption);
+  scene.add(launch);
   const singleParticle = new THREE.Group();
   scene.add(singleParticle);
   const buttonGeometry = new THREE.SphereGeometry(0.029, 22, 16);
@@ -208,6 +223,7 @@ export function createMirrorScene({ THREE, scene }) {
   }
 
   return {
+    pivot, v0, head, activeField, northMirror, southMirror,
     update({
       shell, latitude, mirrorLatitude, boundaryLatitude, trapped, pitch, launchDirection,
       fieldVisible, gyroVisible, trailVisible, trailVersion, phase, bounces, finished, dt = 0,
@@ -220,6 +236,11 @@ export function createMirrorScene({ THREE, scene }) {
         sampleCount = nextSample = sampleClock = 0;
       }
       references.visible = fieldVisible;
+      launch.position.set(shell,0,0);
+      const angle = pitch * Math.PI / 180;
+      const hemisphere = showReference ? launchDirection : 1;
+      v0.rotation.z = hemisphere === 1 ? -angle : angle - Math.PI;
+      caption.position.set(.53 * Math.sin(angle)+.17, hemisphere * .53 * Math.cos(angle), .03);
       singleParticle.visible = showReference;
       if (!showReference) {
         sampleCount = nextSample = sampleClock = 0;

@@ -1,0 +1,64 @@
+/* Direct manipulation stays available even when the optional labels are off. */
+.lab-workspace-bar:has(.instrument-toggle) { flex-wrap: wrap; }
+.lab-workspace-bar .instrument-toggle:not([hidden]) {
+  display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+}
+.instrument-toggle::before {
+  content: ""; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%;
+  border: 1.5px solid currentColor; background: radial-gradient(circle,currentColor 3px,transparent 3.5px);
+}
+.lab-workspace-bar .instrument-toggle[aria-pressed="true"] {
+  color: #fff; background: #146861; border-color: #146861;
+}
+.lab-viewport #scene3d[data-instrument="drag"] { cursor: grab !important; }
+.lab-viewport #scene3d[data-instrument="click"] { cursor: pointer !important; }
+.lab-viewport.instrument-held :is(#scene3d,.instrument-point) { cursor: grabbing !important; }
+.instrument-points { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.instrument-point {
+  z-index: 1; position: absolute; inset: 0 auto auto 0; min-width: 46px; min-height: 32px;
+  padding: 5px 10px; color: white; border: 1px solid #a9f0df; border-radius: 18px;
+  background: #103e40f5; font: 600 12px/1.35 var(--lab-font); white-space: nowrap;
+  pointer-events: auto; cursor: grab; touch-action: none; user-select: none;
+  box-shadow: 0 1px 4px #04172877, 0 0 0 3px #5decca33;
+}
+.instrument-point::before {
+  display: inline-block; width: 7px; height: 7px; margin: 0 6px 1px 0;
+  border-radius: 50%; background: #7ff3d4; content: "";
+}
+.instrument-point::after { content: ""; position: absolute; inset: -6px -1px; }
+.instrument-point:is(:hover,:focus-visible) { background:#106964; outline:2px solid white; outline-offset:2px; }
+.instrument-held .instrument-points { opacity: 0; }
+.instrument-tip {
+  position:absolute; inset:0 auto auto 0; z-index:8; max-width:min(calc(100% - 10px), 280px);
+  pointer-events:none; padding:7px 11px; border:1px solid #aec5d450; border-radius:9px;
+  background:#0d2338f5; color:#fff; box-shadow:0 3px 14px #00122442;
+  font:13px/1.45 var(--lab-font); font-variant-numeric:tabular-nums;
+}
+.instrument-tip b:not(:empty) { margin-left:10px; color:#85f0d6; }
+.instrument-tip span { display:block; color:#cedeec; font-size:12px; }
+@media (max-width:600px) {
+  .lab-workspace-bar:has(.instrument-toggle) { gap:4px; }
+  .lab-workspace-bar:has(.instrument-toggle) > button.lab-control { padding-inline:7px; min-width:44px; font-size:13px; }
+  .lab-workspace-bar:has(.instrument-toggle) .instrument-toggle::before { display:none; }
+  .experiment-body .experiment-navigation a { padding-inline:6px; }
+}
+.instrument-switch { cursor:pointer; }
+.instrument-leader {
+  position:absolute; top:0; left:0; height:1.5px; transform-origin:0 50%;
+  background:#cbfff4; box-shadow:0 0 2px #042729;
+}
+.instrument-leader::before {
+  content:""; position:absolute; left:-4px; top:-3px; width:6px; height:6px; border-radius:50%;
+  background:#6af5c6; border:1px solid white; box-shadow:0 0 0 2px #084647c9;
+}
+.lab-viewport:has(.instrument-points:not([hidden])) :is(.mi-labels,.optical-dials,.instrument-handle) {
+  visibility:hidden; pointer-events:none;
+}
+.lab-viewport:has(.instrument-points:not([hidden])) :is(.mi-callout,.optical-dial-handle,.instrument-handle) {
+  visibility:hidden !important;
+}
+.lab-viewport.instrument-held .instrument-point { pointer-events:none; }
+.lab-workspace-stage .lab-stage-controls .lab-stage-hint { white-space:normal; }
+body > .instrument-tip { position:fixed; z-index:50; font:13px/1.45 system-ui,sans-serif; box-sizing:border-box; }
+body > #scene3d[data-instrument="drag"] { cursor:grab; }
+body.instrument-held > #scene3d { cursor:grabbing; }

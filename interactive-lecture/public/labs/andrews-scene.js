@@ -183,6 +183,7 @@ export function createAndrewsScene({ THREE, scene, renderer }) {
   }
   update({v:3.8,pressure:4,celsius:20,phase:'vapor'});
   return {
+    bath: instrument.unit, knob: instrument.knob,
     update, updateMolecules, piston:drive.piston, volumeToY:drive.volumeToY, wheel:drive.wheel, wheelRadiansPerVolume,
     setTracers(visible) {
       tracersVisible = visible;

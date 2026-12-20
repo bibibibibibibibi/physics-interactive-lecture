@@ -1,5 +1,6 @@
 import { connectPistonDrag } from './piston-drag.js';
-import { createInitialState, sampleProcess } from './thermodynamic-first-law-physics.js';
+import { createInitialState, energyBalance, sampleProcess } from './thermodynamic-first-law-physics.js';
+import { quantize } from './measurement.js';
 import { createPistonScene } from './thermodynamic-piston-scene.js';
 import { createThermodynamicPanel } from './thermodynamic-first-law-panel.js';
 
@@ -48,7 +49,7 @@ export default {
   camera: { position: [3.55, 2.12, 8.4], target: [0.02, 0.03, 0.04], zoom: 1.17, framingAspect: 0.92 },
   presentation: { environment: false },
   task: '从 8 L 压缩到 5 L，分别选「绝热压缩」和「等温压缩」。对照温度、Q 和 W，解释两次压缩的内能变化。再用「比较两条路径」检查同一终态下哪些量相同。',
-  model: '取气缸内 0.25 mol 单原子理想气体为封闭系统。初态为 300 K、8 L。只考虑准静态无摩擦的体积功，吸热为正，气体对外做功为正。按教材符号，ΔE = Q − W，W = ∫p dV，ΔE = (3/2)nRΔT。可逆绝热过程满足 pV^γ = 常数，γ = 5/3。分子和过程速度为演示尺度。',
+  model: '取气缸内 0.25 mol 单原子理想气体为封闭系统。初态为 300 K、8 L。只考虑准静态无摩擦的体积功，吸热为正，气体对外做功为正。按教材符号，ΔE = Q − W，W = ∫p dV，ΔE = (3/2)nRΔT。可逆绝热过程满足 pV^γ = 常数，γ = 5/3。另列体积尺、压力表量化读数和能量平衡残差；分子和过程速度为演示尺度。',
   controls: [
     { key: 'activity', label: '实验内容', value: 'single', options: [{ value: 'single', label: '探索单个过程' }, { value: 'compare', label: '比较两条路径' }] },
     { key: 'process', label: '热力过程', value: 'isobaric', options: Object.entries(modes).map(([value, [label]]) => ({ value, label })) },
@@ -84,7 +85,7 @@ export default {
     }
 
     return {
-      connect({ viewport, settings, data, canvas, camera, controls, setPlaying, applyValues }) {
+      connect({ viewport, settings, data, canvas, camera, controls, setPlaying, applyValues, instrument }) {
         controls.maxPolarAngle = Math.PI * 0.55;
         requestPlayback = setPlaying;
         panel = createThermodynamicPanel({ viewport, settings, data, energy,
@@ -110,18 +111,32 @@ export default {
             applyValues({ activity: 'compare', path });
           },
         });
-        connectPistonDrag({ THREE, piston, canvas, camera, controls,
-          min: 4, max: 12, step: 0.1, activeClass: 'thermo-dragging',
+        function setEndpoint(target) {
+          const end = sampleProcess(initial, current.mode, target, 1);
+          // The hand sets a quasistatic endpoint; the arrows show the direction of transfer.
+          dragFlow = { heatRate: Math.sign(end.heat - current.heat) * 40, workRate: Math.sign(end.work - current.work) * 40 };
+          progress = 1;
+          applyValues({ [current.mode === 'isochoric' ? 'temperature' : 'volume']: target });
+        }
+        function release() { dragFlow = undefined; applyValues({}); }
+        const value = () => current.volume.toFixed(1) + ' L · ' + current.temperature.toFixed(1) + ' K';
+        connectPistonDrag({ THREE, piston, canvas, camera, instrument,
+          min: 4, max: 12, step: 0.1, hold: () => setPlaying(false), value,
           getVolume: () => !comparing && current?.mode !== 'isochoric' ? current?.volume : null,
-          move(volume) {
-            setPlaying(false);
-            const end = sampleProcess(initial, current.mode, volume, 1);
-            // The hand sets a quasistatic endpoint; the arrows show the direction of transfer.
-            dragFlow = { heatRate: Math.sign(end.heat - current.heat) * 40, workRate: Math.sign(end.work - current.work) * 40 };
-            progress = 1;
-            applyValues({ volume });
+          move: setEndpoint, release,
+        });
+        instrument({
+          name: '控温热台', hint: '向上加热，向下冷却', object: piston.heater, axis: [0, 1, 0],
+          enabled: () => !comparing && ['isobaric', 'isochoric'].includes(current?.mode),
+          anchor: () => piston.heater[1].localToWorld(new THREE.Vector3(0, 0, 0.99)),
+          value, onStart() { setPlaying(false); return current.temperature; },
+          onDrag({ start, delta }) {
+            const temperature = start + delta * 1.5;
+            // At fixed pressure V/T stays constant. At fixed volume the piston remains locked.
+            if (current.mode === 'isochoric') setEndpoint(THREE.MathUtils.clamp(Math.round(temperature / 5) * 5, 180, 480));
+            else setEndpoint(THREE.MathUtils.clamp(Math.round(initial.volume * temperature / initial.temperature * 10) / 10, 4, 12));
           },
-          release() { dragFlow = undefined; applyValues({}); },
+          onEnd: release,
         });
         applyValues({});
         setPlaying(false);
@@ -171,8 +186,9 @@ export default {
           { label: '吸收热量 Q', value: energy(current.heat) + ' J' },
           { label: '对外做功 W', value: energy(current.work) + ' J' },
           { label: '气体温度', value: current.temperature.toFixed(1) + ' K' },
-          { label: '气体体积', value: current.volume.toFixed(2) + ' L' },
-          { label: '气体压强', value: current.pressure.toFixed(2) + ' kPa' },
+          { label: '体积尺读数（0.01 L）', value: quantize(current.volume, 0.01).toFixed(2) + ' L' },
+          { label: '压力表读数（0.01 kPa）', value: quantize(current.pressure, 0.01).toFixed(2) + ' kPa' },
+          { label: '能量平衡残差 Q − W − ΔE', value: energyBalance(current).toExponential(1) + ' J' },
           { label: '当前过程', value: modes[current.mode][0] },
           { label: '过程进度', value: Math.round(progress * 100) + '%' },
         ];

@@ -15,12 +15,12 @@
 <title>角动量守恒 · 转台收臂实验 | 3D 交互模拟 v3.1（含实验记录）</title>
 
 <!-- KaTeX（defer，与 three 模块加载互不阻塞） -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="/learn/vendor/katex/katex.min.css">
+<script defer src="/learn/vendor/katex/katex.min.js"></script>
+<script defer src="/learn/vendor/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/weblec/sp5/vendor/three.module.js","three/addons/":"/weblec/sp5/vendor/addons/"}}</script>
 
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1048,7 +1048,7 @@ function tick() {
   sampleChart(frameDt);
   if (!S.paused || chartDirty) { drawChart(); chartDirty = false; }
 
-  controls.update();
+  if (controls.enabled) controls.update();
   renderer.render(scene, camera);
   updateHUD();
 }
@@ -1084,6 +1084,10 @@ drawExpA();
     if (Q.get('rend')) setTimeout(() => { setR(parseFloat(Q.get('rend'))); S.omega = S.L / inertia(S.r); }, 200 + seq.length * 120 + 120); }
 })();
 
+import { connectWeights } from '/labs/rotation-instrument.js';
+if (!document.body.classList.contains('expfull')) {
+  connectWeights(THREE, { viewport:document.body, camera, controls, state:S, weights:[armR.dumb,armL.dumb], setPaused });
+}
 renderer.setAnimationLoop(tick);
 </script>
 </body>

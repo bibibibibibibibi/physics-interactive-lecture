@@ -157,7 +157,7 @@ export function createInductionPhysics() {
       for (const point of band.display) charges.push({ ...point, density });
     }
     return {
-      charges, potential, positiveCharge, negativeCharge,
+      charges, potential, positiveCharge, negativeCharge, capacitance,
       netCharge: grounded ? groundedTotal : netCharge,
     };
   } };

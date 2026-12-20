@@ -1,3 +1,4 @@
+import { railDrag } from './mechanics-drag.js';
 import { createAngularRig } from './angular-momentum-rig.js';
 import { createAngularPanel } from './angular-momentum-panel.js';
 import { createSkatingDemo } from './angular-skating-demo.js';
@@ -12,50 +13,11 @@ const sceneCamera=()=>cameraPoses[document.body.dataset.angularView] ?? cameraPo
 const defaultMarkers = {ring:true, angularMomentum:false, omega:false, velocity:false};
 const positive = value => (value > 0 ? '+' : '') + value.toFixed(3);
 
-function connectRadialDrag(THREE, rig, {canvas,camera,controls}, move, getRadius) {
-  const ray = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  const plane = new THREE.Plane(new THREE.Vector3(0,1,0),-rig.center.y);
-  const point = new THREE.Vector3();
-  let grip;
-  function radiusAt(event) {
-    const {left,top,width,height}=canvas.getBoundingClientRect();
-    pointer.set(2*(event.clientX-left)/width-1,1-2*(event.clientY-top)/height);
-    ray.setFromCamera(pointer,camera);
-    if (!ray.ray.intersectPlane(plane,point)) return null;
-    return Math.hypot(point.x-rig.center.x,point.z-rig.center.z)/rig.unitsPerMeter;
-  }
-  canvas.addEventListener('pointerdown',event=>{
-    const currentRadius=getRadius();
-    if (!event.isPrimary || event.button !== 0 || grip || currentRadius===null) return;
-    const radius = radiusAt(event);
-    if (radius === null || !ray.intersectObjects(rig.weights,true).length) return;
-    grip={id:event.pointerId, offset:currentRadius-radius, orbitWasEnabled:controls.enabled};
-    canvas.setPointerCapture(event.pointerId);
-    controls.enabled=false;
-    canvas.classList.add('angular-dragging');
-    event.stopImmediatePropagation();
-  },true);
-  canvas.addEventListener('pointermove',event=>{
-    if (event.pointerId !== grip?.id) return;
-    const radius=radiusAt(event);
-    if (radius !== null) move(radius+grip.offset);
-  });
-  for (const end of ['pointerup','pointercancel','lostpointercapture']) {
-    canvas.addEventListener(end,event=>{
-      if (event.pointerId !== grip?.id) return;
-      controls.enabled=grip.orbitWasEnabled;
-      grip=null;
-      canvas.classList.remove('angular-dragging');
-    });
-  }
-}
-
 export default {
   id:'angular-momentum-conservation',
   presentation:{environment:false},
   camera:{...cameraPoses.rig,zoom:()=>sceneCamera().zoom,framingAspect:()=>sceneCamera().framingAspect},
-  task:'选「自由转动」，先测一周，点「记录测量」填入数据表；再将两个配重向内移并重测记录。比较两次测得的 L 及其不确定度，判断角动量是否在测量误差内守恒。保持半径，分别施加顺、逆时针外力矩，观察角动量–时间图的斜率。',
+  task:'选「自由转动」，点转速表测一周，再点「记录测量」。沿导轨向内拖动任一配重，重测并记录。比较两次测得的 L 及其不确定度，判断角动量是否在测量误差内守恒。保持半径，分别施加顺、逆时针外力矩，观察角动量–时间图的斜率。',
   model:'花滑演示用本体惯量和两块等效质量来描述姿态。收臂并拢自由腿时，质量更靠近转轴，等效转动半径减小。短时忽略冰面对竖直转轴的阻力矩，角动量 L 保持不变，角速度 ω = L/I 随转动惯量 I 减小而增大。演示中的数值是模型值。\n实验转台把旋转部分和两个对称滑块作为同一个系统。从转轴上方看，逆时针为正。将滑块近似为质点，转动惯量 I = I₀ + 2mr²。滑块受到沿径向的驱动。模型随时间积分 dL/dt = τ − bω，τ 是电机的有符号外力矩，−bω 是轴承阻力矩。初始角速度、配重质量或本体惯量改变时，开始一轮新实验。\n自由转动时，配重内移使转动动能 K = L²/(2I) 增加，增加的动能来自径向驱动机构做功。光电门记录轮缘标记连续两次同向通过的时间差，由 2π/T 测得该周平均角速度的大小。计时器分辨率 0.1 ms、触发抖动约 0.05 ms，配重半径按导轨刻度读到 1 mm；数据表按这些仪器精度给出测量值及其合成不确定度。',
   controls:[
     { key:'mode',label:'转台条件',value:'isolated',options:[
@@ -84,7 +46,7 @@ export default {
     let state=startRotor(config,initialRadius), current=sampleRotor(state,config), reference=current;
     let history=[current], lastSample=0, running=true, resetPending=false, pulseUntil=-1;
     let markers={...defaultMarkers};
-    let plan=null;
+    let plan=null, adjusting=false;
     let timing={active:false,message:'光电门计时'};
     let firstPass=null;
     let lastGate=null, tachometerOmega=null;
@@ -224,7 +186,51 @@ export default {
           demo() { skating.demo(); api.setPlaying(true); api.applyValues({}); },
         });
         panel.configure(config);
-        connectRadialDrag(THREE,rig,host,setRadius,()=>sceneMode==='rig' ? state.radius : null);
+        for (const sign of [-1,1]) {
+          const parts=rig.weights.filter(part=>part.userData.direction===sign);
+          const anchor=()=>parts[1].localToWorld(new THREE.Vector3(0,.10,0));
+          host.instrument({
+            name:sign<0?'配重 A':'配重 B', object:parts, anchor,
+            hint:'沿导轨拖动，两侧配重同步移动',
+            enabled:()=>sceneMode==='rig',
+            value:()=>Math.round(state.radius*1000)+' mm',
+            onStart({hit}) {
+              adjusting=true;
+              const axis=new THREE.Vector3(Math.cos(state.angle),0,-Math.sin(state.angle));
+              return railDrag(host,hit?.point ?? anchor(),axis.multiplyScalar(sign*rig.unitsPerMeter),state.radius);
+            },
+            onDrag({start,dx,dy}) { setRadius(Math.round(start(dx,dy)*1000)/1000); },
+            onEnd() { adjusting=false; },
+          });
+        }
+        host.instrument({
+          name:'光电计时', object:[rig.tachometer,...rig.gate],
+          anchor:()=>rig.tachometer.localToWorld(new THREE.Vector3(0,0,.32)),
+          enabled:()=>sceneMode==='rig',
+          hint:'点击光电门或转速表，开始或取消计时',
+          value:()=>timing.active?'计时中':'测一周',
+          onClick:measure,
+        });
+        if (skating) host.instrument({
+          name:'收展双臂', object:skating.athlete, anchor:skating.hand,
+          enabled:()=>sceneMode==='skater',
+          hint:'向身体拖动收臂，向外拖动展臂',
+          value:()=>Math.round(skating.sample().amount*100)+'%',
+          onStart({hit}) {
+            adjusting=true;
+            const hand=skating.hand();
+            const point=hit?.point ?? hand;
+            const middle=new THREE.Vector3(0,point.y,0).project(host.camera).x;
+            const side=point.clone().project(host.camera).x-middle;
+            const sign=Math.sign(Math.abs(side)>.035 ? side : hand.project(host.camera).x-middle) || 1;
+            return {amount:skating.sample().amount,sign};
+          },
+          onDrag({start,dx}) {
+            skating.setAmount(start.amount-start.sign*dx/Math.min(150,host.canvas.clientWidth*.34));
+            api.applyValues({});
+          },
+          onEnd() { adjusting=false; },
+        });
         if (entry.get('view') !== 'apparatus') panel.open();
         render();
         host.setPlaying(false);
@@ -263,6 +269,7 @@ export default {
       },
       setPlaying(value) { running=value; },
       frame(dt) {
+        if (adjusting && dt>0) return false;
         if (sceneMode==='skater') {
           if (!skating.update(dt)) api.setPlaying(false);
           return;

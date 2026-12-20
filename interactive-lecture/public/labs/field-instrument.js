@@ -47,3 +47,28 @@ export function pickSurface(THREE, { canvas, camera }, mesh, onPick) {
     if (hit) onPick(hit);
   }, true);
 }
+
+// Working in world coordinates keeps the grabbed part under the pointer even
+// after orbiting or zooming. Preserve the initial offset from the part's axis.
+export function slideOnX(THREE, { camera, canvas }, origin, event) {
+  const bounds = canvas.getBoundingClientRect();
+  const caster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const normal = camera.position.clone().sub(origin);
+  normal.x = 0;
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal.normalize(), origin);
+  const hit = new THREE.Vector3();
+  function xAt(e) {
+    pointer.set((e.clientX - bounds.left) * 2 / bounds.width - 1, 1 - (e.clientY - bounds.top) * 2 / bounds.height);
+    caster.setFromCamera(pointer, camera);
+    if (Math.abs(normal.dot(caster.ray.direction)) < 0.20) return null;
+    return caster.ray.intersectPlane(plane, hit)?.x ?? null;
+  }
+  const start = xAt(event);
+  // End-on the axis has no stable projection; keep the rail usable horizontally.
+  const sign = camera.position.z < origin.z ? -1 : 1;
+  return ({ event: current, dx }) => {
+    const currentX = xAt(current);
+    return start === null || currentX === null ? sign * dx / Math.max(50, bounds.width * .18) : currentX - start;
+  };
+}

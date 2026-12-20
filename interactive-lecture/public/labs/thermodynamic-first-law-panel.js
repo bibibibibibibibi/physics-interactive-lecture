@@ -261,7 +261,8 @@ export function createThermodynamicPanel({
     row('temperature').hidden = comparing || mode !== 'isochoric';
     row('volume').hidden = comparing || mode === 'isochoric';
     manipulation.hidden = comparing;
-    manipulation.textContent = mode === 'isochoric' ? '等容 · 活塞锁定' : '拖动活塞设定体积';
+    manipulation.textContent = mode === 'isochoric' ? '活塞锁定 · 拖动热台调温'
+      : mode === 'isobaric' ? '拖动活塞或底部热台' : '拖动活塞设定体积';
     policy.textContent = comparing ? '两条路径均从 8 L、300 K 到达 12 L、450 K。' : hint;
     compareButton.hidden = comparing;
     for (const { button, path } of routeButtons) {

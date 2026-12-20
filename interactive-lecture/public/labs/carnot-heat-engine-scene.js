@@ -160,7 +160,7 @@ export function createCarnotEngineScene({ THREE, scene, renderer }) {
     shoe.name = (name === 'hot' ? 'Hot' : 'Cold') + ' thermal contact shoe';
     let shown;
     baths[name] = {
-      shoe,
+      shoe, group,
       setTemperature(value) {
         const rounded = Math.round(value);
         if (shown === rounded) return;
@@ -352,5 +352,13 @@ export function createCarnotEngineScene({ THREE, scene, renderer }) {
     for (const resource of resources) resource.dispose();
     scene.remove(apparatus);
   }
-  return { update, dispose };
+  // Invert the displayed slider–crank constraint. The two half turns have
+  // the same piston positions but correspond to different heat contacts.
+  function fractionForTurn(theta) {
+    const along = crankRadius * Math.cos(theta);
+    const across = crankRadius * Math.sin(theta);
+    const offset = along + Math.sqrt(rodLength ** 2 - across ** 2);
+    return THREE.MathUtils.clamp((rodLength + crankRadius - offset) / (2 * crankRadius), 0, 1);
+  }
+  return { update, dispose, piston, drive, baths, fractionForTurn, travel: 2 * crankRadius };
 }

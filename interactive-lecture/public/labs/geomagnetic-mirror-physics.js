@@ -1,4 +1,25 @@
 export const ATMOSPHERIC_RADIUS = 1.02;
+export const EARTH_RADIUS = 6371000;
+export const PARTICLES = {
+  electron: { mass: 9.1093837015e-31, label: '电子' },
+  proton: { mass: 1.67262192369e-27, label: '质子' },
+};
+
+// Relativistic kinetic energy is used for the speed, while the guiding-center
+// first invariant is μ = p⊥²/(2mB). This remains valid at tens of keV.
+export function particleQuantities({ shell, pitch, particle = 'electron', energy = 20 }) {
+  const { mass } = PARTICLES[particle] ?? PARTICLES.electron;
+  const kinetic = energy * 1000 * 1.602176634e-19;
+  const c = 299792458;
+  const gamma = 1 + kinetic / (mass * c * c);
+  const speed = c * Math.sqrt(1 - 1 / gamma ** 2);
+  const momentum = gamma * mass * speed;
+  const equatorialField = 31.2e-6 / shell ** 3;
+  const alpha = pitch * Math.PI / 180;
+  return { speed, gamma, equatorialField,
+    magneticMoment: momentum ** 2 * Math.sin(alpha) ** 2 / (2 * mass * equatorialField),
+    secondsPerOrbitUnit: EARTH_RADIUS / speed };
+}
 const HALF_PI = Math.PI / 2;
 const DEGREES = Math.PI / 180;
 const TIME_STEPS = 480;

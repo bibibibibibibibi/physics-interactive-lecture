@@ -291,10 +291,8 @@ export function createPistonScene({ THREE, scene, renderer }) {
   cylinder(body, 0.84, 0.84, 0.31, 0, -1.40, 0, dark);
   const thermal = finish(0xcd7847, 0.39, 0.52);
   thermal.emissive.setHex(0xff6935);
-  for (const y of [-1.48, -1.38, -1.28]) {
-    cylinder(body, 0.99, 0.99, 0.056, 0, y, 0, thermal);
-  }
-  cylinder(body, 0.97, 0.952, 0.09, 0, boreFloor - 0.045, 0, copper);
+  const heater = [-1.48, -1.38, -1.28].map(y => cylinder(body, 0.99, 0.99, 0.056, 0, y, 0, thermal));
+  heater.push(cylinder(body, 0.97, 0.952, 0.09, 0, boreFloor - 0.045, 0, copper));
   const top = 1.65;
   const height = top - boreFloor;
   const cutAngle = 1.55, wrap = fullTurn - 1.68;
@@ -445,7 +443,7 @@ export function createPistonScene({ THREE, scene, renderer }) {
   }
   update({ volume: 8, temperature: 300, pressure: 100 }, 0);
   return {
-    update, piston, volumeToY,
+    update, piston, volumeToY, heater,
     idle(state, dt) { animateMolecules(state.volume * heightPerLitre, state.temperature, dt); },
     dispose() { environment?.dispose(); },
   };

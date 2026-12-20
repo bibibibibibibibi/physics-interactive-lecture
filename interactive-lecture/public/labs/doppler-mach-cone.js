@@ -1,6 +1,7 @@
+import { railDrag } from './mechanics-drag.js';
 import { createLabel, createTube } from './lab-visuals.js';
 
-import { engineFrequency, emissionPeriod, receptionAt, wavePassage } from './doppler-physics.js';
+import { acousticScale, engineFrequency, emissionPeriod, receptionAt, wavePassage } from './doppler-physics.js';
 import { createAirfield, createAirplane, createGroundObserver } from './doppler-airfield.js';
 import { createFlybyAudio } from './doppler-audio.js';
 export { waveArrival, wavePassage } from './doppler-physics.js';
@@ -57,8 +58,8 @@ export default {
   id: 'doppler-mach-cone',
   title: '多普勒效应与马赫锥',
   summary: '听一架飞机飞过地面观察者，对照波前的发射与接收。',
-  task: '开启声音，在地面听一次亚声速飞越，再切换到发动机原声作比较。改为超声速后，留意飞机通过与音爆抵达观察者的先后。',
-  model: '飞机和人物放大显示。空气静止，声速为每模型时间 1 个模型长度，飞行高度从人耳量起。球壳标出等间隔发出的波前，模型只追踪直达声。引擎原声基频为 150 Hz。地面读数取决于声波抵达耳边的时刻。播放音高限制在 35 至 2400 Hz，音爆响度经过缩放。',
+  task: '拖动观察者选址，上下拖动飞机设定高度。开启声音，在地面听一次亚声速飞越，再切换到发动机原声作比较。改为超声速后，留意飞机通过与音爆抵达观察者的先后。',
+  model: '飞机和人物放大显示。静止干空气采用理想气体声速 c = √(γRT)，温度可调；一个模型长度对应 100 m，模型时间由实际声速换算。球壳是等间隔标记的传播波前，不代表 150 Hz 声波的每个周期。只追踪直达声，播放音高限制在 35 至 2400 Hz，音爆响度经过缩放。',
   camera: { position: [4.0, 3.3, 8.7], target: [-0.15, -0.08, 0], framingAspect: 1.03, zoom: 1.24 },
   legend: [
     { color: '#ffba77', label: '飞机' },
@@ -69,6 +70,7 @@ export default {
   ],
   controls: [
     { key: 'mach', label: '飞机马赫数', min: 0, max: 1.8, step: 0.05, value: 0.65 },
+    { key: 'temperature', label: '空气温度', min: -20, max: 40, step: 1, value: 15, unit: '°C' },
     { key: 'observer', label: '观察者沿航线位置', min: -2.5, max: 2.5, step: 0.1, value: 0.6, unit: '模型长度' },
     { key: 'offset', label: '观察者横向位置', min: -2, max: 2, step: 0.1, value: 0.5, unit: '模型长度' },
     { key: 'altitude', label: '飞行高度（相对人耳）', min: 0.65, max: 2.45, step: 0.05, value: 1.25, unit: '模型长度' },
@@ -92,7 +94,7 @@ export default {
     sensorRim.position.y = -0.418;
     observer.add(sensorRim);
     const audio = createFlybyAudio();
-    let playing = true;
+    let playing = true, moving = false;
     let branches = [];
     let audioReset = true;
     const flightGuide = new THREE.Group();
@@ -160,6 +162,7 @@ export default {
     let instant = 0;
     let drawChart, nextEvent, receptionStatus, listeningPosition;
     function frame(dt, _elapsed, values) {
+      if (moving && dt > 0) return false;
       const time = (instant + dt) % pass.cycle;
       const sourceX = pass.start + values.mach * time;
       const flightY = earY + values.altitude;
@@ -225,7 +228,7 @@ export default {
 
     function updateSound() {
       if (!pass) return;
-      audio.sync({ playing, time: instant, boomTime: pass.boomTime, sourceActive: instant <= pass.duration,
+      audio.sync({ playing: playing && !moving, time: instant, boomTime: pass.boomTime, sourceActive: instant <= pass.duration,
         branches, reset: audioReset });
       audioReset = false;
     }
@@ -244,6 +247,7 @@ export default {
     function read(values) {
       const angle = values.mach > 1 ? (Math.asin(1 / values.mach) * 180 / Math.PI).toFixed(1) + '°' : '—';
       const interval = latest && previous ? latest.arrival - previous.arrival : null;
+      const acoustic = acousticScale(values.temperature);
       if (nextEvent) nextEvent.disabled = !pass.received.some(pulse => pulse.arrival > instant + 1e-8);
       if (pass) drawChart?.(pass, instant, tracked);
       updateListeningStatus();
@@ -253,6 +257,10 @@ export default {
           : '未收到声音' },
         { label: '发动机原声基频', value: engineFrequency + ' Hz' },
         { label: '飞机马赫数', value: values.mach.toFixed(2) },
+        { label: '空气声速', value: acoustic.soundSpeed.toFixed(1) + ' m/s' },
+        { label: '飞机真实速度', value: (values.mach * acoustic.soundSpeed).toFixed(1) + ' m/s' },
+        { label: '真实飞行高度', value: (values.altitude * acoustic.metresPerUnit).toFixed(0) + ' m' },
+        { label: '时间尺度', value: '1 模型时间 = ' + acoustic.secondsPerUnit.toFixed(3) + ' s' },
         { label: '音爆抵达观察者', value: pass.boomTime === null ? '本次航段无锥面经过'
           : (instant < pass.boomTime ? '尚未抵达 · ' : '已抵达 · ') + pass.boomTime.toFixed(2) + ' 模型时间' },
         { label: '波前发射间隔', value: emissionPeriod.toFixed(2) + ' 模型时间' },
@@ -275,11 +283,12 @@ export default {
         if (key !== passKey) {
           passKey = key;
           pass = wavePassage(values);
-          instant = 0;
+          instant = moving ? Math.min(instant, pass.cycle - 1e-6) : 0;
           audioReset = true;
         }
       },
-      connect({ settings, data, viewport, canvas, camera, controls, applyValues }) {
+      connect(api) {
+        const { settings, data, viewport, canvas, camera, controls, applyValues, instrument, getValues } = api;
         const soundbar = document.createElement('div');
         soundbar.className = 'flyby-soundbar';
         viewport.parentElement.querySelector('.lab-stage-controls').before(soundbar);
@@ -313,8 +322,57 @@ export default {
         instruction.setAttribute('role', 'status');
         const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), -groundY);
         const ray = new THREE.Raycaster();
-        const hit = new THREE.Vector3();
         let placing = false;
+        function hold(active) {
+          moving = active;
+          audioReset = true;
+          updateSound();
+        }
+        // A change of observing point compares two stationary detectors at
+        // the same instant of flight. The listener stays on the ground.
+        function groundPoint(event, plane) {
+          const rect = canvas.getBoundingClientRect();
+          ray.setFromCamera(new THREE.Vector2(
+            2 * (event.clientX - rect.left) / rect.width - 1,
+            1 - 2 * (event.clientY - rect.top) / rect.height,
+          ), camera);
+          if (Math.abs(ray.ray.direction.y) < .04) return null;
+          return ray.ray.intersectPlane(plane, new THREE.Vector3());
+        }
+        instrument({
+          name: '观察者', object: observer, key: 'observer', enabled: () => !placing,
+          anchor: () => observer.position.clone().add(new THREE.Vector3(0, -.18, 0)),
+          hint: '沿地面拖动，比较同一时刻不同位置的接收频率',
+          value: () => '沿线 ' + Math.round(getValues().observer * 100) + ' m · 横向 ' + Math.round(getValues().offset * 100) + ' m',
+          onStart({event, hit}) {
+            hold(true);
+            const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(hit?.point.y ?? earY));
+            return {plane, origin: groundPoint(event, plane), start: observer.position.clone(),
+              inline: railDrag(api, observer.position, new THREE.Vector3(1, 0, 0), observer.position.x)};
+          },
+          onDrag({event, dx, dy, start}) {
+            const point = groundPoint(event, start.plane);
+            if (start.origin && point) {
+              point.sub(start.origin).add(start.start);
+              applyValues({observer: Math.round(point.x * 10) / 10, offset: Math.round(point.z * 10) / 10});
+            } else if (!start.origin) {
+              applyValues({observer: Math.round(start.inline(dx, dy) * 10) / 10});
+            }
+          },
+          onEnd: () => hold(false),
+        });
+        instrument({
+          name: '飞行高度', object: source, key: 'altitude', enabled: () => !placing && source.visible,
+          anchor: () => source.position,
+          hint: '上下拖动飞机，调整相对人耳的高度',
+          value: () => Math.round(getValues().altitude * 100) + ' m',
+          onStart({hit}) {
+            hold(true);
+            return railDrag(api, hit?.point ?? source.position, new THREE.Vector3(0, 1, 0), getValues().altitude, [0, -1]);
+          },
+          onDrag: ({start, dx, dy}) => applyValues({altitude: Math.round(start(dx, dy) * 20) / 20}),
+          onEnd: () => hold(false),
+        });
         function positionMode(active) {
           placing = active;
           controls.enabled = !active;
@@ -329,12 +387,8 @@ export default {
         });
         canvas.addEventListener('pointerup', event => {
           if (!placing || event.button !== 0) return;
-          const bounds = canvas.getBoundingClientRect();
-          ray.setFromCamera(new THREE.Vector2(
-            2 * (event.clientX - bounds.left) / bounds.width - 1,
-            1 - 2 * (event.clientY - bounds.top) / bounds.height,
-          ), camera);
-          if (!ray.ray.intersectPlane(floor, hit) || Math.abs(hit.x) > 2.55 || Math.abs(hit.z) > 2.05) {
+          const hit = groundPoint(event, floor);
+          if (!hit || Math.abs(hit.x) > 2.55 || Math.abs(hit.z) > 2.05) {
             instruction.textContent = '请选择航线中段附近的地面，或使用位置滑杆。';
             return;
           }

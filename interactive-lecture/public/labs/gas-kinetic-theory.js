@@ -1,8 +1,11 @@
+import { railDrag } from './piston-drag.js';
 import { createLabel, createTube } from './lab-visuals.js';
+import { sampleStatistics, withUncertainty } from './measurement.js';
 
 const gasConstant = 8.314462618;
 const molarMass = 0.028;
 const amount = 0.12;
+const wallTravelPerLitre = 0.265;
 const speedScale = 285;
 const moleculeMass = molarMass / 6.02214076e23;
 const binEdges = [0, 250, 500, 750, 1000, 1250, 1500, Infinity];
@@ -33,8 +36,8 @@ export default {
   id: 'gas-kinetic-theory',
   title: '气体压强与速率分布',
   summary: '用分子撞击壁面的动量变化测压，并与状态方程比较。',
-  task: '点“下一次端壁碰撞”，比较金色分子入射与反射时的速度分量。连续观察两次，判断端壁受到的冲量如何改变方向。再固定温度，把容器从 6 L 压缩到 3 L，比较两次稳定后的压强。',
-  model: '理想氮气，物质的量固定为 0.12 mol。每个点代表统计样本，初速度的三个分量从对应温度的高斯分布抽样。粒子与壁面作弹性碰撞，忽略分子之间的碰撞；改变参数后重建相应平衡样本。碰壁压强取两端面的平均并换算到实际单位，有限样本的读数会波动。单次冲量按一个氮分子的质量计算，正 x 方向由端壁 A 指向端壁 B。',
+  task: '点“下一次端壁碰撞”，比较金色分子入射与反射时的速度分量。连续观察两次，判断端壁受到的冲量如何改变方向。再固定温度，沿导轨拖动端壁，把容器从 6 L 压缩到 3 L，比较两次稳定后的压强。',
+  model: '理想氮气，物质的量固定为 0.12 mol。每个点代表统计样本，初速度的三个分量从对应温度的高斯分布抽样。粒子与壁面作弹性碰撞，忽略分子之间的碰撞；改变参数后重建相应平衡样本。碰壁压强取两端面的平均并换算到实际单位，以各个样本分子在测量时段内的累计冲量估计压强标准误。单次冲量按一个氮分子的质量计算，正 x 方向由端壁 A 指向端壁 B。',
   camera: { position: [4.85, 3.55, 7.1], target: [0, -0.12, 0], framingAspect: 1.12 },
   legend: [
     { color: '#63dec9', label: '测压端壁和撞击提示' },
@@ -100,6 +103,14 @@ export default {
       for (const y of [-0.82, 0.82]) {
         end.add(createTube(THREE, [[side * 0.014, y, -1.08], [side * 0.014, y, 1.08]], { color: 0x63dec9, radius: 0.009, opacity: 0.42 }));
       }
+      // Insulated handle fixed to the front stile, outside the gas volume.
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.064, 0.73, 32),
+        new THREE.MeshStandardMaterial({ color: 0x46baa8, roughness: 0.43, metalness: 0.2 }));
+      handle.position.set(side * 0.18, 0, chamberHalfHeight + 0.10);
+      end.add(handle);
+      for (const y of [-0.36, 0.36]) {
+        block(end, 0.28, 0.092, 0.15, side * 0.098, y, chamberHalfHeight + 0.063, rim);
+      }
       const pulse = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.012, 8, 34), new THREE.MeshBasicMaterial({
         color: 0x9ff9e7, transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
       }));
@@ -107,7 +118,7 @@ export default {
       pulse.renderOrder = 2;
       end.add(pulse, createLabel(THREE, `端壁 ${index === 0 ? 'A' : 'B'}`, { color: '#acf5e9', height: 0.30, position: [0, 1.53, 0] }));
       scene.add(end);
-      return { end, pulse, side, lastHit: -1 };
+      return { end, pulse, handle, side, lastHit: -1 };
     });
     const dots = new THREE.InstancedMesh(
       new THREE.SphereGeometry(0.045, 12, 9),
@@ -202,7 +213,7 @@ export default {
       tracerHits = 0;
       for (const arrow of arrows) arrow.visible = false;
       gas = equilibriumGas(values.temperature, values.volume);
-      bounds[0] = values.volume * 0.265;
+      bounds[0] = values.volume * wallTravelPerLitre;
       box.scale.set(...bounds.map(value => value * 2));
       for (const beam of supportBars) beam.scale.x = 2 * bounds[0];
       for (const wall of endWalls) {
@@ -227,7 +238,7 @@ export default {
         sampledRms += speed ** 2;
         particleColor.copy(slow).lerp(fast, Math.min(1, Math.max(0, (speed - 400) / 285)));
         dots.setColorAt(i, particleColor);
-        return { position, velocity };
+        return { position, velocity, impulse: 0 };
       });
       meanSpeed /= particles.length;
       sampledRms = Math.sqrt(sampledRms / particles.length);
@@ -244,13 +255,16 @@ export default {
       const nextHit = timeToEndWall();
       if (nextHit <= dt) showImpact(particles[0], nextHit);
       accumulatedTime += dt;
-      for (const { position, velocity } of particles) {
+      for (const particle of particles) {
+        const { position, velocity } = particle;
         for (let axis = 0; axis < 3; axis++) {
           position[axis] += velocity[axis] * dt;
           const wall = bounds[axis];
           if (Math.abs(position[axis]) < wall) continue;
           if (axis === 0) {
-            wallImpulse += 2 * Math.abs(velocity[axis]);
+            const impulse = 2 * Math.abs(velocity[axis]);
+            wallImpulse += impulse;
+            particle.impulse += impulse;
             collisions++;
             const wall = endWalls[position[axis] > 0 ? 1 : 0];
             if (accumulatedTime - wall.lastHit > 0.24) {
@@ -274,11 +288,17 @@ export default {
       const endArea = 4 * bounds[1] * bounds[2];
       const measured = accumulatedTime >= 1.5 ?
         pressureScale * wallImpulse / (2 * endArea * accumulatedTime) : null;
+      // Repeat collisions of one ballistic molecule are correlated. Estimate
+      // uncertainty across independent molecules, including those with zero hits.
+      const squares = particles.reduce((sum, p) => sum + p.impulse ** 2, 0);
+      const impulseStats = sampleStatistics(particles.length, wallImpulse, squares);
+      const pressureStdError = measured === null || impulseStats.standardError === null ? null
+        : pressureScale * particles.length * impulseStats.standardError / (2 * endArea * accumulatedTime);
       const wall = impact && (impact[0] > 0 ? 'B' : 'A');
       const signed = value => (value >= 0 ? '+' : '−') + Math.abs(value).toFixed(0);
       return [
         { label: '状态方程压强', value: gas.pressure.toFixed(2) + ' kPa' },
-        { label: '碰壁测得压强', value: measured === null ? '等待采样' : measured.toFixed(2) + ' kPa' },
+        { label: '碰壁测得压强（均值 ± 标准误）', value: measured === null ? '等待采样' : withUncertainty(measured, pressureStdError, 2) + ' kPa' },
         { label: '两端壁碰撞数', value: String(collisions) },
         { label: '追踪分子最近碰壁', value: impact ? '第 ' + tracerHits + ' 次 · 端壁 ' + wall : '尚未到达端壁' },
         { label: '碰前 → 碰后 vₓ', value: impact ? signed(impact[0]) + ' → ' + signed(-impact[0]) + ' m/s' : '—' },
@@ -296,7 +316,25 @@ export default {
         value: count,
       }));
     }
-    function connect({ applyValues, viewport }) {
+    function connect({ applyValues, viewport, camera, canvas, instrument }) {
+      for (const { end, handle, side } of endWalls) {
+        const anchor = () => handle.getWorldPosition(new THREE.Vector3());
+        instrument({
+          name: '端壁 ' + (side < 0 ? 'A' : 'B'), hint: '沿导轨推拉，两端壁同步移动',
+          object: end, anchor, axis: [side, 0, 0], key: 'volume',
+          value: () => conditions.volume.toFixed(1) + ' L · ' + gas.pressure.toFixed(2) + ' kPa',
+          onStart({ event, hit }) {
+            const displacement = railDrag({ THREE, canvas, camera, axis: new THREE.Vector3(side, 0, 0),
+              origin: hit?.point ?? anchor(), event });
+            return { displacement, volume: conditions.volume };
+          },
+          onDrag(action) {
+            const next = action.start.volume + action.start.displacement(action) / wallTravelPerLitre;
+            const volume = THREE.MathUtils.clamp(Math.round(next * 2) / 2, 3, 9);
+            if (volume !== conditions.volume) applyValues({ volume });
+          },
+        });
+      }
       collisionSummary = document.createElement('output');
       collisionSummary.hidden = true;
       collisionSummary.className = 'experiment-legend';

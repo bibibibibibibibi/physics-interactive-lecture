@@ -1,11 +1,27 @@
-import { fieldInstrument, pickSurface } from './field-instrument.js';
+import { fieldInstrument, pickSurface, slideOnX } from './field-instrument.js';
 import { createLabel, createTube } from './lab-visuals.js';
+import { quantize } from './measurement.js';
 
 const EPSILON_0 = 8.8541878128e-12;
 const RADIUS_METRES = 0.065;
 const AREA = Math.PI * RADIUS_METRES ** 2;
 const LOOP_X = -1.32;
 const LOOP_RADIUS = 1.48;
+const PLATE_TRAVEL = .115; // Display travel per millimetre on each carriage.
+const platePosition = distance => .19 + PLATE_TRAVEL * distance;
+
+export function capacitorQuantities({ rate, distance, probeRadius = RADIUS_METRES * 100 }) {
+  const gap = distance * 1e-3;
+  const capacitance = EPSILON_0 * AREA / gap;
+  const fullCurrent = capacitance * rate * 1e3;
+  const radius = probeRadius / 100;
+  const fraction = Math.min(1, (radius / RADIUS_METRES) ** 2);
+  const enclosed = fullCurrent * fraction;
+  return { capacitance, fullCurrent, fraction, enclosed,
+    displacementDensity: EPSILON_0 * rate * 1e3 / gap,
+    magneticField: radius > 0 ? 2e-7 * enclosed / radius : 0,
+    circulation: 4e-7 * Math.PI * enclosed };
+}
 
 function signed(value, digits, unit) {
   const rounded = Number(value.toFixed(digits));
@@ -16,8 +32,8 @@ export default {
   id: 'displacement-current',
   title: '位移电流与安培环路',
   summary: '沿同一个环路换两张积分面，比较电流如何计入磁场环量。',
-  task: '先切换 S₁、S₂，比较同一边界内的两种电流。再选「板间测磁」，点击不同半径处，寻找磁场最强的位置。反转电压变化率，观察磁场的环绕方向。',
-  model: '准静态真空平行板电容器，板间电场近似均匀。忽略边缘场与导线附近的位移电流，板外接线只示意局部。两面采用同一环路方向与右手法则。板间绿色箭头表示 ε₀∂E/∂t，金色动点表示导线中约定电流的方向。板间探针在中面测量半径 r 的同心圆，板半径 R = 6.5 cm。均匀场近似下 r ≤ R 时包围的位移电流随 r² 变，r > R 时包围全部位移电流。',
+  task: '拖动任一极板改变间距，切换 S₁、S₂ 比较总电流。选「板间测磁」，拖动金色探针，寻找磁场最强的位置。反转电压变化率，观察磁场的环绕方向。',
+  model: '准静态真空平行板电容器，板间电场近似均匀。忽略边缘场与导线附近的位移电流，板外接线只示意局部。两板对称移动，间距放大显示，数值按标尺读数计算。两面采用同一环路方向与右手法则。板间绿色箭头表示 ε₀∂E/∂t，金色动点表示导线中约定电流的方向。板间探针在中面测量半径 r 的同心圆，板半径 R = 6.5 cm。均匀场近似下 r ≤ R 时包围的位移电流随 r² 变，r > R 时包围全部位移电流。',
   legend: [
     { color: '#bca7fa', label: '共同积分环路 C' },
     { color: '#ffba77', label: '传导电流' },
@@ -67,6 +83,28 @@ export default {
     }
     const leftPlate = makePlate(warm, -1);
     const rightPlate = makePlate(cold, 1);
+
+    const rail = new THREE.Group();
+    const track = new THREE.Mesh(new THREE.BoxGeometry(2.36, .045, .14), metal);
+    track.position.set(0, -1.5, 0);
+    rail.add(track);
+    const graduations = [];
+    const brass = material('#ffc984', { metalness:.48, roughness:.32 });
+    for (const sign of [-1,1]) {
+      const cursor = new THREE.Mesh(new THREE.ConeGeometry(.048,.116,4), brass);
+      cursor.rotation.x = Math.PI / 2;
+      cursor.position.set(0, -1.47, .257);
+      (sign < 0 ? leftPlate : rightPlate).group.add(cursor);
+      (sign < 0 ? leftPlate : rightPlate).fixtures.push(cursor);
+      for (let d = 1; d <= 6; d += .5) {
+        const x = sign * platePosition(d);
+        graduations.push(x,-1.512,.33,x,-1.512,d%1 ? .41 : .49);
+      }
+    }
+    const ticksGeometry = new THREE.BufferGeometry();
+    ticksGeometry.setAttribute('position',new THREE.Float32BufferAttribute(graduations,3));
+    rail.add(new THREE.LineSegments(ticksGeometry, new THREE.LineBasicMaterial({color:0xffdeaa})));
+    scene.add(rail);
 
     const makeWire = (start, end) => {
       const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.051, 0.051, 1, 24), material('#ac7755', { metalness: 0.74, roughness: 0.25 }));
@@ -248,12 +286,45 @@ export default {
         meter = fieldInstrument(context.viewport,'安培回路测量',[
           ['S₁ 导线', () => select('wire')], ['S₂ 板间', () => select('gap')], ['板间测磁', () => select('probe')],
         ]);
-        pickSurface(THREE,context,pickDisk,({point:p}) => {
-          context.applyValues({probeRadius:Math.hypot(p.y,p.z)*6.5/1.12, probeAzimuth:Math.atan2(p.z,p.y)*180/Math.PI});
+        for (const [plate, sign] of [[leftPlate, -1], [rightPlate, 1]]) {
+          context.instrument({
+            name: sign < 0 ? '左极板' : '右极板', hint: '沿导轨拖动，两板对称开合',
+            object: plate.group, key: 'distance', enabled: () => context.getValues().surface !== 'probe',
+            anchor: () => plate.group.localToWorld(point(0, sign * .6, 0)),
+            onStart({event}) {
+              const d = context.getValues().distance;
+              const slide = slideOnX(THREE, context, plate.group.position, event);
+              return drag => d + sign * slide(drag) / PLATE_TRAVEL;
+            },
+            onDrag: drag => context.applyValues({distance: drag.start(drag)}),
+            value: () => '板间距 ' + context.getValues().distance.toFixed(1) + ' mm',
+          });
+        }
+        function probeAt(p) {
+          const length = Math.hypot(p.y,p.z);
+          context.applyValues({probeRadius:length*6.5/1.12,
+            probeAzimuth:length > .001 ? Math.atan2(p.z,p.y)*180/Math.PI : context.getValues().probeAzimuth});
+        }
+        const caster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        const plane = new THREE.Plane(axis, 0);
+        context.instrument({
+          name: '磁场探针', hint: '拖动金色探针，寻找磁场最强的位置',
+          object: probe, key: 'probeRadius', enabled: () => context.getValues().surface === 'probe',
+          onDrag({event}) {
+            const rect = context.canvas.getBoundingClientRect();
+            pointer.set(2*(event.clientX-rect.left)/rect.width-1, 1-2*(event.clientY-rect.top)/rect.height);
+            caster.setFromCamera(pointer,context.camera);
+            if (Math.abs(caster.ray.direction.x) < .1) return;
+            const p = caster.ray.intersectPlane(plane,new THREE.Vector3());
+            if (p) probeAt(p);
+          },
+          value: () => 'r = ' + context.getValues().probeRadius.toFixed(1) + ' cm',
         });
+        pickSurface(THREE,context,pickDisk,({point:p}) => probeAt(p));
       },
       update(values) {
-        halfGap = 0.23 + 0.052 * values.distance;
+        halfGap = platePosition(values.distance);
         leftPlate.group.position.x = -halfGap;
         rightPlate.group.position.x = halfGap;
         const wireLength = 2.65 - halfGap;
@@ -266,7 +337,7 @@ export default {
         if (radiusRow) radiusRow.hidden = !measuring;
         if (meter) meter.buttons.forEach((button,index) => button.setAttribute('aria-pressed', String(values.surface === ['wire','gap','probe'][index])));
         for (const obj of [ring,tangent,normal,loopLabel]) if (obj) obj.visible = !measuring;
-        for (const obj of [base,leftWire,rightWire,...leftPlate.fixtures,...rightPlate.fixtures]) obj.visible = !measuring;
+        for (const obj of [base,rail,leftWire,rightWire,...leftPlate.fixtures,...rightPlate.fixtures]) obj.visible = !measuring;
         probeRing.visible = radialGuide.visible = measuring && values.probeRadius > 0;
         probe.visible = pickDisk.visible = probeScale.visible = measuring;
         bArrow.visible = measuring && values.rate !== 0 && values.probeRadius > 0;
@@ -313,22 +384,26 @@ export default {
           arrow.setLength(length, .40*length, .29*length);
         }
         const bField = radiusMetres > 0 ? 2e-7 * total / radiusMetres * 1e12 : 0;
+        const probeReading = quantize(bField, 0.01);
         const strength = Math.min(1, Math.abs(bField) / 16);
         bArrow.setLength(.36 + .36 * strength,.12,.12);
-        if (meter) meter.reading.textContent = measuring ? 'Bφ ' + signed(bField,2,'pT') : 'I + I_d ' + signed(total * 1e6,2,'μA');
+        if (meter) meter.reading.textContent = measuring ? 'Bφ ' + signed(probeReading,2,'pT') : 'I + I_d ' + signed(total * 1e6,2,'μA');
         return [
           { label: '当前积分面', value: throughWire ? 'S₁ · 导线截面' : measuring ? '板间同心圆盘' : 'S₂ · 板间曲面' },
           { label: '传导电流 I', value: signed((throughWire ? total : 0) * 1e6, 2, 'μA') },
           { label: '位移电流 I_d', value: signed((throughWire ? 0 : total) * 1e6, 2, 'μA') },
           { label: '总电流 I + I_d', value: signed(total * 1e6, 2, 'μA') },
+          { label: '位移电流密度 J_d', value: (EPSILON_0 * values.rate * 1e3 / gap).toExponential(3) + ' A/m²' },
           { label: '磁场环量 ∮B·dl', value: signed(4e-7 * Math.PI * total * 1e12, 2, 'pT·m') },
           { label: '此面电通量变化率', value: signed(throughWire ? 0 : fluxRate * fraction, 0, 'V·m/s') },
           { label: '板间电场沿正法向', value: signed(values.voltage / gap / 1e3, 2, 'kV/m') },
           ...(measuring ? [
-            { label: '探针处磁场 Bφ', primary: true, value: signed(bField,2,'pT') },
+            { label: '探针处磁场 Bφ（理论）', value: signed(bField,2,'pT') },
+            { label: '磁强计读数（分辨率 0.01 pT）', primary: true, value: signed(probeReading,2,'pT') },
             { label: '探针半径 / 板半径', value: (radiusMetres/RADIUS_METRES).toFixed(2) },
             { label: '圈内位移电流占比', value: (100*fraction).toFixed(1) + '%' },
           ] : []),
+          { label: '板间距 d', value: values.distance.toFixed(1) + ' mm' },
           { label: '电容 C', value: `${(capacitance * 1e12).toFixed(2)} pF` },
         ];
       },

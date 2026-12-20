@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="电磁感应交互实验室：电磁感应实验台、磁铁落铜管。单页静态网页，依赖全部本地化，断网可用。">
 <title>电磁感应交互实验室</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='vendor/katex/katex.min.css'">
 <script defer src="/vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='vendor/katex/katex.min.js'"></script>
 <script defer src="/vendor/katex/contrib/auto-render.min.js" onerror="this.onerror=null;this.src='vendor/katex/contrib/auto-render.min.js'"></script>
@@ -16,6 +17,11 @@
   .view .lab-2d-scene { align-items:center }
   .view .lab-2d-scene svg { display:block;width:100%;height:auto;max-height:100%;user-select:none }
   .draggable { touch-action:none }
+  .apparatus-control { touch-action:none;transition:filter .16s ease-out,opacity .16s ease-out }
+  .apparatus-control:hover { filter:brightness(1.06) }
+  .apparatus-control:active,.apparatus-control.dragging { cursor:grabbing!important;filter:brightness(1.1) }
+  .apparatus-control:focus-visible { outline:3px solid #15803d;outline-offset:5px }
+  .drag-hint { pointer-events:none;user-select:none }
   .seg,.stage-actions { display:flex;flex-wrap:wrap;gap:6px }
   .seg button { min-height:44px;padding:5px 8px;font-size:13px;cursor:pointer }
   .view button:disabled { opacity:.45;cursor:not-allowed }
@@ -112,11 +118,11 @@
 
       <section class="lab-workspace-stage" aria-label="实验画面">
         <div class="lab-2d-scene">
-          <svg id="svgExp" viewBox="0 0 820 560" role="img" aria-label="电磁感应实验装置图"></svg>
+          <svg id="svgExp" viewBox="0 0 820 560" role="group" aria-label="可直接操作的电磁感应实验装置"></svg>
         </div>
         <div class="lab-stage-controls">
-          <p class="experiment-prompt" id="promptField">闭合开关后，等磁通量稳定，再拔出线圈，比较两次电动势的方向。</p>
-          <p class="experiment-prompt" id="promptArea" hidden>让导体棒向两侧移动，比较电动势的正负。保持磁场不变，再增大移动速度。</p>
+          <p class="experiment-prompt" id="promptField">直接点击装置中的刀闸开关，或按住蓝色感应线圈左右拖动；观察磁通链、电动势与检流计同步变化。</p>
+          <p class="experiment-prompt" id="promptArea" hidden>按住铜棒沿导轨左右拖动，比较电动势的正负；松手后铜棒停止，电动势回到零。</p>
           <div class="stage-actions" id="actionsField">
             <button type="button" class="lab-control" id="btnSwitch">闭合开关</button>
             <button type="button" class="lab-control" id="btnMove">拔出线圈</button>
@@ -441,28 +447,45 @@ window.addEventListener('load',()=>{
   const dcLabel=E('text',{x:276,y:401,'font-size':16,fill:'#8ff0a4','text-anchor':'middle','font-family':'monospace',text:'DC 6.0'},gPrimary);
   jack(gPrimary,252,424,'#d22f2f');jack(gPrimary,300,424,'#111827');
   E('text',{x:276,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',text:'直流电源 U₁'},gPrimary);
-  // 刀闸开关：底座、接线柱和红色手柄
-  E('rect',{x:130,y:390,width:82,height:48,rx:7,fill:'#eee9dc',stroke:'#6b7280','stroke-width':2},gPrimary);
-  jack(gPrimary,148,414,'#c83232');jack(gPrimary,194,414,'#c83232');
-  const swLever=E('line',{x1:148,y1:414,x2:190,y2:395,stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round'},gPrimary);
-  E('circle',{cx:148,cy:414,r:6,fill:'#9b1c1c'},gPrimary);
-  E('text',{x:171,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',text:'刀闸开关'},gPrimary);
+  // 刀闸开关：整个装置都可点击，也可聚焦后按空格或回车。
+  const switchControl=E('g',{id:'switchControl',class:'apparatus-control',style:'cursor:pointer',tabindex:0,role:'switch','aria-checked':'false','aria-label':'刀闸开关'},gPrimary);
+  E('rect',{x:130,y:390,width:82,height:48,rx:7,fill:'#eee9dc',stroke:'#6b7280','stroke-width':2},switchControl);
+  jack(switchControl,148,414,'#c83232');jack(switchControl,194,414,'#c83232');
+  const swLever=E('line',{x1:148,y1:414,x2:190,y2:395,stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round'},switchControl);
+  E('circle',{cx:148,cy:414,r:6,fill:'#9b1c1c'},switchControl);
+  E('rect',{x:120,y:360,width:104,height:90,fill:'transparent'},switchControl);
+  E('title',{text:'点击闭合或断开开关'},switchControl);
+  E('text',{x:171,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',class:'drag-hint',text:'刀闸开关'},gPrimary);
   // 滑动变阻器：白瓷管、康铜丝和滑片
   E('rect',{x:338,y:392,width:116,height:38,rx:8,fill:'#f3efe4',stroke:'#596979','stroke-width':2.5,filter:'url(#apparatusShadow)'},gPrimary);
   for(let i=0;i<14;i++)E('line',{x1:346+i*7.6,y1:397,x2:346+i*7.6,y2:425,stroke:'#b46b3a','stroke-width':2.2},gPrimary);
   E('line',{x1:342,y1:379,x2:450,y2:379,stroke:'#5d6874','stroke-width':5,'stroke-linecap':'round'},gPrimary);
   jack(gPrimary,342,411,'#111827');jack(gPrimary,450,411,'#111827');
-  const rheoHandle=E('g',{style:'cursor:ew-resize'},gPrimary);
+  const rheoHandle=E('g',{id:'rheoHandle',class:'apparatus-control',style:'cursor:ew-resize',tabindex:0,role:'slider','aria-label':'励磁回路电阻 R₁','aria-valuemin':1,'aria-valuemax':10,'aria-valuenow':S.R1,'aria-orientation':'horizontal'},gPrimary);
   E('rect',{x:-10,y:365,width:20,height:15,rx:4,fill:'#244b88',stroke:'#fff','stroke-width':1.5},rheoHandle);
   E('line',{x1:0,y1:380,x2:0,y2:398,stroke:'#244b88','stroke-width':5},rheoHandle);
-  E('rect',{x:-17,y:358,width:34,height:52,fill:'rgba(0,0,0,0)'},rheoHandle);
+  E('rect',{x:-17,y:358,width:34,height:52,fill:'transparent'},rheoHandle);
+  E('title',{text:'按住滑片左右拖动，或用方向键调节'},rheoHandle);
   function rheoX(){return 344+(S.R1-1)/9*102;}
-  function syncRheo(){rheoHandle.setAttribute('transform',`translate(${rheoX()},0)`);}
-  bindDrag(rheoHandle,()=>true,e=>{
-    S.R1=Math.round(clamp(1+(svgX(e)-344)/102*9,1,10)*10)/10;
+  function syncRheo(){
+    rheoHandle.setAttribute('transform',`translate(${rheoX()},0)`);
+    rheoHandle.setAttribute('aria-valuenow',S.R1);
+    rheoHandle.setAttribute('aria-valuetext',S.R1.toFixed(1)+' 欧姆');
+  }
+  function setR1(value){
+    S.R1=Math.round(clamp(value,1,10)*10)/10;
     $('rngR1').value=S.R1;$('outR1').textContent=S.R1.toFixed(1)+' Ω';syncRheo();
+    if(S.paused)update(0);
+  }
+  bindDrag(rheoHandle,()=>{rheoHandle.classList.add('dragging');return true;},e=>{
+    setR1(1+(svgX(e)-344)/102*9);
+  },()=>rheoHandle.classList.remove('dragging'));
+  rheoHandle.addEventListener('keydown',e=>{
+    const delta={ArrowLeft:-.1,ArrowDown:-.1,ArrowRight:.1,ArrowUp:.1}[e.key];
+    if(delta){e.preventDefault();e.stopPropagation();setR1(S.R1+delta);}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();e.stopPropagation();setR1(e.key==='Home'?1:10);}
   });
-  E('text',{x:396,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',text:'滑动变阻器 R₁'},gPrimary);
+  E('text',{x:396,y:466,'font-size':18,fill:'#475569','text-anchor':'middle',class:'drag-hint',text:'滑动变阻器 R₁'},gPrimary);
   // 励磁回路：红黑导线沿底板边缘布置，避免与副回路交叉
   insulatedWire(gF,'M150 264 C92 330 95 455 130 484','#c73535',5);
   insulatedWire(gF,'M194 484 C218 484 229 494 252 494','#c73535',5);
@@ -472,15 +495,17 @@ window.addEventListener('load',()=>{
   const gI1=E('g',{},gPrimary);
   const gCouple=E('g',{},gF);
   const gMoveArrow=E('g',{},gF);
-  // 感应线圈：独立线轴、蓝色漆包线和握柄
-  const gSec=E('g',{filter:'url(#apparatusShadow)'},gF);
+  // 感应线圈：整只线圈是拖拽热区，位置与互感、曲线和仪表共用同一状态。
+  const gSec=E('g',{id:'secCoil',class:'apparatus-control',filter:'url(#apparatusShadow)',style:'cursor:grab',tabindex:0,role:'slider','aria-label':'感应线圈位置','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':0,'aria-valuetext':'已插入','aria-orientation':'horizontal'},gF);
   E('rect',{x:-58,y:-33,width:116,height:66,rx:13,fill:'#f8f4e7',stroke:'#5b6570','stroke-width':2.5},gSec);
   E('ellipse',{cx:-54,cy:0,rx:9,ry:33,fill:'#f5efe0',stroke:'#5b6570','stroke-width':2.5},gSec);
   E('ellipse',{cx:54,cy:0,rx:9,ry:33,fill:'#f5efe0',stroke:'#5b6570','stroke-width':2.5},gSec);
   for(let i=0;i<9;i++)E('ellipse',{cx:-42+i*10.5,cy:0,rx:5.5,ry:30,fill:'none',stroke:'#2d65a4','stroke-width':3},gSec);
   E('rect',{x:-13,y:-62,width:26,height:31,rx:5,fill:'#475569',stroke:'#fff','stroke-width':2},gSec);
   jack(gSec,-31,-34,'#c83232');jack(gSec,31,-34,'#111827');
-  E('text',{x:95,y:-68,'font-size':17,fill:'#244b88','font-weight':700,'text-anchor':'middle',text:'蓝色：可插拔感应线圈'},gSec);
+  E('rect',{x:-70,y:-68,width:140,height:116,fill:'transparent'},gSec);
+  E('title',{text:'按住线圈左右拖动，或聚焦后使用方向键'},gSec);
+  E('text',{x:420,y:118,'font-size':16,fill:'#244b88','font-weight':700,class:'drag-hint',text:'↔ 按住蓝色线圈左右拖动'},gF);
   // 检流计：与 R₂ 组成独立的感应回路，整体置于右上区域
   const gSecondaryPanel=E('g',{transform:'translate(0 -175)'},gF);
   const GX=660,GY=325,GR=48;
@@ -579,10 +604,17 @@ window.addEventListener('load',()=>{
   bindRange('rngR1','outR1','R1','Ω',1,syncRheo);
   bindRange('rngSpeed','outSpeed','speed','s⁻¹',2);bindRange('rngR2','outR2','R2','Ω');
   bindRange('rngB','outB','B','T',2);bindRange('rngRodV','outRodV','rodV','m/s',2);bindRange('rngR2b','outR2b','R2b','Ω');
-  $('btnSwitch').addEventListener('click',()=>{S.sw=!S.sw;syncSwitch();});
+  function toggleSwitch(){S.sw=!S.sw;syncSwitch();if(S.paused)update(0);}
+  $('btnSwitch').addEventListener('click',toggleSwitch);
+  switchControl.addEventListener('click',toggleSwitch);
+  switchControl.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();toggleSwitch();}
+  });
   function syncSwitch(){
     $('btnSwitch').textContent=S.sw?'断开开关':'闭合开关';
     $('btnSwitch').classList.toggle('on',S.sw);
+    switchControl.setAttribute('aria-checked',String(S.sw));
+    switchControl.setAttribute('aria-label',S.sw?'刀闸开关，已闭合，点击断开':'刀闸开关，已断开，点击闭合');
     swLever.setAttribute('x2',S.sw?194:190);swLever.setAttribute('y2',S.sw?414:395);
   }
   $('btnMove').addEventListener('click',()=>{
@@ -596,7 +628,24 @@ window.addEventListener('load',()=>{
   function syncMove(){
     $('btnMove').textContent=S.moving?'停止移动':(S.secPos>=0.999?'插入线圈':'拔出线圈');
     $('btnMove').classList.toggle('on',S.moving!==0);
+    gSec.setAttribute('aria-valuenow',Math.round(S.secPos*100));
+    gSec.setAttribute('aria-valuetext',S.secPos<=.001?'已插入':S.secPos>=.999?'已拔出':'已拔出 '+Math.round(S.secPos*100)+'%');
   }
+  function setSecPos(value){
+    S.moving=0;S.secPos=clamp(value,0,1);syncMove();
+    if(S.paused)update(0);else drawField();
+  }
+  let coilGrabOffset=0;
+  bindDrag(gSec,e=>{
+    if(S.sub!=='field')return false;
+    coilGrabOffset=svgX(e)-secCX();gSec.classList.add('dragging');
+    S.moving=0;syncMove();return true;
+  },e=>setSecPos((svgX(e)-245-coilGrabOffset)/395),()=>gSec.classList.remove('dragging'));
+  gSec.addEventListener('keydown',e=>{
+    const delta={ArrowLeft:-.02,ArrowDown:-.02,ArrowRight:.02,ArrowUp:.02}[e.key];
+    if(delta){e.preventDefault();e.stopPropagation();setSecPos(S.secPos+delta);}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();e.stopPropagation();setSecPos(e.key==='Home'?0:1);}
+  });
   $('segSub').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     S.sub=b.dataset.sub;
@@ -619,12 +668,26 @@ window.addEventListener('load',()=>{
   for(const [id,direction] of [['btnRodL',-1],['btnRodR',1]]){
     $(id).addEventListener('click',()=>{S.rodTarget=clamp((S.rodTarget??S.rod)+direction*.2,0,1);});
   }
-  // 导体棒拖拽
+  // 导体棒与感应线圈共用 SVG 坐标换算，缩放后仍能精确跟随鼠标。
   function svgX(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse()).x;}
-  const rodHit=E('line',{x1:0,y1:145,x2:0,y2:355,stroke:'rgba(0,0,0,0)','stroke-width':34,style:'cursor:ew-resize'},gA);
-  for(const target of [rodEl,rodKnob,rodHit]){
-    bindDrag(target,()=>{if(S.paused)return false;S.rodTarget=null;return true;},e=>{S.rod=clamp((svgX(e)-250)/450,0,1);});
+  const rodHit=E('line',{id:'rodControl',class:'apparatus-control',x1:0,y1:145,x2:0,y2:355,stroke:'transparent','stroke-width':38,style:'cursor:ew-resize',tabindex:0,role:'slider','aria-label':'导体棒位置','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':Math.round(S.rod*100),'aria-orientation':'horizontal'},gA);
+  E('title',{text:'按住铜棒左右拖动，或聚焦后使用方向键'},rodHit);
+  function syncRod(){
+    rodHit.setAttribute('aria-valuenow',Math.round(S.rod*100));
+    rodHit.setAttribute('aria-valuetext','导轨位置 '+Math.round(S.rod*100)+'%');
   }
+  function setRod(value){
+    S.rodTarget=null;S.rod=clamp(value,0,1);syncRod();
+    if(S.paused)update(0);else drawArea(S.epsA);
+  }
+  for(const target of [rodEl,rodKnob,rodHit]){
+    bindDrag(target,()=>{rodHit.classList.add('dragging');S.rodTarget=null;return true;},e=>setRod((svgX(e)-250)/450),()=>rodHit.classList.remove('dragging'));
+  }
+  rodHit.addEventListener('keydown',e=>{
+    const delta={ArrowLeft:-.02,ArrowDown:-.02,ArrowRight:.02,ArrowUp:.02}[e.key];
+    if(delta){e.preventDefault();e.stopPropagation();setRod(S.rod+delta);}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();e.stopPropagation();setRod(e.key==='Home'?0:1);}
+  });
   $('btnReset1').addEventListener('click',()=>{
     resetRanges.forEach(reset=>reset());
     scenes.experiment.reset();
@@ -670,6 +733,7 @@ window.addEventListener('load',()=>{
     drawField();drawArea(eps);
   }
   function drawField(){
+    syncMove();
     const cx=secCX();
     gSec.setAttribute('transform',`translate(${cx},210)`);
     // 感应线圈引出线（随线圈位置下垂伸缩）
@@ -697,6 +761,7 @@ window.addEventListener('load',()=>{
     if(S.moving)arrow(gMoveArrow,cx,150,cx+S.moving*52,150,'#15803d',4);
   }
   function drawArea(eps){
+    syncRod();
     const rx=250+S.rod*450;
     rodEl.setAttribute('x',rx-13);
     rodShine.setAttribute('x',rx-7);
@@ -790,7 +855,8 @@ window.addEventListener('load',()=>{
   const gRings=E('g',{},svg);      // 涡流环
   const gForceT=E('g',{},svg);     // 阻力箭头
   // 标准细长条形磁体（N 极朝下）
-  const gMag=E('g',{style:'cursor:grab'},svg);
+  const gMag=E('g',{id:'magnetControl',class:'apparatus-control',style:'cursor:grab','aria-label':'可拖动磁铁'},svg);
+  E('title',{text:'把磁铁拖到任意管口，松手释放'},gMag);
   E('rect',{x:-14,y:-60,width:28,height:30,fill:'url(#tubeMagBlue)'},gMag);
   E('rect',{x:-14,y:-30,width:28,height:30,fill:'url(#tubeMagRed)'},gMag);
   E('rect',{x:-14,y:-60,width:28,height:60,fill:'none',stroke:'#202b3a','stroke-width':2.5,rx:3},gMag);

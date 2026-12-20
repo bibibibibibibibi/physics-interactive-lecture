@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { connectLabWorkspace } from './lab-workspace.js';
 import { connectObservations } from './experiment-observations.js';
 import { connectExperimentViews } from './experiment-views.js';
+import { connectInstruments } from './lab-instruments.js';
 import { experimentUrl, labExperiments } from './lab-experiments.js';
 
 const $ = id => document.getElementById(id);
@@ -241,7 +242,7 @@ function showExperiment(manifest, experiment, renderer) {
     input.addEventListener('input', () => {
       applyValues({ [setting.key]: input.value });
     });
-    inputs.set(setting.key, { setting, syncInput });
+    inputs.set(setting.key, { setting, input, syncInput });
     row.append(header, input);
     $('settings').append(row);
   }
@@ -337,7 +338,10 @@ function showExperiment(manifest, experiment, renderer) {
     }
   });
   const showView = connectExperimentViews({ id: manifest.id, camera, controls, viewport, getValues: () => values });
+  const instruments = connectInstruments({ THREE, canvas: renderer.domElement, camera, controls,
+    viewport, inputs, applyValues });
   model.connect?.({
+    instrument: instruments.instrument,
     showView,
     setCameraHome: workspace?.setCameraHome,
     canvas: renderer.domElement,
@@ -355,6 +359,7 @@ function showExperiment(manifest, experiment, renderer) {
     if (!event.persisted) model.dispose();
   });
   update();
+  instruments.refresh();
   $('experiment-loading').hidden = true;
   viewport.dataset.experimentReady = experiment.id;
 
@@ -362,7 +367,8 @@ function showExperiment(manifest, experiment, renderer) {
     if (document.hidden) { lastFrame = null; return; }
     const dt = lastFrame === null ? 0 : Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
-    controls.update();
+    // Prevent camera inertia from changing the projected axis during a drag.
+    if (controls.enabled) controls.update();
     if (model.frame && !paused) {
       const duration = dt * Number(rate.value);
       // Keep collision, transfer and trail integration stable during fast playback.
@@ -378,6 +384,7 @@ function showExperiment(manifest, experiment, renderer) {
     }
     if (dirty) {
       renderer.render(scene, camera);
+      instruments.refresh();
       dirty = false;
     }
   });

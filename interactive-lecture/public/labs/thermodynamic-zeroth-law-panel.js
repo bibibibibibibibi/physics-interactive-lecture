@@ -113,7 +113,7 @@ function compareReadings({ readingA, readingB, temperatureA, temperatureB }) {
     reading !== null && Math.abs(reading - actual) > 0.05)) {
     return '样品温度已改变。可重新测量 A 和 B。';
   }
-  if (readingA === null && readingB === null) return '点击样品或测量按钮，让 C 分别测量 A 和 B。';
+  if (readingA === null && readingB === null) return '拖动温度计 C 或点击试样，分别测量 A 和 B。';
   if (readingA === null) return 'B 的稳定读数已记录。接下来测量 A。';
   if (readingB === null) return 'A 的稳定读数已记录。接下来测量 B。';
   if (readingA.toFixed(1) === readingB.toFixed(1)) return '两次稳定读数相同。接通导热桥，观察有无净热流。';

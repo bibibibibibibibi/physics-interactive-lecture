@@ -1,4 +1,4 @@
-import { fieldInstrument, pickSurface } from './field-instrument.js';
+import { fieldInstrument, pickSurface, slideOnX } from './field-instrument.js';
 import { createLabel } from './lab-visuals.js';
 
 const VACUUM_PERMITTIVITY = 8.8541878128e-12;
@@ -43,6 +43,10 @@ function signedSolidAngle(tile, radius, offset, [sx, sy, sz]) {
     + a[2] * (b[0] * c[1] - b[1] * c[0]);
   return 2 * Math.atan2(triple, la * lb * lc + dot(a, b) * lc + dot(b, c) * la + dot(c, a) * lb);
 }
+export function pointChargeField(distance, charge) {
+  return charge * NANOCOULOMB / (4 * Math.PI * VACUUM_PERMITTIVITY * distance ** 2);
+}
+
 export function gaussFlux({ radius, offset, charge, shape = 'sphere' }) {
   // Near the boundary, exclude both the point singularity and the tessellation gap.
   const onSurface = Math.abs(offset - radius) <= radius * 0.025;
@@ -65,7 +69,7 @@ export default {
   id: 'gauss-law',
   title: '高斯定理',
   summary: '移动点电荷，在球面与椭球面之间切换。比较闭合面各处的通量与净通量。',
-  task: '点选曲面上的面元，比较电场与外法线的夹角。把正电荷移到面外，依次选「近端面元」与「远端面元」，核对局部通量的符号和整个面的净通量。',
+  task: '点选曲面上的面元，比较电场与外法线的夹角。沿刻度轴拖动点电荷到面外，依次选「近端面元」与「远端面元」，核对局部通量的符号和整个面的净通量。',
   model: '模型采用真空中的单个点电荷。球面和椭球面都用三角小面近似，按从点电荷看出的有向立体角计算每片通量。两种闭合面沿电荷移动轴的半轴相同。连续着色按理想曲面的法向电场计算，以电荷居中时同一点的法向场强为参照。接近曲面时暂停通量读数。探针的 n 是所选三角面片的外法线，E 取面片重心的电场。面元通量按有向立体角积分，箭头长度仅用于辨认方向。',
   legend: [
     { color: '#ffba77', label: '向外通量' },
@@ -234,6 +238,7 @@ export default {
       centre.copy(vertices[0]).add(vertices[1]).add(vertices[2]).multiplyScalar(1/3);
       normal.subVectors(vertices[1], vertices[0]).cross(vertices[2].clone().sub(vertices[0])).normalize();
       field.copy(centre); field.x -= values.offset;
+      const fieldMagnitude = Math.abs(pointChargeField(field.length(), values.charge));
       field.multiplyScalar(Math.sign(values.charge)).normalize();
       for (const [instrument, vector] of [[nArrow,normal],[eArrow,field]]) {
         instrument.arrow.position.copy(centre);
@@ -248,7 +253,9 @@ export default {
         meter.buttons[0].setAttribute('aria-pressed', String(face === nearFace));
         meter.buttons[1].setAttribute('aria-pressed', String(face === farFace));
       }
-      return [{label:'所选面元通量',value}, {label:'电场与外法线夹角',value:angle}];
+      return [{label:'所选面元通量',value}, {label:'电场与外法线夹角',value:angle},
+        {label:'面元重心场强 |E|',value:result.crossing ? '—' : fieldMagnitude.toFixed(2)+' N/C'},
+        {label:'重心到电荷距离',value:centre.distanceTo(new THREE.Vector3(values.offset,0,0)).toFixed(3)+' m'}];
     }
     return {
       connect(workspace) {
@@ -256,6 +263,19 @@ export default {
         meter = fieldInstrument(workspace.viewport, '面元通量探针', [
           ['近端面元', () => select(nearFace)], ['远端面元', () => select(farFace)],
         ]);
+        workspace.instrument({
+          name: '点电荷 q', hint: '沿刻度轴拖动，比较穿出高斯面前后的净通量', object: chargeMarker, key: 'offset',
+          onStart({event}) {
+            const offset = workspace.getValues().offset;
+            const slide = slideOnX(THREE, workspace, chargeMarker.position, event);
+            return drag => offset + slide(drag);
+          },
+          onDrag: drag => workspace.applyValues({offset: drag.start(drag)}),
+          value() {
+            const {offset, radius} = workspace.getValues();
+            return offset.toFixed(2) + ' m · ' + (Math.abs(offset - radius) <= radius * .025 ? '接近曲面' : offset < radius ? '面内' : '面外');
+          },
+        });
         pickSurface(THREE, workspace, surface, hit => select(hit.faceIndex));
       },
       update(values) {
@@ -281,6 +301,10 @@ export default {
         surfaceInk.uniforms.chargeX.value = offset;
         surfaceInk.uniforms.signQ.value = result.crossing ? 0 : Math.sign(charge);
         const location = result.crossing ? '接近闭合面' : offset < radius ? '面内' : offset > radius ? '面外' : '面上';
+        const closure = result.total - result.expected;
+        const closureText = result.expected === 0
+          ? Math.abs(closure).toExponential(2) + ' N·m²/C（绝对残差）'
+          : (100 * Math.abs(closure) / Math.abs(result.expected)).toFixed(3) + '%（相对残差）';
         return [
           { label: '点电荷位置', value: location },
           { label: '闭合面内电荷', value: result.crossing ? '—' : number(result.enclosed) + ' nC' },
@@ -289,6 +313,7 @@ export default {
           ...measureFace(values, result, closedSurface.scale),
           { label: '净通量', value: result.crossing ? '—' : fluxText(result.total) },
           { label: '高斯定理 q内/ε₀', value: result.crossing ? '—' : fluxText(result.expected) },
+          { label: '三角面数值闭合误差', value: result.crossing ? '—' : closureText },
         ];
       },
     };

@@ -144,13 +144,29 @@ export function createInductionScene({ THREE, scene }) {
     route.add(lower);
     const group = new THREE.Group();
     group.add(cableTube(upper), cableTube(lower));
+    const contacts = [];
     for (const center of [cap, pivot, terminal]) {
       const pad = new THREE.Mesh(terminalGeometry, switchMetal);
       pad.position.copy(center);
       group.add(pad);
+      if (center !== cap) contacts.push(pad);
     }
     const blade = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1, 12), switchMetal);
-    group.add(blade);
+    // Insulated grip projects towards the viewer, clear of the live contact.
+    const handle = new THREE.Group();
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(.052, .052, .13, 24), switchMetal);
+    collar.rotation.x = Math.PI/2;
+    collar.position.z = .06;
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(.095, .088, .16, 32),
+      new THREE.MeshPhysicalMaterial({color:0xd95237, roughness:.36, clearcoat:.62}));
+    grip.rotation.x = Math.PI/2;
+    grip.position.z = .19;
+    const button = new THREE.Mesh(new THREE.CylinderGeometry(.067,.081,.018,32),
+      new THREE.MeshStandardMaterial({color:0xff8963, roughness:.44}));
+    button.rotation.x = Math.PI/2;
+    button.position.z = .276;
+    handle.add(collar, grip, button);
+    group.add(blade, handle);
     for (let level = 0; level < 3; level++) {
       const half = 0.27 - 0.076 * level;
       const y = earth.y - 0.087 * level;
@@ -163,7 +179,7 @@ export function createInductionScene({ THREE, scene }) {
     });
     group.add(earthLabel);
     scene.add(group);
-    return { group, blade, pivot, terminal, open, route };
+    return { group, blade, pivot, terminal, open, route, handle, grip, controls: [blade, handle, ...contacts] };
   }
 
   const wires = { left: makeGround('left'), right: makeGround('right') };
@@ -226,6 +242,7 @@ export function createInductionScene({ THREE, scene }) {
       const end = grounded ? terminal : open;
       vector.subVectors(end, pivot);
       blade.position.copy(pivot).lerp(end, 0.5);
+      wires[side].handle.position.copy(pivot).lerp(end, .76);
       blade.scale.y = vector.length();
       blade.quaternion.setFromUnitVectors(up, vector.normalize());
       previousSide = side;
@@ -257,5 +274,5 @@ export function createInductionScene({ THREE, scene }) {
     }
   }
 
-  return { update, source };
+  return { update, source, chargeBody, wires };
 }

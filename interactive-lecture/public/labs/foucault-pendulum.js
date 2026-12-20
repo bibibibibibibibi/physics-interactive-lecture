@@ -1,19 +1,18 @@
+import { railDrag } from './mechanics-drag.js';
 import { globeTexture } from './earth-texture.js';
 import { createLabel, createTube } from './lab-visuals.js';
+import { pendulumPeriod, precessionRate } from './foucault-physics.js';
+import { quantize } from './measurement.js';
 
-const siderealHours = 23.93447;
 const radians = Math.PI / 180;
-
-export function precessionRate(latitude) {
-  return -360 * Math.sin(latitude * radians) / siderealHours;
-}
+export { precessionRate } from './foucault-physics.js';
 
 export default {
   id: 'foucault-pendulum',
   title: '非惯性系与傅科摆',
   summary: '让同一座摆在不同纬度运行，比较相对地面的转向与速率。',
-  task: '选“6 小时后”，点地球表面安放摆，再选“俯视地面刻度盘”读出转角。比较赤道两侧相同纬度的结果。',
-  model: '用小振幅的理想傅科摆模型。以从上方俯视为准，摆动平面相对地面以 −Ω⊕ sin φ 转动。摆球快速摆动按示意节奏显示，进动的读数使用加速后的地球时间；定时比较均从同一初始摆面计时，摆球画在摆幅端点。忽略阻尼、支点各向异性和初始椭圆摆动。',
+  task: '在地球上拖动选址，沿橙色直线拉开摆球，松手起摆。选“6 小时后”，从上方读出转角。比较赤道两侧相同纬度的结果。',
+  model: '理想傅科摆的摆动平面相对地面以 −Ω⊕ sin φ 转动。摆长可调，摆动周期用完全椭圆积分计算有限摆幅修正，而非小角近似；摆架按固定比例示意。摆动用有限摆幅周期和近似正弦轨迹，进动使用加速后的地球时间。刻度盘量角最小分度为 2°。忽略阻尼、支点各向异性和初始椭圆摆动。',
   camera: { position: [3.4, 4.0, 8.5], target: [0, 0.05, 0], framingAspect: 1.09 },
   legend: [
     { color: '#63dec9', label: '所选纬度圈' },
@@ -28,7 +27,8 @@ export default {
       { value: '12', label: '12 小时后' }, { value: '24', label: '24 小时后' },
     ] },
     { key: 'rate', label: '每秒模拟时间', min: 15, max: 120, step: 5, value: 60, unit: '分钟' },
-    { key: 'amplitude', label: '小角摆幅', min: 4, max: 14, step: 1, value: 12, unit: '°' },
+    { key: 'amplitude', label: '摆幅（相对竖直）', min: 4, max: 14, step: 1, value: 12, unit: '°' },
+    { key: 'length', label: '实际摆长', min: 2, max: 30, step: 1, value: 10, unit: 'm' },
   ],
   mount({ THREE, scene }) {
     function line(points, color, opacity = 1) {
@@ -160,14 +160,18 @@ export default {
     let lastClock;
     let rateSetting;
     let previousSweep;
+    let phase = 0, held = false, releaseSign = 1;
+    let period = 0;
 
     function frame(dt, elapsed, values) {
+      if (held && dt > 0) return false;
       const live = values.clock === 'live';
       if (live) hours += dt * values.rate / 60;
       else hours = Number(values.clock);
       angle = precessionRate(values.latitude) * hours;
       const turn = (angle % 360) * radians;
-      const swing = values.amplitude * radians * (live ? Math.cos(2 * Math.PI * elapsed / 2.75) : 1);
+      if (live) phase = (phase + 2 * Math.PI * dt / period) % (2 * Math.PI);
+      const swing = values.amplitude * radians * (live ? Math.cos(phase) : releaseSign);
       const shift = length * Math.sin(swing);
       bob.position.set(shift * Math.cos(turn), pivot.y - length * Math.cos(swing), -shift * Math.sin(turn));
       string.position.copy(bob.position).lerp(pivot, 0.5);
@@ -195,13 +199,18 @@ export default {
         { label: '模拟时间', value: hours.toFixed(2) + ' 小时' },
         { label: '相对地面角速度', value: (rate === 0 ? '0.00' : rate.toFixed(2)) + ' °/小时' },
         { label: '从上方俯视', value: rate < 0 ? '顺时针' : rate > 0 ? '逆时针' : '方向不变' },
-        { label: '摆平面累计转角', value: angle.toFixed(1) + '°' },
+        { label: '摆平面累计转角（理论）', value: angle.toFixed(1) + '°' },
+        { label: '刻度盘读数（分度 2°）', value: quantize(angle, 2).toFixed(0) + '°' },
+        { label: '有限摆幅周期', value: pendulumPeriod(values.length, values.amplitude).toFixed(3) + ' s' },
+        { label: '小角近似周期', value: (2 * Math.PI * Math.sqrt(values.length / 9.80665)).toFixed(3) + ' s' },
         { label: '完整进动一圈', value: period },
       ];
     }
 
     function update(values) {
       if (values.latitude !== lastLatitude || values.clock !== lastClock) hours = angle = 0;
+      if (values.clock !== lastClock) { phase = 0; releaseSign = 1; }
+      period = pendulumPeriod(values.length, values.amplitude);
       lastClock = values.clock;
       if (rateSetting) rateSetting.hidden = values.clock !== 'live';
       lastLatitude = values.latitude;
@@ -213,7 +222,8 @@ export default {
       return read(values);
     }
     return {
-      connect({ settings, canvas, camera, controls, applyValues }) {
+      connect(api) {
+        const { settings, canvas, camera, controls, applyValues, instrument, getValues } = api;
         rateSetting = settings.querySelector('#setting-rate').closest('.lab-setting');
         const sightline = new THREE.Vector3();
         function revealDial() {
@@ -224,27 +234,43 @@ export default {
         controls.addEventListener('change', revealDial);
         revealDial();
         const ray = new THREE.Raycaster();
-        let tap;
-        canvas.addEventListener('pointerdown', event => {
-          tap = event.isPrimary && event.button === 0 ? [event.clientX, event.clientY, event.pointerId] : null;
-        });
-        canvas.addEventListener('pointermove', event => {
-          if (tap && Math.hypot(event.clientX - tap[0], event.clientY - tap[1]) > 6) tap = null;
-        });
-        canvas.addEventListener('pointercancel', () => { tap = null; });
-        canvas.addEventListener('pointerup', event => {
-          if (!tap || tap[2] !== event.pointerId) return;
-          tap = null;
+        function place({event, hit}) {
           const rect = canvas.getBoundingClientRect();
           ray.setFromCamera(new THREE.Vector2(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height), camera);
-          const hit = ray.intersectObject(earth, false)[0];
-          if (!hit) return;
-          const point = globe.worldToLocal(hit.point).normalize();
-          applyValues({ latitude: Math.asin(point.y) / radians, longitude: Math.atan2(-point.z, point.x) / radians });
+          const pick = ray.intersectObject(earth, false)[0] ?? hit;
+          if (!pick) return;
+          const point = globe.worldToLocal(pick.point.clone()).normalize();
+          applyValues({ latitude: Math.round(Math.asin(point.y) / radians), longitude: Math.round(Math.atan2(-point.z, point.x) / radians) });
+        }
+        instrument({
+          name: '选址', object: earth, exact: true, key: 'latitude',
+          anchor: () => marker.getWorldPosition(new THREE.Vector3()),
+          hint: '点选或拖动地球上的观测位置',
+          value: () => getValues().latitude + '° · ' + getValues().longitude + '°',
+          onClick: args => { if (args.hit) place(args); },
+          onDrag: ({event}) => place({event}),
+        });
+        instrument({
+          name: '摆球', object: bob, key: 'amplitude',
+          hint: '沿橙色直线拉开，松手从端点起摆',
+          onStart({hit}) {
+            held = true;
+            const turn = angle * radians;
+            const axis = new THREE.Vector3(Math.cos(turn), 0, -Math.sin(turn));
+            return railDrag(api, hit?.point ?? bob.getWorldPosition(new THREE.Vector3()), axis, bob.position.dot(axis));
+          },
+          onDrag({start, dx, dy}) {
+            const distance = start(dx, dy);
+            releaseSign = Math.sign(distance) || releaseSign;
+            phase = releaseSign < 0 ? Math.PI : 0;
+            const amplitude = Math.asin(Math.min(1, Math.abs(distance) / length)) / radians;
+            applyValues({ amplitude: Math.round(amplitude) });
+          },
+          onEnd() { held = false; },
         });
       },
       update, frame, read,
-      reset() { hours = angle = 0; },
+      reset() { hours = angle = phase = 0; releaseSign = 1; },
     };
   },
 };

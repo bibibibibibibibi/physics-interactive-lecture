@@ -1311,7 +1311,7 @@ function tick() {
   if (!lecture.received || lecture.manual) recSample(dt);
   if (!S.paused || chartDirty) { drawChart(); chartDirty = false; }
 
-  controls.update();
+  if (controls.enabled) controls.update();
   renderer.render(scene, camera);
   updateHUD();
 }
@@ -1363,6 +1363,15 @@ drawExpA();
 })();
 
 renderer.setAnimationLoop(tick);
+if (location.pathname.includes('/weblec/sp1/') && !document.body.classList.contains('expfull')) {
+  import('../../labs/rotation-instrument.js').then(({connectWeights}) => {
+    connectWeights(THREE, { viewport:document.body, camera, controls, state:S, weights:[armR.dumb,armL.dumb],
+      enabled:()=>!lecture.playing,
+      setPaused(paused) { lecture.manual = true; setPaused(paused); },
+    });
+  }).catch(error => console.warn('转台保留面板调节', error));
+}
+
 </script>
 </body>
 </html>

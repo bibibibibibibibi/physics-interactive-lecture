@@ -1,4 +1,5 @@
-import { instrumentHandle, presetView } from './standalone-instrument.js';
+import { railDrag } from './piston-drag.js';
+import { instrumentHandle, presetView, standaloneControls } from './standalone-instrument.js';
 
 export function irisHousing(THREE, aperture) {
   const body = new THREE.MeshStandardMaterial({color:0x303e48,metalness:.76,roughness:.3});
@@ -24,6 +25,7 @@ export function irisHousing(THREE, aperture) {
   const dial=new THREE.Group();
   const tab=new THREE.Mesh(new THREE.CylinderGeometry(.047,.062,.21,24),new THREE.MeshStandardMaterial({color:0xdab578,metalness:.72,roughness:.36}));
   tab.position.set(0,1.075,0);dial.add(tab);aperture.add(dial);
+  aperture.userData.dial = tab;
   return r=>{
     let i=0;
     for(let b=0;b<blades;b++){
@@ -39,7 +41,37 @@ export function irisHousing(THREE, aperture) {
   };
 }
 
-export function apertureHandles(THREE,{viewport,camera,controls,state,railY,axisY,screenZ}){
+export function connectAperture(THREE,{viewport,camera,controls,state,axisY,screenZ,iris,screenGroup,screenScale,diameterInput='rD',canAdjust}) {
+  const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const direct=standaloneControls(THREE,{camera,controls,viewport},[diameterInput,'rF']);
+  const enabled=canAdjust ?? (()=>document.getElementById('probe-view')?.hidden ?? true);
+  direct.instrument({
+    name:'光阑', object:iris, key:diameterInput, hint:'向右开大，向左收小', enabled,
+    anchor:()=>iris.userData.dial?.getWorldPosition(v(0,0,0)) ?? v(0,axisY+.8,0),
+    value:()=>state.dMm.toFixed(2)+' mm',
+  });
+  if (!screenGroup) return direct; // Screen distance is fixed in the guided lecture.
+  const anchor=()=>v(0,axisY,screenZ());
+  const axis=v(0,0,1);
+  direct.instrument({
+    name:'观察屏', object:screenGroup, key:'rF', hint:'沿光轨拖动改变屏距', enabled,
+    axis:axis.toArray(), anchor, value:()=>state.fM.toFixed(2)+' m',
+    onStart({event,hit}) {
+      return {initial: state.fM, shift:railDrag({THREE,canvas:viewport.querySelector('#scene3d'),
+        camera,axis,origin:hit?.point??anchor(),event})};
+    },
+    onDrag(action) {
+      const input=document.getElementById('rF');
+      input.value=action.start.initial+action.start.shift(action)/screenScale;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    },
+  });
+  return direct;
+}
+
+export function apertureHandles(THREE, options){
+  const { viewport,camera,controls,state,railY,axisY,screenZ } = options;
+  const direct = connectAperture(THREE,options);
   const v=(x,y,z)=>new THREE.Vector3(x,y,z);
   const dMin=v(-.96,axisY,0),dMax=v(.96,axisY,0), dPos=v(0,axisY+1.15,0);
   const distance=v(0,railY+.09,0),min=v(.2,railY, .60),max=v(.2,railY,3.0);
@@ -49,6 +81,7 @@ export function apertureHandles(THREE,{viewport,camera,controls,state,railY,axis
     from:()=>min,to:()=>max,point:()=>distance,offset:5});
   presetView(document.getElementById('aperture-side'),camera,controls,v(-9.1,3.0,-.7),v(0,.8,-.1));
   return ()=>{
+    direct.refresh();
     distance.z=screenZ();
     aperture('孔径 '+state.dMm.toFixed(2)+' mm');screen('屏距 '+state.fM.toFixed(2)+' m');
   };

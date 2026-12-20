@@ -12,6 +12,7 @@ export const detectorControls = [
   { key: 'tiltX', label: '横向倾角 αₓ', value: 0.14, min: -0.36, max: 0.36, step: 0.01, unit: 'mrad' },
   { key: 'tiltY', label: '纵向倾角 αᵧ', value: 0.04, min: -0.36, max: 0.36, step: 0.01, unit: 'mrad' },
   { key: 'armOffset', label: '基准臂长差 d₀', value: 0.55, min: 0.15, max: 1.2, step: 0.05, digits: 2, unit: 'mm' },
+  { key: 'coherence', label: '光源相干长度 Lc', value: 2000, min: 50, max: 5000, step: 50, unit: 'μm' },
   { key: 'probeX', label: '测光点 x', value: 0, min: -3, max: 3, step: 0.05, unit: 'mm', hidden: true },
   { key: 'probeY', label: '测光点 y', value: 0, min: -3, max: 3, step: 0.05, unit: 'mm', hidden: true },
 ];
@@ -29,9 +30,14 @@ function singleArm(values) {
   return values.arm === 'moving' || values.arm === 'fixed';
 }
 
+export function fringeVisibility(values, x, y) {
+  if (singleArm(values)) return 0;
+  return Math.exp(-Math.abs(pathDifference(values, x, y)) / values.coherence);
+}
+
 export function irradiance(values, x, y) {
   if (singleArm(values)) return 0.25;
-  return 0.5 + 0.5 * Math.cos(TAU * pathDifference(values, x, y) * 1000 / values.wavelength);
+  return 0.5 * (1 + fringeVisibility(values, x, y) * Math.cos(TAU * pathDifference(values, x, y) * 1000 / values.wavelength));
 }
 
 function lightColor(wavelength) {
@@ -58,7 +64,7 @@ function makeField() {
   function update(values, color) {
     const rings = values.pattern === 'rings';
     const single = singleArm(values);
-    const key = [values.wavelength, single, rings, values.displacement, rings ? values.armOffset : values.tiltX, rings ? 0 : values.tiltY].join('/');
+    const key = [values.wavelength, values.coherence, single, rings, values.displacement, rings ? values.armOffset : values.tiltX, rings ? 0 : values.tiltY].join('/');
     if (key === cachedKey) return false;
     cachedKey = key;
     if (rings && !single && !cosines) {
@@ -76,7 +82,8 @@ function makeField() {
       for (let i = 0; i < IMAGE_SIZE; i++) {
         const idx = j * IMAGE_SIZE + i;
         const phase = rings && !single ? axialPhase * cosines[idx] : stripeOffset + k * values.tiltX * positions[i];
-        const intensity = single ? 0.25 : 0.5 + 0.5 * Math.cos(phase);
+        const visibility = Math.exp(-Math.abs(phase / k) / values.coherence);
+        const intensity = single ? 0.25 : 0.5 * (1 + visibility * Math.cos(phase));
         // Approximate display gamma; the numerical probe and section plot remain linear.
         const display = Math.sqrt(intensity);
         image.data[4 * idx] = 4 + (color[0] - 4) * display;
@@ -247,6 +254,8 @@ export function createMichelsonDetector(THREE) {
         { label: '测光点 (x, y)', value: '(' + values.probeX.toFixed(2) + ', ' + values.probeY.toFixed(2) + ') mm' },
         { label: '测光点相对强度', value: measured },
         { label: '中心光程差', value: pathDifference(values, 0, 0).toFixed(3) + ' μm' },
+        { label: '测光点条纹可见度 V', value: single ? '单臂无条纹' : (100 * fringeVisibility(values, values.probeX, values.probeY)).toFixed(1) + '%' },
+        { label: '等效光谱宽度 λ²/Lc', value: (values.wavelength ** 2 / (1000 * values.coherence)).toFixed(3) + ' nm' },
         { label: '中心条纹移动周期数', value: single ? '—' : (2000 * values.displacement / values.wavelength).toFixed(2) + ' 周' },
         { label: '中心相对强度', value: (100 * irradiance(values, 0, 0)).toFixed(1) + '%' },
       ];

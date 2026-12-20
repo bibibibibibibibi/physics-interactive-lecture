@@ -292,9 +292,11 @@ export function createAngularRig({ THREE: T, scene, renderer }) {
   rounded(tool,.304,.39,.074,.012,.055,blackSteel,1.824,-.354,0);
   turned(tool,[[0,-.313],[.12,-.313],[.125,-.286],[.091,-.260],[.072,-.210],[.072,.385],
     [.084,.416],[.101,.438],[.101,.461],[0,.461]],steel,1.831);
-  rounded(tool,.211,.270,.394,.023,.032,blackSteel,1.823,.644,0);
-  rounded(tool,.309,.270,.100,.017,.034,paint,1.731,.490,0);
-  rounded(tool,.309,.270,.100,.017,.034,paint,1.731,.796,0);
+  const gate = [
+    rounded(tool,.211,.270,.394,.023,.032,blackSteel,1.823,.644,0),
+    rounded(tool,.309,.270,.100,.017,.034,paint,1.731,.490,0),
+    rounded(tool,.309,.270,.100,.017,.034,paint,1.731,.796,0),
+  ];
   const ledMaterial = new T.MeshStandardMaterial({
     color:0xac6236,emissive:0xff3329,emissiveIntensity:.02,roughness:.32,metalness:.09,
   });
@@ -511,5 +513,5 @@ export function createAngularRig({ THREE: T, scene, renderer }) {
       renderer.shadowMap.needsUpdate=true;
     }
   }
-  return { update, setVisible, dispose, weights, center, unitsPerMeter };
+  return { update, setVisible, dispose, weights, center, unitsPerMeter, gate, tachometer:housing };
 }

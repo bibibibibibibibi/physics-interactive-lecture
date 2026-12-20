@@ -1,15 +1,12 @@
+import { slideOnX } from './field-instrument.js';
 const sectionAxes = { xz: 1, xy: 2, yz: 0 };
 
 export function connectEquipotentialDrag({
-  THREE, canvas, camera, controls, probe, chargeGroups, getValues, applyValues, probePoint,
+  THREE, canvas, camera, instrument, probe, chargeGroups, getValues, applyValues, probePoint,
 }) {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const screen = new THREE.Vector3();
-  const world = new THREE.Vector3();
-  const initialCursor = canvas.style.cursor;
-  let drag = null;
-
   function rayAt(event, rect) {
     pointer.set(
       2 * (event.clientX - rect.left) / rect.width - 1,
@@ -23,37 +20,6 @@ export function connectEquipotentialDrag({
   function toPixels(point, rect) {
     screen.copy(point).project(camera);
     return new THREE.Vector2(screen.x * rect.width / 2, -screen.y * rect.height / 2);
-  }
-
-  function pick(event, rect) {
-    rayAt(event, rect);
-    const candidates = (getValues().charges === 'single' ? [probe] : [probe, ...chargeGroups])
-      .filter(group => group.visible);
-    const owners = new Map();
-    for (const group of candidates) {
-      group.updateWorldMatrix(true, true);
-      group.traverseVisible(object => owners.set(object, group));
-    }
-    const intersection = raycaster.intersectObjects(candidates, true).find(hit => owners.has(hit.object));
-    if (intersection) return owners.get(intersection.object);
-
-    // The physical probe and charge markers are intentionally small. A nearby touch
-    // still selects the visible marker when a fingertip covers its outline.
-    if (event.pointerType !== 'touch') return null;
-    const relativeX = event.clientX - rect.left - rect.width / 2;
-    const relativeY = event.clientY - rect.top - rect.height / 2;
-    let nearest = 16;
-    let target = null;
-    for (const candidate of candidates) {
-      candidate.getWorldPosition(world);
-      const pixel = toPixels(world, rect);
-      const distance = Math.hypot(pixel.x - relativeX, pixel.y - relativeY);
-      if (screen.z >= -1 && screen.z <= 1 && distance < nearest) {
-        target = candidate;
-        nearest = distance;
-      }
-    }
-    return target;
   }
 
   function projectedAxis(origin, axis, rect) {
@@ -94,89 +60,32 @@ export function connectEquipotentialDrag({
     };
   }
 
-  function chargeProjector(origin, startRay, rect) {
-    const relative = new THREE.Vector3();
-    function alongAxis(ray) {
-      const direction = ray.direction.x;
-      const denominator = 1 - direction ** 2;
-      if (denominator < 0.12) return null;
-      relative.copy(ray.origin).sub(origin);
-      return origin.x + (relative.x - direction * relative.dot(ray.direction)) / denominator;
-    }
-    const start = alongAxis(startRay);
-    const projected = projectedAxis(origin, 0, rect);
-    const size = projected.lengthSq();
-    const pixelsPerMetre = Math.max(32, rect.width * 0.19);
-    const side = Math.sign(origin.x) || 1;
-    return (ray, delta) => {
-      const next = alongAxis(ray);
-      if (start !== null && next !== null) return origin.x + next - start;
-      if (size > 16 ** 2) return origin.x + projected.dot(delta) / size;
-      return origin.x + side * delta.x / pixelsPerMetre;
-    };
-  }
+  instrument({
+    name: '电势探针', hint: '在当前截面拖动测量，开启沿线定点可贴合等势线',
+    object: probe, anchor: () => probe.getWorldPosition(new THREE.Vector3()),
+    onStart({event}) {
+      const rect = canvas.getBoundingClientRect();
+      const origin = probe.getWorldPosition(new THREE.Vector3());
+      const project = probeProjector(origin, sectionAxes[getValues().section] ?? 1, rayAt(event, rect), rect);
+      return ({event: next, dx, dy}) => probePoint(project(rayAt(next, rect), new THREE.Vector2(dx, dy)));
+    },
+    onDrag: drag => applyValues(drag.start(drag)),
+    value: () => '(' + probe.position.toArray().map(n => n.toFixed(2)).join(', ') + ') m',
+  });
 
-  function consume(event) {
-    if (event.cancelable) event.preventDefault();
-    event.stopImmediatePropagation();
-  }
-
-  function start(event) {
-    if (drag) { consume(event); return; }
-    if (!event.isPrimary || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const target = pick(event, rect);
-    if (!target) return;
-
-    const origin = target.getWorldPosition(new THREE.Vector3());
-    const ray = rayAt(event, rect);
-    const isProbe = target === probe;
-    const projector = isProbe
-      ? probeProjector(origin, sectionAxes[getValues().section] ?? 1, ray, rect)
-      : chargeProjector(origin, ray, rect);
-    drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, isProbe, projector,
-      controlsWereEnabled: controls.enabled };
-    controls.enabled = false;
-    canvas.style.cursor = 'grabbing';
-    try { canvas.setPointerCapture(event.pointerId); } catch { /* Window cleanup also handles synthetic pointers. */ }
-    consume(event);
-  }
-
-  function move(event) {
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    if (!drag) {
-      if (event.pointerType === 'mouse' && !event.buttons) {
-        const target = pick(event, rect);
-        canvas.style.cursor = target === probe ? 'move' : target ? 'ew-resize' : initialCursor;
-      }
-      return;
-    }
-    if (event.pointerId !== drag.pointerId) return;
-    consume(event);
-    const delta = new THREE.Vector2(event.clientX - drag.x, event.clientY - drag.y);
-    const position = drag.projector(rayAt(event, rect), delta);
-    if (drag.isProbe) applyValues(probePoint(position));
-    else applyValues({ separation: 2 * Math.abs(position) });
-  }
-
-  function release(event) {
-    if (!drag || (event && event.pointerId !== undefined && event.pointerId !== drag.pointerId)) return;
-    const { pointerId, controlsWereEnabled } = drag;
-    drag = null;
-    controls.enabled = controlsWereEnabled;
-    canvas.style.cursor = initialCursor;
-    if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
-  }
-
-  // OrbitControls also listens on the canvas. Capture first so a direct hit
-  // does not start an orbit or a touch gesture.
-  canvas.addEventListener('pointerdown', start, { capture: true });
-  canvas.addEventListener('pointermove', move, { capture: true });
-  canvas.addEventListener('pointerleave', () => { if (!drag) canvas.style.cursor = initialCursor; });
-  canvas.addEventListener('lostpointercapture', release);
-  window.addEventListener('pointerup', release);
-  window.addEventListener('pointercancel', release);
-  window.addEventListener('blur', release);
+  chargeGroups.forEach((group, index) => instrument({
+    name: index === 0 ? '左侧电荷' : '右侧电荷', hint: '沿水平轴拖动，对称调节两电荷间距',
+    key: 'separation', object: group, enabled: () => getValues().charges !== 'single',
+    anchor: () => group.getWorldPosition(new THREE.Vector3()),
+    onStart({event}) {
+      const origin = group.getWorldPosition(new THREE.Vector3());
+      const slide = slideOnX(THREE, {camera, canvas}, origin, event);
+      return drag => Math.abs(origin.x) + Math.sign(origin.x) * slide(drag);
+    },
+    onDrag: drag => {
+      const separation = Math.max(.8, Math.min(2.6, Math.round(drag.start(drag) * 100) / 50));
+      if (separation !== getValues().separation) applyValues({separation});
+    },
+    value: () => '间距 ' + getValues().separation.toFixed(2) + ' m',
+  }));
 }

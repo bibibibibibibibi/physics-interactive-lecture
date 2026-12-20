@@ -1337,7 +1337,7 @@ function tick(){
     w.mat.opacity = 0.15 * fout;
     w.edgeMat.opacity = 0.4 * fout;
   }
-  controls.update();
+  if (controls.enabled) controls.update();
   if(EMBED==='aperture')renderer.render(scene, camera);
 }
 
@@ -1553,6 +1553,13 @@ rebuildSurface();   // 强度曲面（单点极坐标 / 双点笛卡尔）
 
 fitTeachingViewport();resetTeaching(false);
 renderer.setAnimationLoop(tick);
+if (EMBED === 'aperture' && location.pathname.includes('/weblec/sp5/')) {
+  import('../../labs/aperture-instrument.js').then(({connectAperture}) => {
+    connectAperture(THREE, { viewport:document.body, camera, controls, state, iris:aperture, axisY:AXIS_Y,
+      diameterInput:'teachSlider', canAdjust:()=>!lastTimeline?.playing });
+  }).catch(error => console.warn('光阑保留面板调节', error));
+}
+
 </script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { connectInstruments } from './lab-instruments.js';
 // Keep a touch-sized handle on the projected position of a physical instrument.
 export function instrumentHandle(THREE, {viewport, camera, from, to, point, input, name, offset = 0}) {
   const handle = document.createElement('span');
@@ -79,5 +80,26 @@ export function presetView(button, camera, controls, position, target) {
   controls.addEventListener('start',()=>button.setAttribute('aria-pressed','false'));
   document.querySelector('[data-lab-view-controls]').addEventListener('click', event => {
     if (event.target.closest('[aria-label="还原视角"]')) button.setAttribute('aria-pressed','false');
+  });
+}
+
+// The standalone viewers have their own slider IDs and render loops.
+export function standaloneControls(THREE, {camera, controls, viewport}, ids) {
+  if (viewport === document.body) {
+    // The older player embeds have no lab toolbar and own their own layout.
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = new URL('./lab-instruments.css',import.meta.url).href;
+    document.head.append(style);
+  }
+  const inputs = new Map(ids.map(id => [id, {input: document.getElementById(id)}]));
+  return connectInstruments({ THREE, camera, controls, viewport, canvas:viewport.querySelector('#scene3d'), inputs,
+    applyValues(changes) {
+      for (const [id, value] of Object.entries(changes)) {
+        const {input} = inputs.get(id);
+        input.value = value;
+        input.dispatchEvent(new Event('input', { bubbles:true }));
+      }
+    },
   });
 }

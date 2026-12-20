@@ -1,3 +1,4 @@
+import { railDrag } from './piston-drag.js';
 import { createZerothState, engageContact, setups, stepZerothState } from './thermodynamic-zeroth-law-physics.js';
 import { createZerothLawScene } from './thermodynamic-zeroth-law-scene.js';
 import { createZerothLawPanel } from './thermodynamic-zeroth-law-panel.js';
@@ -7,36 +8,14 @@ const predictions = { none: '无净热流', 'a-to-b': 'A → B', 'b-to-a': 'B �
 const temperature = value => value === null ? '尚未取得稳定读数' : value.toFixed(1) + ' °C';
 const signed = value => Math.abs(value) < 0.05 ? '0.0' : (value < 0 ? '−' : '+') + Math.abs(value).toFixed(1);
 
-function connectContactPicking(THREE, canvas, camera, targets, onContact) {
-  const ray = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  let press;
-  canvas.addEventListener('pointerdown', event => {
-    press = event.isPrimary && event.button === 0 ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
-  });
-  canvas.addEventListener('pointermove', event => {
-    if (press?.id === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
-  });
-  canvas.addEventListener('pointercancel', () => { press = null; });
-  canvas.addEventListener('pointerup', event => {
-    if (press?.id !== event.pointerId) return;
-    press = null;
-    const rect = canvas.getBoundingClientRect();
-    pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height);
-    ray.setFromCamera(pointer, camera);
-    let target = ray.intersectObjects(targets, true)[0]?.object;
-    while (target && !target.userData.thermalContact) target = target.parent;
-    if (target) onContact(target.userData.thermalContact);
-  });
-}
-
 export default {
   id: 'thermodynamic-zeroth-law',
   camera: { position: [3.35, 2.52, 8.45], target: [0, -0.21, 0], zoom: 1.34, framingAspect: 1.18 },
   presentation: { environment: false },
   task: '先让温度计 C 分别接触 A 和 B，等待读数稳定。根据两次读数预测 A、B 接触后有无净热流。接通导热桥验证，再换成不同初温，重复测量和预测。',
-  model: 'A 和 B 各自内部温度均匀，热容分别为 75 J/K 和 150 J/K。环境隔热。温度计 C 的热容在模型中可忽略，读数有响应时间。导热桥接通时，热流正比于温差，正号表示 A 向 B 传热。温差小于仪器分辨能力时，模拟按共同平衡温度收尾。',
+  model: 'A 和 B 各自内部温度均匀，热容分别为 75 J/K 和 150 J/K，环境隔热。可切换零热容理想温度计或 1.2 J/K 实体温度计；后者接触样品时严格按两者总能量守恒，因此会产生测量扰动。显示分辨率为 0.1 °C。导热桥热流正比于 A、B 温差，正号表示 A 向 B 传热。',
   controls: [
+    { key: 'thermometer', label: '温度计模型', value: 'ideal', options: [{ value: 'ideal', label: '理想零热容' }, { value: 'finite', label: '实体探头 · 1.2 J/K' }] },
     { key: 'initialA', label: 'A 初温', unit: '°C', min: 18, max: 65, step: 1, value: setups.same.initialA },
     { key: 'initialB', label: 'B 初温', unit: '°C', min: 18, max: 65, step: 1, value: setups.same.initialB },
   ],
@@ -59,7 +38,7 @@ export default {
     }
 
     return {
-      connect({ viewport, data, canvas, camera, controls, setPlaying, applyValues }) {
+      connect({ viewport, data, canvas, camera, controls, setPlaying, applyValues, instrument }) {
         controls.maxPolarAngle = Math.PI * 0.53;
         requestPlayback = setPlaying;
         playback = document.getElementById('toggle-motion');
@@ -84,7 +63,41 @@ export default {
             applyValues({});
           },
         });
-        connectContactPicking(THREE, canvas, camera, apparatus.hitTargets, onContact);
+        for (const object of apparatus.hitTargets) {
+          const contact = object.userData.thermalContact;
+          const bridge = contact === 'ab';
+          instrument({
+            object, name: bridge ? '导热桥' : '试样 ' + contact.toUpperCase(),
+            hint: bridge ? '点击接通或断开导热桥' : '点击放入或移开温度计',
+            onClick: () => onContact(state.contact === contact ? 'none' : contact),
+          });
+        }
+        const { carriage, sampleOffset } = apparatus;
+        const anchor = () => carriage.localToWorld(new THREE.Vector3(0, 1.01, -0.42));
+        let destination = 'none';
+        instrument({
+          name: '温度计 C', hint: '沿轨道拖到 A 或 B，松手测温', object: carriage, anchor, axis: [1, 0, 0],
+          value: () => contacts[destination === 'none' ? state.contact : destination],
+          onStart({ event, hit }) {
+            const displacement = railDrag({ THREE, canvas, camera, axis: new THREE.Vector3(1, 0, 0),
+              origin: hit?.point ?? anchor(), event });
+            return { displacement, x: carriage.position.x };
+          },
+          onDrag(action) {
+            // Lift the probe before it moves. Heat exchange starts only after seating.
+            onContact('none');
+            const x = THREE.MathUtils.clamp(action.start.x + action.start.displacement(action), -sampleOffset, sampleOffset);
+            destination = Math.abs(x) < sampleOffset / 2 ? 'none' : x < 0 ? 'a' : 'b';
+            apparatus.guideProbe(x);
+            applyValues({});
+          },
+          onClick: () => onContact('none'),
+          onEnd({ moved, cancelled }) {
+            apparatus.guideProbe(null);
+            if (moved && !cancelled) onContact(destination);
+            destination = 'none';
+          },
+        });
         applyValues({});
         setPlaying(false);
       },
@@ -92,13 +105,13 @@ export default {
         requestPlayback(false);
         configured = undefined;
       },
-      update({ initialA, initialB }) {
-        const key = initialA + '/' + initialB;
+      update({ initialA, initialB, thermometer }) {
+        const key = initialA + '/' + initialB + '/' + thermometer;
         if (key === configured) return;
         configured = key;
         const caseName = Object.keys(setups).find(name =>
           setups[name].initialA === initialA && setups[name].initialB === initialB) || 'custom';
-        state = { ...createZerothState(initialA, initialB), caseName, history: [],
+        state = { ...createZerothState(initialA, initialB, thermometer === 'finite' ? 1.2 : 0), caseName, history: [],
           prediction: null, running: false, connecting: false };
         record(true);
         requestPlayback(false);
@@ -127,6 +140,7 @@ export default {
           { label: '接触方式', value: contacts[state.contact] },
           { label: 'A 当前温度（模型）', value: temperature(state.temperatureA) },
           { label: 'B 当前温度（模型）', value: temperature(state.temperatureB) },
+          { label: '探头热容与测量扰动', value: state.probeCapacity === 0 ? '理想零热容 · 无扰动' : state.contactSampleTemperature === null ? '1.2 J/K · 尚未接触样品' : '1.2 J/K · 样品温变 ' + signed((state.contact === 'a' ? state.temperatureA : state.temperatureB) - state.contactSampleTemperature) + ' °C' },
           { label: 'A → B 净热流率', value: state.contact === 'ab' && !state.connecting ? signed(state.heatFlow) + ' W' : '导热桥断开' },
           { label: '经导热桥传热量', value: state.contact === 'ab' && !state.connecting ? signed(state.transfer) + ' J' : '导热桥断开' },
           { label: '接触前预测', value: predictions[state.prediction] ?? '未作预测' },

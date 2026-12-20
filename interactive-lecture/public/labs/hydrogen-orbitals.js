@@ -4,7 +4,6 @@ const VIEW_RADIUS = 12;
 const SCALE = 2.65 / VIEW_RADIUS;
 const POINT_COUNT = 8400;
 const SLICE_SIZE = 161;
-const CDF_STEPS = 1800;
 const HEIGHT = 2.72;
 const POSITIVE_SLICE = [124, 194, 253];
 const NEGATIVE_SLICE = [255, 166, 99];
@@ -31,25 +30,25 @@ const ORBITALS = {
   },
 };
 
-function radialDistribution(radialWeight) {
-  const step = VIEW_RADIUS / CDF_STEPS;
-  const cumulative = new Float64Array(CDF_STEPS + 1);
-  for (let i = 1; i <= CDF_STEPS; i++) {
-    const left = (i - 1) * step;
-    const right = i * step;
-    cumulative[i] = cumulative[i - 1] + (radialWeight(left) + radialWeight(right)) * step / 2;
-  }
-  return (fraction) => {
-    const threshold = fraction * cumulative[CDF_STEPS];
-    let low = 0;
-    let high = CDF_STEPS;
-    while (high - low > 1) {
-      const mid = Math.floor((high + low) / 2);
-      if (cumulative[mid] < threshold) low = mid;
+export function radialCdf(orbital, radius) {
+  const r = Math.max(0, radius), decay = Math.exp(-r);
+  if (orbital === '1s') return 1 - Math.exp(-2 * r) * (1 + 2 * r + 2 * r * r);
+  if (orbital === '2s') return 1 - decay * (r ** 4 + 4 * r ** 2 + 8 * r + 8) / 8;
+  if (orbital === '2pz') return 1 - decay * (r ** 4 + 4 * r ** 3 + 12 * r ** 2 + 24 * r + 24) / 24;
+  throw new RangeError('Unknown hydrogen orbital');
+}
+
+function radialDistribution(orbital) {
+  const captured = radialCdf(orbital, VIEW_RADIUS);
+  return fraction => {
+    const threshold = Math.max(0, Math.min(1, fraction)) * captured;
+    let low = 0, high = VIEW_RADIUS;
+    for (let i = 0; i < 48; i++) {
+      const mid = (low + high) / 2;
+      if (radialCdf(orbital, mid) < threshold) low = mid;
       else high = mid;
     }
-    const increment = (threshold - cumulative[low]) / (cumulative[high] - cumulative[low]);
-    return (low + increment) * step;
+    return (low + high) / 2;
   };
 }
 
@@ -118,8 +117,8 @@ export default {
     dotTexture.needsUpdate = true;
 
     function createCloud(key) {
-      const { wavefunction, radialWeight } = ORBITALS[key];
-      const radialSample = radialDistribution(radialWeight);
+      const { wavefunction } = ORBITALS[key];
+      const radialSample = radialDistribution(key);
       const random = seededRandom(745399);
       const positions = new Float32Array(POINT_COUNT * 3);
       const colors = new Float32Array(POINT_COUNT * 3);
@@ -257,23 +256,33 @@ export default {
     }
 
     return {
-      connect({ canvas, camera, controls, settings, getValues, applyValues }) {
+      connect({ canvas, camera, controls, settings, getValues, applyValues, instrument }) {
         const rows = ['probeX', 'probeZ'].map(key => settings.querySelector('#setting-' + key).closest('.lab-setting'));
         probeUI = { camera, controls, rows, saved: new THREE.Vector3(), target: new THREE.Vector3() };
         const ray = new THREE.Raycaster();
-        let start;
-        canvas.addEventListener('pointerdown', event => {
-          start = event.isPrimary && event.button === 0 ? [event.clientX, event.clientY] : null;
-        });
-        canvas.addEventListener('pointercancel', () => { start = null; });
-        canvas.addEventListener('pointerup', event => {
-          const origin = start;
-          start = null;
-          if (!origin || getValues().view !== 'probe' || Math.hypot(event.clientX - origin[0], event.clientY - origin[1]) > 5) return;
+        function sample(event) {
           const rect = canvas.getBoundingClientRect();
           ray.setFromCamera(new THREE.Vector2(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height), camera);
           const hit = ray.intersectObject(slice, false)[0];
           if (hit) applyValues({ probeX: (2 * hit.uv.x - 1) * VIEW_RADIUS, probeZ: (2 * hit.uv.y - 1) * VIEW_RADIUS });
+        }
+        instrument({
+          name: '密度截面', object: slice, key: 'sliceY', axis: [0,0,1],
+          enabled: () => getValues().view !== 'probe',
+          hint: '拖动平移截面，点按进入取点测量',
+          onClick({hit}) {
+            applyValues({ view:'probe', ...(hit ? {
+              probeX:(2 * hit.uv.x - 1) * VIEW_RADIUS, probeZ:(2 * hit.uv.y - 1) * VIEW_RADIUS,
+            } : {}) });
+          },
+        });
+        instrument({
+          name: '取点探针', object: slice, enabled: () => getValues().view === 'probe',
+          anchor: () => probe.getWorldPosition(new THREE.Vector3()),
+          hint: '在截面上拖动，连续测量概率密度',
+          value: () => '(' + getValues().probeX.toFixed(1) + ', ' + getValues().probeZ.toFixed(1) + ') a₀',
+          onClick: ({event,hit}) => { if (hit) sample(event); },
+          onDrag: ({event}) => sample(event),
         });
       },
       update({ orbital, view, sliceY, probeX, probeZ }) {
@@ -325,7 +334,9 @@ export default {
         if (sliceNodeCircle.visible) sliceNodeCircle.scale.setScalar(Math.sqrt(1 - (sliceY / 2) ** 2));
         const readings = [
           { label: '轨道节点', value: ORBITALS[orbital].node },
-          { label: '理论平均半径', value: ORBITALS[orbital].meanRadius.toFixed(1) + ' a₀' },
+          { label: '理论平均半径（全空间）', value: ORBITALS[orbital].meanRadius.toFixed(1) + ' a₀' },
+          { label: 'r ≤ 12a₀ 内概率（解析积分）', value: (100 * radialCdf(orbital, VIEW_RADIUS)).toFixed(4) + '%' },
+          { label: '点云抽样方法', value: POINT_COUNT.toLocaleString('zh-CN') + ' 点 · 解析径向 CDF 反演' },
           { label: '截面上的节点', value: showSlice ? sliceNode(orbital, sliceY) : '开启截面查看' },
         ];
         if (isProbe) {

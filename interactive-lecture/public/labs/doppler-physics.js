@@ -1,6 +1,18 @@
-// Length and time units are chosen so the speed of sound is one.
+// Geometry is dimensionless: one model length is 100 m. The duration of one
+// model time unit is fixed by the actual speed of sound at the chosen temperature.
 export const emissionPeriod = 0.65;
 export const engineFrequency = 150;
+export const MODEL_LENGTH_METRES = 100;
+
+export function speedOfSound(celsius) {
+  if (!(Number.isFinite(celsius) && celsius > -273.15)) throw new RangeError('Temperature must be above absolute zero');
+  return Math.sqrt(1.4 * 287.052874 * (celsius + 273.15));
+}
+
+export function acousticScale(celsius) {
+  const soundSpeed = speedOfSound(celsius);
+  return { soundSpeed, metresPerUnit: MODEL_LENGTH_METRES, secondsPerUnit: MODEL_LENGTH_METRES / soundSpeed };
+}
 
 export function waveArrival(emission, sourceX, observerX, transverseDistance) {
   return emission + Math.hypot(sourceX - observerX, transverseDistance);

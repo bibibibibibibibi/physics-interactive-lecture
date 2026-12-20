@@ -1,4 +1,5 @@
 // SI units. Each exposure follows particles already transmitted by slit B.
+import { poissonUncertainty } from './measurement.js';
 export const TRIALS = 10000;
 const GAS_CONSTANT = 8.314462618;
 const TL_MOLAR_MASS = 0.20438;
@@ -51,4 +52,8 @@ export function correctedDensity(count, shots, rpm, temperature) {
   const beamDensity = count / (shots * TRIALS * bandwidth(rpm));
   // Centre-speed estimate within the finite transmission band.
   return beamDensity * meanSpeed / selectedSpeed(rpm);
+}
+
+export function densityUncertainty(count, shots, rpm, temperature) {
+  return correctedDensity(poissonUncertainty(count), shots, rpm, temperature);
 }

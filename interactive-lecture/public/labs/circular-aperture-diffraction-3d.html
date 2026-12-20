@@ -65,6 +65,7 @@
 <link rel="stylesheet" href="./lab-navigation.css">
 <link rel="stylesheet" href="./lab-workspace.css">
 <link rel="stylesheet" href="./standalone-observation.css">
+<link rel="stylesheet" href="./lab-instruments.css">
 </head>
 <body class="lab-3d">
 <section class="lab-webgl-fallback" id="lab-webgl-fallback" hidden>
@@ -1175,6 +1176,9 @@ function updateProbe() {
 function setProbeOpen(open) {
   const button = $('probe-toggle');
   probeView.hidden = !open;
+  for (const control of document.querySelectorAll('.instrument-toggle,.instrument-points,.instrument-handle')) {
+    control.hidden = open || (control.classList.contains('instrument-points') && document.querySelector('.instrument-toggle').getAttribute('aria-pressed') !== 'true');
+  }
   $('probe-reading').hidden = probeAxis.hidden = probeFeature.hidden = !open;
   $('btnPause').hidden = open;
   document.querySelector('[data-lab-view-controls]').hidden = open;
@@ -1327,7 +1331,7 @@ function tick(){
     w.mat.opacity = 0.15 * fout;
     w.edgeMat.opacity = 0.4 * fout;
   }
-  controls.update();
+  if (controls.enabled) controls.update();
   if (probeView.hidden) { camera.updateMatrixWorld();placeHandles?.();renderer.render(scene,camera); }
 }
 
@@ -1365,7 +1369,7 @@ connectLabWorkspace({camera, controls, onResize(width, height){
   updateFraming();
 }});
 
-const placeHandles = document.body.classList.contains('expfull') ? null : apertureHandles(THREE,{viewport,camera,controls,state,railY:RAIL_TOP,axisY:AXIS_Y,screenZ:screenZnow});
+const placeHandles = document.body.classList.contains('expfull') ? null : apertureHandles(THREE,{viewport,camera,controls,state,railY:RAIL_TOP,axisY:AXIS_Y,screenZ:screenZnow,iris:aperture,screenGroup,screenScale:F_PER_M});
 const chartObserver = new ResizeObserver(entries => {
   for (const { target, contentRect } of entries) {
     if (!contentRect.width || !contentRect.height) continue;

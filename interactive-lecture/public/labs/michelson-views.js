@@ -6,7 +6,7 @@ function button(label, className) {
   return el;
 }
 
-export function connectMichelsonViews(THREE, { viewport, canvas, camera, controls, data, getValues, applyValues, invalidate }, bench, screen, paths) {
+export function connectMichelsonViews(THREE, { viewport, instrument, camera, controls, data, getValues, applyValues, invalidate }, bench, screen, paths) {
   const stage = viewport.closest('.lab-workspace-stage');
   document.body.classList.add('michelson-lab');
   const toolbar = document.createElement('div');
@@ -177,59 +177,31 @@ export function connectMichelsonViews(THREE, { viewport, canvas, camera, control
     if (event.target === viewport && view === 'plan' && event.key.startsWith('Arrow')) event.stopImmediatePropagation();
   }, true);
 
-  const ray = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  function pick(event) {
-    const rect = canvas.getBoundingClientRect();
-    pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height);
-    ray.setFromCamera(pointer, camera);
-    return ray.intersectObjects([bench.micrometer, screen], true)[0];
-  }
-  let drag;
-  let screenTap;
-  canvas.addEventListener('pointerdown', event => {
-    screenTap = null;
-    if (!event.isPrimary || event.button !== 0) return;
-    const hit = pick(event);
-    if (!hit) return;
-    if (hit.object === screen) {
-      screenTap = { x: event.clientX, y: event.clientY, uv: hit.uv, id: event.pointerId };
-      return;
-    }
-    event.stopImmediatePropagation();
-    canvas.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, x: event.clientX, d: getValues().displacement };
-    canvas.style.cursor = 'ew-resize';
-  }, true);
-  canvas.addEventListener('pointermove', event => {
-    if (drag && event.pointerId === drag.id) {
-      event.stopImmediatePropagation();
-      const offset = (event.clientX - drag.x) * getValues().wavelength / 100000;
-      applyValues({ displacement: drag.d + offset });
-    } else if (!event.buttons && event.pointerType === 'mouse') {
-      const hit = pick(event);
-      canvas.style.cursor = hit ? hit.object === screen ? 'crosshair' : 'ew-resize' : '';
-    }
-  }, true);
-  function finish(event) {
-    if (drag?.id === event.pointerId) {
-      event.stopImmediatePropagation();
-      drag = null;
-      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
-      canvas.style.cursor = '';
-    } else if (event.type === 'pointerup' && screenTap?.id === event.pointerId && Math.hypot(event.clientX - screenTap.x, event.clientY - screenTap.y) < 5) {
-      applyValues({ probeX: (screenTap.uv.x - 0.5) * 6, probeY: (screenTap.uv.y - 0.5) * 6 });
-      // OrbitControls releases its active pointer in this event before the view is hidden.
-      requestAnimationFrame(() => {
-        setView('screen');
-        detector.querySelector('canvas').focus({ preventScroll: true });
-      });
-    }
-    screenTap = null;
-  }
-  canvas.addEventListener('pointerup', finish, true);
-  canvas.addEventListener('pointercancel', finish, true);
-  canvas.addEventListener('lostpointercapture', () => { drag = null; });
+  instrument({
+    object: bench.micrometer, name: '微分头', key: 'displacement',
+    hint: '左右转动微分头，按住 Shift 慢调',
+    pixels: () => 300000 / getValues().wavelength,
+    value: () => getValues().displacement.toFixed(5) + ' μm',
+  });
+  instrument({
+    object: bench.moving, name: 'M₁ 镜架',
+    enabled: () => getValues().pattern === 'stripes',
+    hint: '横拖调水平倾角，竖拖调竖直倾角',
+    value: () => [getValues().tiltX,getValues().tiltY].map(x => x.toFixed(2)).join(' / ') + ' mrad',
+    onStart: () => ({ x: getValues().tiltX, y: getValues().tiltY }),
+    onDrag({start, dx, dy, event}) {
+      const scale = event.shiftKey ? .0005 : .003;
+      applyValues({ tiltX: start.x + dx * scale, tiltY: start.y - dy * scale });
+    },
+  });
+  instrument({
+    object: screen, name: '测光屏', hint: '点按选取测光位置并放大条纹', exact: true,
+    onClick({hit}) {
+      if (hit) applyValues({ probeX: (hit.uv.x - 0.5) * 6, probeY: (hit.uv.y - 0.5) * 6 });
+      setView('screen');
+      detector.querySelector('canvas').focus({ preventScroll: true });
+    },
+  });
   function showPhase(key) {
     if (lastPhase === key) return;
     lastPhase = key;

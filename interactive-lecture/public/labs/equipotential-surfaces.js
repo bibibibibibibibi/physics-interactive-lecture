@@ -2,6 +2,7 @@ import { createLabel, createTube } from './lab-visuals.js';
 import { connectEquipotentialDrag } from './equipotential-drag.js';
 import { createEquipotentialFieldLines } from './equipotential-field-lines.js';
 import { connectEquipotentialMeasurements } from './equipotential-measurements.js';
+import { gradientConsistency, tipAveragedPotential } from './equipotential-numerics.js';
 
 const K = 8.9875517923;
 const LIMIT = 3.5;
@@ -43,7 +44,7 @@ export function potentialAt(x, y, z, charges) {
   return value;
 }
 
-function fieldAt(x, y, z, charges) {
+export function fieldAt(x, y, z, charges) {
   let ex = 0;
   let ey = 0;
   let ez = 0;
@@ -257,7 +258,7 @@ export default {
   title: '等势面与电场方向',
   summary: '拖动电荷与探针，对照等势线、电场线和两点电势差。',
   task: '选「沿等势线」预设，用探针在同一条等势线上选 A、B 两点比较电势差。再试「径向比较」，把探针沿电场方向移动，观察电势怎样变化。',
-  model: '真空中同轴点电荷的叠加场，取无穷远电势为零。拖动任一电荷会对称改变间距，同一倍率作用于各个电荷。曲面与截线由电势方程求解，电场线沿局部电场积分。探针距电荷不足 0.18 m 时暂停读数。',
+  model: '真空中同轴点电荷的叠加场，取无穷远电势为零。拖动任一电荷会对称改变间距，同一倍率作用于各个电荷。曲面与截线由电势方程求解，电场线沿局部电场积分。无源探头用球面六点与中心的七点格式模拟直径 4 cm 探头的空间平均，不改变源电荷分布；另列点模型电势及 −∇V 与解析电场的数值一致性。探针距电荷不足 0.18 m 时暂停读数。',
   legend: [
     { color: '#ffad79', label: '正电势面及截线' },
     { color: '#82bfff', label: '负电势面及截线' },
@@ -385,7 +386,7 @@ export default {
       object.geometry = geometry;
     };
 
-    function connect({ canvas, camera, controls, viewport, settings, data, getValues, applyValues, invalidate }) {
+    function connect({ canvas, camera, instrument, viewport, settings, data, getValues, applyValues, invalidate }) {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
       css.href = './equipotential-measurements.css';
@@ -434,7 +435,7 @@ export default {
       bar.append(dragHint);
       viewport.before(bar);
       connectEquipotentialDrag({
-        THREE, canvas, camera, controls, probe, chargeGroups: spheres.map(item => item.group), getValues, applyValues,
+        THREE, canvas, camera, instrument, probe, chargeGroups: spheres.map(item => item.group), getValues, applyValues,
         probePoint(point) {
           const values = getValues();
           const axis = SLICE_AXIS[values.section];
@@ -460,7 +461,7 @@ export default {
       measurement = connectEquipotentialMeasurements({
         THREE, scene, host: measurementHost,
         getProbe: () => probe.position.toArray(),
-        getPotential: point => tooClose(point, charges) ? null : potentialAt(...point, charges),
+        getPotential: point => tooClose(point, charges) ? null : tipAveragedPotential(point, charges, potentialAt),
         getFieldKey: () => activeKey,
         invalidate,
       });
@@ -576,11 +577,15 @@ export default {
         rows.push({ label: '截线电势 |V|', value: sectionLevels.map(value => value.toFixed(1)).join(' / ') + ' V' });
       }
       if (close) return [...rows, { label: '探针读数', value: '距点电荷过近' }];
+      const tipPotential = tipAveragedPotential([x, y, z], charges, potentialAt);
+      const gradient = gradientConsistency([x, y, z], charges, potentialAt, fieldAt);
       return [
         ...rows,
-        { label: '探针电势 V', value: `${potential.toFixed(2)} V` },
+        { label: '点模型电势 V', value: `${potential.toFixed(2)} V` },
+        { label: '2 cm 无源探头平均电势', primary: true, value: `${tipPotential.toFixed(2)} V` },
         { label: '场强 |E|', value: `${strength.toFixed(2)} V/m` },
         { label: '场强分量 (Eₓ, Eᵧ, E_z)', value: `(${components.map(component => component.toFixed(2)).join(', ')}) V/m` },
+        { label: '数值微分一致性 |−∇V−E| / |E|', value: gradient.relative.toExponential(2) },
       ];
     } };
   },

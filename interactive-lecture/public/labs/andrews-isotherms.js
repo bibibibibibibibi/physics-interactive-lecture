@@ -5,6 +5,7 @@ import { connectPistonDrag } from './piston-drag.js';
 import { minV, maxV, firstDropsFraction, pistonPosition, createStroke } from './andrews-stroke.js';
 import { createStrokeTrace } from './andrews-trace.js';
 import { connectHandwheel } from './andrews-handwheel.js';
+import { quantize } from './measurement.js';
 
 const cold = 16.85, hot = 40, dense = 0.60;
 const presets = { low: cold, near: 30.8, critical: criticalTemperature, high: hot };
@@ -30,7 +31,7 @@ export default {
   id: 'andrews-isotherms',
   presentation: { environment:false },
   camera: { position: [2.80, 1.82, 8.65], target: [0.01, 0.15, 0.05], zoom: 1.17, framingAspect: 0.90 },
-  task: '在 16.85 °C 下压缩蒸气。活塞第一次停住时看管底，再点“继续压缩”。从第一批液滴出现到最后一点蒸气消失，压强怎样变化？反向膨胀，再观察一次。把浴温升到临界温度，比较两条等温线。',
+  task: '在 16.85 °C 下压缩蒸气。活塞第一次停住时看管底，再点“继续压缩”。从第一批液滴出现到最后一点蒸气消失，压强怎样变化？反向膨胀，再观察一次。上下拖动恒温浴旋钮改变浴温，再选临界温度，比较两条等温线。',
   model: '装置采用上置隔离活塞的教学剖面。顺时针转动手轮，油路推动活塞压缩样品；外侧夹套由恒温浴循环供水。观察管的口径和液滴经过放大，便于观察相界面。密闭管内有固定物质的量的 CO₂，模拟过程足够缓慢，各状态处于平衡。压强、曲线和液相体积由范德瓦耳斯方程、麦克斯韦等面积条件与杠杆定则给出。临界尺度取 304.1282 K、7.3773 MPa，横坐标 v = Vₘ / Vc 使用模型临界摩尔体积。数据栏另列 Span–Wagner 式（3.13）给出的 CO₂ 参考饱和压强，供比较模型偏差。\n展示温度为 5 至 50 °C。在三相点温度（约 −56.6 °C）以下，从稀薄蒸气等温压缩会先遇到气固相界。CO₂ 本身无色，管内颜色深浅表示密度。画面选取少量 O–C–O 分子，放大、减速显示它们的热运动。活塞停住时，气相分子仍在运动。单相流体变得致密时，自由飞行的示踪逐渐淡出。管底液滴的形状和铺展过程为教学示意。',
   controls: [
     { key: 'route', label: '实验路线', value: 'isotherm', options: [
@@ -102,11 +103,23 @@ export default {
         panel = createAndrewsPanel({ ...api, initialPlot: entryPlot, minV, maxV, temperatureLabel, detour, seek, setVolume, moveVolume, start,
           showTracers: visible => { cell.setTracers(visible); api.invalidate(); },
           resume: () => start(direction), finish: () => seek(direction > 0 ? 1 : 0), stop: () => seek(position) });
-        connectPistonDrag({ THREE, piston: cell, camera: api.camera, canvas: api.canvas, controls: api.controls,
-          min: minV, max: maxV, step: 0.001, activeClass: 'andrews-dragging',
+        const value = () => (current.v * criticalVolume).toFixed(2) + ' cm³/mol · ' + phaseNames[current.phase];
+        connectPistonDrag({ ...api, THREE, piston: cell, value,
+          min: minV, max: maxV, step: 0.001, hold: () => api.setPlaying(false),
           getVolume: () => isDetour() ? null : current?.v, move: moveVolume });
-        connectHandwheel({ ...api, THREE, wheel:cell.wheel, radiansPerVolume:cell.wheelRadiansPerVolume,
-          minV, maxV, getVolume:() => isDetour() ? null : current?.v, moveVolume });
+        connectHandwheel({ ...api, THREE, wheel: cell.wheel, radiansPerVolume: cell.wheelRadiansPerVolume,
+          minV, maxV, getVolume: () => isDetour() ? null : current?.v, moveVolume, value });
+        api.instrument({
+          name: '恒温浴旋钮', hint: '上下拖动调浴温，保持体积不变', object: cell.bath,
+          anchor: () => cell.knob.localToWorld(new THREE.Vector3(0, 0, 0.08)),
+          axis: [0, 1, 0], enabled: () => !isDetour(),
+          value: () => temperatureLabel(current.celsius) + ' °C',
+          onStart() { api.setPlaying(false); return bathTemperature; },
+          onDrag({ start, delta }) {
+            const temperature = clamp(Math.round((start + delta / 5) * 10) / 10, 5, 50);
+            if (temperature !== bathTemperature) api.applyValues({ bath: 'custom', temperature });
+          },
+        });
       },
       reset() { signature = null; checkpoint = null; position = 0; direction = 1; parkPiston = true; },
       update(values) {
@@ -165,11 +178,13 @@ export default {
         panel.show({ curve, state: current, position, leg, phase, playing, direction, checkpoint,
           strokeTrace: isDetour() ? null : trace.sample() });
         return [
-          { label: '体系压强', primary: true, value: current.pressure.toFixed(3) + ' MPa' },
+          { label: '体系压强（模型）', primary: true, value: current.pressure.toFixed(3) + ' MPa' },
+          { label: '压力表读数（分度 0.005 MPa）', value: quantize(current.pressure, 0.005).toFixed(3) + ' MPa' },
           { label: '恒温浴温度', value: temperatureLabel(current.celsius) + ' °C' },
           { label: '当前状态', value: phase },
           { label: '约化体积 Vₘ / Vc', value: current.v.toFixed(4) },
           { label: '模型摩尔体积', value: (current.v * criticalVolume).toFixed(2) + ' cm³/mol' },
+          { label: '体积尺读数（分度 0.01 cm³/mol）', value: quantize(current.v * criticalVolume, 0.01).toFixed(2) + ' cm³/mol' },
           { label: '液相物质的量占比', value: mol == null ? '不区分气液' : (100 * mol).toFixed(1) + '%' },
           { label: '液相体积占比', value: height == null ? '不区分气液' : (100 * height).toFixed(1) + '%' },
           { label: '模型的饱和压强', value: curve.coexistence ? curve.coexistence.pressure.toFixed(3) + ' MPa' : '无两相平台' },

@@ -3,6 +3,21 @@ const nR = 0.25 * 8.31446261815324;
 const heatCapacityV = 1.5 * nR;
 const gammaMinusOne = 2 / 3;
 
+export function energyBalance({ heat, work, deltaU }) {
+  return heat - work - deltaU;
+}
+
+export function integrateProcessWork(start, mode, target, steps = 2000) {
+  let area = 0;
+  let previous = sampleProcess(start, mode, target, 0);
+  for (let i = 1; i <= steps; i++) {
+    const next = sampleProcess(start, mode, target, i / steps);
+    area += (previous.pressure + next.pressure) * (next.volume - previous.volume) / 2;
+    previous = next;
+  }
+  return area;
+}
+
 function gasState(volume, temperature) {
   return { volume, temperature, pressure: nR * temperature / volume, internalEnergy: heatCapacityV * temperature };
 }

@@ -11,6 +11,8 @@ const VISIBLE_TRANSFER = 0.002;
 
 export function createInductionDynamics(initialDistance) {
   const physics = createInductionPhysics();
+  const capacitance = physics.solve({ distance: initialDistance, netCharge: 0 }).capacitance; // nC/V
+  const resistance = RELAXATION_TIME / (capacitance * 1e-9); // Ω
   let previousPresence;
   let inverseDistance;
   let travel;
@@ -71,7 +73,9 @@ export function createInductionDynamics(initialDistance) {
     }
     const sourceOpacity = Math.max(0, Math.min(1, (EXIT_DISTANCE - distance) / (EXIT_DISTANCE - MAX_DISTANCE)));
     return {
-      solution, distance, sourceOpacity,
+      solution, distance, sourceOpacity, capacitance, resistance,
+      relaxationTime: RELAXATION_TIME,
+      groundCurrent: grounded ? drive / RELAXATION_TIME : 0, // nC/s = nA
       traveling: Boolean(travel),
       settling: netCharge !== target,
       direction: Math.sign(target - netCharge),

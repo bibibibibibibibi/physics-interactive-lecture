@@ -6,9 +6,9 @@
 <title>圆孔的夫琅禾费衍射 · 艾里图样 | 3D 交互模拟 v3.1（含实验记录）</title>
 
 <!-- KaTeX（defer，与 three 模块互不阻塞）：CSS + katex.min.js + auto-render -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="/learn/vendor/katex/katex.min.css">
+<script defer src="/learn/vendor/katex/katex.min.js"></script>
+<script defer src="/learn/vendor/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 
 <style>
@@ -292,7 +292,7 @@
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
+{"imports":{"three":"/weblec/sp5/vendor/three.module.js","three/addons/":"/weblec/sp5/vendor/addons/"}}
 </script>
 
 <script type="module">
@@ -1306,7 +1306,7 @@ function tick(){
     w.mat.opacity = 0.15 * fout;
     w.edgeMat.opacity = 0.4 * fout;
   }
-  controls.update();
+  if (controls.enabled) controls.update();
   renderer.render(scene, camera);
 }
 
@@ -1334,6 +1334,11 @@ rebuildSurface();   // 强度曲面（单点极坐标 / 双点笛卡尔）
     setTimeout(() => { fmtD(parseFloat(dv)); onParam(); expRecord(); }, 200 + k * 130));
 })();
 
+import { connectAperture } from '/labs/aperture-instrument.js';
+if (!document.body.classList.contains('expfull')) {
+  connectAperture(THREE, { viewport:document.body, camera, controls, state, axisY:AXIS_Y,
+    screenZ:screenZnow, iris:aperture, screenGroup, screenScale:F_PER_M });
+}
 renderer.setAnimationLoop(tick);
 </script>
 </body>

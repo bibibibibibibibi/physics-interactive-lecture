@@ -1,3 +1,4 @@
+import { slideOnX } from './field-instrument.js';
 import { createInductionDynamics, MIN_DISTANCE, MAX_DISTANCE } from './electrostatic-induction-dynamics.js';
 import { createInductionScene } from './electrostatic-induction-scene.js';
 
@@ -26,79 +27,9 @@ function endSigns(charges) {
   return `左端${sign(left.density)} · 右端${sign(right.density)}`;
 }
 
-function bindSourceDrag({ THREE, canvas, camera, controls, source, getValues, moveSource }) {
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  const center = new THREE.Vector3();
-  const projection = new THREE.Vector3();
-  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-  const hit = new THREE.Vector3();
-  let active;
-
-  function getPointer(event) {
-    const bounds = canvas.getBoundingClientRect();
-    pointer.set(
-      2 * (event.clientX - bounds.left) / bounds.width - 1,
-      1 - 2 * (event.clientY - bounds.top) / bounds.height,
-    );
-    camera.updateMatrixWorld();
-    raycaster.setFromCamera(pointer, camera);
-    return bounds;
-  }
-
-  function hitsSource(event) {
-    if (getValues().presence !== 'present') return false;
-    const bounds = getPointer(event);
-    source.getWorldPosition(center);
-    projection.copy(center).project(camera);
-    const pixels = Math.hypot((pointer.x - projection.x) * bounds.width / 2, (pointer.y - projection.y) * bounds.height / 2);
-    return projection.z >= -1 && projection.z <= 1 && (
-      pixels <= (event.pointerType === 'touch' ? 21 : 13)
-      || raycaster.intersectObject(source, true).some(({ object }) => object.isMesh)
-    );
-  }
-
-  canvas.addEventListener('pointerdown', event => {
-    if (active) { event.stopImmediatePropagation(); return; }
-    if (!event.isPrimary || event.button !== 0 || !hitsSource(event)) return;
-    if (Math.abs(raycaster.ray.direction.z) < 0.16 || !raycaster.ray.intersectPlane(plane, hit)) return;
-    active = { pointerId: event.pointerId, x: hit.x, distance: getValues().distance, enabled: controls.enabled };
-    controls.enabled = false;
-    canvas.setPointerCapture(event.pointerId);
-    canvas.style.cursor = 'grabbing';
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  }, true);
-
-  canvas.addEventListener('pointermove', event => {
-    if (!active) {
-      if (event.pointerType === 'mouse' && !event.buttons) canvas.style.cursor = hitsSource(event) ? 'ew-resize' : '';
-      return;
-    }
-    if (active.pointerId !== event.pointerId) return;
-    event.stopImmediatePropagation();
-    getPointer(event);
-    if (raycaster.ray.intersectPlane(plane, hit)) moveSource(active.distance + active.x - hit.x);
-  }, true);
-
-  function end(event) {
-    if (!active || (event.pointerId !== undefined && event.pointerId !== active.pointerId)) return;
-    const { pointerId, enabled } = active;
-    active = null;
-    controls.enabled = enabled;
-    if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
-    canvas.style.cursor = '';
-  }
-  canvas.addEventListener('lostpointercapture', end);
-  canvas.addEventListener('pointerleave', () => { if (!active) canvas.style.cursor = ''; });
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
-  window.addEventListener('blur', end);
-}
-
 export default {
   id: 'electrostatic-induction',
-  task: '习题 6-2。M 在左侧时，先观察中性导体 N 的近端和远端。合上左端开关，追踪接地线上的电子，再看 N 的净电荷和电势如何达到平衡。',
+  task: '习题 6-2。拖动负电球 M，观察中性导体 N 的近端和远端。点击红色手柄合上接地开关，追踪接地线上的电子，再看 N 的净电荷和电势如何达到平衡。',
   model: '题图的左正右负对应合闸前。椭球模型中，负球 M 留在近处时，接地平衡后的 N 近端正电荷较密、远端较稀。接地动画用等效电阻放慢电子转移，平衡时 N 的电势为零。断开开关后，N 保留当时的净电荷。',
   legend: [
     { color: '#ffad79', label: '正表面电荷' },
@@ -138,6 +69,10 @@ export default {
         { label: '正表面电荷合计', value: showCharge(charge.positiveCharge) },
         { label: '负表面电荷合计', value: showCharge(charge.negativeCharge) },
         { label: '接地状态', value: values.ground === 'closed' ? (values.contact === 'left' ? '左端接地' : '右端接地') : '与大地断开' },
+        { label: '导体对地电容（数值解）', value: state.capacitance.toFixed(3) + ' nF' },
+        { label: '等效接地电阻', value: (state.resistance / 1e6).toFixed(2) + ' MΩ' },
+        { label: 'RC 弛豫时间', value: state.relaxationTime.toFixed(2) + ' s' },
+        { label: '接地线电荷流 dQ/dt', value: (values.ground === 'closed' ? state.groundCurrent.toFixed(3) : '0.000') + ' nA' },
         { label: '电子迁移', value: state.direction === 0 ? '无跨接地线转移' : (state.direction > 0 ? 'N → 大地' : '大地 → N') },
       ];
     }
@@ -177,7 +112,8 @@ export default {
     }
 
     return {
-      connect({ canvas, camera, controls, viewport, settings, getValues, applyValues }) {
+      connect(api) {
+        const { viewport, settings, getValues, applyValues, instrument } = api;
         apply = applyValues;
         reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const styles = document.createElement('link');
@@ -237,11 +173,26 @@ export default {
           comparison.scrollIntoView({ block: 'nearest' });
         });
         settings.addEventListener('input', stopDemonstration, true);
-        bindSourceDrag({ THREE, canvas, camera, controls, source: display.source, getValues, moveSource(distance) {
-          stopDemonstration();
-          const bounded = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, distance));
-          applyValues({ distance: bounded });
-        } });
+        instrument({
+          name: '负电球 M', hint: '左右拖动，改变 M 与 N 的距离', object: display.chargeBody, key: 'distance',
+          enabled: () => getValues().presence === 'present' && !state?.traveling,
+          onStart({event}) {
+            stopDemonstration();
+            const distance = getValues().distance;
+            const slide = slideOnX(THREE, api, display.chargeBody.getWorldPosition(new THREE.Vector3()), event);
+            return drag => distance - slide(drag);
+          },
+          onDrag: drag => applyValues({distance: drag.start(drag)}),
+          value: () => '中心距 ' + getValues().distance.toFixed(2) + ' m',
+        });
+        const activeSwitch = () => display.wires[getValues().contact];
+        instrument({
+          name: '接地开关', hint: '点击红色手柄切换接地状态',
+          object: () => activeSwitch().controls,
+          anchor: () => activeSwitch().grip.getWorldPosition(new THREE.Vector3()),
+          onClick: () => panel.switch.click(),
+          value: () => getValues().ground === 'closed' ? '已接地' : '已断开',
+        });
       },
       reset() {
         stopDemonstration();

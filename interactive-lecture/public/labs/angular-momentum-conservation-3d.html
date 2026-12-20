@@ -112,6 +112,7 @@
 <link rel="stylesheet" href="/labs/lab-navigation.css">
 <link rel="stylesheet" href="/labs/lab-workspace.css">
 <link rel="stylesheet" href="./standalone-observation.css">
+<link rel="stylesheet" href="./lab-instruments.css">
 </head>
 <body class="lab-3d">
 <section class="lab-webgl-fallback" id="lab-webgl-fallback" hidden>
@@ -1049,7 +1050,7 @@ function tick() {
   sampleChart(frameDt);
   if (!S.paused || chartDirty) { drawChart(); chartDirty = false; }
 
-  controls.update();
+  if (controls.enabled) controls.update();
   camera.updateMatrixWorld();
   instrument?.update(dt, oldAngle);
   renderer.render(scene, camera);
@@ -1098,7 +1099,7 @@ connectLabWorkspace({
     camera.updateProjectionMatrix();
   },
 });
-if (!document.body.classList.contains('expfull')) instrument=rotationInstrument(THREE,{scene,rotor,camera,controls,state:S});
+if (!document.body.classList.contains('expfull')) instrument=rotationInstrument(THREE,{scene,rotor,camera,controls,state:S,weights:[armR.dumb,armL.dumb],setPaused});
 const chartsObserver = new ResizeObserver(entries => {
   for (const entry of entries) {
     if (entry.contentRect.width <= 0) continue;

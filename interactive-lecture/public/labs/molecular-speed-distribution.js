@@ -2,7 +2,7 @@ import { fieldInstrument } from './field-instrument.js';
 import { createDetector, line } from './optics-detector.js';
 import { createSpeedSelector } from './molecular-speed-scene.js';
 import {
-  TRIALS, bandwidth, correctedDensity, maxwellDensity, mostProbableSpeed, sampleCount, selectedSpeed,
+  TRIALS, bandwidth, correctedDensity, densityUncertainty, maxwellDensity, mostProbableSpeed, sampleCount, selectedSpeed,
 } from './molecular-speed-physics.js';
 
 const minRpm = 100;
@@ -142,7 +142,7 @@ export default {
     { color: '#63f8c8', label: '中心速率粒子' },
     { color: '#ffb06d', label: '其他入射粒子' },
   ],
-  task: '在 450 r/min 下测量一次。分子从 B 飞到 C 时，第二个狭缝恰好转过多少角度？再自动扫描，比较原始计数和校正分布的峰位。升高炉温后重新扫描，观察峰位怎样移动。',
+  task: '上下拖动选速盘调节转速，在 450 r/min 下点击接收片 D 测量一次。分子从 B 飞到 C 时，第二个狭缝恰好转过多少角度？再自动扫描，比较原始计数和校正分布的峰位。升高炉温后重新扫描，观察峰位怎样移动。',
   model: '束线按教材图 12-9 布置。剖视图移去了部分箱壁，测量时装置处于真空中。铊炉内的蒸气处于热平衡，逸出后在真空中自由飞行。双盘相距 ℓ = 0.20 m，两缝错开 θ = 2°，各缝全角宽 0.16°。当飞行时间 ℓ/v 等于圆盘转过错角的时间 θ/ω 时，中心速率 v₀ = ωℓ/θ。模拟取主透射带。动画放大错角、缝宽和粒子，放慢运动以展示筛选过程。\n每批从已通过 B 的逸出束中随机抽取一万个粒子。快粒子更容易逸出，束内速率密度为 vf(v)/〈v〉。用屏上接收比例除以等效带宽，再乘以 〈v〉/v₀，可估计炉内密度 f(v₀)。接收片上的沉积斑按当前温度与转速下的累计计数示意。这里 〈v〉 按炉温和铊的摩尔质量计算。每个测量点都保留了随机计数的波动。',
   controls: [
     { key: 'rpm', label: '圆盘转速', min: minRpm, max: maxRpm, step: stepRpm, value: 450, unit: 'r/min' },
@@ -216,10 +216,12 @@ export default {
           { label: '等效带宽', value: bandwidth(values.rpm).toFixed(1) + ' m/s' },
           { label: '屏上累计计数', value: row ? row.count + ' / ' + (row.shots * TRIALS).toLocaleString('zh-CN') : '待测量' },
           { label: '校正概率密度', value: row ? correctedDensity(row.count, row.shots, row.rpm, values.temperature).toExponential(2) + ' s/m' : '待测量' },
+          { label: '计数统计标准差（1σ）', value: row ? '± ' + densityUncertainty(row.count, row.shots, row.rpm, values.temperature).toExponential(2) + ' s/m' : '待测量' },
+          { label: '计数不确定度来源', value: row ? 'Poisson √N；未含系统误差' : '—' },
           { label: '理论最概然速率', value: mostProbableSpeed(values.temperature).toFixed(1) + ' m/s' },
         ];
       },
-      connect({ viewport, settings, data, controls, applyValues, invalidate }) {
+      connect({ viewport, settings, data, controls, applyValues, invalidate, instrument }) {
         controls.maxPolarAngle = Math.PI * 0.53;
         const shell = document.createElement('button');
         shell.type = 'button';
@@ -256,6 +258,24 @@ export default {
           sample();
           applyValues({});
         }
+        function interruptScan() {
+          if (timer !== null) { stopScan(); refresh(); }
+        }
+        instrument({
+          name: '选速电机', hint: '上下拖动调节双盘转速，每格 50 r/min', axis: [0, 1, 0],
+          object: () => cutaway ? [...apparatus.rotors, apparatus.motor] : apparatus.motor,
+          anchor: () => (cutaway ? apparatus.rotors[1] : apparatus.motor).getWorldPosition(new THREE.Vector3()),
+          key: 'rpm', pixels: 208, onStart: interruptScan,
+          value: () => values.rpm + ' r/min · ' + selectedSpeed(values.rpm).toFixed(0) + ' m/s',
+        });
+        instrument({
+          name: '炉温调节', hint: '上下拖动改变炉温，按炉温分组记录', object: apparatus.furnace,
+          key: 'temperature', pixels: 220, axis: [0, 1, 0], enabled: () => cutaway, onStart: interruptScan,
+        });
+        instrument({
+          name: '接收片 D', hint: '点击采集一批，重复点击累加', object: apparatus.collector,
+          enabled: () => cutaway && timer === null, onClick: measure,
+        });
         function scanTick() {
           scanningStep = true;
           applyValues({ rpm: nextRpm });

@@ -229,10 +229,10 @@ export function createAngularPanel(api, actions) {
       parameterToggle.textContent=skater ? '步骤' : '参数';
       parameterHeading.textContent=skater ? '观察步骤' : '实验参数';
       task.textContent=skater
-        ? '先看展臂时的角速度，点「收臂」看转速和角动量。再点「展臂」，观察转速是否回到起点。'
+        ? '向身体方向拖动手臂，观察转速和角动量。再向外拖动，观察转速是否回到起点。'
         : labTask;
-      pointerHint.textContent=skater ? '拖动旋转 · 滚轮缩放' : '拖动配重调半径 · 拖动空处转视角';
-      touchHint.textContent=skater ? '单指旋转 · 双指缩放' : '拖动配重调半径 · 双指缩放';
+      pointerHint.textContent=skater ? '拖动手臂调姿态 · 拖动空处转视角' : '拖动配重调半径 · 拖动空处转视角';
+      touchHint.textContent=skater ? '拖动手臂调姿态 · 双指缩放' : '拖动配重调半径 · 双指缩放';
     },
     configure(values) {
       labConfig=values;

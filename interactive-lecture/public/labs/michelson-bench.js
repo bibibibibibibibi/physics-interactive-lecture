@@ -306,5 +306,5 @@ export function createMichelsonBench(THREE, scene) {
   setMirror(0,0,0);
   function setPattern(pattern) { lensStand.visible=pattern==='rings'; }
   setPattern('stripes');
-  return {setMirror, setPattern, screenXSpan:1.49, screenZ, micrometer};
+  return {setMirror, setPattern, screenXSpan:1.49, screenZ, micrometer, moving};
 }

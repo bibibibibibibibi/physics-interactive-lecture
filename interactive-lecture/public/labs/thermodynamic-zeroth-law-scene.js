@@ -270,6 +270,7 @@ export function createZerothLawScene({ THREE, scene, renderer }) {
   immersion.position.y = lifted;
   bridge.position.set(0, parkedY, parkedZ);
   let phase = 0;
+  let guidedX = null;
   const contactX = contact => contact === 'a' ? -sampleOffset : contact === 'b' ? sampleOffset : 0;
   const reaches = (object, axis, target) => Math.abs(object.position[axis] - target) < 0.002;
   function readyForContact(contact) {
@@ -294,10 +295,13 @@ export function createZerothLawScene({ THREE, scene, renderer }) {
     updateB(state.temperatureB);
     let changed = false;
     const measuring = contact === 'a' || contact === 'b';
-    const targetX = contactX(contact);
+    const targetX = guidedX ?? contactX(contact);
     const aligned = reaches(carriage, 'x', targetX);
     changed = moveTo(immersion, 'y', measuring && aligned ? lowered : lifted, 2.3, dt) || changed;
-    if (immersion.position.y > lifted - 0.01) {
+    if (guidedX !== null && reaches(immersion, 'y', lifted)) {
+      changed = changed || carriage.position.x !== guidedX;
+      carriage.position.x = guidedX;
+    } else if (immersion.position.y > lifted - 0.01) {
       changed = moveTo(carriage, 'x', targetX, 4.8, dt) || changed;
     }
     const coupled = contact === 'ab';
@@ -333,5 +337,7 @@ export function createZerothLawScene({ THREE, scene, renderer }) {
     for (const resource of resources) resource.dispose();
     scene.remove(apparatus);
   }
-  return { update, dispose, hitTargets, readyForContact };
+  return { update, dispose, hitTargets, readyForContact, carriage, sampleOffset,
+    guideProbe(x) { guidedX = x; },
+  };
 }
