@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Nonzero volume charge density. Normalize the magnitude to its surface value.
+\begin{tikzpicture}[x=1.86cm,y=3.3cm]
+  \draw[fig axis] (0,0) -- (4.78,0) node[below] {$u=r/R$};
+  \draw[fig axis] (0,0) -- (0,1.25) node[above right] {$|E|/|E(R)|$};
+  \node[below left] at (0,0) {$0$};
+  \draw[fig guide] (0,1) node[left] {$1$} -- (1,1) -- (1,0) node[below] {$1$};
+  \draw[fig guide] (0,.5) node[left] {$\tfrac12$} -- (2,.5) -- (2,0) node[below] {$2$};
+  \draw[fig guide] (.5,.5) -- (.5,0) node[below] {$\tfrac12$};
+  \draw[fig guide] (0,.25) node[left] {$\tfrac14$} -- (4,.25) -- (4,0) node[below] {$4$};
+  \draw[fig blue] (0,0) -- (1,1);
+  \draw[fig blue] plot[domain=1:4.55,samples=100,smooth] (\x,{1/\x});
+  \foreach \x/\y in {.5/.5,1/1,2/.5,4/.25}
+    \fill[figblue] (\x,\y) circle[radius=1.7pt];
+  \node[above right] at (1,1) {柱面};
+  \node[above left] at (.72,.72) {$u$};
+  \node[above] at (2.7,.42) {$1/u$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% y=1.5x-x^2/4, slope 1.5-x/2. Equal horizontal velocity at all three points.
+\draw[fig axis] (0,0) node[below left] {$O$}--(6.4,0) node[right] {$x$};
+\draw[fig axis] (0,0)--(0,3) node[above] {$y$};
+\draw[thick] plot[domain=0:6,samples=100] (\x,{1.5*\x-.25*\x*\x});
+\draw[fig guide] (1.05,0)--(1.05,1.575)--(0,1.575);
+\draw[fig blue,->] (0,0)--(1.05,1.575) node[above] {$\mathbf v_0$};
+\draw (0.63,0) arc(0:56.31:.63) node[pos=.4,right] {$\alpha$};
+\draw[fig blue,->] (3,2.25)--++(1.05,0) node[midway,above] {$v_{0x}$};
+\fill (3,2.25) circle(1pt);
+\draw[fig red,->] (4.5,1.6875)--++(1.05,0) node[right] {$v_x$};
+\draw[fig red,->] (4.5,1.6875)--++(0,-.7875) node[below] {$v_y$};
+\draw[fig guide] (4.5,.9)--(5.55,.9)--(5.55,1.6875);
+\draw[fig blue,->] (4.5,1.6875)--(5.55,.9) node[right] {$\mathbf v$};
+\fill (4.5,1.6875) circle(1pt) node[below left] {$P$};
+\draw[<->] (0,-.38)--(6,-.38) node[midway,fill=white] {$d_0$};
+\end{tikzpicture}
+\end{document}

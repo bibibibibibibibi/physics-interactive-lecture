@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-.4,0)--(8.36,0)node[right]{$x$};
+\draw[fig axis](0,-1.45)--(0,1.59)node[above]{$y$};
+\draw[fig blue]plot[samples=241,domain=0:8](\x,{cos(72*\x)});
+\draw[figred,->,thick](2.2,1.33)--(3.82,1.33)node[midway,above]{$u$};
+\node[below left] at (0,0){$O$};
+\foreach \x/\l/\z in {2/Q/{x_0},5.7/P/{x}}{
+\fill[figink](\x,0)circle(1.7pt)node[above right]{\l};
+\draw[fig guide](\x,0)--(\x,{cos(72*\x)}) node[circle,fill=figred,inner sep=1.55pt]{};
+}
+\draw[fig guide](0,-.08)--(0,-2.12)(2,0)--(2,-1.56)(5.7,0)--(5.7,-2.12);
+\draw[<->](0,-1.42)--(2,-1.42) node[midway,fill=white]{$x_0$};
+\draw[<->](0,-2.01)--(5.7,-2.01) node[midway,fill=white]{$x$};
+\end{tikzpicture}
+\end{document}

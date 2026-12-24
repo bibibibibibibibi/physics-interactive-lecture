@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate(A)at(3.65,.80);
+\coordinate(B)at(1.55,2.68);
+\coordinate(C)at($(A)+(B)$);
+\draw[fig axis](-.45,0)--(6.05,0) node[right]{$x$};
+\draw[fig guide](A)--(C)--(B);
+\foreach \p/\d/\t in {A/figblue/1,B/figred/2}{
+ \draw[\d,very thick,->](0,0)--(\p) node[pos=.72,above left,text=\d]{$\boldsymbol A_\t$};
+ \draw[fig guide](\p)--(\p |- 0,0);
+}
+\draw[figgold,very thick,->](0,0)--(C) node[pos=.68,above left]{$\boldsymbol A$};
+\draw[fig guide](C)--(C |- 0,0);
+\draw[fig guide](0,0)--(0,-.96);
+\draw[<->](0,-.33)--(3.65,-.33) node[midway,fill=white]{$x_1$};
+\draw[<->](3.65,-.33)--(5.2,-.33) node[midway,fill=white]{$x_2$};
+\draw[<->](0,-.87)--(5.2,-.87) node[midway,fill=white]{$x$};
+\draw[fig guide](A |- 0,0)--(3.65,-.45)(5.2,0)--(5.2,-.96);
+\node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\end{document}

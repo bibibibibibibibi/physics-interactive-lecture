@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \i/\lab in {0/0,1/{\lambda/4},2/{\lambda/2},3/{3\lambda/4},4/\lambda}{
+ \begin{scope}[shift={(0,{-1.25*\i})}]
+ \draw[figmuted!55](0,0)--(8.3,0)node[right]{$t$};
+ \node[left]at(-.2,0){$x=\lab$};
+ \draw[fig blue]plot[domain=0:8,samples=241](\x,{.49*cos(90*\x-90*\i)});
+ \fill[figred](\i,.49)circle(1.65pt);
+ \end{scope}
+}
+\draw[figred,densely dashed](0,.49)--(4,-4.51);
+\foreach \x/\lab in {0/0,1/{T/4},2/{T/2},3/{3T/4},4/T,6/{3T/2},8/{2T}}{\node[below]at(\x,-5.6){$\lab$};}
+\end{tikzpicture}
+\end{document}

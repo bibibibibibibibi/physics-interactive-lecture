@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\y/\n in {0/19/5,57/27/4}{
+\begin{scope}[shift={(\x,0)}]
+ \fill[figblue!9] (0,0) rectangle (32,\y);
+ \draw[ultra thick] (0,39)--(0,0)--(32,0)--(32,39);
+ \filldraw[thick,fill=figmuted!30] (0,\y) rectangle (32,\y+2);
+ \foreach \i in {1,...,\n}
+  \filldraw[draw=figgold,fill=figgold!30] (6*\i-4,\y+2) rectangle (6*\i+1,\y+5);
+ \node at (16,8){气体};
+\end{scope}}
+\draw[fig guide] (32,19)--(57,19) (45,27)--(57,27);
+\draw[fig blue,->] (48,19)--(48,27);
+\draw[figred,->,thick] (28,25) to[out=65,in=200] (46,37);
+\node at (15,37){移去少量砂};
+\node at (16,-5){初始平衡};
+\node at (73,-5){重新平衡};
+\end{tikzpicture}
+\end{document}

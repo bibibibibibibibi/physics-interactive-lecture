@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, BookOpen, ChevronDown, FlaskConical, Network, Search, Sigma, TriangleAlert, X, ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
-import SubjectCard, { type CourseEntry, type RenderedChapter } from '@/components/SubjectCard'
+import { ArrowUpRight, BookOpen, CalendarDays, ChevronDown, FlaskConical, LayoutGrid, Network, Search, Sigma, TriangleAlert, X, ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
+import SubjectCard, { SubjectGlyph, type CourseEntry, type RenderedChapter } from '@/components/SubjectCard'
 import SiteHeader, { type SiteNavItem } from '@/components/SiteHeader'
+import CoursePlate from '@/components/CoursePlate'
 import type { CourseChapter, TeachingSeries } from '@/lib/teaching-series'
-import { readLecturePosition, type LecturePosition } from '@/lib/lecture-progress'
+import { lectureHref, readLecturePosition, type LecturePosition } from '@/lib/lecture-progress'
 import textbookMap from '@/lib/textbook-map.json'
 import './course-menu.css'
 import AqiangHero from '@/components/AqiangHero'
@@ -37,7 +38,12 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   useEffect(() => { document.title = `${title} · 物含妙理` }, [title])
 
   useEffect(() => {
-    if (!mainMenu) return
+    function focusSearch(event: KeyboardEvent) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+        (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]'))) return
+      event.preventDefault()
+      searchRef.current?.focus()
+    }
     function closeTools(event: PointerEvent) {
       const menu = toolsRef.current
       if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
@@ -48,11 +54,13 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
     }
     document.addEventListener('pointerdown', closeTools)
     document.addEventListener('click', closeMaterials)
+    document.addEventListener('keydown', focusSearch)
     return () => {
       document.removeEventListener('pointerdown', closeTools)
       document.removeEventListener('click', closeMaterials)
+      document.removeEventListener('keydown', focusSearch)
     }
-  }, [mainMenu])
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -116,9 +124,12 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   const catalogChapters = sections?.flatMap((subject, index) => subject.chapters.map(chapter => ({ subject: index, chapter })))
   const startingChapter = catalogChapters?.find(({ chapter }) => recentId && chapter.courses.some(course => course.id === recentId))
     ?? catalogChapters?.find(({ chapter }) => chapter.courses.length)
+  const recentLesson = startingChapter?.chapter.courses.find(course => course.id === recentId)
+  const recentPage = recentLesson && positions.get(recentLesson.id)
   const selectedSubject = subjectIndex ?? startingChapter?.subject ?? 0
 
   const specialMenu = series.id === 'special'
+  const totalLessons = catalogChapters?.reduce((sum, {chapter}) => sum + chapter.courses.length, 0)
   const visible = (sections ?? []).map((subject, index) => {
     const chapters = subject.chapters.flatMap(ch => {
       if (!term || subject.name.toLowerCase().includes(term) || ch.title?.toLowerCase().includes(term)) return [ch]
@@ -151,7 +162,16 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   const hasBulkControls = visible.length > 1 || visible.some(s => s.chapters.some(chapter => chapter.title && chapter.courses.length))
   const search = <div className="atlas-search">
     <Search size={18} aria-hidden="true" />
-    <input ref={searchRef} type="search" aria-label="搜索学科、章节或课节" placeholder={mainMenu ? '搜索学科、章节或课节' : '搜索本系列课程'} value={query} onChange={e => changeQuery(e.target.value)} />
+    <input ref={searchRef} type="search" aria-label="搜索学科、章节或课节" aria-keyshortcuts="/"
+      placeholder={mainMenu ? '搜索学科、章节或课节' : '搜索本系列课程'} value={query} onChange={e => changeQuery(e.target.value)}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
+          event.preventDefault()
+          if (query) changeQuery('')
+          else event.currentTarget.blur()
+        }
+      }} />
+    {!query && <kbd aria-hidden="true">/</kbd>}
     {query && <button type="button" aria-label="清除搜索" onClick={() => {
       changeQuery('')
       searchRef.current?.focus()
@@ -176,11 +196,12 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
     const activeChapter = chapterChoices[s.index] ?? defaultChapter
     const isChapterOpen = (ci: number) => singleSubject ? activeChapter === ci : expanded[`${s.index}:${ci}`] ?? true
     return <SubjectCard key={s.index} index={s.index} name={s.name} chapters={s.chapters} positions={positions}
-      chapterPicker={singleSubject} groupMaterials={mainMenu} open={singleSubject || (expanded[s.index] ?? true)}
+      hideSubjectHeading={singleSubject || (!mainMenu && groups.length === 1)} groupMaterials={mainMenu}
+      open={singleSubject || (expanded[s.index] ?? true)}
       onToggle={() => setExpanded(prev => ({ ...prev, [s.index]: !(prev[s.index] ?? true) }))}
       isChapterOpen={isChapterOpen} onToggleChapter={ci => {
         if (singleSubject) {
-          setChapterChoices(prev => ({ ...prev, [s.index]: ci }))
+          setChapterChoices(prev => ({ ...prev, [s.index]: activeChapter === ci ? -1 : ci }))
         } else {
           const key = `${s.index}:${ci}`
           setExpanded(prev => ({ ...prev, [key]: !(prev[key] ?? true) }))
@@ -188,45 +209,68 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
       }} />
   })
 
+  const actions = mainMenu && <div className="atlas-actions">
+    <a className="atlas-plan" href="/learn/study.html" aria-label="学习计划">
+      <CalendarDays size={17} aria-hidden="true" /><span><span className="tool-label-prefix">学习</span>计划</span>
+    </a>
+    <details ref={toolsRef} className="atlas-tool-menu" onKeyDown={event => {
+      if (event.key === 'Escape' && event.currentTarget.open) {
+        event.currentTarget.open = false
+        event.currentTarget.querySelector('summary')?.focus()
+      }
+    }}>
+      <summary aria-label="学习工具"><LayoutGrid size={17} aria-hidden="true" /><span><span className="tool-label-prefix">学习</span>工具</span><ChevronDown size={14} aria-hidden="true" /></summary>
+      {resources}
+    </details>
+  </div>
+
   return (
     <div className={`atlas${mainMenu ? ' atlas-physics' : ''}`} id="top">
-      <SiteHeader nav={nav} sticky />
+      <SiteHeader nav={nav} sticky actions={actions} />
       <main>
-        {mainMenu ? <section className="atlas-wrap atlas-catalog" id="catalog" ref={catalogRef} aria-labelledby="atlas-title" tabIndex={-1}>
+        {mainMenu ? <section className="atlas-catalog" id="catalog" ref={catalogRef} aria-labelledby="atlas-title" tabIndex={-1}>
           <div className="atlas-physics-heading">
-            <h1 id="atlas-title">{title}</h1>
-            {search}
-            <details ref={toolsRef} className="atlas-tool-menu" onKeyDown={event => {
-              if (event.key === 'Escape' && event.currentTarget.open) {
-                event.currentTarget.open = false
-                event.currentTarget.querySelector('summary')?.focus()
-              }
-            }}>
-              <summary>学习工具 <ChevronDown size={15} aria-hidden="true" /></summary>
-              {resources}
-            </details>
+            <CoursePlate key={selectedSubject} subject={groups[selectedSubject]?.name} />
+            <div className="atlas-wrap atlas-study-title">
+              <div className="catalog-label" lang="en">University Physics</div>
+              <h1 id="atlas-title">{title}</h1>
+              <p>{groups.length} 个学科<i />{groups.reduce((n, s) => n + (s.chapters?.length ?? 1), 0)} 章
+                {totalLessons != null && <><i />{totalLessons} 节课</>}</p>
+              {recentLesson && recentPage && <a className="atlas-last-lesson" href={lectureHref(recentLesson.id, true)}>
+                <span>继续学习</span>
+                <strong>{recentLesson.title}</strong>
+                <span>第 {recentPage.page} 页</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>}
+            </div>
           </div>
-          {loadError}
-          <div className="atlas-physics-workspace">
+          <div className="atlas-wrap atlas-physics-workspace">
             <div className="atlas-physics-subjects" role="group" aria-label="按学科浏览">
-              <p>学科</p>
               {groups.map((group, index) => <button type="button" key={group.name}
-                aria-pressed={!term && index === selectedSubject} onClick={() => selectSubject(index)}>{group.name}</button>)}
+                aria-pressed={!term && index === selectedSubject} onClick={() => selectSubject(index)}>
+                <SubjectGlyph name={group.name} />{group.name}
+              </button>)}
             </div>
             <label className="atlas-physics-select">
-              学科
+              <span className="sr-only">学科</span>
               <span>
-                <select value={selectedSubject} onChange={event => selectSubject(Number(event.target.value))}>
+                <select value={term ? '' : selectedSubject} onChange={event => selectSubject(Number(event.target.value))}>
+                  {term && <option disabled value="">全部学科</option>}
                   {groups.map((group, index) => <option key={group.name} value={index}>{group.name}</option>)}
                 </select>
                 <ChevronDown size={16} aria-hidden="true" />
               </span>
             </label>
+            <div className="atlas-physics-search-heading">
+              <div className="atlas-current">
+                <h2>{term ? '搜索结果' : groups[selectedSubject]?.name}</h2>
+                {sections && <span role="status">{term ? `全部学科中找到 ${matchCount} 节课` :
+                  `${visible[0]?.chapters.length ?? 0} 章 · ${matchCount} 节课`}</span>}
+              </div>
+              {search}
+            </div>
             <div className="atlas-physics-content">
-              {term && <div className="atlas-physics-search-heading">
-                <h2>搜索结果</h2>
-                {sections && <span role="status">全部学科中找到 {matchCount} 节课</span>}
-              </div>}
+              {loadError}
               {sections === null && <p className="atlas-count" role="status">正在加载课程…</p>}
               {empty}
               {cards}
@@ -235,7 +279,9 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
         </section> : <>
         <section className={`atlas-wrap atlas-intro ${specialMenu ? 'atlas-intro-special' : ''}`} aria-labelledby="atlas-title">
           <div className="atlas-opening">
+            {!specialMenu && <CoursePlate subject={title} />}
             <div className="atlas-intro-copy">
+              <div className="catalog-label" lang="en">{specialMenu ? 'Selected Lectures' : 'Analytical Mechanics'}</div>
               <h1 id="atlas-title">{title}</h1>
               <p>{description}</p>
             </div>
@@ -247,7 +293,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
           {resources}
           <section ref={catalogRef} id="catalog" aria-labelledby="catalog-heading" className="atlas-catalog" tabIndex={-1}>
             <div className="atlas-catalog-bar">
-              <h2 id="catalog-heading">{term ? '搜索结果' : '课程目录'}</h2>
+              <h2 id="catalog-heading">{term ? '搜索结果' : groups.length === 1 ? groups[0].name : '课程目录'}</h2>
               {search}
             </div>
             {loadError}

@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[very thick](0,-1.77)--(0,-.29)(0,.29)--(0,1.77)node[above]{单缝};
+\foreach \y in {-1.2,-.6,0,.6,1.2}{\draw[figblue,thick,->](-2.31,\y)--(-.07,\y);}
+\draw[figmuted,dashed](0,.29)--(4.26,.29)(0,-.29)--(4.26,-.29);
+\foreach \h in {-1.41,-.94,-.47,0,.47,.94,1.41}{\draw[figred,thick,->](0,0)--(4.26,\h);}
+\draw[very thick](4.26,-1.77)--(4.26,1.77)node[above]{远屏};
+\foreach \n in {-150,...,150}{
+ \pgfmathsetmacro\shadeval{abs(\n)<1?100:100*abs(sin(4.32*\n)/(.075398*max(abs(\n),1)))}
+ \fill[figink!\shadeval!white](4.82,{.012*\n-.006})rectangle(6.35,{.012*\n+.009});}
+\node[above]at(5.61,1.77){条纹};
+\node at(.72,-2.14){虚线为几何光学的边界};
+\end{tikzpicture}
+\end{document}

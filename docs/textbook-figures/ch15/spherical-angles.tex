@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(-25,-21)node[below]{$x$};
+\draw[fig axis](0,0)--(54,0)node[right]{$y$};
+\draw[fig axis](0,0)--(0,43)node[above]{$z$};
+\draw[fig guide](0,0)--(27,-13)--(27,21)--(0,34);
+\draw[fig guide](-15.48,-13)--(27,-13)--(42.48,0);
+\draw[fig blue,->](0,0)--(27,21)node[midway,above]{$r$}node[right]{$P(x,y,z)$};
+\draw[fig red,->](0,13)arc(90:37.875:13)node[midway,above]{$\theta$};
+\draw[fig red,->]plot[domain=0:69.98,samples=50]({-8*cos(\x)+8.704*sin(\x)},{-6.72*cos(\x)});
+\node at(-2,-10){$\varphi$};\node at(-3,2){$O$};
+\node[below]at(23,-13){$r\sin\theta$};
+\node[right]at(27,9){$r\cos\theta$};
+\end{tikzpicture}
+\end{document}

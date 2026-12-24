@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](-9,0)--(-9,56)node[above]{$E/\mathrm{eV}$};
+\draw[fill=white,draw=white](-12,3)rectangle(-7,6);
+\draw(-11,3)--(-7,4.5) (-11,5)--(-7,6.5);
+\foreach \x/\s in{0/He,55/Ne}{
+\node at (\x+16,56){\s};
+\draw[thick](\x,0)--++(32,0)node[midway,below]{基态};}
+\draw[fig blue](0,45.4)--(32,45.4)node[midway,above]{亚稳态};
+\draw[fig axis](7,2)--(7,44)node[midway,right]{碰撞激发};
+\draw[fig red,->,dashed](32,45.4)--(55,46.4)node[midway,above]{传能};
+\draw[fig blue](55,46.4)--(87,46.4)node[right]{1};
+\draw[fig blue](55,11.1)--(87,11.1)node[right]{3};
+\draw[fig red,->](69,46)--(69,12)node[midway,right]{632.8 nm};
+\foreach \v/\y in{0/0,18.70/11.1,20.66/46.4}{\draw(-9,\y)--(-10,\y)node[left]{$\v$};}
+\end{tikzpicture}
+\end{document}

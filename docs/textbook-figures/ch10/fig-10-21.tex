@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[figmuted,thick](0,0)--(4.8,0) node[midway,below]{$20\,\mathrm m$};
+\draw[fig blue,->](0,0)--(0,3.6) node[midway,left]{$15\,\mathrm m$};
+\draw[fig red,->](4.8,0)--(0,3.6)node[midway,sloped,above]{$25\,\mathrm m$};
+\draw[figmuted](.28,0)--(.28,.28)--(0,.28);
+\fill[figblue](0,0)circle(2pt)node[below left]{$A$};
+\fill[figred](4.8,0)circle(2pt)node[below right]{$B$};
+\fill(0,3.6)circle(2pt)node[above]{$P$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(0,54)node[above]{$E$};
+\draw[fill=figblue!7](5,40)rectangle(72,50)node[pos=.5]{导带};
+\draw[fill=figblue!24](5,0)rectangle(72,10)node[pos=.5]{价带};
+\draw[<->](13,10)--(13,40)node[midway,right]{$E_g$};
+
+\draw[figred,very thick,dashed](29,33)--(72,33)node[right]{施主};
+\draw[fig red,->](46,33)--(46,43);
+\draw[figred,thick,fill=white](46,33)circle(.8);
+\fill[figblue](46,43)circle(.8);
+\end{tikzpicture}
+\end{document}

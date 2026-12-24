@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-5.44,0)node[left]{$S$}--(5.44,0);
+\foreach \x/\lab/\a in {-3.49/1/45,3.49/2/135}{
+ \filldraw[fill=figblue!5,thick](\x,0)circle(.79);
+ \begin{scope}[shift={(\x,0)}]
+ \draw[figblue,very thick,<->](\a:.61)--({180+\a}:.61);
+ \end{scope}
+ \node at(\x,-1.19){$P_\lab$};}
+\draw[fill=figblue!9,fill opacity=.8](-1.66,-1.13)rectangle(1.66,1.13);
+\draw[fig axis](-1.66,0)--(1.66,0);
+\draw[line width=2pt](-1.63,.86)--(1.63,.86)(-1.63,-.86)--(1.63,-.86);
+\draw[<->](-1.63,1.47)--(1.63,1.47)node[midway,fill=white]{$l$};
+\draw[<->](2,.86)--(2,-.86)node[right,midway]{$d$};
+\draw[figred,very thick,->](-.11,.66)--(-.11,-.66);\node[right]at(.03,-.36){$\boldsymbol E$};
+\node at(-1.22,.5){$+$};
+\node at(-1.22,-.5){$-$};
+\node at(0,-1.49){克尔盒};
+\end{tikzpicture}
+\end{document}

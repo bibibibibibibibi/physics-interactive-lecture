@@ -52,7 +52,7 @@ window.Sims['young-double-slit'] = (function () {
 
     function draw() {
       var W = canvas.width, H = canvas.height;
-      var padL = 56, padR = 16, padT = 16, padB = 44;
+      var padL = 56, padR = 16, padT = 40, padB = 51;
       var bandH = 64;                          /* 底部条纹带高度 */
       var curveB = H - padB - bandH - 12;      /* 光强曲线区底边 */
       function X(x) { return padL + (W - padL - padR) * (x / XMAX + 1) / 2; }
@@ -78,34 +78,41 @@ window.Sims['young-double-slit'] = (function () {
 
       /* —— 光强曲线 —— */
       g.beginPath();
-      var N = 480;
+      var N = 4 * (W - padL - padR);
       for (var i = 0; i <= N; i++) {
         var x = -XMAX + 2 * XMAX * i / N;
         if (i === 0) g.moveTo(X(x), Y(intensity(x))); else g.lineTo(X(x), Y(intensity(x)));
       }
-      g.strokeStyle = '#7C3AED'; g.lineWidth = 2; g.stroke();
+      g.strokeStyle = '#216B70'; g.lineWidth = 2; g.stroke();
 
-      /* —— 条纹带（亮度 = 光强）—— */
-      var bandT = curveB + 34;
+      /* 暗底模拟观察屏。色相只作波长提示，定量值由上方线性坐标读取。 */
+      var bandT = curveB + 37;
+      g.fillStyle = '#080B10';
+      g.fillRect(padL, bandT, W - padL - padR, bandH);
+      var hue = state.lambda < 580
+        ? 275 - 1.2 * (state.lambda - 400)
+        : Math.max(0, 59 - .98 * (state.lambda - 580));
+      g.fillStyle = 'hsl(' + hue + ', 100%, 60%)';
       for (var px = padL; px < W - padR; px++) {
         var xx = (2 * (px - padL) / (W - padL - padR) - 1) * XMAX;
         var iv = intensity(xx);
-        g.fillStyle = 'rgba(124,58,237,' + iv.toFixed(3) + ')';
+        g.globalAlpha = iv;
         g.fillRect(px, bandT, 1, bandH);
       }
+      g.globalAlpha = 1;
       g.strokeStyle = '#9AA3B2'; g.lineWidth = 1;
       g.strokeRect(padL, bandT, W - padL - padR, bandH);
       g.fillStyle = '#5B6472'; g.font = '12px sans-serif'; g.textAlign = 'center';
-      g.fillText('屏上条纹（示意亮度）', (padL + W - padR) / 2, bandT + bandH + 16);
+      g.fillText('屏上条纹（颜色示意）', (padL + W - padR) / 2, bandT + bandH + 16);
 
       /* —— 相邻明纹间距标注 —— */
       var dx = DP * state.lambda * 1e-9 / (state.d * 1e-3);   /* m */
       if (2 * dx < XMAX) {
-        g.strokeStyle = '#F59E0B'; g.lineWidth = 1.5;
+        g.strokeStyle = '#99421C'; g.lineWidth = 1.5;
         g.beginPath(); g.moveTo(X(0), Y(1.06)); g.lineTo(X(dx), Y(1.06)); g.stroke();
         g.beginPath(); g.moveTo(X(0), Y(1.02)); g.lineTo(X(0), Y(1.10));
         g.moveTo(X(dx), Y(1.02)); g.lineTo(X(dx), Y(1.10)); g.stroke();
-        g.fillStyle = '#F59E0B'; g.font = 'bold 12px sans-serif'; g.textAlign = 'left';
+        g.fillStyle = '#99421C'; g.font = 'bold 12px sans-serif'; g.textAlign = 'left';
         g.fillText('Δx', X(dx) + 4, Y(1.06) + 4);
       }
 

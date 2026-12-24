@@ -3,6 +3,10 @@ import { mathEditor, mathText } from './assignment-math.js';
 import { answerMathEditor } from './assignment-answer.js';
 import { questionResponse } from './question-response.js';
 import { semesterPlanPage } from './semester-plan.js';
+import { gradingDrafts } from './grading-drafts.js';
+import { notebookUrl, noteEditor } from '../learn/js/notebook.js';
+import { livePoll } from '../learn/js/class-poll.js';
+import { handoff, reflectionForm, reviewArchive } from '../learn/js/instructor.js';
 
 const root = document.querySelector('#app');
 const params = new URLSearchParams(location.search);
@@ -324,7 +328,7 @@ async function enter(session) {
       state.classes = classes;
       state.library = library;
       state.chapter = chapters.some(chapter => chapter.id === requestedChapter) ? requestedChapter : '';
-      const previous = teacher() ? params.get('class') || rememberClass() : rememberClass();
+      const previous = params.get('class') || rememberClass();
       if (classes.length) await chooseClass(classes.find(item => item.id === previous)?.id ?? classes[0].id);
       else state.classData = null;
     } catch (error) {
@@ -432,7 +436,10 @@ async function loadLessonCatalog() {
 }
 
 async function loadSemester(id = state.classId) {
-  const [schedule] = await Promise.all([api(`/classes/${id}/semester`), teacher() ? loadLessonCatalog() : null]);
+  const [schedule, plan] = await Promise.all([api(`/classes/${id}/semester`),
+    fetch('/learn/study-plan.json', {cache:'no-cache'}).then(r => r.json()).catch(() => null),
+    teacher() ? loadLessonCatalog() : null]);
+  state.studyPlan = plan;
   return schedule;
 }
 
@@ -618,8 +625,14 @@ function workbench() {
       ? link(label, assignmentsHref(), null, current)
       : action(label, () => navigate(view), null, current);
   })) : null;
+  if (navigation && !teacher()) navigation.append(link('我的复习本',notebookUrl(state.classId)));
   const accountSettings = box('stack compact', muted(state.user.username),
     details('修改密码', passwordForm()), action('退出登录', logout));
+  if (state.view === 'semester' && state.classData) {
+    return box('workbench student-workbench workbench-semester', box('surface',
+      box('student-workbench-bar', navigation, details('账号设置', accountSettings)),
+      state.classes.length > 1 ? picker : null, notice, livePoll({path:classPath(),selected:{id:state.classId},user:state.user}), showSemester()));
+  }
   if (state.view === 'assignments' && state.classData) {
     const classContext = state.classes.length > 1 ? picker : muted(state.classData.classroom.name);
     return box('workbench student-workbench', box('surface',
@@ -706,9 +719,42 @@ async function composeSemesterWeek(ids) {
   display('', true);
 }
 
+function reuseTerm() {
+  const target = state.classId;
+  const version = state.semester.revision;
+  const host = box('stack compact',muted('正在查找其他班的课表…'));
+  const wrap = details('复用其他班的学期课表',host);
+  wrap.addEventListener('toggle',async()=>{
+    if (!wrap.open) return;
+    try {
+      const {sources} = await api('/classes/'+target+'/reflections');
+      const choices=sources.flatMap(c=>[...(c.hasPublished?['published']:[]),'draft'].map(source=>({...c,source})));
+      if (!choices.length) {
+        host.replaceChildren(muted('其他班级有已保存的课表后，就可以在这里复用。'));
+        return;
+      }
+      const picker=select('copy-source',choices.map((c,i)=>[String(i),c.className+(c.source==='published'?' · 已发布':' · 草稿')]),'0');
+      host.replaceChildren(field('来源班级与版本',picker),
+        muted('用来源班的 16 周安排替换本班草稿。保留本班开课日期和已发布课表，不复制学生、成绩或作业。'),
+        action('复制为本班草稿',async()=>{
+          const selected=choices[Number(picker.value)];
+          if (!confirm('确认用「'+selected.className+'」的课表替换「'+state.classData.classroom.name+'」的草稿？')) return;
+          const result=await api('/classes/'+target+'/semester/copy','POST',{
+            sourceClassId:selected.classId,sourceRevision:selected.revision,source:selected.source,expectedRevision:version});
+          if (state.classId!==target) return;
+          state.semester=result;
+          state.semesterEdits.delete(target);
+          display('已复制到本班草稿。请检查开课日期与各周安排，再决定是否发布。',true);
+        }));
+    } catch(error){host.replaceChildren(errorBox(error.message));}
+  });
+  return wrap;
+}
+
 function showSemester() {
-  return semesterPlanPage({
-    schedule: state.semester, week: state.semesterWeek, edit: state.semesterEditing,
+  const page = semesterPlanPage({
+    schedule: state.semester, week: state.semesterWeek, edit: state.semesterEditing, classId: state.classId,
+    className: state.classData.classroom.name, studyPlan: state.studyPlan,
     working: state.semesterEdits.get(state.classId), teacher: teacher(), catalog: teacher() ? state.lessonCatalog : [],
     assignments: state.classData.assignments, ui: { el, box, panel, heading, muted, paragraph, empty, link, field,
       input, textarea, action, select, tag, details },
@@ -737,6 +783,9 @@ function showSemester() {
     },
     composeWeek: composeSemesterWeek, assignmentSections, assignmentCards, chapterName,
   });
+  if (!teacher() || state.semesterEditing) return page;
+  return [page, state.semesterEdits.get(state.classId)?.dirty
+    ? muted('请先处理未保存的修改，再复用其他班课表。') : reuseTerm()];
 }
 
 function studentRoster() {
@@ -1023,6 +1072,31 @@ function teacherBatchDate(item) {
   return [null, ''];
 }
 
+function weekStudio() {
+  const target=state.classId;
+  const studio=box('te-card week-studio',muted('正在读取本周教学安排…'));
+  const term=teacherHref('semester',target);
+  Promise.all([api('/classes/'+target+'/semester'),api('/classes/'+target+'/reflections')]).then(([schedule,review])=>{
+    if (!studio.isConnected || target!==state.classId) return;
+    const plan=schedule.published ?? schedule.draft;
+    const week=schedule.currentWeek ?? (schedule.period==='ended'?16:1);
+    const waiting=review.reflections.filter(r=>!r.outcome).length;
+    const published=!!schedule.published;
+    const classes=plan.weeks[week-1].meetings.map((m,i)=>{
+      const lesson=m.lessonIds.find(k=>!k.startsWith('reading-') && !['analytical-mechanics','special'].includes(k));
+      const query=new URLSearchParams({class:target,week,meeting:i+1,lesson,...(!published && {preview:1})});
+      return link('第 '+(i+1)+' 次　'+m.title,lesson?'/learn/study.html?'+query+'#teaching':term+'&week='+week,'studio-slot');
+    });
+    const intro=box('te-card-heading',heading((published?'第 '+week+' 周':'开课准备')+' · 4 次课'),
+      link(published?'查看课表':'设置开课日期',term+'&week='+week,'te-link'));
+    studio.replaceChildren(intro,...(!published?[muted('先核对第一周周一和教学进度，发布课表，再添加学生。可先打开任一课次预习教案。')]:[]),
+      box('week-sessions',classes),box('controls',link('课后复盘 · '+waiting+' 条待复测',teacherHref('analytics',target)+'#teaching-notes'),
+        link('导学反馈',teacherHref('analytics',target)+'#study-analysis'),
+        link('班级名单',teacherHref('students',target))),handoff('/classes/'+target,review.reflections));
+  }).catch(error=>studio.replaceChildren(errorBox(error.message),link('打开课表',term)));
+  return studio;
+}
+
 function teacherOverview() {
   const current = state.classData.assignments.filter(row => !pastBatch(row));
   const archive = [...(state.classData.archivedAssignments ?? []), ...state.classData.assignments.filter(row => row.practice)];
@@ -1066,7 +1140,7 @@ function teacherOverview() {
       box('te-event-copy', action(assignmentTitle(item), () => openAssignment(item.id), 'te-event-title'),
         muted(label + ' · ' + shortTime.format(instant))));
     })) : el('p', { class: 'te-empty' }, '目前没有预约发放或即将到期的作业。'));
-  return box('te-overview', metrics, box('te-overview-columns', queuePanel, schedule));
+  return box('te-overview', weekStudio(), metrics, box('te-overview-columns', queuePanel, schedule));
 }
 
 function teacherBatchRow(item) {
@@ -1189,7 +1263,7 @@ function lessonHeading(lesson, { title = lesson.title, discussion = false, conte
 
   return el('header', { class: 'lesson-heading' }, context ? box('lesson-context', context) : null, heading(title, 'h1'),
     el('nav', { class: 'lesson-nav', 'aria-label': '课节导航' },
-      lesson.id.startsWith('reading-') ? null : link('交互课堂', '/?course=' + encodeURIComponent(lesson.id)),
+      lesson.id.startsWith('reading-') ? null : link('交互课堂', '/?course=' + encodeURIComponent(lesson.id) + '&resume=1'),
       lesson.textbookUrl ? link('课本内容', lesson.textbookUrl) : null,
       tab('作业', 'lesson', !discussion),
       !teacher() && explicitRole !== 'teacher' ? tab('本节讨论', 'topics', discussion) : null));
@@ -1201,7 +1275,7 @@ function lessonQuestions(lesson) {
     exerciseBankPicker(lesson, state.library, null, new Map()).content),
     templates.length ? details(`查看本节配套练习（${templates.length} 题）`,
       el('ol', { class: 'item-list' }, templates.map((item, index) =>
-        el('li', { class: 'record' }, question(item, index), solutionView(item.solution))))) : null);
+        el('li', { class: 'record' }, question(item, index), solutionView(item))))) : null);
 }
 
 function lessonPage() {
@@ -1290,7 +1364,7 @@ function gradingExamples(exercise) {
       el('strong', null, `此配套题的评分参考（${example.points} 分）`), mathText(example.rubric, { legacy: true }))));
 }
 
-function solutionView(value, expanded = false) {
+function solutionView({ solution: value, solutionFigure }, expanded = false) {
   if (!value?.trim()) return null;
   const body = box('worked-solution-body');
   const disclosure = details('参考答案与解析', body);
@@ -1298,6 +1372,12 @@ function solutionView(value, expanded = false) {
   const render = () => {
     if (!disclosure.open || body.hasChildNodes()) return;
     body.append(mathText(value, { legacy: true }));
+    if (solutionFigure) {
+      body.append(el('figure', { class: 'solution-figure' },
+        link(el('img', { src: solutionFigure.url, alt: solutionFigure.alt, decoding: 'async' }),
+          solutionFigure.url, 'exercise-bank-figure', { target: '_blank', rel: 'noopener', title: '在新窗口查看解题图' }),
+        el('figcaption', null, solutionFigure.alt)));
+    }
   };
   disclosure.open = expanded;
   render();
@@ -1336,7 +1416,7 @@ function exerciseChoice(key, title, exercise, selection, selectable = true, sect
       check ? duplicate : null,
       sectionLabel ? tag(sectionLabel) : null,
       !exercise.bankExerciseId && exercise.source ? muted(exercise.source) : null),
-    bankReviewNotes(exercise), bankFigures(exercise), solutionView(exercise.solution), gradingExamples(exercise));
+    bankReviewNotes(exercise), bankFigures(exercise), solutionView(exercise), gradingExamples(exercise));
 
   function refresh() {
     if (!check) return;
@@ -2091,6 +2171,7 @@ function publishedSolution(assignment, item) {
         await api(pathAssignment(assignment.id) + '/solutions', 'PATCH',
           { items: [{ id: item.id, solution, previousSolution: existing }] });
         item.solution = solution;
+        delete item.solutionFigure;
         show();
         const saved = el('p', { class: 'muted', role: 'status', tabindex: '-1' }, '本题解析已保存，已提交的学生可查看。');
         area.append(saved);
@@ -2098,7 +2179,7 @@ function publishedSolution(assignment, item) {
       }), status);
     }
     edit.addEventListener('toggle', buildEditor);
-    area.replaceChildren(...[solutionView(existing), edit].filter(Boolean));
+    area.replaceChildren(...[solutionView(item), edit].filter(Boolean));
   }
   show();
   return area;
@@ -2217,18 +2298,33 @@ function studentReview(assignment, submission) {
       const itemFiles = files.filter(file => file.itemId === item.id);
       const hasInductionExperiment = submission && item.problemRef === '6-2' &&
         item.media?.some(image => image.id === 'ch06-2-1.png');
-      return box('inner stack compact', question(item, index),
+      const id=item.lessonId ?? assignment.lessonId;
+      return el('div',{class:'inner stack compact',id:'question-'+item.id}, question(item, index),
         submission ? el('h4', { class: 'review-answer-heading' }, '我的作答') : null,
         (Array.isArray(draft) ? draft.some(value => value.trim()) : draft?.trim())
           ? box('stack compact', muted('尚未提交的草稿'), answerView(item, Array.isArray(draft) ? { values: draft } : { text: draft }, [], []))
           : answerView(item, reply, itemFiles, wholeFiles),
         receiptAttachments(itemFiles, '本题附件'),
         receiptAttachments(pendingFiles.filter(file => file.itemId === item.id), '本题未提交的附件'),
-        submission ? solutionView(item.solution, index === 0) ?? muted('本题解析待教师补充。') : null,
+        submission ? solutionView(item, index === 0) ?? muted('本题解析待教师补充。') : null,
         itemGrade ? box('stack compact', tag(score(itemGrade.score, item.points)), itemGrade.feedback ? mathText(itemGrade.feedback) : null) : null,
+        submission && id && /^(kin|opt|pre_vector|shm|rotvec|pendulum|energy|compose|damping|emosc|nonlinear)/.test(id)
+          ? noteEditor({path:classPath(),selected:{id:state.classId},user:state.user},id,assignment.id,item.id) : null,
         hasInductionExperiment ? link('静电感应与接地三维实验', '/labs/experiment-3d.html?lab=electrostatic-induction', 'secondary',
           { target: '_blank', rel: 'noopener' }) : null);
     }));
+}
+
+function compareMarking(assignment,remote,grade) {
+  return box('stack compact',assignment.items.map((item,index)=>{
+    const entry=grade?.items.find(value=>value.itemId===item.id);
+    const mark=remote?.values['score-'+item.id];
+    const comment=remote?.values['feedback-'+item.id];
+    return box('stack compact',el('strong',null,'第 '+(index+1)+' 题'),
+      entry && paragraph('已发布　'+score(entry.score,item.points)+'　'+(entry.feedback || '')),
+      remote && paragraph('最新草稿　'+(mark==null || mark===''?'未评分':mark+' 分')+'　'+(comment || '')));
+  }),grade?.feedback && paragraph('已发布总评　'+grade.feedback),
+    remote?.values.feedback && paragraph('草稿总评　'+remote.values.feedback));
 }
 
 function gradingRoster(assignment, historical, timing) {
@@ -2237,10 +2333,90 @@ function gradingRoster(assignment, historical, timing) {
   let selected = 'all';
   let readingId = null;
   let matchingPending = [];
+  let byQuestion = false;
+  let itemIndex = 0;
+  const gradePrefix = 'grade:' + state.user.id + ':' + state.classId + ':' + assignment.id + ':';
+  const draftPath=pathAssignment(assignment.id)+'/grade-drafts';
+  const drafts=gradingDrafts(state.drafts,gradePrefix,(method,payload)=>api(draftPath,method,payload),state.user.id);
+  const draftMessage=el('small',{role:'status',class:'muted'});
+  const draftButton=el('button',{type:'button',class:'secondary',onclick:async()=>{
+    if(!beginWork()) return;
+    draftButton.disabled=true;
+    try {await saveDrafts();} finally {endWork();}
+  }},'保存批改草稿');
+  const draftBar=box('grade-draft-tools',draftMessage,draftButton);
+  const draftConflict=box('stack compact');
+  draftConflict.hidden=true;
+  async function compareDrafts() {
+    const [{drafts:latest},{submissions}]=await Promise.all([api(draftPath),api(pathAssignment(assignment.id))]);
+    const conflicts=[];
+    for(const paper of submissions) {
+      const local=state.drafts.get(gradePrefix+paper.id);
+      if(!local?.dirty) continue;
+      const remote=latest.find(row=>row.submissionId===paper.id);
+      if(local.draftRevision===(remote?.revision ?? null) && local.revision===gradeRevision(paper.grade)) continue;
+      const group=box('stack compact',heading(paper.studentName+' · 另一窗口的记录','h4'),
+        compareMarking(assignment,remote,paper.grade),
+        action('已核对，保留本页评分',()=>{
+          const current=state.drafts.get(gradePrefix+paper.id);
+          if(!current?.dirty) return;
+          current.draftRevision=remote?.revision ?? null;
+          current.revision=gradeRevision(paper.grade);
+          if(readingId===paper.id) {editors.get(readingId)?.setOpen(false);render();}
+          group.remove();
+          draftConflict.hidden=!draftConflict.childElementCount;
+          draftStatus();
+        }));
+      conflicts.push(group);
+    }
+    draftConflict.replaceChildren(...conflicts);
+    draftConflict.hidden=!conflicts.length;
+    if(conflicts.length) draftConflict.scrollIntoView({block:'center'});
+  }
+  function draftStatus() {
+    const {dirty,count}=drafts.stats();
+    draftMessage.textContent=dirty?'有 '+dirty+' 份草稿尚未保存，离开前请保存。':
+      count?'已保存 '+count+' 份批改草稿，仅教师可见。':'保存草稿可稍后继续，学生仅能看到已发布的批改。';
+    draftButton.disabled=!dirty;
+    for(const label of list.querySelectorAll('.grade-draft')) {
+      const key=gradePrefix+label.closest('li[data-submission]').dataset.submission;
+      label.hidden=!state.drafts.get(key)?.dirty;
+    }
+  }
+  function rememberDraft(id,revision,values) {
+    drafts.remember(id,revision,values);
+    draftStatus();
+  }
+  async function saveDrafts() {
+    draftMessage.textContent='正在保存…';
+    try {
+      await drafts.save();
+      draftConflict.hidden=true;
+      draftStatus();
+    } catch(error) {
+      draftMessage.textContent=error.message+' 当前输入已保留，尚未发布。';
+      if(error.status===409) draftMessage.append(action('核对其他窗口的评分',compareDrafts));
+    }
+    finally {draftButton.disabled=!drafts.stats().dirty;}
+  }
+  const phrasesKey = 'grade-comments:' + state.user.id;
+  const phrases = state.drafts.get(phrasesKey) ?? [];
+  state.drafts.set(phrasesKey, phrases);
+  const questionArea = box('grade-question-area stack');
+  const papers = box('grade-question-papers stack');
+  const modes = el('div', { class: 'grade-filters grade-modes', role: 'group', 'aria-label': '批改方式' });
+  const modeButtons = ['按学生批改', '按题批改'].map((label, index) =>
+    el('button', { type: 'button', onclick: () => {
+      if (state.working || byQuestion === Boolean(index)) return;
+      byQuestion = Boolean(index);
+      limit = pageSize;
+      render();
+    } }, label));
+  modes.append(...modeButtons);
   const editors = new Map();
   const metrics = box('grade-intake-progress');
   const list = el('ul', { class: 'item-list grading-list', 'aria-label': '学生收交名单' });
-  const notice = el('p', { class: 'notice grading-notice', role: 'status', hidden: true });
+  const notice = el('p', { class: 'notice grading-notice', role: 'status', tabindex: '-1', hidden: true });
   const summary = el('p', { class: 'muted', role: 'status', tabindex: '-1' });
   const filters = [
     ['all', historical ? '全部记录' : '全部'], ['pending', '待批改'], ['graded', '已批改'],
@@ -2267,18 +2443,72 @@ function gradingRoster(assignment, historical, timing) {
     const firstNew = limit;
     limit += pageSize;
     render();
-    list.children[firstNew]?.querySelector('summary, .grading-unsubmitted')?.focus();
+    if (byQuestion) papers.children[firstNew]?.querySelector('input')?.focus();
+    else list.children[firstNew]?.querySelector('summary, .grading-unsubmitted')?.focus();
   });
   const begin = action('开始批改', () => selectAnswer(matchingPending[0]), 'primary grade-start');
   const refresh = action('刷新收交名单', async () => {
     await reload();
     announce('已刷新收交名单。');
   }, 'text-button');
-  const header = box('row grade-roster-header', heading('作业收集与批改'), refresh);
+  const header = box('row grade-roster-header', heading('作业收集与批改'), modes, refresh);
 
   function announce(message) {
     notice.textContent = message;
     notice.hidden = false;
+  }
+
+  // Only text explicitly saved by this teacher is offered to another paper.
+  // Keep it in page memory, never in another account's browser storage.
+  function feedbackTools(comment) {
+    const defaults = [
+      '请标明正方向，再核对各项符号。',
+      '请补充所用定律的适用条件。',
+      '请检查单位换算，并用量纲验证结果。',
+      '推导完整，试着用一个极限情形验证结论。',
+    ];
+    const palette = details('常用评语');
+    palette.classList.add('grade-feedback-tools');
+    const choices = box('grade-phrases');
+    const status = el('small', { role: 'status', class: 'muted' });
+    function show() {
+      choices.replaceChildren(...[...phrases, ...defaults].map(text => {
+        const insert = el('button', { type: 'button', class: 'grade-phrase', onclick: () => {
+          const combined = [comment.value.trimEnd(), text].filter(Boolean).join('\n');
+          if (combined.length > comment.maxLength) {
+            status.textContent = '评语过长，请先精简。';
+            return;
+          }
+          comment.value = combined;
+          comment.dispatchEvent(new Event('input', { bubbles: true }));
+          palette.open = false;
+          comment.focus();
+        } }, text);
+        const remove = phrases.includes(text) ? el('button', { type: 'button', class: 'text-button',
+          'aria-label': '移除常用评语 ' + text, onclick: () => {
+            const index = phrases.indexOf(text);
+            if (index >= 0) phrases.splice(index, 1);
+            status.textContent = '已移除。';
+            show();
+          } }, '移除') : null;
+        return box('grade-phrase-row', insert, remove);
+      }));
+    }
+    const add = el('button', { type: 'button', class: 'text-button', onclick: () => {
+      const text = comment.value.trim();
+      if (!text || text.length > 300) status.textContent = '请先输入 1 至 300 字的评语。';
+      else if (phrases.includes(text) || defaults.includes(text)) status.textContent = '这条评语已在列表中。';
+      else {
+        phrases.unshift(text);
+        show();
+        status.textContent = '已加入本页常用评语。';
+      }
+    } }, '存为常用');
+    palette.append(box('stack compact', box('controls', add, muted('仅本页可用，请勿保存个人信息。')), status, choices));
+    palette.addEventListener('toggle', () => {
+      if (palette.open) { status.textContent = ''; show(); }
+    });
+    return palette;
   }
 
   function closeAnswer() {
@@ -2291,7 +2521,8 @@ function gradingRoster(assignment, historical, timing) {
     if (readingId === id) {
       closeAnswer();
       render();
-      (editors.get(id)?.row.querySelector('summary') ?? summary).focus();
+      if (byQuestion) papers.querySelector('[data-submission="' + id + '"] .grade-open-paper')?.focus();
+      else (editors.get(id)?.row.querySelector('summary') ?? summary).focus();
       return;
     }
     closeAnswer();
@@ -2316,9 +2547,102 @@ function gradingRoster(assignment, historical, timing) {
     } };
     closeAnswer();
     render();
+    draftStatus();
     announce(`已保存 ${graded.studentName} 的批改。`);
-    if (advance && nextId) selectAnswer(nextId);
+    if (byQuestion) (papers.querySelector('.grade-open-paper:not(:disabled)') ?? notice).focus();
+    else if (advance && nextId) selectAnswer(nextId);
     else (list.querySelector(`[data-submission="${graded.id}"] summary`) ?? list.querySelector('summary') ?? summary).focus();
+  }
+
+  function renderQuestion(matches) {
+    const item = assignment.items[itemIndex];
+    const number = itemIndex + 1;
+    const key = paper => gradePrefix + paper.id;
+    const marks = paper => state.drafts.get(key(paper))?.values ?? {};
+    const marked = (paper, problem) => {
+      const raw = marks(paper)['score-' + problem.id];
+      const value = Number(raw);
+      return raw != null && raw !== '' && value >= 0 && value <= problem.points &&
+        Math.abs(value * 100 - Math.round(value * 100)) <= 1e-7;
+    };
+    const complete = paper => assignment.items.every(problem => marked(paper, problem));
+    const progress = el('small', { class: 'grade-question-progress', role: 'status' });
+    function count() {
+      const scored = matches.filter(paper => marked(paper, item)).length;
+      progress.textContent = '本题已评分 ' + scored + ' / ' + matches.length + ' 份 · 可核对整卷 ' +
+        matches.filter(complete).length + ' 份';
+    }
+    function move(index) {
+      if (state.working) return;
+      itemIndex = index;
+      render();
+      const title = questionArea.querySelector('h3');
+      if (title) {
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+        questionArea.scrollIntoView({ block: 'start' });
+      }
+    }
+    const picker = select(null, assignment.items.map((entry, i) =>
+      [String(i), '第 ' + (i + 1) + ' 题 · ' + entry.points + ' 分']), String(itemIndex),
+    { 'aria-label': '选择批改题目', onchange: event => move(Number(event.target.value)) });
+    const step = (label, offset) => el('button', { type: 'button', class: 'secondary',
+      disabled: !assignment.items[itemIndex + offset], onclick: () => move(itemIndex + offset) }, label);
+    const navigate = box('grade-question-navigation',
+      box('grade-question-switch', step('上一题', -1), picker, step('下一题', 1)), progress);
+    const reference = box('grade-references', solutionView(item),
+      item.rubric ? details('评分参考', mathText(item.rubric, { legacy: true })) : null);
+    const intro = box('grade-question-intro stack compact', question(item, itemIndex), reference,
+      muted('只显示待批答卷。可先保存部分评分，完成整卷后请逐份核对并发布。'));
+    count();
+    const visible = matches.slice(0, limit);
+    papers.replaceChildren(...visible.map(paper => {
+      const draft = marks(paper);
+      const files = paper.attachments ?? [];
+      const itemFiles = files.filter(file => file.itemId === item.id);
+      const wholeFiles = files.filter(file => file.itemId == null);
+      const label = paper.studentName + ' 第 ' + number + ' 题';
+      const scoreName = 'score-' + item.id;
+      const feedbackName = 'feedback-' + item.id;
+      const points = input(scoreName, { type: 'number', min: 0, max: item.points, step: .01, inputmode: 'decimal',
+        value: draft[scoreName], 'aria-label': label + '得分' });
+      const comment = textarea(feedbackName, 2, draft[feedbackName] ?? '',
+        { maxlength: 3000, 'aria-label': label + '评语' });
+      const total = el('span', { class: 'muted grade-paper-progress' });
+      const review = el('button', { type: 'button', class: 'secondary grade-open-paper',
+        onclick: () => { if (!state.working && complete(paper)) selectAnswer(paper.id); } }, '核对整卷');
+      function update() {
+        const done = assignment.items.filter(problem => marked(paper, problem)).length;
+        total.textContent = '已评 ' + done + ' / ' + assignment.items.length + ' 题';
+        review.disabled = done !== assignment.items.length;
+      }
+      function remember() {
+        // Reuse the individual editor's draft. Never rebase a stale revision here.
+        const record = state.drafts.get(key(paper)) ?? { revision: gradeRevision(paper.grade), values: {} };
+        record.values[scoreName] = points.value;
+        record.values[feedbackName] = comment.value;
+        rememberDraft(paper.id,record.revision,record.values);
+        update();
+        count();
+      }
+      points.addEventListener('input', remember);
+      comment.addEventListener('input', remember);
+      const full = el('button', { type: 'button', class: 'grade-full', 'aria-label': label + '给满分', onclick: () => {
+        points.value = String(item.points);
+        remember();
+        points.focus();
+      } }, '满分');
+      update();
+      return el('section', { class: 'grade-question-paper stack compact', 'data-submission': paper.id },
+        box('row', gradingStudent(paper.studentName, paper.username),
+          box('controls', paper.late ? tag('补交', 'tag-due') : null, total, review)),
+        box('grade-answer stack compact',
+          answerView(item, paper.answers.find(answer => answer.itemId === item.id), itemFiles, wholeFiles),
+          receiptAttachments(itemFiles, '本题附件'), receiptAttachments(wholeFiles, '整份作业附件')),
+        box('grade-item-marks', box('grade-points-field', field('得分（满分 ' + item.points + '）', points), full),
+          box('grade-comment-field', field('本题评语', comment), feedbackTools(comment))));
+    }));
+    questionArea.replaceChildren(navigate, intro, papers);
   }
 
   function render() {
@@ -2330,15 +2654,20 @@ function gradingRoster(assignment, historical, timing) {
     const late = submissions.filter(item => item.late);
     const groups = { all: [...pending, ...graded, ...missing], pending, graded, missing, late };
     const term = search.value.trim().toLowerCase();
-    const matches = groups[selected].filter(student =>
+    const matches = (byQuestion ? pending : groups[selected]).filter(student =>
       `${student.studentName ?? student.name} ${student.username}`.toLowerCase().includes(term));
     const matchingIds = new Set(matches.filter(item => item.studentId).map(item => item.id));
     matchingPending = pending.filter(item => matchingIds.has(item.id)).map(item => item.id);
     const active = readingId && submissions.find(item => item.id === readingId);
     if (!active) readingId = null;
-    if (timing) timing.hidden = Boolean(active);
+    if (timing) timing.hidden = Boolean(active) || byQuestion;
+    for (const [index, button] of modeButtons.entries()) {
+      button.setAttribute('aria-pressed', String(byQuestion === Boolean(index)));
+    }
+    tabs.hidden = byQuestion;
+    questionArea.hidden = !byQuestion || Boolean(active);
     toolbar.hidden = Boolean(active);
-    metrics.hidden = Boolean(active);
+    metrics.hidden = Boolean(active) || byQuestion;
     header.hidden = Boolean(active);
     summary.hidden = Boolean(active);
     more.hidden = Boolean(active) || matches.length <= limit;
@@ -2347,6 +2676,16 @@ function gradingRoster(assignment, historical, timing) {
       controls.button.setAttribute('aria-pressed', String(id === selected));
       controls.count.textContent = groups[id].length;
     }
+    list.hidden = byQuestion && !active;
+    if (list.hidden) {
+      list.replaceChildren();
+      summary.textContent = matches.length ? '待批答卷 · 显示 ' + Math.min(matches.length, limit) + ' / ' + matches.length + ' 份'
+        : term ? '没有符合条件的待批答卷。' : '暂无待批答卷。已发布的评分可在按学生批改中查看。';
+      if (matches.length) renderQuestion(matches);
+      else questionArea.replaceChildren();
+      return;
+    }
+    questionArea.replaceChildren();
     const total = submissions.length + missing.length;
     const label = historical ? '历史提交' : '收交进度';
     metrics.replaceChildren(box('grade-intake-numbers', muted(label),
@@ -2361,10 +2700,11 @@ function gradingRoster(assignment, historical, timing) {
         return el('li', null, el('div', { class: 'grading-unsubmitted grading-summary', tabindex: '-1' },
           gradingStudent(student.name, student.username), tag(missingLabel, latest.phase === 'closed' ? 'tag-closed' : 'tag-due')));
       }
-      if (!editors.has(student.id)) editors.set(student.id, gradeEditor(assignment, student, selectAnswer, save, reload));
+      if (!editors.has(student.id)) editors.set(student.id,
+        gradeEditor(assignment, student, selectAnswer, save, reload, feedbackTools, () => byQuestion,rememberDraft,saveDrafts));
       const editor = editors.get(student.id);
       editor.update(student);
-      editor.setOpen(student.id === readingId, matchingPending.some(id => id !== student.id));
+      editor.setOpen(student.id === readingId, !byQuestion && matchingPending.some(id => id !== student.id));
       return editor.row;
     }));
     summary.textContent = matches.length ? `显示 ${Math.min(matches.length, limit)} / ${matches.length} 人`
@@ -2374,7 +2714,7 @@ function gradingRoster(assignment, historical, timing) {
   }
 
   const roster = el('section', { class: 'panel stack grading-roster', 'aria-label': '作业收集与批改' },
-    header, metrics, toolbar, notice, summary, list, more, timing);
+    header, draftBar, draftConflict, metrics, toolbar, notice, summary, questionArea, list, more, timing);
   const url = new URL(location.href);
   const startPending = url.searchParams.get('grade') === 'pending';
   if (startPending) {
@@ -2382,11 +2722,26 @@ function gradingRoster(assignment, historical, timing) {
     url.searchParams.delete('grade');
     history.replaceState(history.state, '', url);
   }
-  render();
-  if (startPending) {
-    if (matchingPending.length) selectAnswer(matchingPending[0]);
-    else announce('当前没有待批答卷。');
+  // Do not open a blank editor while a saved private draft is still loading.
+  async function restore() {
+    header.inert=true;
+    draftButton.disabled=true;
+    draftMessage.textContent='正在读取批改草稿…';
+    try {
+      if (!await drafts.load(()=>roster.isConnected)) return;
+      notice.hidden=true;
+      header.inert=false;
+      render();
+      draftStatus();
+      if (startPending) {
+        if (matchingPending.length) selectAnswer(matchingPending[0]);
+        else announce('当前没有待批答卷。');
+      }
+    } catch(error) {
+      draftMessage.replaceChildren(error.message,' ',action('重新读取草稿',restore));
+    }
   }
+  restore();
   return roster;
 }
 
@@ -2396,7 +2751,7 @@ function gradingStudent(name, username) {
 
 const gradeRevision = grade => grade?.revision ?? grade?.gradedAt ?? null;
 
-function gradeEditor(assignment, initial, onSelect, onSave, reload) {
+function gradeEditor(assignment, initial, onSelect, onSave, reload, feedbackTools, byQuestion,rememberDraft,saveDrafts) {
   let submission = initial;
   let editor = null;
   let canAdvance = false;
@@ -2450,7 +2805,7 @@ function gradeEditor(assignment, initial, onSelect, onSave, reload) {
     const sections = [];
     const counters = el('span', { class: 'grade-tally' });
     const progress = el('small', { class: 'grade-checked' });
-    const dirty = el('small', { class: 'grade-draft', hidden: !draft }, '有未保存的修改');
+    const dirty = el('small', { class: 'grade-draft', hidden: !draft?.dirty }, '有未保存的修改');
     const jump = select(null, assignment.items.map((_, index) => [String(index), `第 ${index + 1} 题`]), '0',
       { 'aria-label': '定位题目', onchange: () => {
         scoreInputs[Number(jump.value)].focus({ preventScroll: true });
@@ -2469,12 +2824,12 @@ function gradeEditor(assignment, initial, onSelect, onSave, reload) {
         points.focus();
       } }, '满分');
       const controls = box('grade-item-marks', box('grade-points-field', field(`第 ${index + 1} 题得分（满分 ${item.points}）`, points), full),
-        field(`第 ${index + 1} 题评语`, comment));
+        box('grade-comment-field', field(`第 ${index + 1} 题评语`, comment), feedbackTools(comment)));
       const questionBlock = box('grade-item stack compact', question(item, index),
         box('grade-answer stack compact', heading('学生答案', 'h4'),
           answerView(item, answers.find(answer => answer.itemId === item.id), itemFiles, wholeFiles),
           receiptAttachments(itemFiles, '本题附件')),
-        box('grade-references', solutionView(item.solution), item.rubric ? details('评分参考', mathText(item.rubric, { legacy: true })) : null),
+        box('grade-references', solutionView(item), item.rubric ? details('评分参考', mathText(item.rubric, { legacy: true })) : null),
         controls);
       sections[index] = questionBlock;
       questionBlock.addEventListener('focusin', () => { jump.value = String(index); });
@@ -2483,14 +2838,16 @@ function gradeEditor(assignment, initial, onSelect, onSave, reload) {
     const fields = box('stack grade-sheet', receiptAttachments(wholeFiles, '整份作业附件'), studentSheet,
       field('教师总评', textarea('feedback', 3, draft?.values.feedback ?? grade?.feedback ?? '', { maxlength: 3000 })));
     let advanceAfterSave = false;
-    const formNode = form(fields, grade ? '更新批改' : '保存批改', async values => {
+    const formNode = form(fields, byQuestion() ? '确认发布批改' : grade ? '更新批改' : '保存批改', async values => {
       if (!conflict.hidden) throw new Error('请先核对最新批改，当前输入已保留。');
+      if (scoreInputs.some(points => !points.value || !points.validity.valid)) throw new Error('请逐题填写有效分数后再提交。');
       fields.inert = true;
       next.disabled = true;
       let saved;
       try {
         const result = await api(`${pathAssignment(assignment.id)}/submissions/${submission.id}/grade`, 'PUT', {
           expectedRevision,
+          expectedDraftRevision:state.drafts.get(draftKey)?.draftRevision ?? null,
           items: assignment.items.map(item => ({ itemId: item.id, score: Number(values.get(`score-${item.id}`)),
             feedback: values.get(`feedback-${item.id}`) })),
           feedback: values.get('feedback'),
@@ -2503,16 +2860,13 @@ function gradeEditor(assignment, initial, onSelect, onSave, reload) {
           conflict.replaceChildren(muted('当前评分和评语已保留。请先核对另一处保存的批改。'),
             action('查看最新批改', async () => {
               const latest = (await reload()).submissions.find(item => item.id === submission.id)?.grade;
+                const remote = (await api(pathAssignment(assignment.id)+'/grade-drafts')).drafts.find(v=>v.submissionId===submission.id);
               const title = el('strong', { tabindex: '-1' }, '最新评分与评语');
-              conflict.replaceChildren(title, latest ? box('stack compact',
-                assignment.items.map((item, index) => {
-                  const entry = latest.items.find(value => value.itemId === item.id);
-                  return box('stack compact', muted(`第 ${index + 1} 题 · ${score(entry?.score, item.points)}`),
-                    entry?.feedback ? mathText(entry.feedback) : null);
-                }), latest.feedback ? mathText(`教师总评：${latest.feedback}`) : null) : muted('当前没有已保存的批改。'),
+                conflict.replaceChildren(title, latest || remote ? compareMarking(assignment,remote,latest) : muted('当前没有已保存的批改。'),
                 action('已核对，保留当前输入', () => {
                   expectedRevision = gradeRevision(latest);
                   remember();
+                  state.drafts.get(draftKey).draftRevision=remote?.revision ?? null;
                   conflict.hidden = true;
                   formNode.querySelector('.notice.error').hidden = true;
                   scoreInputs[0]?.focus();
@@ -2535,19 +2889,43 @@ function gradeEditor(assignment, initial, onSelect, onSave, reload) {
       progress.textContent = `已评分 ${marked.length} / ${scoreInputs.length} 题`;
     }
     function remember() {
-      state.drafts.set(draftKey, { revision: expectedRevision, values: Object.fromEntries(new FormData(formNode)) });
+      rememberDraft(submission.id,expectedRevision,Object.fromEntries(new FormData(formNode)));
+      dirty.textContent='有未保存的修改';
       dirty.hidden = false;
     }
     tally();
     formNode.addEventListener('input', () => { remember(); tally(); });
+    if (byQuestion()) {
+      // Editing a score and pressing Enter should never implicitly publish the paper.
+      formNode.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && event.target.type === 'number') event.preventDefault();
+      });
+      formNode.prepend(muted('请核对整份答卷的分数和评语。确认发布后，该学生即可查看批改结果。'));
+    }
     const save = formNode.querySelector('[type="submit"]');
     const next = el('button', { type: 'submit', class: 'primary', hidden: !canAdvance }, '保存并批改下一份');
     formNode.addEventListener('submit', event => { advanceAfterSave = event.submitter === next; }, true);
-    const dock = box('grade-submit-bar', box('grade-score-counter', counters, progress, dirty), box('grade-save-actions', save, next));
+    const draftSave=action('暂存草稿',async()=>{
+      if (!state.drafts.has(draftKey)) {
+        dirty.textContent='请先填写评分或评语';
+        dirty.hidden=false;
+        return;
+      }
+      await saveDrafts();
+      if(!state.drafts.get(draftKey)?.dirty) {
+        dirty.textContent='草稿已保存，尚未发布';
+        dirty.hidden=false;
+      } else {
+        dirty.textContent='尚未保存，请查看页面上方提示';
+        dirty.hidden=false;
+      }
+    });
+    const dock = box('grade-submit-bar', box('grade-score-counter', counters, progress, dirty), box('grade-save-actions', draftSave,save, next));
     formNode.append(conflict, dock);
-    const back = el('button', { type: 'button', class: 'text-button grade-back', 'aria-label': '返回收交名单', onclick: () => {
+    const backLabel = byQuestion() ? '返回按题批改' : '返回收交名单';
+    const back = el('button', { type: 'button', class: 'text-button grade-back', 'aria-label': backLabel, onclick: () => {
       if (!state.working) onSelect(submission.id);
-    } }, '返回收交名单');
+    } }, backLabel);
     const head = box('grade-sheet-controls', back, assignment.items.length > 1 ? jump : null);
     return { node: box('stack grading-editor-content', head, formNode), next };
   }
@@ -2584,13 +2962,18 @@ function topicList() {
     : state.classData.topics.filter(inChapter);
   const browse = lesson && (chapter ? link('本章讨论记录', `/classroom/?chapter=${encodeURIComponent(chapter)}`, 'text-button')
     : link('各章讨论记录', '/classroom/?view=discussion', 'text-button'));
-  const start = chapter && (!lesson || section) ? action(lesson ? '开始本节讨论' : '开始本章讨论', async () => {
+  const canStart = chapter && (!lesson || section) && state.classData.startableSections?.some(item =>
+    item.chapter === chapter && (!section || item.section === section));
+  const start = canStart ? action(lesson ? '开始本节讨论' : '开始本章讨论', async () => {
     state.discussion = await api(`${classPath()}/topics/start`, 'POST', { chapter, ...(section && { section }) });
+    await refreshClass();
     await navigate('discussion');
   }, 'primary') : null;
   return panel(lesson ? box('row', heading('本节苏格拉底式讨论'), browse)
     : box('row', heading('苏格拉底式讨论'), chapterFilter()),
-    start ? box('controls', start) : null,
+    start ? box('controls', start) : lesson && !topics.length && !['analytical','special'].includes(lesson.chapter)
+      ? box('controls',muted('本节暂时没有新讨论，可先独立练习。'),
+        link('去做本节自测','/learn/study.html?' + new URLSearchParams({lesson:lesson.id,class:state.classId}) + '#check','secondary')) : null,
     heading('我的讨论记录', 'h3'),
     topics.length ? el('ul', { class: 'item-list' }, topics.map(topic => el('li', { class: 'record' },
       box('row', heading(topic.title, 'h4'), lesson ? null : tag(chapterName(topic.chapter))),
@@ -2755,6 +3138,42 @@ function transcriptRecord(summary) {
   return record;
 }
 
+function studyAnalysis() {
+  const list = box('stack', muted('正在读取导学反馈…'));
+  const selected = state.classId;
+  const chapter = state.chapter;
+  api(classPath() + '/checks').then(report => {
+    if (!list.isConnected || selected !== state.classId || chapter !== state.chapter) return;
+    const lessons = report.lessons.filter(inChapter);
+    list.replaceChildren(...lessons.map(item => {
+      const [week,meeting] = item.meetingKey?.split('-') ?? [];
+      const query = new URLSearchParams({ lesson:item.lessonId, class:selected, ...(week && {week,meeting}) });
+      const top = item.wrongOptions[0];
+      return box('record stack compact', box('row',heading(item.title,'h3'),
+        tag(week ? '第 ' + week + ' 周 · 第 ' + meeting + ' 次' : '自主学习')),
+        item.meetingTitle && muted(item.meetingTitle), paragraph(item.prediction),
+        metrics('已反馈 ' + item.participants + '/' + report.studentCount, '未反馈 ' + (report.studentCount-item.participants),
+          '首次答对 ' + item.firstCorrect, '最近答对 ' + item.correct, '改对 ' + item.corrected,
+          '自评能独立解释 ' + item.independent, '还需练习 ' + item.retry),
+        top ? details('首次错选分布',item.wrongOptions.map(option => paragraph(option.text + '（' + option.count + ' 人）'))) : null,
+        paragraph(top ? (top.count/item.participants >= .2 ? '可用 5 分钟重讲。' : '') + '建议先讨论“' + top.text + '”。请学生指出判断依据，再改变一个条件复测。'
+          : item.retry ? '仍有学生希望再练习。请一位同学说明推理中最容易漏掉的条件。'
+          : '试着改变边界条件，请学生说明原来的结论是否仍成立。'),
+        item.evidence.length ? details('查看推理与观察（' + item.evidence.length + '）',
+          item.evidence.map(entry => box('inner',tag(entry.assessment === 'retry' ? '还需练习' : '能独立解释'),paragraph(entry.text)))) : null,
+        item.followups?.length ? details('变式复测 · ' + item.followups.length + ' 人反馈 · ' +
+          item.followups.filter(entry => entry.assessment === 'independent').length + ' 人自评能独立解释',
+          item.followups.map(entry => box('inner', muted(entry.question),
+            tag(entry.assessment === 'retry' ? '还需练习' : '能独立解释'),paragraph(entry.evidence || '仅分享自评')))) : null,
+        box('controls',link('打开本节导学','/learn/study.html?'+query,'secondary'),link('查看复盘','#teaching-notes','text-button')),
+        reflectionForm('/classes/'+selected,{...item,misconception:top?'首选中有 '+top.count+' 人选择「'+top.text+'」。':''}));
+    }));
+    if (!lessons.length) list.append(empty('暂无反馈。学生在导学页主动分享后，这里会显示统计。'));
+  }).catch(error => list.replaceChildren(errorBox(error.message),action('重新读取',display,'secondary')));
+  return analyticsSection('study-analysis',heading('导学反馈'),
+    muted('只统计主动分享的预测和自评。同一小节按课次分开，更新后保留首选。自测不计分，文字仅供本班教学参考。'),list);
+}
+
 function analyticsPage() {
   const report = state.analytics;
   const assignments = report.assignments.filter(assignment => inChapter(assignment) ||
@@ -2763,7 +3182,7 @@ function analyticsPage() {
   const topics = report.topics.filter(topic => inChapter(topic) && (state.chapter || state.allTopics || topic.participants > 0));
   const notes = state.classData.notes.filter(inChapter);
   const sections = [
-    ['assignment-analysis', '作业分析'], ['discussion-analysis', '讨论分析'],
+    ['assignment-analysis', '作业分析'], ['study-analysis', '导学反馈'], ['discussion-analysis', '讨论分析'],
     ['conversation-history', '对话原文'], ['teaching-notes', '教学调整'],
   ];
   const activeCheck = el('label', { class: 'check compact-check' }, input('allTopics', {
@@ -2802,6 +3221,7 @@ function analyticsPage() {
     box('summary-grid', totals.map(([label, value]) => box('stat', muted(label), el('strong', null, value)))),
     el('nav', { class: 'teacher-analysis-nav', 'aria-label': '学情分析导航' }, sections.map(([id, label]) =>
       link(label, '#' + id, null, { 'aria-current': id === selected ? 'page' : null }))));
+  if (selected === 'study-analysis') return [intro,studyAnalysis()];
   if (selected === 'assignment-analysis') return [intro,
     analyticsSection('assignment-analysis', heading('作业分析'), muted('平均分按已批改的作答计算。'), assignments.length ? el('ul', { class: 'item-list' }, assignments.map(assignment =>
       el('li', { class: 'record' }, box('row', heading(assignmentTitle(assignment), 'h3'), box('controls',
@@ -2840,7 +3260,7 @@ function analyticsPage() {
   text.addEventListener('input', keepNote);
   chapter.addEventListener('change', keepNote);
   return [intro,
-    analyticsSection('teaching-notes', heading('教学调整记录'), form([
+    analyticsSection('teaching-notes', heading('教学调整记录'), reviewArchive(classPath(),state.chapter),heading('按章补充记录','h3'),form([
       field('章节', chapter),
       field('下次教学的调整', text),
     ], '保存教学调整', async values => {
@@ -2876,7 +3296,8 @@ window.setInterval(refreshVisibleAssignments, 15_000);
 window.addEventListener('focus', refreshVisibleAssignments);
 document.addEventListener('visibilitychange', refreshVisibleAssignments);
 window.addEventListener('beforeunload', event => {
-  if ([...state.semesterEdits.values()].some(edit => edit.dirty)) {
+  if ([...state.semesterEdits.values()].some(edit => edit.dirty) ||
+      [...state.drafts].some(([key,v])=>key.startsWith('grade:') && v.dirty)) {
     event.preventDefault();
     event.returnValue = true;
   }

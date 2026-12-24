@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Mass ratio 1:2:1. Project positions along z using (-.56,-.42).
+\draw[fig axis] (0,0)--(5.26,0) node[right] {$x$};
+\draw[fig axis] (0,0)--(0,3.87) node[above] {$y$};
+\draw[fig axis] (0,0)--(-1.72,-1.29) node[below] {$z$};
+\node[below] at (0,0) {$O$};
+\coordinate (A) at (4.5,.45);
+\coordinate (B) at (1.84,3.45);
+\coordinate (D) at (-.77,1.73);
+\coordinate (C) at ($(A)!.5!(D)$);
+\coordinate (C) at ($(C)!.5!(B)$);
+\draw[fig guide] (A)--(B)--(D)--cycle;
+\draw[fig blue,->] (0,0)--(A) node[right] {$m_1=m$};
+\draw[fig blue,->] (0,0)--(B) node[above right] {$m_2=2m$};
+\draw[fig blue,->] (0,0)--(D) node[left] {$m_3=m$};
+\foreach \u in {A,B,D}\fill[figblue] (\u) circle(1.45pt);
+\draw[fig red,->] (0,0)--(C) node[midway,below right=1pt] {$\mathbf r_C$};
+\fill[figred] (C) circle(1.85pt) node[right=1pt] {$C$};
+\end{tikzpicture}
+\end{document}

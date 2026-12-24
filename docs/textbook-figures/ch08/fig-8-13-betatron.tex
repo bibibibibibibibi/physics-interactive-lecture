@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figmuted,fill=figblue!7] (0,0)circle(1.98);
+\draw[figmuted] (0,0)circle(1.62);
+\draw[figblue,dashed](0,0)circle(1.8);
+\foreach \a in {25,150,250,315}\node[text=figblue]at(\a:1.24){$\odot$};
+\draw[fig axis](0,0)--(128:1.8)node[midway,left]{$r$};
+\draw[fig red,->](1.8,0)--(1.8,1.61)node[right]{$\mathbf v$};
+\draw[fig blue,->](1.8,0)--(1.8,-1.61)node[right]{$\mathbf E_\varphi$};
+\draw[figgold,thick,->](1.8,0)--(.21,0)node[midway,below]{$\mathbf F_{\rm m}$};
+\node[fill=figred,circle,text=white,inner sep=1pt]at(1.8,0){$\mathrm e^-$};
+\node[anchor=west,align=left]at(2.54,0){$\odot~\mathbf B$ 向外增强\\[7pt]感生电场顺时针\\[7pt]电子逆时针加速};
+\end{tikzpicture}
+\end{document}

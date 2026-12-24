@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[figblue,fill=figblue!6] (-1.21,1.48)--(-1.21,-1.48) arc (180:360:1.21 and .44)--(1.21,1.48)--cycle;
+\draw[figblue,dashed] (-1.21,-1.48) arc (180:0:1.21 and .44);
+\draw[figblue] (0,1.48) ellipse (1.21 and .44);
+\draw[fig red] (0,-2.25)--(0,2.25) node[above right] {$\lambda>0$};
+\draw[->] (0,1.48)--(1.21,1.48) node[midway,above] {$r$};
+\draw[fig guide] (-1.21,1.48)--(-2,1.48) (-1.21,-1.48)--(-2,-1.48);
+\draw[<->] (-1.78,-1.48)--(-1.78,1.48) node[midway,left] {$h$};
+\foreach \y in {-1,0,1}{
+ \draw[fig blue,->] (1.21,\y)--(2.35,\y);
+ \fill (1.21,\y) circle (1.4pt);
+}
+\node[right] at (2.35,0) {$\mathbf E$};
+\draw[fig axis] (-.64,1.48)--(-.64,2.41) node[above] {$\mathbf e_n$};
+\draw[fig axis] (-.64,-1.48)--(-.64,-2.41) node[below] {$\mathbf e_n$};
+\end{tikzpicture}
+\end{document}

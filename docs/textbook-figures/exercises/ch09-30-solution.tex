@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% The projection of each rotating vector onto x gives the displacement.
+\coordinate (O) at (0,0);
+\coordinate (P) at (-90:2.2);
+\coordinate (Q) at (60:2.2);
+\coordinate (S) at ($(P)+(Q)$);
+\draw[draw=figmuted!32] (O) circle (2.2);
+\draw[draw=figmuted!32] (0,-2.48)--(0,2.48);
+\draw[fig axis] (-2.48,0)--(2.65,0) node[above] {$x$};
+\draw[fig guide] (P)--(S)--(Q);
+\draw[->,thick,figmuted] (125:2.50) arc(125:174:2.50)
+  node[midway,left] {$\omega$};
+\draw[->,thick,figgold] (-90:1.72) arc(-90:60:1.72);
+\node[fill=white,text=figgold] at (-46:1.72) {$5\pi/6$};
+\draw[fig blue,->] (O)--(P) node[below] {$\vec A_1$};
+\draw[fig red,->] (O)--(Q) node[above right] {$\vec A_2$};
+\draw[figink,line width=1.45pt,->] (O)--(S);
+\node at (.45,-.52) {$\vec A$};
+\fill (O) circle (.9pt) node[above left] {$O$};
+\node[fill=white] at (1.12,.37) {$A_1/2$};
+\node[anchor=west] at (3.05,1.9) {初始时刻 $t=0$};
+\foreach \dy/\ink/\name/\value in {1.06/figblue/1/{-\pi/2},.25/figred/2/{\pi/3}}{
+  \draw[draw=\ink,very thick,->] (3.13,\dy)--(3.76,\dy);
+  \node[right] at (3.86,\dy) {$\varphi_{\name}=\value$};
+}
+\draw[figink,very thick,->] (3.13,-.56)--(3.76,-.56);
+\node[right] at (3.86,-.56) {$\vec A=\vec A_1+\vec A_2$};
+\node[anchor=west] at (3.05,-1.62) {合振动初相为 $-\pi/12$};
+\end{tikzpicture}
+\end{document}

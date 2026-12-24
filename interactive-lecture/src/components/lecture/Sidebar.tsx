@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import SubtitlePanel from './SubtitlePanel'
 import TutorPanel from './TutorPanel'
@@ -7,8 +7,10 @@ import type { Msg, QA, Sub } from '@/lib/lecture'
 interface Props {
   /** Increment for every external request, including an already selected hotspot. */
   revealVersion?: number
+  questionPaused?: boolean
   subs: Sub[]
   curSubStart: number | null
+  textOnly?: boolean
   t: number
   onOpenSubtitle: (s: Sub) => void
   messages: Msg[]
@@ -23,16 +25,29 @@ interface Props {
 
 /** 右侧栏：可滚动字幕列表 + 常驻聊天框，宽度与分区高度均可拖拽，可整体收起 */
 export default function Sidebar({
-  revealVersion = 0, subs, curSubStart, t, onOpenSubtitle,
+  revealVersion = 0, questionPaused, subs, curSubStart, textOnly, t, onOpenSubtitle,
   messages, thinking, input, onInputChange, onAsk, suggestions, contextLabel, onClearContext,
 }: Props) {
   const [sideW, setSideW] = useState(380)
   const [subH, setSubH] = useState(240)
-  const [collapsed, setCollapsed] = useState(false)
+  // A new question opens the sidebar even if the preceding one was collapsed.
+  const [collapsedAt, setCollapsedAt] = useState<number | null>(null)
+  const collapsed = collapsedAt === revealVersion
+  const panel = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    if (revealVersion > 0) setCollapsed(false)
-  }, [revealVersion])
+  // On narrow screens the tutor follows the notes and all the page's
+  // hotspots. Bring the answer into view when a student requests it.
+  useLayoutEffect(() => {
+    if (collapsed || (!questionPaused && contextLabel == null)) return
+    const chat = panel.current?.querySelector<HTMLElement>('[data-lecture-chat]')
+    if (chat) chat.scrollIntoView({ block: chat.clientHeight > window.innerHeight ? 'start' : 'nearest', behavior: 'instant' })
+  }, [collapsed, contextLabel, questionPaused, revealVersion])
+
+  function returnToLecture() {
+    onClearContext()
+    const stage = panel.current?.closest('.studio-lesson-layout')?.querySelector('.lesson-stage-viewport')
+    stage?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
 
   /** 拖拽调整侧栏宽度 / 字幕区高度 */
   function startDrag(e: React.MouseEvent, mode: 'width' | 'subH') {
@@ -41,9 +56,11 @@ export default function Sidebar({
     const startY = e.clientY
     const startW = sideW
     const startH = subH
+    // Reserve the title, input and at least five readable lines for the reply.
+    const maxSubH = (panel.current?.clientHeight ?? 620) - 320
     function onMove(ev: MouseEvent) {
       if (mode === 'width') setSideW(Math.min(600, Math.max(280, startW - (ev.clientX - startX))))
-      else setSubH(Math.min(420, Math.max(120, startH + ev.clientY - startY)))
+      else setSubH(Math.max(120, Math.min(maxSubH, startH + ev.clientY - startY)))
     }
     function onUp() {
       window.removeEventListener('mousemove', onMove)
@@ -55,12 +72,13 @@ export default function Sidebar({
 
   return (
     <aside
+      ref={panel}
       className={`chrome-panel relative flex flex-col sticky top-6 overflow-hidden w-full lg:w-[var(--sidew)] transition-[width] duration-200 ${collapsed ? 'h-auto lg:h-[620px]' : 'h-[620px]'}`}
       style={{ '--sidew': collapsed ? '44px' : `${sideW}px` } as CSSProperties}
     >
       {collapsed ? (
         <button
-          onClick={() => setCollapsed(false)}
+          onClick={() => setCollapsedAt(null)}
           className="flex-1 flex flex-col items-center gap-3 py-4 transition"
           style={{ color: 'var(--c-mute)' }}
           title="展开侧栏"
@@ -77,12 +95,13 @@ export default function Sidebar({
             title="拖动调整侧栏宽度"
           />
           <div className="px-4 py-2 flex items-baseline justify-between shrink-0" style={{ borderBottom: '1px solid var(--c-rule)' }}>
-            <span className="text-sm chrome-label">讲解字幕</span>
+            <span className="text-sm chrome-label">{textOnly ? '本句以文字讲解' : '讲解字幕'}</span>
             <div className="flex items-center gap-2">
               <span className="text-xs" style={{ color: 'var(--c-faint)' }}>点击句子提问</span>
               <button
-                onClick={() => setCollapsed(true)}
-                className="text-sm leading-none px-1"
+                onClick={() => setCollapsedAt(revealVersion)}
+                className="min-w-9 min-h-8 text-lg leading-none"
+                aria-label="收起侧栏"
                 style={{ color: 'var(--c-faint)' }}
                 title="收起侧栏"
               >
@@ -93,6 +112,7 @@ export default function Sidebar({
           <SubtitlePanel
             subs={subs}
             curSubStart={curSubStart}
+            textOnly={textOnly}
             t={t}
             height={subH}
             onOpenSubtitle={onOpenSubtitle}
@@ -105,6 +125,7 @@ export default function Sidebar({
             title="拖动调整字幕区高度"
           />
           <TutorPanel
+            questionPaused={questionPaused}
             messages={messages}
             thinking={thinking}
             input={input}
@@ -112,7 +133,7 @@ export default function Sidebar({
             onAsk={onAsk}
             suggestions={suggestions}
             contextLabel={contextLabel}
-            onClearContext={onClearContext}
+            onClearContext={returnToLecture}
           />
         </>
       )}

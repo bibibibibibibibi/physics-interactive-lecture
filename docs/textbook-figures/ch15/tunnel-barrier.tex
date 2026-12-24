@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](-37,0)--(66,0)node[right]{$x$};
+\draw[fig blue](-35,0)--(0,0)--(0,35)--(22,35)--(22,0)--(64,0);
+\draw[fig red,dashed](-35,17.5)--(64,17.5)node[right]{$E$};
+\node at(11,40){$E_{p0}$};
+\foreach \x/\s in{-18/I,11/II,43/III}{\node at(\x,9){\s};}
+\node at(0,-4){$0$};\node at(22,-4){$a$};
+\draw[fig axis](-32,23)--(-10,23)node[midway,above]{入射};
+\end{tikzpicture}
+\end{document}

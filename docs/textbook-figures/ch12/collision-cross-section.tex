@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figblue!8] (0,-10) rectangle (58,10);
+\draw[fig guide] (0,10)--(58,10) (0,-10)--(58,-10);
+\draw[figblue,dashed] (0,0) circle (10);
+\filldraw[fill=figblue!25] (0,0) circle (5);
+\fill[figblue] (0,0) circle(.8);
+\draw[fig blue,->] (0,0)--(55,0) node[below] {$v$};
+\draw[<->] (14,0)--(14,10) node[midway,right]{$d$};
+\filldraw[fill=figred!20] (35,10) circle(5);
+\fill[figred] (35,10) circle(.75);
+\draw[fig guide] (35,10)--(35,0);
+\draw[figblue,dashed] (35,0) circle(5);
+\draw[<->] (0,-14)--(58,-14) node[below,midway]{$\bar v\Delta t$};
+\draw[fig guide] (0,-10)--(0,-15) (58,-10)--(58,-15);
+\node at (28,20){侧视：恰好相切};
+\filldraw[draw=figblue,fill=figblue!10] (82,0) circle(10);
+\draw[fig blue,->] (82,0)--(90,6) node[midway,above]{$d$};
+\fill (82,0) circle(.6);
+\node at (82,20){横截面};
+\node at (82,-16){$\sigma=\pi d^2$};
+\end{tikzpicture}
+\end{document}

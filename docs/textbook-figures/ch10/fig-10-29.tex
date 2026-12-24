@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \r in {.5,1,...,2.5}\draw[figblue,thick](0,0)circle(\r);
+\fill[figink](0,0)circle(2pt)node[above left]{$S$};
+\draw[figblue,very thick,->](1,0)--(2.92,0)node[right]{$u$};
+\fill[figred](4.92,0)circle(2.25pt)node[below]{观察者};
+\draw[figred,very thick,->](4.92,0)--(3.62,0)node[midway,above]{$v_0$};
+\draw[fig guide](0,2.5)--(2.1,2.5)(0,2)--(2.1,2);
+\draw[<->](1.8,2)--(1.8,2.5)node[midway,right]{$\lambda_{\mathrm b}$};
+\end{tikzpicture}
+\end{document}

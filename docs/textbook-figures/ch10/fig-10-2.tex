@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \a in {0,45,...,315}{\draw[figmuted,->](0,0)--(\a:2.23);}
+\foreach \r in {.62,1.24}{\draw[figblue,thick](0,0)circle(\r);}
+\draw[figred,very thick](0,0)circle(1.86);
+\fill(0,0)circle(2pt)node[below right]{$S$};
+\foreach \y in {-1.55,-.52,.52,1.55}{\draw[figmuted,->](3.25,\y)--(7.62,\y);}
+\foreach \x in {3.66,4.77,5.88}{\draw[figblue,thick](\x,-1.88)--(\x,1.88);}
+\draw[figred,very thick](6.99,-1.88)--(6.99,1.88);
+\node at (0,-2.58){(a) 球面波截面};
+\node at (5.33,-2.58){(b) 平面波截面};
+\end{tikzpicture}
+\end{document}

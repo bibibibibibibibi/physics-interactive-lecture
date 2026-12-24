@@ -1,21 +1,20 @@
-\documentclass[tikz,border=5pt]{standalone}
-\usetikzlibrary{arrows.meta}
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
 \begin{document}
-\begin{tikzpicture}[line cap=round,line join=round]
-  \filldraw[fill=gray!33,draw=black,line width=.9pt]
-    (0,0)--(6.1,0)--(6.1,.5)--(.45,.5)--(.45,2.7)--(6.1,2.7)--(6.1,3.2)--(0,3.2)--cycle;
-  \draw[densely dashed,black!57] (4.97,.50) rectangle (5.4,2.7);
-  \foreach \y in {.66,.91,1.16,2.04,2.29,2.54}
-    \draw[densely dashed,black!57] (4.97,\y)--(5.4,\y);
-  \filldraw[fill=gray!8,draw=black,line width=.9pt] (3.72,.5) rectangle (4.15,2.7);
-  \foreach \y in {.66,.91,1.16,2.04,2.29,2.54} \draw[semithick] (3.72,\y)--(4.15,\y);
-  \filldraw[fill=white,draw=black,line width=.9pt]
-    (4.15,1.34)--(6.35,1.34).. controls (6.77,1.55) and (6.11,1.54).. (6.35,1.83)--(4.15,1.83)--cycle;
-  \draw[semithick] (3.02,2.26) node[left] {$S$} -- (3.72,2.1);
-  \draw[-{Stealth[length=3mm]},line width=.85pt] (2.86,1.57) node[left] {$pS$} -- (3.71,1.57);
-  \draw[semithick] (4.15,0)--(4.15,-.84) (4.97,0)--(4.97,-.84);
-  \draw[-{Stealth[length=3mm]},semithick] (3.20,-.63)--(4.15,-.63);
-  \draw[-{Stealth[length=3mm]},semithick] (5.96,-.63)--(4.97,-.63);
-  \node at (4.56,-.55) {$\Delta l$};
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figblue!7] (0,0) rectangle (43,30);
+\draw[ultra thick] (83,30)--(0,30)--(0,0)--(83,0);
+\filldraw[draw=figblue,fill=figblue!20,thick] (43,0) rectangle (49,30);
+\draw[fig guide] (66,0) rectangle (72,30);
+\filldraw[thick,fill=white] (49,13) rectangle (91,17);
+\node at (12,15){气体};
+\draw[fig red,->] (22,15)--(43,15) node[midway,above]{$pS$};
+\draw[fig guide] (43,0)--(43,-10) (66,0)--(66,-10);
+\draw[fig axis,<->] (43,-7)--(66,-7) node[midway,fill=white]{$\Delta l$};
+\node[above] at (46,31){初始};
+\node[above] at (69,31){移动后};
+\node at (18,24){面积 $S$};
+\draw (26,24)--(43,24);
 \end{tikzpicture}
 \end{document}

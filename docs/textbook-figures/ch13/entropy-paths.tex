@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(86,0) node[right]{$V$};
+\draw[fig axis] (0,0)--(0,48) node[above]{$p$};
+\draw[fig red,postaction={decorate},decoration={markings,mark=at position .54 with {\arrow{Stealth}}}]
+ (12,8)..controls (21,34) and (45,40)..(77,40) node[pos=.53,above]{$c_1$};
+\draw[fig blue,postaction={decorate},decoration={markings,mark=at position .54 with {\arrow{Stealth}}}]
+ (77,40)..controls (63,14) and (44,8)..(12,8) node[pos=.49,below]{$c_2$};
+\fill (12,8) circle(.8)node[left]{$A$} (77,40) circle(.8)node[right]{$B$};
+\end{tikzpicture}
+\end{document}

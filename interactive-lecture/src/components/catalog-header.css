@@ -1,0 +1,97 @@
+/* Shared by the course gateway and catalogues. The lecture player keeps its compact header. */
+:is(.teaching-home, .atlas) {
+  --page-size: min(1184px, calc(100% - clamp(56px, 12.6vw, 202px)));
+  --ink: #131928;
+  --accent: #2553d7;
+  --mute: #5a667d;
+  --rule: #e3e8f1;
+  --paper: #f3f6fc;
+  --selected: #edf3ff;
+  --sky: #060a15;
+  --sky-accent: #a6caff;
+  --display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+:is(.teaching-home, .atlas) .site-bar {
+  width: var(--page-size);
+  min-height: 68px;
+  padding: 0;
+  gap: 30px;
+}
+:is(.teaching-home, .atlas) .site-header { border-color: transparent; color: #fff; background: var(--sky); }
+.site-orbit { color: #82b0ff; flex: none; width: 37px; height: 37px; margin-right: 10px; }
+:is(.teaching-home, .atlas) .site-brand-caption { display: flex; align-items: center; }
+:is(.teaching-home, .atlas) .site-brand-name { color: white; font-size: 20px; font-weight: 650; letter-spacing: .015em; }
+:is(.teaching-home, .atlas) .site-brand-department {
+  border-left: 1px solid #d5dde848;
+  padding-left: 17px;
+  margin-left: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: .05em;
+  color: #c0c9d4;
+}
+.site-account-icon { display: none; }
+:is(.teaching-home, .atlas) .site-account-icon { display: block; }
+.site-header .site-account-menu[open] .site-account-icon { transform: none; }
+:is(.teaching-home, .atlas) .site-account-menu > .site-account {
+  min-height: 39px;
+  padding-inline: 16px 14px;
+  font-weight: 550;
+  font-size: 14px;
+  color: #fff;
+  border: 1px solid #d0dcf04d;
+  background: #ffffff0d;
+  gap: 8px;
+}
+:is(.teaching-home, .atlas) .site-account-menu:is(:hover,[open]) > .site-account { background: #ffffff23; }
+:is(.teaching-home, .atlas) .site-account-links { z-index: 5; }
+:is(.teaching-home, .atlas) .site-account-links a { min-height: 44px; }
+.catalog-label { color: var(--sky-accent); font: 500 15px/1.35 var(--display); letter-spacing: .005em; }
+@media (max-width: 1020px) {
+  :is(.teaching-home, .atlas) { --page-size: calc(100% - 64px); }
+  :is(.teaching-home, .atlas) .site-bar { gap: 18px; }
+  .atlas .site-brand-department { display: none; }
+}
+@media (max-width: 720px) {
+  :is(.teaching-home, .atlas) { --page-size: calc(100% - 36px); }
+  :is(.teaching-home, .atlas) .site-bar { min-height: 60px; gap: 0 14px; }
+  :is(.teaching-home, .atlas) .site-brand-name { font-size: 18px; }
+  :is(.teaching-home, .atlas) .site-brand-department { display: none; }
+  .site-orbit { width: 34px; height: 34px; margin-right: 6px; }
+  :is(.teaching-home, .atlas) .site-account-menu > .site-account { font-size: 13px; gap: 5px; min-height: 37px; padding-inline: 11px; }
+  .atlas .site-nav { gap: 16px; }
+  .catalog-label { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .atlas:not(.atlas-physics) .site-bar { padding-top: 10px; row-gap: 6px; }
+  .atlas:not(.atlas-physics) { --anchor-offset: 101px; }
+}
+@media (max-width: 460px) {
+  .atlas-physics .site-account-icon { display: none; }
+  .atlas-physics .site-bar { gap: 8px; flex-wrap: nowrap; }
+  .atlas-physics .site-brand-name { font-size: 16px; letter-spacing: .025em; }
+  .atlas-physics .site-account-menu > .site-account { padding-inline: 9px; gap: 3px; }
+}
+@media (max-width: 365px) {
+  :is(.teaching-home, .atlas) { --page-size: calc(100% - 28px); }
+  .atlas-physics .site-orbit { width: 30px; margin-right: 3px; }
+}
+@media (max-width: 345px) {
+  .atlas-physics .site-bar { gap: 5px; }
+  .atlas-physics .site-brand-name { font-size: 15px; }
+  .atlas-physics .site-orbit { width: 25px; }
+  .atlas-physics .site-account-menu > .site-account { font-size: 12px; padding-inline: 7px; }
+}
+
+
+.atlas .site-header .site-nav :is(a,span) { color: #d5dce8; }
+.atlas .site-header .site-nav :is(a:hover,[aria-current]) { color: var(--sky-accent); }
+.atlas .site-header .site-nav [aria-current]::after { background: var(--sky-accent); }

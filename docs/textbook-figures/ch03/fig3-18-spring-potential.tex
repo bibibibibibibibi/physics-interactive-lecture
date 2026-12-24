@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,-.11)--(0,3.54) node[above] {$E_\mathrm p$};
+\draw[fig axis] (-3.51,0)--(3.51,0) node[right] {$x$};
+\draw[fig blue] plot[domain=-3:3,samples=101] (\x,{.35*\x*\x});
+\foreach \s/\label in {1/A,-1/B}{
+ \draw[figmuted] (1.42*\s,.588)--(2.58*\s,2.212);
+ \fill (2*\s,1.4) circle(1.6pt);
+ \draw[fig red,->] (2*\s,1.4)--(.61*\s,1.4) node[midway,above] {$F_x$};
+}
+\node[right=3pt] at (2,1.4) {$A$};
+\node[left=3pt] at (-2,1.4) {$B$};
+\node[below] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

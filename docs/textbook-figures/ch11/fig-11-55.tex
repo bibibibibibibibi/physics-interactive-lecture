@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig guide](0,-.5)--(0,3.64)node[above]{$M$};
+\draw[fig guide](215:.6)--(35:4.07)node[right]{$N$};
+\draw[figblue,very thick,->](0,0)node[below right]{$O$}--(0,3.09)node[midway,left]{$E_0$};
+\draw[figred,very thick,->](0,0)--(35:1.77235)node[midway,below right]{$E$};
+\draw[fig guide](0,3.09)--(35:1.77235);
+\draw(35:.8)arc(35:90:.8);
+\node at(62.5:1.13){$\alpha$};
+\begin{scope}[shift={(35:1.77235)},rotate=35]
+\draw(-.18,0)--(-.18,.18)--(0,.18);
+\end{scope}
+\node at(4.26,.5){$E=E_0\cos\alpha$};
+\node at(4.26,-.1){$I=I_0\cos^2\alpha$};
+\end{tikzpicture}
+\end{document}

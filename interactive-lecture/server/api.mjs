@@ -1,9 +1,14 @@
 import { createHash, randomBytes } from 'node:crypto'
+import { createLearningRoutes } from './learning.mjs'
 import { createReadStream, realpathSync, statSync } from 'node:fs'
 import { basename, resolve, dirname, extname } from 'node:path'
 import { questionResponse } from '../public/classroom/question-response.js'
 import { checkPassword, ident, now, passwordHash, transaction } from './store.mjs'
+import { createReflections } from './reflections.mjs'
 import semesterTemplate from './semester-template.json' with { type: 'json' }
+import previousSolutions from './exercise-previous-solutions.json' with { type: 'json' }
+import courseCards from '../public/learn/lesson-cards.json' with { type: 'json' }
+import studyPlan from '../public/learn/study-plan.json' with { type: 'json' }
 
 const cookieName = 'physics_classroom'
 const sessionSeconds = 8 * 3600
@@ -12,6 +17,7 @@ const maxJsonBytes = 384_000
 const maxSolutionLength = 24_000
 // A batch can contain 20 edited solutions and their previous values for revision checks.
 const maxAssignmentBytes = maxJsonBytes + 20 * 2 * maxSolutionLength * 4
+const maxGradeDraftBytes = 8 * 1024 * 1024
 const maxAttachmentCount = 5
 const maxAttachmentBytes = 8 * 1024 * 1024
 const maxAttachmentTotalBytes = 20 * 1024 * 1024
@@ -30,6 +36,10 @@ const exerciseImageTypes = {
   '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml',
 }
 const hashToken = token => createHash('sha256').update(token).digest('hex')
+function sameFigures(a, b) {
+  const left = a.media ?? [], right = b.media ?? []
+  return left.length === right.length && left.every(({ id }, i) => id === right[i].id)
+}
 const publicUser = row => row && ({
   id: row.id, username: row.username, name: row.name, role: row.role,
   mustChangePassword: Boolean(row.temporary),
@@ -111,6 +121,56 @@ function semesterDate(at) {
   return `${year.padStart(4, '0')}-${month}-${day}`
 }
 
+// A prediction is ungraded. Keep its original wording and answer key for the teacher
+// even when the next revision of the course changes the options or their order.
+function checkQuestion(card) {
+  const { prediction, options, correct } = card
+  return JSON.stringify({ prediction, options, correct })
+}
+
+function studentCheck(row) {
+  const { correct } = JSON.parse(row.question)
+  return {
+    lessonId: row.lesson_id, meetingKey: row.meeting_key || null,
+    firstAnswer: row.first_answer, answer: row.answer,
+    firstCorrect: row.first_answer === correct, correct: row.answer === correct,
+    assessment: row.assessment, evidence: row.evidence,
+    ...(row.followup && { followup: JSON.parse(row.followup) }),
+    createdAt: row.created_at, updatedAt: row.updated_at, revision: row.revision,
+  }
+}
+
+function summarizeChecks(rows, lessons) {
+  const groups = new Map()
+  for (const row of rows) {
+    const key = JSON.stringify([row.lesson_id, row.meeting_key, row.question_key])
+    if (!groups.has(key)) {
+      const { prediction, options } = JSON.parse(row.question)
+      const lesson = lessons.get(row.lesson_id)
+      groups.set(key, {
+        lessonId: row.lesson_id, title: lesson?.title ?? row.lesson_id, chapter: lesson?.chapter ?? null,
+        meetingKey: row.meeting_key || null, meetingTitle: row.meeting_title, prediction, questionKey:row.question_key,
+        participants: 0, firstCorrect: 0, correct: 0, corrected: 0, independent: 0, retry: 0,
+        wrongOptions: options.map((text, index) => ({ text, index, count: 0 })), evidence: [],
+      })
+    }
+    const group = groups.get(key)
+    const { firstCorrect, correct, assessment, evidence, updatedAt } = studentCheck(row)
+    group.participants++
+    group[assessment]++
+    if (firstCorrect) group.firstCorrect++
+    else group.wrongOptions[row.first_answer].count++
+    if (correct) group.correct++
+    if (!firstCorrect && correct) group.corrected++
+    if (evidence) group.evidence.push({ text: evidence, assessment, firstCorrect, correct, updatedAt })
+    if (row.followup) (group.followups ??= []).push(JSON.parse(row.followup))
+  }
+  for (const group of groups.values()) {
+    group.wrongOptions = group.wrongOptions.filter(option => option.count).sort((a, b) => b.count - a.count)
+  }
+  return [...groups.values()]
+}
+
 function openQuestion(value, label) {
   const text = field(value, label, 500)
   if (!/[？?]$/u.test(text)) fail(400, `${label}须以问号结尾。`)
@@ -135,6 +195,32 @@ function numeric(value, max, min = 0) {
     fail(400, `分值须在 ${min} 至 ${max} 之间，最多两位小数。`)
   }
   return value
+}
+
+function gradeRevision(encoded) {
+  const grade = encoded && JSON.parse(encoded)
+  return grade?.revision ?? grade?.gradedAt ?? null
+}
+
+function draftFields(values, keys) {
+  if (!values || typeof values !== 'object' || Array.isArray(values)) fail(400, '批改草稿格式不正确。')
+  const fields = {}
+  // Sort to keep the same revision when a form sends identical values in another order.
+  for (const key of Object.keys(values).sort()) {
+    const value = values[key]
+    if (!keys.has(key) || typeof value !== 'string') fail(400, '草稿须与本次作业的评分栏对应。')
+    const max = keys.get(key)
+    if (max == null) {
+      if (value.length > 3000) fail(400, '每条评语最多 3000 个字符。')
+    } else if (value !== '') {
+      if (value.length > 40 || !/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) {
+        fail(400, '请填写有效分数或留空。')
+      }
+      numeric(Number(value), max)
+    }
+    fields[key] = value
+  }
+  return JSON.stringify(fields)
 }
 
 function contentType(req) {
@@ -349,12 +435,16 @@ export async function addTeacher(db, details) {
 
 export async function createApi({
   db, chapters, topics, library, tutor, scanRoot, bankMediaRoot, secureCookies, publicOrigin,
-  lessons = new Map(), additionalAssignmentGroups = [], bankSolutions = {}, courseworkSolutions = {}, clock = now,
+  lessons = new Map(), lessonCards = courseCards, additionalAssignmentGroups = [], bankSolutions = {}, courseworkSolutions = {}, clock = now,
+  retiredSolutions = previousSolutions,
 }) {
   const get = (sql, ...args) => db.prepare(sql).get(...args)
   const all = (sql, ...args) => db.prepare(sql).all(...args)
   const run = (sql, ...args) => db.prepare(sql).run(...args)
+  const learning = createLearningRoutes({ db, get, run, all, clock, fail, body, field, student, teacher, lessons, lessonCards })
   const topicIndex = new Map(topics.map(topic => [topic.id, topic]))
+  const checkQuestions = new Map(Object.entries(lessonCards).filter(([id]) => lessons.has(id))
+    .map(([id, card]) => [id, checkQuestion(card)]))
   const sourceIndex = new Map(library.exercises.map(exercise => [exercise.id, exercise]))
   const bankIndex = new Map((library.bank ?? []).map(exercise => [exercise.id, exercise]))
   const answersByBankId = new Map(Object.entries(bankSolutions))
@@ -375,6 +465,7 @@ export async function createApi({
     originalsByPrompt.get(prompt).push(exercise)
     originalsByReference.set(exercise.documentId + '/' + exercise.problemRef, exercise)
     for (const image of exercise.media ?? []) bankImages.add(image.id)
+    if (exercise.solutionFigure) bankImages.add(exercise.solutionFigure.id)
   }
   for (const lesson of lessons.values()) {
     for (const item of lesson.items) {
@@ -456,24 +547,118 @@ export async function createApi({
     return { draft, published, revision: isTeacher ? row?.revision ?? null : null, currentWeek, serverDate, period, resources }
   }
 
-  async function semesterRoute(req, method, classId, user) {
-    const read = () => get('SELECT draft, published, revision FROM semester_plans WHERE class_id = ?', classId)
-    if (method === 'GET') return semesterView(read(), user.role === 'teacher')
-    if (method !== 'PUT') fail(405, '该请求方式不可用。')
+  const reflections = createReflections({
+    db, clock, lessons, samplePlan, field, required, fail,
+    questionKey: id => checkQuestions.has(id) ? hashToken(checkQuestions.get(id)) : '',
+  })
+
+  async function semesterRoute(req, method, classId, user, copy = false) {
+    const read = (id = classId) => get('SELECT draft, published, revision FROM semester_plans WHERE class_id = ?', id)
+    if (!copy && method === 'GET') return semesterView(read(), user.role === 'teacher')
+    if (method !== (copy ? 'POST' : 'PUT')) fail(405, '该请求方式不可用。')
     teacher(user)
-    const { plan: input, expectedRevision, publish } = await body(req)
+    const data = await body(req)
+    const { expectedRevision } = data
+    const publish = copy ? false : data.publish
     if (typeof publish !== 'boolean' || (expectedRevision !== null && typeof expectedRevision !== 'string')) {
       fail(400, '请选择保存草稿或发布，并提供当前版本。')
     }
-    const plan = JSON.stringify(readSemesterPlan(input, lessons, publish))
     return transaction(db, () => {
       const previous = read()
       if (expectedRevision !== (previous?.revision ?? null)) fail(409, '教学计划已更新，请刷新核对后重新保存。')
+      let input = data.plan
+      if (copy) {
+        const { sourceClassId, sourceRevision, source } = data
+        if (typeof sourceClassId !== 'string' || sourceClassId === classId ||
+            typeof sourceRevision !== 'string' || !['draft', 'published'].includes(source)) {
+          fail(400, '请选择其他班级已保存的课表版本。')
+        }
+        authorizeClass(user, sourceClassId)
+        const original = read(sourceClassId)
+        if (!original?.[source] || original.revision !== sourceRevision) fail(409, '来源课表已更新或不存在，请刷新后重新选择。')
+        input = {
+          startDate: previous ? JSON.parse(previous.draft).startDate : '',
+          weeks: JSON.parse(original[source]).weeks,
+        }
+      }
+      const plan = JSON.stringify(readSemesterPlan(input, lessons, publish))
       run(`INSERT INTO semester_plans (class_id, draft, published, revision) VALUES (?, ?, ?, ?)
         ON CONFLICT(class_id) DO UPDATE SET draft = excluded.draft,
         published = coalesce(excluded.published, semester_plans.published), revision = excluded.revision`,
       classId, plan, publish ? plan : null, ident())
       return semesterView(read(), true)
+    })
+  }
+
+  async function checkRoute(req, method, classId, user) {
+    if (method === 'GET') {
+      if (user.role === 'teacher') {
+        const rows = all('SELECT * FROM lesson_checks WHERE class_id = ? ORDER BY updated_at DESC, rowid DESC', classId)
+        return { studentCount: roster(classId).length, lessons: summarizeChecks(rows, lessons) }
+      }
+      const rows = all(`SELECT * FROM lesson_checks WHERE class_id = ? AND student_id = ?
+        ORDER BY updated_at DESC, rowid DESC`, classId, user.id)
+      return { checks: rows.filter(row => row.question === checkQuestions.get(row.lesson_id)).map(studentCheck) }
+    }
+    if (method !== 'POST') fail(405, '该请求方式不可用。')
+    student(user)
+    const input = await body(req)
+    const { lessonId, answer, firstAnswer = answer, assessment, expectedRevision } = input
+    const question = required(checkQuestions.get(lessonId), '此小节暂无随堂自测。')
+    const { prediction, options } = JSON.parse(question)
+    if ((input.prediction !== undefined && input.prediction !== prediction) ||
+        (input.options !== undefined && JSON.stringify(input.options) !== JSON.stringify(options))) {
+      fail(409, '本节预测题已更新，请刷新后重新作答。')
+    }
+    const followup = input.followup === true
+    if (!followup && ![firstAnswer, answer].every(index => Number.isInteger(index) && index >= 0 && index < options.length)) {
+      fail(400, '请选择有效的预测选项。')
+    }
+    if (!['independent', 'retry'].includes(assessment)) fail(400, '请选择本节的自评结果。')
+    const evidence = optional(input.evidence, '解释或实验观察', 1200)
+    const meetingKey = input.meetingKey ?? ''
+    if (input.meetingKey != null && (typeof meetingKey !== 'string' || !/^(?:[1-9]|1[0-6])-[1-4]$/.test(meetingKey))) {
+      fail(400, '课时编号无效。')
+    }
+    return transaction(db, () => {
+      let meetingTitle = null
+      let recall
+      if (meetingKey) {
+        const [week, slot] = meetingKey.split('-').map(Number)
+        const published = get('SELECT published FROM semester_plans WHERE class_id = ?', classId)?.published
+        const meeting = published && JSON.parse(published).weeks[week - 1].meetings[slot - 1]
+        if (!meeting?.lessonIds.includes(lessonId)) fail(409, '该课节不在当前发布的课时中，请刷新教学计划。')
+        meetingTitle = meeting.title
+        const same = slot => slot.lessonIds.join('|') === meeting.lessonIds.join('|')
+        recall = (studyPlan.meetings.find(m => m.week === week && m.number === slot && same(m))
+          ?? studyPlan.meetings.find(same))?.recall
+      }
+      const key = [classId, user.id, lessonId, meetingKey, hashToken(question)]
+      const read = () => get(`SELECT * FROM lesson_checks WHERE class_id = ? AND student_id = ?
+        AND lesson_id = ? AND meeting_key = ? AND question_key = ?`, ...key)
+      const previous = read()
+      if (expectedRevision !== undefined && expectedRevision !== (previous?.revision ?? null)) {
+        fail(409, '这次自测已在别处更新，请刷新后核对。')
+      }
+      const at = clock()
+      if (followup) {
+        if (!previous || previous.revision !== expectedRevision || !recall || recall.question !== input.question) {
+          fail(409, '本次复测未匹配到已分享的导学或课表已更新，请刷新后核对。')
+        }
+        const result = {question: recall.question, evidence, assessment, updatedAt:at}
+        run(`UPDATE lesson_checks SET followup = ?, updated_at = ?, revision = ?
+          WHERE class_id = ? AND student_id = ? AND lesson_id = ? AND meeting_key = ? AND question_key = ?`,
+        JSON.stringify(result), at, ident(), ...key)
+        return {check:studentCheck(read())}
+      }
+      run(`INSERT INTO lesson_checks (class_id, student_id, lesson_id, meeting_key, question_key,
+        meeting_title, question, first_answer, answer, assessment, evidence, created_at, updated_at, revision)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(class_id, student_id, lesson_id, meeting_key, question_key) DO UPDATE SET
+        answer = excluded.answer, assessment = excluded.assessment, evidence = excluded.evidence,
+        updated_at = excluded.updated_at, revision = excluded.revision`,
+      ...key, meetingTitle, question, firstAnswer, answer, assessment, evidence, at, at, ident())
+      return { check: studentCheck(read()) }
     })
   }
 
@@ -547,6 +732,18 @@ export async function createApi({
     return media.map(({ id, alt }) => ({ id, alt, url: `${path}/${encodeURIComponent(id)}` }))
   }
 
+  function solutionView(solution, figure, path) {
+    return { solution, ...(figure && { solutionFigure: mediaView([figure], path)[0] }) }
+  }
+
+  // Keep the worked diagram out of question media. Edits to either the
+  // question or its key can change what the drawing is meant to show.
+  function assignedFigure(item, solution) {
+    const original = bankIndex.get(item.bankExerciseId)
+    if (original?.solutionFigure && solution && solution === answersByBankId.get(original.id) &&
+        original.prompt.trim() === item.prompt.trim() && sameFigures(original, item)) return original.solutionFigure
+  }
+
   function findLesson(value) {
     return required(lessons.get(value), '没有找到这个课节的作业。')
   }
@@ -554,9 +751,18 @@ export async function createApi({
   // Older assignments contain the question snapshot, sometimes without the original ID.
   // Respect that snapshot: a changed prompt may have different givens or different subquestions.
   function assignedSolution(item) {
-    if (item.solution) return item.solution
     const prompt = item.prompt.trim()
     const source = bankIndex.get(item.bankExerciseId)
+    if (item.solution) {
+      // Only refresh a known bank answer for the exact same question. Never
+      // mutate a released assignment, a teacher correction or a student receipt.
+      const previous = retiredSolutions[item.bankExerciseId]
+      if (source && !source.incomplete && !item.teacherSolution && source.prompt.trim() === prompt &&
+          sameFigures(source, item) && Array.isArray(previous) && previous.includes(hashToken(item.solution.trim()))) {
+        return answersByBankId.get(item.bankExerciseId) || item.solution
+      }
+      return item.solution
+    }
     if (source && source.prompt.trim() !== prompt) return ''
     if (!source && answersByPrompt.has(prompt)) return answersByPrompt.get(prompt)
     const candidates = source ? [source] : (originalsByPrompt.get(prompt) ?? []).filter(candidate =>
@@ -564,10 +770,7 @@ export async function createApi({
       (!item.documentId || candidate.documentId === item.documentId))
     if (candidates.length !== 1) return ''
     const [bank] = candidates
-    const originalFigures = (bank.media ?? []).map(figure => figure.id)
-    const assignedFigures = (item.media ?? []).map(figure => figure.id)
-    if (bank.incomplete || originalFigures.length !== assignedFigures.length ||
-        originalFigures.some((id, index) => id !== assignedFigures[index])) return ''
+    if (bank.incomplete || !sameFigures(bank, item)) return ''
     return answersByBankId.get(bank.id) ?? ''
   }
 
@@ -581,9 +784,11 @@ export async function createApi({
   }
 
   function bankView(exercise) {
-    return { ...exercise, solution: answersByBankId.get(exercise.id) ?? '', lessonTitle: lessons.get(exercise.lessonId)?.title,
+    const path = '/api/classroom/library/bank/media'
+    return { ...exercise, ...solutionView(answersByBankId.get(exercise.id) ?? '', exercise.solutionFigure, path),
+      lessonTitle: lessons.get(exercise.lessonId)?.title,
       gradingExamples: gradingExamples.get(exercise.id),
-      media: mediaView(exercise.media ?? [], '/api/classroom/library/bank/media') }
+      media: mediaView(exercise.media ?? [], path) }
   }
 
   function insertAssignment({ classId, title, sections, items, timing, at }) {
@@ -657,12 +862,20 @@ export async function createApi({
 
   function classTopicList(classId, user) {
     const available = classroomTopics(classId)
-    if (user.role === 'teacher') return available.map(publicTopic)
+    if (user.role === 'teacher') return { topics: available.map(publicTopic), startableSections: [] }
     const byId = new Map(available.map(topic => [topic.id, topic]))
     const history = all(`SELECT c.topic_id FROM conversations c
       WHERE c.class_id = ? AND c.student_id = ? AND ${participated}
       ORDER BY c.updated_at DESC, c.topic_id`, classId, user.id)
-    return history.map(row => byId.get(row.topic_id)).filter(Boolean).map(publicTopic)
+    const started = new Set(history.map(row => row.topic_id))
+    const sections = new Map()
+    for (const { id, chapter, section } of available) {
+      if (!started.has(id)) sections.set(chapter + '/' + (section || ''), { chapter, section: section || '' })
+    }
+    return {
+      topics: history.map(row => byId.get(row.topic_id)).filter(Boolean).map(publicTopic),
+      startableSections: [...sections.values()],
+    }
   }
 
   async function startTopic(req, classId, user) {
@@ -674,10 +887,11 @@ export async function createApi({
     return transaction(db, () => {
       const available = classroomTopics(classId)
         .filter(topic => (!chapter || topic.chapter === chapter) && (!section || topic.section === section))
-      const records = all('SELECT topic_id, version FROM conversations WHERE class_id = ? AND student_id = ?', classId, user.id)
+      const records = all(`SELECT c.topic_id, ${participated} AS started FROM conversations c
+        WHERE c.class_id = ? AND c.student_id = ?`, classId, user.id)
       const byId = new Map(records.map(row => [row.topic_id, row]))
       const topic = required(
-        available.find(candidate => byId.get(candidate.id)?.version === 0) ??
+        available.find(candidate => byId.has(candidate.id) && !byId.get(candidate.id).started) ??
         available.find(candidate => !byId.has(candidate.id)),
         '此处暂无可开始的新讨论。',
       )
@@ -922,7 +1136,7 @@ export async function createApi({
       const at = clock()
       const records = assignmentList(assignments(classId), user, at)
       return {
-        classroom, students: isTeacher ? roster(classId) : [], topics: classTopicList(classId, user),
+        classroom, students: isTeacher ? roster(classId) : [], ...classTopicList(classId, user),
         hasPublishedSemester: Boolean(get('SELECT 1 FROM semester_plans WHERE class_id = ? AND published IS NOT NULL', classId)),
         assignments: records.filter(assignment => !assignment.archived),
         archivedAssignments: records.filter(assignment => assignment.archived), serverTime: at,
@@ -932,6 +1146,18 @@ export async function createApi({
     }
     const section = parts[2]
     if (section === 'semester' && parts.length === 3) return semesterRoute(req, method, classId, user)
+    if (section === 'semester' && parts.length === 4 && parts[3] === 'copy') return semesterRoute(req, method, classId, user, true)
+    if (section === 'reflections') {
+      teacher(user)
+      if (parts.length === 3 && method === 'GET') return reflections.list(classId, user.id)
+      if (parts.length === 3 && method === 'POST') return reflections.save(classId, user.id, await body(req))
+      if (parts.length === 4 && method === 'PUT') return reflections.save(classId, user.id, await body(req), parts[3])
+      fail(405, '该请求方式不可用。')
+    }
+    if (section === 'checks' && parts.length === 3) return checkRoute(req, method, classId, user)
+    if (['notebook', 'poll', 'poll-history', 'teaching-plans'].includes(section) && parts.length === 3) {
+      return learning(section, req, method, classId, user)
+    }
     if (section === 'students') {
       teacher(user)
       if (parts.length === 3 && method === 'POST') {
@@ -980,7 +1206,7 @@ export async function createApi({
     if (section === 'assignments') return assignmentRoute(req, res, method, parts, classId, user)
     if (section === 'lessons') return lessonRoute(method, parts, classId, user)
     if (section === 'topics') {
-      if (parts.length === 3 && method === 'GET') return { topics: classTopicList(classId, user) }
+      if (parts.length === 3 && method === 'GET') return { topics: classTopicList(classId, user).topics }
       if (parts.length === 3 && method === 'POST') {
         teacher(user)
         return publishTopic(req, classId)
@@ -1004,6 +1230,53 @@ export async function createApi({
       return { lesson: lessonView(lesson, user.role === 'teacher'), assignments: assignmentList(rows, user, at), serverTime: at }
     }
     fail(404, '该功能地址不存在。')
+  }
+
+  async function gradeDraftRoute(req, method, assignmentId, items, user) {
+    teacher(user)
+    if (method === 'GET') {
+      const drafts = all(`SELECT d.submission_id AS submissionId, d.revision, d.grade_revision AS gradeRevision, d.fields
+        FROM grade_drafts d JOIN submissions s ON s.id = d.submission_id
+        WHERE s.assignment_id = ? AND d.teacher_id = ? ORDER BY s.submitted_at, s.id`, assignmentId, user.id)
+      return { drafts: drafts.map(({ fields, ...draft }) => ({ ...draft, values: JSON.parse(fields) })) }
+    }
+    if (method !== 'PUT') fail(405, '该请求方式不可用。')
+    const { actorId, drafts } = await body(req, maxGradeDraftBytes)
+    if (actorId !== user.id) fail(409, '账号已切换，请刷新后再保存草稿。')
+    if (!Array.isArray(drafts)) fail(400, '请提供要保存的批改草稿。')
+    const keys = new Map([['feedback', null]])
+    for (const item of items) {
+      keys.set('score-' + item.id, item.points)
+      keys.set('feedback-' + item.id, null)
+    }
+    const seen = new Set()
+    const changes = drafts.map(draft => {
+      const { submissionId, expectedRevision, gradeRevision, values } = draft ?? {}
+      if (typeof submissionId !== 'string' || !submissionId || seen.has(submissionId)) fail(400, '请选择有效且不重复的答卷。')
+      if (![expectedRevision, gradeRevision].every(v => v === null || typeof v === 'string')) fail(400, '请提供草稿和已发布批改的版本。')
+      seen.add(submissionId)
+      return { submissionId, expectedRevision, gradeRevision, fields: draftFields(values, keys) }
+    })
+    // A collision on any paper must leave every draft in this request unchanged.
+    return transaction(db, () => {
+      const read = db.prepare(`SELECT s.grade, d.revision, d.fields FROM submissions s
+        LEFT JOIN grade_drafts d ON d.submission_id = s.id AND d.teacher_id = ?
+        WHERE s.id = ? AND s.assignment_id = ?`)
+      const save = db.prepare(`INSERT INTO grade_drafts (teacher_id, submission_id, revision, grade_revision, fields)
+        VALUES (?, ?, ?, ?, ?) ON CONFLICT(teacher_id, submission_id) DO UPDATE SET
+        revision = excluded.revision, grade_revision = excluded.grade_revision, fields = excluded.fields`)
+      return { drafts: changes.map(change => {
+        const { submissionId, fields } = change
+        const row = required(read.get(user.id, submissionId, assignmentId), '没有找到该答卷。')
+        const published = gradeRevision(row.grade)
+        if (change.gradeRevision !== published || change.expectedRevision !== row.revision) {
+          fail(409, '部分答卷的草稿或已发布批改已更新，本次草稿均未保存。请刷新核对。')
+        }
+        const revision = fields === row.fields ? row.revision : ident()
+        if (revision !== row.revision) save.run(user.id, submissionId, revision, published, fields)
+        return { submissionId, revision, gradeRevision: published, values: JSON.parse(fields) }
+      }) }
+    })
   }
 
   async function assignmentRoute(req, res, method, parts, classId, user) {
@@ -1063,6 +1336,7 @@ export async function createApi({
           rubric: optional(item?.rubric, '评分参考', 3000),
           source: original ? original.source + (identical ? '' : '（教师调整）') : null,
           ...(responseMode && { responseMode }),
+          ...(bank && suppliedSolution && { teacherSolution: true }),
           ...(problemRef && { problemRef }),
           ...(bank && { bankExerciseId: bank.id, media: bank.media ?? [] }),
         }
@@ -1108,6 +1382,7 @@ export async function createApi({
       })
     }
     const items = JSON.parse(row.items).map(item => item.lessonId || archived ? item : { ...item, lessonId: sections[0].id })
+    if (parts.length === 5 && parts[4] === 'grade-drafts') return gradeDraftRoute(req, method, row.id, items, user)
     if (parts.length === 5 && parts[4] === 'solutions' && method === 'PATCH') {
       teacher(user)
       const input = await body(req, maxAssignmentBytes)
@@ -1124,13 +1399,21 @@ export async function createApi({
           if (previous !== change.previousSolution && previous !== solution) fail(409, '解析已更新，请刷新核对后再保存。')
           changes.set(item.id, solution)
         }
-        for (const item of saved) if (changes.has(item.id)) item.solution = changes.get(item.id)
+        for (const item of saved) if (changes.has(item.id)) {
+          item.solution = changes.get(item.id)
+          item.teacherSolution = true
+        }
         run('UPDATE assignments SET items = ? WHERE id = ? AND class_id = ?', JSON.stringify(saved), row.id, classId)
         return { updated: true }
       })
     }
     if (parts.length === 6 && parts[4] === 'media' && method === 'GET') {
-      if (!items.some(item => item.media?.some(image => image.id === parts[5]))) fail(404, '没有找到该题图。')
+      if (!items.some(item => item.media?.some(image => image.id === parts[5]))) {
+        const mayRead = isTeacher || get('SELECT 1 FROM submissions WHERE assignment_id = ? AND student_id = ?', row.id, user.id)
+        if (!mayRead || !items.some(item => assignedFigure(item, assignedSolution(item))?.id === parts[5])) {
+          fail(404, '没有找到该题图。')
+        }
+      }
       return serveExerciseImage(res, parts[5])
     }
     if (parts.length === 8 && parts[4] === 'submissions' && parts[6] === 'attachments' && method === 'GET') {
@@ -1140,10 +1423,14 @@ export async function createApi({
       const mediaPath = `/api/classroom/classes/${classId}/assignments/${row.id}/media`
       const summary = assignmentStatus(row, user, at, sections)
       const showSolutions = isTeacher || summary.myStatus === 'submitted' || summary.myStatus === 'graded'
+      const reference = item => {
+        const solution = assignedSolution(item)
+        return solutionView(solution, assignedFigure(item, solution), mediaPath)
+      }
       return {
         assignment: { ...summary, items: items.map(item => ({
           ...(isTeacher ? { ...item, responseMode: questionResponse(item).kind } : visibleItem(item)),
-          ...(showSolutions && { solution: assignedSolution(item) }),
+          ...(showSolutions && reference(item)),
           ...(item.media?.length && { media: mediaView(item.media, mediaPath) }),
         })) },
         submissions: submissions(classId, row.id, isTeacher ? null : user), serverTime: at,
@@ -1185,11 +1472,14 @@ export async function createApi({
       const feedback = optional(input.feedback, '总评', 3000)
       return transaction(db, () => {
         const submission = required(get('SELECT grade FROM submissions WHERE id = ? AND assignment_id = ?', parts[5], row.id), '没有找到该提交。')
-        const previous = submission.grade ? JSON.parse(submission.grade) : null
-        const revision = previous?.revision ?? previous?.gradedAt ?? null
-        if (expectedRevision !== revision) fail(409, '这份批改已更新，请刷新后核对最新评分与评语，再保存。')
+        if (expectedRevision !== gradeRevision(submission.grade)) fail(409, '这份批改已更新，请刷新后核对最新评分与评语，再保存。')
+        const draft = get('SELECT revision FROM grade_drafts WHERE teacher_id = ? AND submission_id = ?', user.id, parts[5])
+        if ((input.expectedDraftRevision ?? null) !== (draft?.revision ?? null)) {
+          fail(409, '批改草稿已在其他页面更新，请先核对最新草稿再发布。')
+        }
         const grade = { items: grades, feedback, total: points(grades, 'score'), gradedAt: now(), revision: ident() }
         run('UPDATE submissions SET grade = ? WHERE id = ? AND assignment_id = ?', JSON.stringify(grade), parts[5], row.id)
+        if (draft) run('DELETE FROM grade_drafts WHERE teacher_id = ? AND submission_id = ?', user.id, parts[5])
         return { grade }
       })
     }
@@ -1207,7 +1497,7 @@ export async function createApi({
     const key = [classId, topic.id, user.id].join(':')
     if (inProgress.has(key)) fail(409, '上一轮追问正在生成。')
     if (parts[4] === 'reflection') {
-      if (row.version === 0) fail(409, '请先参与讨论，再提交你的结论。')
+      if (!row.version || JSON.parse(row.messages)[0]?.role !== 'student') fail(409, '请先参与讨论，再提交你的结论。')
       if (!run(`UPDATE conversations SET reflection = ?, updated_at = ?, version = version + 1
         WHERE class_id = ? AND topic_id = ? AND student_id = ? AND version = ?`,
       text, now(), classId, topic.id, user.id, row.version).changes) fail(409, '讨论已更新，请刷新后重试。')

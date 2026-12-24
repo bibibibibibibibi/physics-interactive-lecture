@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% One horizontal centimetre represents T/8. All ordinates use SI units.
+\foreach \s in {1,3,5,7,8}
+  \draw[fig guide,draw=figmuted!46] (\s,1.02)--(\s,-6.32);
+\foreach \dy/\quantity/\amp/\angle/\ink in {
+  0/{x\,(\mathrm m)}/{0.020}/135/figblue,
+  -2.65/{v\,(\mathrm{m/s})}/{0.040\pi}/225/figgold,
+  -5.30/{a\,(\mathrm{m/s^2})}/{0.080\pi^2}/315/figred}{
+  \begin{scope}[shift={(0,\dy)}]
+    \foreach \h in {-0.87,0.87}
+      \draw[draw=figmuted!25] (0,\h)--(8,\h);
+    \draw[fig axis] (0,-1.04)--(0,1.20);
+    \draw[fig axis] (0,0)--(8.55,0);
+    \node[left=2pt,text=\ink] at (0,0) {$\quantity$};
+    \node[left=2pt] at (0,.87) {$\amp$};
+    \node[left=2pt] at (0,-.87) {$-\amp$};
+    \draw[draw=\ink,line width=1.2pt] plot[domain=0:8,samples=129]
+      (\x,{.87*cos(45*\x+\angle)});
+    \foreach \s in {1,3,5,7}
+      \filldraw[fill=\ink,draw=white,line width=.45pt]
+        (\s,{.87*cos(45*\s+\angle)}) circle (1.7pt);
+  \end{scope}
+}
+\foreach \s/\t in {0/0,1/0.125,3/0.375,5/0.625,7/0.875,8/1}
+  \node[below] at (\s,-6.32) {$\t$};
+\node[below] at (8.92,-6.32) {$t/\mathrm s$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[thick,fill=figblue!9](2,-6)rectangle(69,0)node[pos=.5]{样品};
+\draw[thick,fill=figmuted!15](0,11)rectangle(44,13);
+\draw[thick,fill=figmuted!15](36,11)--(40,2)--(44,11)--cycle;
+\node at(17,7){悬臂};\node[right]at(44,6){针尖};
+\draw[fig red,->](9,44)node[above]{激光}--(40,13);
+\draw[fig red,->](40,13)--(71,44);
+\draw[fig guide](40,13)--(71,33);
+\draw[thick,fill=figblue!10](72,28)rectangle(80,54);
+\draw[thick](72,41)--(80,41);
+\node at(76,59){分区探测器};
+\draw[fig axis](80,41)--(89,41)--(89,8)node[below]{反馈};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% x = r/R1, y = B/B1. Illustrative radii ratios 1 : 2.4 : 3.6.
+\begin{tikzpicture}[x=1.88cm,y=3cm]
+  \fill[figblue!7] (0,0) rectangle (1,1.26);
+  \fill[figgold!9] (2.4,0) rectangle (3.6,1.26);
+  \foreach \x/\lab in {.5/内导体,1.7/间隙,3/外导体,4.05/外部}
+    \node at (\x,1.17) {\lab};
+  \foreach \x/\k in {1/1,2.4/2,3.6/3}
+    \draw[fig guide] (\x,0) node[below=1.8pt] {$R_{\k}$} -- (\x,1.26);
+  \draw[fig guide] (0,1) node[left] {$1$} -- (1,1);
+  \draw[fig guide] (0,{1/2.4}) node[left] {$\frac{R_1}{R_2}$} -- (2.4,{1/2.4});
+  \draw[fig axis] (0,0) -- (4.64,0) node[below] {$r$};
+  \draw[fig axis] (0,0) -- (0,1.36) node[above] {$B/B_1$};
+  \node[below left] at (0,0) {$0$};
+  \node at (3.02,.84) {$B_1=\dfrac{\mu_0 I}{2\pi R_1}$};
+  \draw[fig blue] (0,0) -- (1,1);
+  \draw[fig blue] plot[domain=1:2.4,samples=90] (\x,{1/\x});
+  \draw[fig blue] plot[domain=2.4:3.6,samples=80]
+    (\x,{(3.6^2-\x^2)/((3.6^2-2.4^2)*\x)});
+  \draw[fig blue] (3.6,0) -- (4.47,0);
+  \foreach \x/\y in {1/1,2.4/{1/2.4},3.6/0}
+    \fill[figblue] (\x,\y) circle[radius=1.6pt];
+\end{tikzpicture}
+\end{document}

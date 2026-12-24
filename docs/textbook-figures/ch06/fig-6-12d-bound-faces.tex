@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figmuted,fill=figblue!5,thick](-2.4,-1.22)rectangle(2.4,1.22);
+\foreach \y in {-1,-.5,...,1}{
+ \node[text=figblue] at (-2.4,\y){$-$};
+ \node[text=figred] at (2.4,\y){$+$};}
+\draw[fig blue,->] (-1.3,.02)--(1.3,.02)node[midway,above]{$\mathbf P$};
+\draw[fig axis] (-1.3,1.66)--(1.3,1.66)node[midway,above]{$\mathbf E$};
+\node[text=figblue] at (-2.4,-1.59){$-P$};
+\node[text=figred] at (2.4,-1.59){$+P$};
+\end{tikzpicture}
+\end{document}

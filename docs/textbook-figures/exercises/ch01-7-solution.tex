@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Both plots use the same horizontal scale. Acceleration has no unique value
+% at either corner of the source velocity graph.
+\begin{tikzpicture}[x=1.14cm]
+  \begin{scope}[y=.075cm]
+    \draw[fig axis] (0,-15) -- (0,27) node[above right] {$a/(\mathrm{m\,s^{-2}})$};
+    \draw[fig axis] (0,0) -- (7,0) node[below] {$t/\mathrm s$};
+    \node[left] at (0,0) {$0$};
+    \node[left] at (0,20) {$20$};
+    \draw[fig guide] (0,-10) node[left] {$-10$} -- (6,-10) -- (6,0);
+    \draw[fig guide] (2,20) -- (2,0);
+    \draw[fig guide] (4,0) -- (4,-10);
+    \draw[fig red] (0,20) -- (2,20) (2,0) -- (4,0) (4,-10) -- (6,-10);
+    \foreach \x/\y in {2/20,2/0,4/0,4/-10}
+      \draw[figred,thick,fill=white] (\x,\y) circle[radius=1.9pt];
+    \node[below=3pt] at (2,0) {$2$};
+    \node[above=3pt] at (4,0) {$4$};
+    \node[above] at (6,0) {$6$};
+  \end{scope}
+  \begin{scope}[yshift=-5.9cm,y=.056cm]
+    \draw[fig axis] (0,-16) -- (0,69) node[above right] {$x/\mathrm m$};
+    \draw[fig axis] (0,0) -- (7,0) node[below] {$t/\mathrm s$};
+    \node[above left] at (0,0) {$0$};
+    \draw[fig guide] (0,-10) node[left] {$-10$} -- (1,-10) -- (1,0) node[above] {$1$};
+    \draw[fig guide] (0,40) node[left] {$40$} -- (4,40) -- (4,0) node[below] {$4$};
+    \draw[fig guide] (0,60) node[left] {$60$} -- (6,60) -- (6,0) node[below] {$6$};
+    \node[below right=1pt] at (2,0) {$2$};
+    % Quadratic arcs in exact cubic Bezier form. The junction slopes are 20 m/s.
+    \draw[fig blue] (0,0) .. controls ({2/3},{-40/3}) and ({4/3},{-40/3}) ..
+      (2,0) -- (4,40) .. controls ({14/3},{160/3}) and ({16/3},60) .. (6,60);
+    \foreach \x/\y in {1/-10,2/0,4/40,6/60}
+      \fill[figblue] (\x,\y) circle[radius=1.6pt];
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \h/\name/\s in{0/加速舱/{-\vec a},65/地面实验室/{\vec g}}{
+\begin{scope}[shift={(\h,0)}]
+\draw[thick](0,0)rectangle(37,42);
+\node at(18,48){\name};
+\draw[fig guide](14,35)--(14,5);
+\foreach \n in {0,...,3}{\fill[figblue](14,{35-3.6*\n*\n})circle(1)node[left,font=\scriptsize]{$t_{\n}$};}
+\draw[fig red,->](25,33)--(25,9)node[midway,right]{$\s$};
+\end{scope}}
+\draw[fig blue,->](44,12)--(44,35)node[above]{$\vec a$};
+\draw[thick](61,-1)--(106,-1);
+\end{tikzpicture}
+\end{document}

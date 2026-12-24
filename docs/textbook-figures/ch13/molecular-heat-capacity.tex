@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(95,0) node[right]{$T$};
+\draw[fig axis] (0,0)--(0,49) node[above]{$C_{V,\mathrm m}$};
+\foreach \h/\n in {18/3,30/5,42/7}{\draw[fig guide] (0,\h) node[left]{$\n R/2$}--(91,\h);}
+\draw[fig blue] (3,18)--(14,18) .. controls(23,18) and (24,30)..(34,30)--(53,30)..controls(66,30) and (65,42)..(86,42);
+\node[above] at (12,18){平动};
+\node[above] at (43,30){再计转动};
+\node[above] at (79,42){再计振动};
+\end{tikzpicture}
+\end{document}

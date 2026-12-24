@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-4,1.67)--(4,1.67)node[midway,above]{波传播方向};
+\foreach \x in {-1,1}{
+ \filldraw[fill=figblue!12,thick](0,1.15*\x)--(.67,1.6*\x)--(.67,.72*\x)--(0,.27*\x)--cycle;}
+\foreach \i in {-19,...,19}{\fill[figblue]({.2*\i+.28*sin(29*\i)},0)circle(1.4pt);}
+\draw[figred,very thick,<->](-3.21,-.53)--(-1.59,-.53)node[midway,below]{质点振动};
+\node[right]at(.79,.99){导向槽};
+\end{tikzpicture}
+\end{document}

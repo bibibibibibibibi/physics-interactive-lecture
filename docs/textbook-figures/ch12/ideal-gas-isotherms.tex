@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\begin{axis}[textbook axes,width=108mm,height=64mm,xlabel={$V$ (L)},ylabel={$p$ (atm)},xmin=0,xmax=4.3,ymin=0,ymax=88,xtick={0.5,1,2,3,4},ytick={0,20,40,60,80},grid=major,grid style={figink!10},legend pos=north east]
+\addplot[figred,very thick,domain=0.5:4,samples=201]{0.08206*500/x};\addlegendentry{$500\,\mathrm K$}
+\addplot[figgold,thick,dashed,domain=0.5:4,samples=201]{0.08206*400/x};\addlegendentry{$400\,\mathrm K$}
+\addplot[figblue,very thick,domain=0.5:4,samples=201]{0.08206*300/x};\addlegendentry{$300\,\mathrm K$}
+\node at (axis cs:1.87,58) {$pV=\nu RT$};
+\node at (axis cs:1.87,47) {$\nu=1\,\mathrm{mol}$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

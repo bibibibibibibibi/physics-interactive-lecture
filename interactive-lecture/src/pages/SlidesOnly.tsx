@@ -1,13 +1,23 @@
+import { projectLecture } from '@/components/lecture/layouts'
+import { revealSteps } from '@/lib/lecture-steps'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Maximize, Minimize, Pause, PenLine, Play, RotateCcw, Undo2, X } from 'lucide-react'
+import { useSlideZoom } from '@/components/lecture/useSlideZoom'
+import { SlideReading } from '@/components/lecture/SlideReading'
+import { PageQuestion } from '@/components/lecture/PageQuestion'
+import { isLectureCourse, useLessonCard } from '@/lib/lecture-card'
+import { LecturePaper } from '@/components/lecture/LecturePaper'
+import { useComposition } from '@/components/lecture/useComposition'
 import { Element } from '@/components/lecture/SlideStage'
 import { ANIMATED_DIAGRAMS } from '@/components/lecture/animatedDiagrams'
 import QuizCard from '@/components/lecture/QuizCard'
 import CourseAccount from '@/components/CourseAccount'
-import { stripMath, VIDEO_H, VIDEO_W } from '@/lib/lecture'
+import { renderMath, stripMath, VIDEO_H, VIDEO_W } from '@/lib/lecture'
 import { resolveTheme } from '@/lib/theme'
 import type { WebElement, WebLec, WebPage } from '@/lib/weblec'
 import { COURSE_BASE, COURSE_ID, DEFAULT_COURSE } from '@/lib/course'
 import '@/chrome.css'
+import './presenter.css'
 
 declare global {
   interface Window {
@@ -20,18 +30,26 @@ declare global {
   }
 }
 
-/** Only opt-in iframe commands add otherwise invisible presentation steps. */
-function presentationSteps(page: WebPage): number[] {
-  const values = page.elements.map(el => el.step)
-  page.elements.forEach(el => {
-    if (el.type !== 'html' || !el.timelineSync || !el.msgs) return
-    Object.keys(el.msgs).forEach(key => {
-      if (/^\d+$/.test(key)) values.push(Number(key))
-    })
-  })
-  return [...new Set(values.filter(step => Number.isSafeInteger(step) && step >= 0))]
-    .sort((a, b) => a - b)
+// Only use a layout when the embedded file identifies its own course.
+// Legacy exports and the separate teaching demos keep their original stage.
+const courseId = window.__WEBLEC_LESSON__?.id ?? COURSE_ID ?? DEFAULT_COURSE
+const modern = (!window.__WEBLEC__ || !!window.__WEBLEC_LESSON__) && isLectureCourse(courseId)
+const params = new URLSearchParams(location.search)
+// A file URL can safely replace its fragment, even where replacing its
+// search string is forbidden. The original query still selects the lecture.
+const offline = modern && !!window.__WEBLEC__
+const resume = offline ? new URLSearchParams(location.hash.slice(1)) : null
+if (resume?.has('page')) {
+  for (const key of ['page', 'mode', 'step', 'frame']) {
+    const value = resume.get(key)
+    if (value === null) params.delete(key)
+    else params.set(key, value)
+  }
 }
+const requestedPage = Number(params.get('page'))
+const requestedStep = Number(params.get('step'))
+const ANIM_SPAN = 24 // Initial seek range and maximum time for a teaching-frame link.
+const requestedFrame = Number(params.get('frame') || NaN)
 
 /** 把 img 元素的 src 替换成内联 data URL（仅在单文件导出包里生效） */
 function inlineMedia(lec: WebLec): WebLec {
@@ -53,7 +71,7 @@ function inlineMedia(lec: WebLec): WebLec {
 interface Stroke { color: string; pts: [number, number][] }
 interface AnnStore { strokes: Record<string, Stroke[]>; notes: Record<string, string[]> }
 
-const LS_KEY = `slides-annotations-${COURSE_ID ?? DEFAULT_COURSE}`
+const LS_KEY = `slides-annotations-${courseId}`
 const PEN_COLORS = ['#e03131', '#1971c2', '#212529']
 
 function loadAnn(): AnnStore {
@@ -95,11 +113,28 @@ function strokeBBox(s: Stroke): [number, number, number, number] {
 export default function SlidesOnly() {
   const [weblec, setWeblec] = useState<WebLec | null>(null)
   const [pageIdx, setPageIdx] = useState(0)
+  const [loadFailed, setLoadFailed] = useState(false)
+  // Portrait readers can start with the complete page. A shared step-by-step
+  // bookmark takes priority, including on a phone.
+  const [whole, setWhole] = useState(() => params.get('mode') === 'full' ||
+    (modern && !params.has('mode') && matchMedia('(max-width: 600px) and (orientation: portrait)').matches))
+  const [fullscreen, setFullscreen] = useState(false)
+  const viewport = useRef<HTMLDivElement>(null)
+  const wakingByTouch = useRef(false)
+  const guide = useLessonCard(modern ? courseId : '')
   const [stepIdx, setStepIdx] = useState(0)
-  const [scale, setScale] = useState(0.5)
+  const [room, setRoom] = useState({ width: VIDEO_W / 2, height: VIDEO_H / 2 })
   const [animT, setAnimT] = useState(0)
+  const [animRange, setAnimRange] = useState(ANIM_SPAN)
   /** 图示动画是否在跑。关掉后画面定格在当前相位，便于指着某一瞬间讲解 */
-  const [animRun, setAnimRun] = useState(true)
+  // A link to a teaching frame pauses just that slide. A deliberate pause
+  // by the lecturer, by contrast, persists until they resume the animation.
+  const [playback, setPlayback] = useState<'playing' | 'paused' | 'frame'>('playing')
+  const animRun = playback === 'playing'
+  const atFrame = playback === 'frame'
+  const toggleAnimation = useCallback(() => {
+    setPlayback(status => status === 'playing' ? 'paused' : 'playing')
+  }, [])
   const clockRef = useRef(0)
   const [quizIdx, setQuizIdx] = useState<number | null>(null)
   const htmlRefs = useRef(new Map<number, HTMLIFrameElement>())
@@ -119,62 +154,149 @@ export default function SlidesOnly() {
     else if (noteDraft === null && dialog.open) dialog.close()
   }, [noteDraft])
 
-  /* 底部操作提示：浮动显示——动鼠标时出现，静止 2.6 秒后自动隐去，不遮挡页脚 */
-  const [hintOn, setHintOn] = useState(true)
-  const hintTimer = useRef<number | undefined>(undefined)
+  // A lecturer needs to point at the diagram without waking either toolbar.
+  // The requested edge docks outside the sheet, including while scrubbing.
+  const [controls, setControls] = useState<'none' | 'top' | 'bottom' | 'both'>('none')
   useEffect(() => {
-    const wake = () => {
-      setHintOn(true)
-      window.clearTimeout(hintTimer.current)
-      hintTimer.current = window.setTimeout(() => setHintOn(false), 2600)
+    if (!fullscreen || annotate) return
+    let timer: number | undefined
+    const point = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || e.buttons || document.querySelector('dialog[open]')) return
+      const el = e.target instanceof window.Element ? e.target : null
+      const edge = el?.closest('[data-slide-pan]') ? 'none'
+        : el?.closest('.presenter-head') || e.clientY <= 16 ? 'top'
+        : el?.closest('.presenter-tools') || e.clientY >= window.innerHeight - 16 ? 'bottom'
+        : 'none'
+      window.clearTimeout(timer)
+      // A slider left focused by a pointer can consume the next arrow key
+      // even after it has disappeared. Keep intentional keyboard focus.
+      const focused = document.activeElement
+      if (edge !== 'bottom' && focused instanceof HTMLInputElement &&
+        focused.closest('.presenter-anim') && !focused.matches(':focus-visible')) focused.blur()
+      setControls(edge)
     }
-    wake()
-    window.addEventListener('mousemove', wake)
+    const touch = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') return
+      window.clearTimeout(timer)
+      // Keep a range input stationary for the entire drag. A tap in a
+      // simulation or on an activity button belongs to that activity.
+      if (e.type === 'pointerdown') return
+      const el = e.target instanceof window.Element ? e.target : null
+      if (e.type === 'pointerup' && !el?.closest('button, a, input, select, textarea, [contenteditable], dialog, .paper-feature'))
+        setControls('both')
+      timer = window.setTimeout(() => setControls('none'), 3000)
+    }
+    window.addEventListener('pointermove', point)
+    window.addEventListener('pointerdown', touch)
+    window.addEventListener('pointerup', touch)
+    window.addEventListener('pointercancel', touch)
     return () => {
-      window.removeEventListener('mousemove', wake)
-      window.clearTimeout(hintTimer.current)
+      window.removeEventListener('pointermove', point)
+      window.removeEventListener('pointerdown', touch)
+      window.removeEventListener('pointerup', touch)
+      window.removeEventListener('pointercancel', touch)
+      window.clearTimeout(timer)
     }
-  }, [])
+  }, [fullscreen, annotate])
 
   useEffect(() => {
-    if (window.__WEBLEC__) {
-      setWeblec(inlineMedia(window.__WEBLEC__))
-      return
+    const controller = new AbortController()
+    function ready(d: WebLec) {
+      if (!d.slides?.length) { setLoadFailed(true); return }
+      const deck = modern ? projectLecture(courseId, d) : d
+      const selected = Number.isInteger(requestedPage) && deck.slides[requestedPage - 1]
+      if (selected) {
+        setPageIdx(requestedPage - 1)
+        if (modern && Number.isInteger(requestedStep) && requestedStep > 1 &&
+          requestedStep <= revealSteps(selected, requestedPage - 1, modern).length) {
+          setStepIdx(requestedStep - 1)
+        }
+        if (modern && params.get('mode') === 'full' && requestedFrame >= 0 && requestedFrame <= ANIM_SPAN &&
+          selected.elements.some(el => el.type === 'diagram' && ANIMATED_DIAGRAMS.has(el.name ?? ''))) {
+          const t = Math.round(requestedFrame * 20) / 20
+          clockRef.current = t
+          setAnimT(t)
+          setPlayback('frame')
+        }
+      }
+      setWeblec(inlineMedia(deck))
     }
-    fetch(`${COURSE_BASE}weblec.json`)
-      .then(r => r.json())
-      .then((d: WebLec) => setWeblec(inlineMedia(d)))
+    if (window.__WEBLEC__) ready(window.__WEBLEC__)
+    else fetch(`${COURSE_BASE}weblec.json`, { signal: controller.signal })
+      .then(r => {
+        if (!r.ok) throw new Error('Course data unavailable')
+        return r.json()
+      })
+      .then(ready)
+      .catch(() => { if (!controller.signal.aborted) setLoadFailed(true) })
+    return () => controller.abort()
   }, [])
 
   useEffect(() => {
     if (weblec?.title) document.title = `${weblec.title} · 幻灯片`
+    const box = viewport.current
+    if (!box) return
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      setRoom({ width, height })
+    })
+    observer.observe(box)
+    return () => observer.disconnect()
   }, [weblec])
 
   useEffect(() => {
-    const onResize = () =>
-      setScale(Math.min(window.innerWidth / VIDEO_W, window.innerHeight / VIDEO_H))
-    onResize()
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
+    if (!weblec || (window.__WEBLEC__ && !modern)) return
+    const url = new URL(location.href)
+    const state = offline ? new URLSearchParams() : url.searchParams
+    state.set('page', String(pageIdx + 1))
+    if (whole) state.set('mode', 'full')
+    else if (modern) state.set('mode', 'step')
+    else state.delete('mode')
+    if (modern && !whole && stepIdx > 0) state.set('step', String(stepIdx + 1))
+    else state.delete('step')
+    if (atFrame && whole) state.set('frame', String(requestedFrame))
+    else state.delete('frame')
+    if (offline) url.hash = state.toString()
+    if (url.href !== location.href) {
+      try { history.replaceState(history.state, '', url) }
+      catch { /* Restricted file viewers may disallow local bookmarks. */ }
+    }
+  }, [weblec, pageIdx, stepIdx, whole, atFrame])
 
   /** 批注持久化到浏览器本地 */
   useEffect(() => {
-    localStorage.setItem(LS_KEY, JSON.stringify(ann))
+    try { localStorage.setItem(LS_KEY, JSON.stringify(ann)) } catch { /* 内存中的批注仍可导出 */ }
   }, [ann])
 
-  const pages = useMemo(() => weblec?.slides ?? [], [weblec])
+  const pages = useMemo(() => {
+    const slides = weblec?.slides ?? []
+    if (!guide || slides.some(p => p.interactions?.length)) return slides
+    return slides.map((p, i): WebPage => i !== guide.page - 1 ? p : {
+      ...p, interactions: [{ t: p.t_start + 0.1, type: 'choice', q: guide.prediction,
+        options: guide.options, answer: guide.correct, feedbackPerOption: guide.feedback }],
+    })
+  }, [weblec, guide])
   const page: WebPage | null = pages[pageIdx] ?? null
+  const { proof, items } = useComposition(Element, page, modern, resolveTheme(weblec?.theme))
   const pageKey = page ? String(page.id) : ''
+  const transcript = useMemo(() => modern && page?.narration ? renderMath(page.narration) : '', [page])
   const steps = useMemo(
-    () => (page ? presentationSteps(page) : [0]),
-    [page],
+    () => (page ? revealSteps(page, pageIdx, modern) : [0]),
+    [page, pageIdx],
   )
-  const curStep = steps[Math.min(stepIdx, steps.length - 1)] ?? 0
+  const cover = modern && pageIdx === 0 && page?.heading === '封面'
+  // A portrait cover uses the same stacked activity layout as the player.
+  // Keep ink on the standard sheet so saved coordinates survive device rotation.
+  const tall = cover && !annotate && room.width < 660 && room.height >= room.width
+  const sheetHeight = tall ? 2880 : VIDEO_H
+  const scale = Math.min(room.width / VIDEO_W, room.height / sheetHeight)
+  const curStep = steps[whole ? steps.length - 1 : stepIdx] ?? 0
   const activeQuiz = quizIdx === null ? null : page?.interactions?.[quizIdx] ?? null
 
+  const zoom = useSlideZoom(pageIdx, modern && !cover && !annotate && !activeQuiz)
+
   /** Static presentation uses the chosen step, never a free-running demo clock. */
-  function sendHtmlTimeline(elIdx: number, el: WebElement) {
+  const sendHtmlTimeline = useCallback((elIdx: number, el: WebElement) => {
     if (el.type !== 'html' || !el.timelineSync || !page) return
     htmlRefs.current.get(elIdx)?.contentWindow?.postMessage({
       type: 'lecture-state', mode: 'static', pageId: page.id,
@@ -183,10 +305,10 @@ export default function SlidesOnly() {
       steps: Object.fromEntries(Object.entries(page.stepTimes)
         .map(([k, v]) => [k, v - page.t_start])),
     }, window.location.origin)
-  }
+  }, [page, curStep])
   useEffect(() => {
     page?.elements.forEach((el, i) => sendHtmlTimeline(i, el))
-  }, [page, curStep])
+  }, [page, sendHtmlTimeline])
 
   /* ---------- 图示动画时钟 ----------
    * 幻灯片模式没有配音，动画由这里自带的时钟驱动（30fps；用 setInterval 而非 rAF，
@@ -194,7 +316,6 @@ export default function SlidesOnly() {
    * 关键：这是**页内**时钟——翻页 / 步进都把相位归零，这样「走一趟」型动画
    * （抛体轨迹、位移增长等）每次进页都从头演一遍，而不是早已演完定格在终点。
    * 老师可以暂停定格某一瞬间，或拖滑块手动扫相位。 */
-  const ANIM_SPAN = 24                     // 滑块量程（秒）：覆盖本套图最长周期（14 s）一圈半
   /** 当页图示是否**真的会动**。
    *  为什么要判：图示分两类——真随时间演化的（抛体、位移增长、相对运动轨迹…）和
    *  一次成型的静态图（定义图、讨论题、坐标系…），后者占多数。静态图上拖相位毫无反应，
@@ -207,7 +328,12 @@ export default function SlidesOnly() {
     ),
     [page, curStep],
   )
-  const resetAnim = useCallback(() => { clockRef.current = 0; setAnimT(0) }, [])
+  const resetAnim = useCallback(() => {
+    clockRef.current = 0
+    setAnimT(0)
+    setAnimRange(ANIM_SPAN)
+    setPlayback(status => status === 'frame' ? 'playing' : status)
+  }, [])
   useEffect(() => {
     if (!animRun || !hasAnim) return
     let last = performance.now()
@@ -215,106 +341,89 @@ export default function SlidesOnly() {
       const now = performance.now()
       clockRef.current += (now - last) / 1000
       last = now
-      setAnimT(clockRef.current)
+      // Let a long demonstration continue on the same clock as its drawing.
+      // Retain the expanded range while scrubbing back across a boundary.
+      const elapsed = clockRef.current
+      if (elapsed > ANIM_SPAN)
+        setAnimRange(previous => Math.max(previous, Math.ceil(elapsed / ANIM_SPAN) * ANIM_SPAN))
+      setAnimT(elapsed)
     }, 33)
     return () => clearInterval(id)
   }, [animRun, hasAnim])
   /** 拖滑块：定格到指定相位（自动暂停，避免松手后又跑掉） */
   const scrubAnim = (v: number) => {
-    setAnimRun(false)
+    setPlayback('paused')
     clockRef.current = v
     setAnimT(v)
   }
 
-  /** 换页交叉淡化：旧页静态元素以快照保留一层淡出，新页整层淡入（与交互课堂一致）。
-      video/html 媒体不进快照，避免重挂载重启。 */
-  const [leaving, setLeaving] = useState<{ page: WebPage; seq: number } | null>(null)
-  const prevPageRef = useRef<WebPage | null>(null)
-  const leaveSeq = useRef(0)
+  const goPage = useCallback((i: number, last = false) => {
+    if (!pages[i]) return
+    setPageIdx(i)
+    setStepIdx(last ? revealSteps(pages[i], i, modern).length - 1 : 0)
+    setCur(null)
+    resetAnim()
+  }, [pages, resetAnim])
+
+  const nav = useCallback((d: 1 | -1) => {
+    if (whole || stepIdx + d < 0 || stepIdx + d >= steps.length) {
+      goPage(pageIdx + d, !whole && d < 0)
+    } else {
+      setStepIdx(stepIdx + d)
+      resetAnim()
+    }
+  }, [whole, stepIdx, steps, pageIdx, goPage, resetAnim])
+
   useEffect(() => {
-    const prev = prevPageRef.current
-    prevPageRef.current = page
-    if (!prev || !page || prev.id === page.id) return
-    const seq = ++leaveSeq.current
-    setLeaving({ page: prev, seq })
-    const id = setTimeout(() => setLeaving(l => (l?.seq === seq ? null : l)), 480)
-    return () => clearTimeout(id)
-  }, [page])
-
-  /** 步进：前进先走当前页的步，步尽翻下一页；后退对称，页首回上一页最后一步 */
-  const nav = useCallback(
-    (d: number) => {
-      if (!page) return
-      if (d > 0) {
-        if (stepIdx < steps.length - 1) setStepIdx(stepIdx + 1)
-        else if (pageIdx < pages.length - 1) {
-          setPageIdx(pageIdx + 1)
-          setStepIdx(0)
-          resetAnim()
-        }
-      } else {
-        if (stepIdx > 0) setStepIdx(stepIdx - 1)
-        else if (pageIdx > 0) {
-          const prev = pages[pageIdx - 1]
-          const ps = presentationSteps(prev)
-          setPageIdx(pageIdx - 1)
-          setStepIdx(ps.length - 1)
-          resetAnim()
-        }
-      }
-    },
-    [page, stepIdx, steps, pageIdx, pages, resetAnim],
-  )
-
-  /** 整页跳（PgDn/PgUp）：落到目标页初始步 */
-  const jumpPage = useCallback(
-    (d: number) => {
-      const ni = Math.min(Math.max(pageIdx + d, 0), pages.length - 1)
-      if (ni !== pageIdx) {
-        setPageIdx(ni)
-        setStepIdx(0)
-        resetAnim()
-      }
-    },
-    [pageIdx, pages.length, resetAnim],
-  )
+    function onChange() { setFullscreen(!!document.fullscreenElement) }
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
 
   const toggleFs = useCallback(() => {
-    if (document.fullscreenElement) document.exitFullscreen()
-    else document.documentElement.requestFullscreen()
-  }, [])
+    setControls('none')
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else if (fullscreen || !document.fullscreenEnabled) setFullscreen(!fullscreen)
+    else document.documentElement.requestFullscreen().catch(() => setFullscreen(true))
+  }, [fullscreen])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (noteDraft !== null) return
+      if (document.querySelector('dialog[open]') || noteDraft !== null || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return
       if (activeQuiz) {
         if (e.key === 'Escape') setQuizIdx(null)
-        if (e.key === ' ' || e.key.startsWith('Arrow') || ['PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) e.preventDefault()
         return
       }
-      if (e.key === 'ArrowRight' || e.key === ' ') {
-        e.preventDefault()
-        nav(1)
-      } else if (e.key === 'ArrowLeft') nav(-1)
-      else if (e.key === 'PageDown') jumpPage(1)
-      else if (e.key === 'PageUp') jumpPage(-1)
-      else if (e.key === 'Home') {
-        setPageIdx(0)
-        setStepIdx(0)
-        resetAnim()
-      } else if (e.key === 'End') {
-        setPageIdx(pages.length - 1)
-        setStepIdx(0)
-        resetAnim()
-      } else if (e.key === 'p' || e.key === 'P') setAnimRun(v => !v)
-      else if (e.key === 'f' || e.key === 'F') toggleFs()
-      else if ((e.key === 'q' || e.key === 'Q') && page?.interactions?.length) setQuizIdx(0)
-      else if (e.key === 'a' || e.key === 'A') setAnnotate(v => !v)
-      else if (e.key === 'Escape') setAnnotate(false)
+      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]')) {
+        if (e.key === 'Escape') e.target.blur()
+        // A paused demonstration should resume on P immediately after a
+        // drag. The arrow keys still fine-tune a focused range control.
+        if (!e.target.closest('.presenter-anim') || !['p', 'a', 'f'].includes(e.key.toLowerCase())) return
+        e.target.blur()
+      }
+      if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button, a, summary')) return
+      switch (e.key.toLowerCase()) {
+        case 'arrowright': case ' ': nav(1); break
+        case 'arrowleft': nav(-1); break
+        case 'pagedown': goPage(pageIdx + 1); break
+        case 'pageup': goPage(pageIdx - 1); break
+        case 'home': goPage(0); break
+        case 'end': goPage(pages.length - 1); break
+        case 'p': if (hasAnim) toggleAnimation(); break
+        case 'f': toggleFs(); break
+        case 'q': if (!annotate && page?.interactions?.length) setQuizIdx(0); break
+        case 'a': setAnnotate(v => !v); break
+        case 'escape':
+          if (annotate) setAnnotate(false)
+          else if (!document.fullscreenElement) setFullscreen(false)
+          break
+        default: return
+      }
+      e.preventDefault()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [nav, jumpPage, pages.length, toggleFs, noteDraft, activeQuiz, page, resetAnim])
+  }, [nav, goPage, pageIdx, pages.length, toggleFs, noteDraft, activeQuiz, page, annotate, hasAnim, toggleAnimation])
 
   /* ---------- 批注绘制 ---------- */
 
@@ -337,7 +446,7 @@ export default function SlidesOnly() {
       if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + 0.1, s.pts[0][1] + 0.1)
       ctx.stroke()
     }
-  })
+  }, [ann, cur, annotate, page, pageKey])
 
   const toDesign = (e: React.PointerEvent): [number, number] => {
     const r = canvasRef.current!.getBoundingClientRect()
@@ -348,11 +457,14 @@ export default function SlidesOnly() {
   }
 
   function onPointerDown(e: React.PointerEvent) {
+    if (!e.isPrimary || e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
     setCur({ color: penColor, pts: [toDesign(e)] })
   }
   function onPointerMove(e: React.PointerEvent) {
-    setCur(c => (c ? { ...c, pts: [...c.pts, toDesign(e)] } : c))
+    if (!e.isPrimary || !cur) return
+    const pt = toDesign(e)
+    setCur(c => (c ? { ...c, pts: [...c.pts, pt] } : c))
   }
   function onPointerUp() {
     if (!cur || !page) return
@@ -432,219 +544,236 @@ export default function SlidesOnly() {
   const pageStrokeCount = (ann.strokes[pageKey] ?? []).length
   const pageNoteCount = (ann.notes[pageKey] ?? []).length
 
+  if (loadFailed) {
+    return <main className="presenter-error">
+      <h1>这份幻灯片暂时无法打开</h1>
+      <button onClick={() => location.reload()}>重新加载</button>
+      <a href={home?.href ?? '/?menu=physics'}>返回课程目录</a>
+    </main>
+  }
   if (!weblec || !page) {
     return <div className="chrome flex h-screen items-center justify-center" style={{ color: 'var(--c-faint)' }}>加载中…</div>
   }
   /** 页面版式主题：缺省/未知回落 default（与交互课堂同一套 token） */
   const th = resolveTheme(weblec.theme)
 
+  const lectureUrl = `/?course=${encodeURIComponent(courseId)}&derive=${pageIdx + 1}`
+  const bars = fullscreen && !annotate ? controls : 'both'
+  const lastStep = stepIdx === steps.length - 1
+  const lastPage = pageIdx === pages.length - 1
+  const animPosition = animT
+
   return (
-    <div
-      className="chrome flex h-screen w-screen select-none items-center justify-center overflow-hidden"
-      style={{ cursor: annotate ? 'crosshair' : 'pointer' }}
-      onClick={() => !annotate && !activeQuiz && nav(1)}
-      onContextMenu={e => {
-        e.preventDefault()
-        if (!annotate && !activeQuiz) nav(-1)
-      }}
-    >
-      <style>{`
-        @keyframes wl-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-        .wl-in{animation:wl-in .5s ease-out}
-        @keyframes wl-page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-        .wl-page-in{animation:wl-page-in .45s ease-out}
-        @keyframes wl-page-out{from{opacity:1}to{opacity:0}}
-        .wl-page-out{animation:wl-page-out .45s ease-in forwards}
-      `}</style>
-      {/* 缩放后的可视框 */}
-      <div
-        className="relative shadow-[0_0_40px_rgba(0,0,0,0.08)]"
-        style={{ width: VIDEO_W * scale, height: VIDEO_H * scale }}
-        onClick={e => e.stopPropagation()}
-      >
-        {/* 1920×1080 设计坐标舞台 */}
-        <div
-          style={{
-            position: 'absolute', width: VIDEO_W, height: VIDEO_H,
-            transform: `scale(${scale})`, transformOrigin: 'top left',
-            color: '#111', background: th.background, overflow: 'hidden',
-            transition: 'background .6s ease',
-          }}
-          onClick={() => !annotate && !activeQuiz && nav(1)}
-        >
-          {/* 页面版式：课程 logo / 顶部导航 / 页脚 / 页码（与交互课堂一致，按课程 theme 渲染） */}
-          <img src={logoSrc} alt="" style={{
-            ...th.logoStyle,
-            height: 116 * (weblec.logoScale ?? 1), width: 270 * (weblec.logoScale ?? 1),
-            objectFit: 'contain',
-          }} />
-          {th.navStyle && (
-            <div style={th.navStyle}>
-              <span style={th.navText}>{weblec.nav}</span>
-              <div style={th.navBar} />
-            </div>
-          )}
-          {th.headerRule && <div style={th.headerRule} />}
-          {th.bottomLine && (
-            <div style={{
-              position: 'absolute', left: 700, right: 700, bottom: 18, height: 3,
-              background: 'linear-gradient(90deg, transparent, #0000CD, transparent)',
-            }} />
-          )}
-          <div style={{
-            position: 'absolute', left: 0, right: 0, bottom: 26, textAlign: 'center',
-            zIndex: 20, pointerEvents: 'none', ...th.footerText,
-          }}>
-            <span style={th.footerPill ?? undefined}>{weblec.footer}</span>
-          </div>
-          {!(th.pageNumSkipFirst && page.id === 1) && (
-            <div style={{
-              position: 'absolute', right: 40, bottom: 22,
-              zIndex: 20, pointerEvents: 'none',
-              ...th.pageNumText, ...(th.pageNumPill ?? {}),
-            }}>{page.id}</div>
-          )}
-
-          {/* 标题竖条：与交互课堂同一套主题 token */}
-          {th.titleAccent && page.id !== 1 && (
-            <div style={{
-              position: 'absolute', left: 146, top: 152,
-              width: th.titleAccent.width ?? 7, height: 58,
-              background: th.titleAccent.color, borderRadius: 4,
-            }} />
-          )}
-
-          {/* 旧页快照：换页时静态元素淡出（媒体元素除外），垫在新页下面 */}
-          {leaving && leaving.page.id !== page.id && (
-            <div key={`leave-${leaving.seq}`} className="wl-page-out"
-              style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-              {leaving.page.elements.map((el, i) =>
-                el.type === 'video' || el.type === 'html' ? null : (
-                  <div key={i}><Element el={el} t={ANIM_SPAN} theme={th} /></div>
-                ))}
-            </div>
-          )}
-
-          {/* 页面元素：按步揭示（与交互课堂同一渲染组件，t 驱动动画图示）；整层随换页淡入 */}
-          <div key={page.id} className="wl-page-in" style={{ position: 'absolute', inset: 0 }}>
-            {page.elements.map((el, i) =>
-              el.step <= curStep
-                ? <div key={`${page.id}-${i}`} className="wl-in"><Element el={el} t={animT} theme={th}
-                    iframeRef={node => { if (node) htmlRefs.current.set(i, node); else htmlRefs.current.delete(i) }}
-                    onIframeLoad={() => sendHtmlTimeline(i, el)} /></div>
-                : null,
-            )}
-          </div>
-
-          {/* 批注画布：覆盖整页，设计坐标 1920×1080 */}
-          {annotate && (
-            <canvas
-              ref={canvasRef}
-              width={VIDEO_W}
-              height={VIDEO_H}
-              style={{
-                position: 'absolute', inset: 0, width: VIDEO_W, height: VIDEO_H,
-                zIndex: 30, touchAction: 'none',
-              }}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={onPointerUp}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* 图示动画控制条：暂停定格 / 拖相位 / 回到起点。鼠标静止时淡出，
-          但**暂停状态常显**——讲解某一瞬间时不能把控件藏掉。
-          只在当页图示确实会动时出现（hasAnim）；静态图不出现，免得拖了没反应。 */}
-      {hasAnim && !annotate && !activeQuiz && (
-        <div
-          className="chrome-pill fixed bottom-16 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap px-3 py-1 text-sm transition-opacity duration-500"
-          style={{ opacity: hintOn || !animRun ? 1 : 0.45 }}
-          onMouseEnter={() => setHintOn(true)}
-          onClick={e => e.stopPropagation()}
-          onContextMenu={e => { e.preventDefault(); e.stopPropagation() }}
-          title="图示动画：暂停定格某一瞬间，或拖滑块手动扫相位"
-        >
-          <span className="pl-1 text-[11px] font-bold tracking-wider text-[#8a948c]">动画</span>
-          <button onClick={() => setAnimRun(v => !v)}
-            className="rounded px-2 py-0.5 hover:bg-[#ecefe4]"
-            title="暂停 / 继续动画（P）">{animRun ? '⏸ 暂停' : '▶ 继续'}</button>
-          <input type="range" min={0} max={ANIM_SPAN} step={0.05}
-            value={Math.min(animT, ANIM_SPAN)} onChange={e => scrubAnim(Number(e.target.value))}
-            className="accent-[#47675b]" style={{ width: 280 }} title="拖动可定格到任意瞬间" />
-          <span className="w-11 text-right tabular-nums text-[#8a948c]">{Math.min(animT, ANIM_SPAN).toFixed(1)}s</span>
-          <button onClick={resetAnim}
-            className="rounded px-2 py-0.5 text-[#8a948c] hover:bg-[#ecefe4]" title="从头重演">↺</button>
-        </div>
-      )}
-
-      {/* 返回所在目录页（同目录的单文件目录，export_slides.py 注入 __WEBLEC_HOME__） */}
-      {home && !annotate && !activeQuiz && (
-        <a href={home.href}
-          className="chrome-pill fixed bottom-16 left-3 z-40 px-3.5 py-1.5 text-xs font-bold transition-opacity duration-500 hover:bg-white"
-          style={{ opacity: hintOn ? 1 : 0.4 }}
-          onMouseEnter={() => setHintOn(true)}
-          onClick={e => e.stopPropagation()}>
-          ← {home.label}
-        </a>
-      )}
-
-      {!window.__WEBLEC__ && !annotate && !activeQuiz && (
-        <nav className="fixed bottom-16 left-3 z-40 flex gap-2" aria-label="课节作业和账号" onClick={e => e.stopPropagation()}>
-          <CourseAccount className="chrome-pill px-3 py-1.5 text-xs font-bold" />
-          <a className="chrome-pill px-3 py-1.5 text-xs font-bold"
-            href={`/classroom/?lesson=${encodeURIComponent(COURSE_ID ?? DEFAULT_COURSE)}`}>作业</a>
-        </nav>
-      )}
-
-      {/* Teacher-operated questions remain available without narration. */}
-      {!annotate && !activeQuiz && !!page.interactions?.length && (
-        <div className="fixed bottom-16 right-3 z-40 flex gap-2 transition-opacity"
-          style={{ opacity: hintOn ? 1 : 0, pointerEvents: hintOn ? 'auto' : 'none' }}
-          onClick={e => e.stopPropagation()}>
-          {page.interactions.map((_, i) => (
-            <button key={i} onClick={() => setQuizIdx(i)}
-              className="rounded-full bg-[#47675b] px-4 py-2 text-sm text-[#faf8e9] shadow-lg">
+    <div className="chrome presenter" data-fullscreen={fullscreen} data-controls={bars} data-pen={annotate}>
+      <header className="presenter-head" inert={!!activeQuiz}>
+        {!annotate ? <>
+          {(home || !window.__WEBLEC__) &&
+            <a className="presenter-back" href={home?.href ?? lectureUrl} title={home?.label ?? '在交互课堂打开本页'}>
+              <ArrowLeft />{home?.label ?? '交互课堂'}
+            </a>}
+          <span className="presenter-title">{weblec.title}</span>
+          {!window.__WEBLEC__ && !fullscreen && <>
+            <a href={`/classroom/?lesson=${encodeURIComponent(courseId)}`}>作业</a>
+            <CourseAccount className="presenter-account" />
+          </>}
+          {zoom.button}
+          {modern && <PageQuestion key={pageKey} courseId={courseId} page={page} />}
+          {page.interactions?.map((_, i) => (
+            <button key={i} onClick={() => setQuizIdx(i)} className="presenter-primary" title="打开随堂互动题（Q）">
               互动题{page.interactions!.length > 1 ? ` ${i + 1}` : ''}
             </button>
           ))}
+          <button onClick={() => setAnnotate(true)} title="批注（A）" aria-label="批注">
+            <PenLine /><span className="presenter-wide">批注{pageStrokeCount > 0 && ` · ${pageStrokeCount}`}</span>
+          </button>
+        </> : <>
+          <div className="presenter-pens">
+            {PEN_COLORS.map((c, i) => <button
+              key={c} aria-label={['红笔', '蓝笔', '黑笔'][i]} aria-pressed={penColor === c}
+              onClick={() => setPenColor(c)}>
+              <i style={{ color: c }} />
+            </button>)}
+          </div>
+          <button onClick={undoStroke} disabled={!pageStrokeCount} aria-label="撤销" title="撤销">
+            <Undo2 /><span className="presenter-wide">撤销</span>
+          </button>
+          <button onClick={clearPage} disabled={!pageStrokeCount}>清除本页</button>
+          <button onClick={addNote}>备注{pageNoteCount > 0 && ` (${pageNoteCount})`}</button>
+          <button onClick={exportAnnotations} className="presenter-export">导出批注</button>
+          <button onClick={() => setAnnotate(false)} title="退出批注（A / Esc）" aria-label="退出批注">
+            <X /><span className="presenter-wide">退出批注</span>
+          </button>
+        </>}
+        <button className="presenter-fs" onClick={toggleFs} title={fullscreen ? '退出全屏（F）' : '全屏（F） · 移到屏幕上沿或下沿显示工具'}
+          aria-label={fullscreen ? '退出全屏' : '全屏'}>
+          {fullscreen ? <Minimize /> : <Maximize />}
+        </button>
+      </header>
+
+      <main ref={viewport} className="presenter-view" aria-label={`第 ${pageIdx + 1} 页 ${page.heading}`}
+        onPointerDownCapture={e => { wakingByTouch.current = bars === 'none' && e.pointerType === 'touch' }}
+        onClick={e => {
+          if (wakingByTouch.current) return
+          if ((e.target as HTMLElement).closest('button, a, input, select, textarea, [contenteditable]')) return
+          if (!annotate && !activeQuiz) nav(1)
+        }}
+        onContextMenu={e => {
+          e.preventDefault()
+          if (!annotate && !activeQuiz) nav(-1)
+        }}>
+        {/* 缩放后的可视框 */}
+        <div
+          className="presenter-sheet"
+          style={{ width: VIDEO_W * scale, height: sheetHeight * scale, overflow: 'hidden' }}
+        >
+          {/* 1920×1080 设计坐标舞台 */}
+          <div
+            className={modern ? (tall ? 'lecture-paper paper-tall' : 'lecture-paper') : undefined}
+            style={{
+              position: 'absolute', width: VIDEO_W, height: sheetHeight,
+              transform: `scale(${scale})` + zoom.transform, transformOrigin: 'top left',
+              color: '#111', background: th.background, overflow: 'hidden',
+              transition: 'background .6s ease',
+            }}
+          >
+            {modern ? <LecturePaper courseId={courseId} lecture={weblec} index={pageIdx} /> : <>
+              <img src={logoSrc} alt="" style={{
+                ...th.logoStyle,
+                height: 116 * (weblec.logoScale ?? 1), width: 270 * (weblec.logoScale ?? 1),
+                objectFit: 'contain',
+              }} />
+              {th.navStyle && (
+                <div style={th.navStyle}>
+                  <span style={th.navText}>{weblec.nav}</span>
+                  <div style={th.navBar} />
+                </div>
+              )}
+              {th.headerRule && <div style={th.headerRule} />}
+              {th.bottomLine && (
+                <div style={{
+                  position: 'absolute', left: 700, right: 700, bottom: 18, height: 3,
+                  background: 'linear-gradient(90deg, transparent, #0000CD, transparent)',
+                }} />
+              )}
+              <div style={{
+                position: 'absolute', left: 0, right: 0, bottom: 26, textAlign: 'center',
+                zIndex: 20, pointerEvents: 'none', ...th.footerText,
+              }}>
+                <span style={th.footerPill ?? undefined}>{weblec.footer}</span>
+              </div>
+              {!(th.pageNumSkipFirst && page.id === 1) && (
+                <div style={{
+                  position: 'absolute', right: 40, bottom: 22,
+                  zIndex: 20, pointerEvents: 'none',
+                  ...th.pageNumText, ...(th.pageNumPill ?? {}),
+                }}>{page.id}</div>
+              )}
+
+              {/* 标题竖条：与交互课堂同一套主题 token */}
+              {th.titleAccent && page.id !== 1 && (
+                <div style={{
+                  position: 'absolute', left: 146, top: 152,
+                  width: th.titleAccent.width ?? 7, height: 58,
+                  background: th.titleAccent.color, borderRadius: 4,
+                }} />
+              )}
+
+            </>}
+
+            {/* A fresh page replaces the old one immediately, without two sets of equations overlapping. */}
+            {!cover && <div key={page.id} className="wl-page-in" style={{ position: 'absolute', inset: 0 }}>
+              {items?.map((el, i) =>
+                el.step <= curStep
+                  ? <div key={`${page.id}-${i}`} className="wl-in" data-elidx={i}><Element el={el} t={el.type === 'diagram' ? animT : 0} theme={th}
+                      iframeRef={node => { if (node) htmlRefs.current.set(i, node); else htmlRefs.current.delete(i) }}
+                      onIframeLoad={() => sendHtmlTimeline(i, el)} /></div>
+                  : null,
+              )}
+            </div>}
+
+            {proof}
+            {/* 批注画布：覆盖整页，设计坐标 1920×1080 */}
+            {annotate && (
+              <canvas
+                ref={canvasRef}
+                width={VIDEO_W}
+                height={VIDEO_H}
+                style={{
+                  position: 'absolute', inset: 0, width: VIDEO_W, height: VIDEO_H,
+                  zIndex: 30, touchAction: 'none',
+                }}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={e => { if (e.isPrimary) onPointerUp() }}
+                onPointerCancel={() => setCur(null)}
+              />
+            )}
+          </div>
+          {zoom.layer}
         </div>
-      )}
+
+      </main>
+
+      {modern && !cover && !annotate && !fullscreen && <SlideReading key={pageKey + String(whole)} page={page} step={curStep} />}
+      {transcript && !fullscreen &&
+        <details key={pageKey} className="presenter-transcript">
+          <summary>本页讲稿 · {page.heading}</summary>
+          <p dangerouslySetInnerHTML={{ __html: transcript }} />
+        </details>}
+
+      <footer className="presenter-tools" inert={!!activeQuiz}>
+        {hasAnim && !annotate && (
+          <div className="presenter-anim" role="group" aria-label="图示动画">
+            <button onClick={toggleAnimation} title="暂停或继续图示动画（P）" aria-label={animRun ? '暂停动画' : '继续动画'}>
+              {animRun ? <Pause /> : <Play />}<span>{animRun ? '暂停动画' : '继续动画'}</span>
+            </button>
+            <input type="range" aria-label="图示动画进度" min={0} max={animRange} step={0.05}
+              value={animPosition} onChange={e => scrubAnim(Number(e.target.value))}
+              title="拖动可定格到任意瞬间" />
+            <output>{animPosition.toFixed(Number.isInteger(animPosition * 10) || animRun ? 1 : 2)} s</output>
+            <button onClick={resetAnim} title="动画回到起点" aria-label="动画回到起点"><RotateCcw /></button>
+          </div>
+        )}
+        <nav className="presenter-nav" aria-label="幻灯片控制">
+          <div className="presenter-pages">
+            <button onClick={() => goPage(pageIdx - 1)} disabled={!pageIdx} aria-label="上一页" title="上一页（PgUp）">
+              <ChevronsLeft /><span className="presenter-wide">上一页</span>
+            </button>
+            <label className="presenter-jump" title="按标题跳转到指定页">
+              <span>{pageIdx + 1} / {pages.length} 页</span><ChevronDown />
+              <select aria-label="跳转到指定页" value={pageIdx}
+                onChange={e => { goPage(Number(e.currentTarget.value)); e.currentTarget.blur() }}>
+                {pages.map((p, i) => <option key={i} value={i}>
+                  {i + 1} · {stripMath(p.heading)}{p.interactions?.length ? ' · 互动题' : ''}
+                </option>)}
+              </select>
+            </label>
+            <button onClick={() => goPage(pageIdx + 1)} disabled={lastPage} aria-label="下一页" title="下一页（PgDn）">
+              <span className="presenter-wide">下一页</span><ChevronsRight />
+            </button>
+          </div>
+          <div className="presenter-mode" role="group" aria-label="展示方式">
+            <button aria-pressed={!whole} onClick={() => setWhole(false)} title="逐步展示">分步</button>
+            <button aria-pressed={whole} onClick={() => setWhole(true)} title="本页及后续页面直接展示所有步骤">整页</button>
+          </div>
+          {!whole && <div className="presenter-steps">
+            <button onClick={() => nav(-1)} disabled={!pageIdx && !stepIdx} title="上一步（← 或右键）" aria-label="上一步">
+              <ChevronLeft /><span className="presenter-wide">上一步</span>
+            </button>
+            <span aria-live="polite">{stepIdx + 1} / {steps.length} 步</span>
+            <button onClick={() => nav(1)} className="presenter-primary" disabled={lastPage && lastStep}
+              title="下一步，步尽翻页（→ 或空格或单击画面）" aria-label="下一步">
+              <span className="presenter-wide">下一步</span><ChevronRight />
+            </button>
+          </div>}
+        </nav>
+      </footer>
+
       {activeQuiz && (
         <div onClick={e => e.stopPropagation()} onContextMenu={e => { e.preventDefault(); e.stopPropagation() }}>
           <QuizCard key={`${pageKey}-${quizIdx}`} quiz={activeQuiz}
-            largeDisplay={!!weblec?.projectedSubtitles}
-            continueLabel="返回幻灯片" onContinue={() => setQuizIdx(null)} />
-        </div>
-      )}
-
-      {/* 批注工具条 */}
-      {annotate && (
-        <div
-          className="chrome-pill fixed left-1/2 top-3 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap px-4 py-1.5 text-sm"
-          onClick={e => e.stopPropagation()}
-        >
-          <span className="font-medium">🖊 批注</span>
-          {PEN_COLORS.map(c => (
-            <button
-              key={c}
-              onClick={() => setPenColor(c)}
-              className="h-5 w-5 rounded-full ring-offset-1 transition"
-              style={{
-                background: c,
-                boxShadow: penColor === c ? `0 0 0 2px #fff, 0 0 0 4px ${c}` : 'none',
-              }}
-              title={c}
-            />
-          ))}
-          <button onClick={undoStroke} className="rounded px-2 py-0.5 hover:bg-[#ecefe4]">撤销</button>
-          <button onClick={clearPage} className="rounded px-2 py-0.5 hover:bg-[#ecefe4]">清除本页</button>
-          <button onClick={addNote} className="rounded px-2 py-0.5 hover:bg-[#ecefe4]">
-            备注{pageNoteCount > 0 ? `(${pageNoteCount})` : ''}
-          </button>
-          <button onClick={exportAnnotations} className="rounded bg-[#47675b] px-2.5 py-0.5 text-[#faf8e9] hover:brightness-110">导出批注</button>
-          <button onClick={() => setAnnotate(false)} className="rounded px-2 py-0.5 text-[#8a948c] hover:bg-[#ecefe4]" title="退出批注（A / Esc）">退出</button>
+            largeDisplay={modern || !!weblec?.projectedSubtitles}
+            skipLabel="关闭题目" continueLabel="返回幻灯片" onContinue={() => setQuizIdx(null)} />
         </div>
       )}
 
@@ -657,6 +786,8 @@ export default function SlidesOnly() {
         style={{ width: 'min(560px,92vw)', borderRadius: 12, padding: 24, color: '#273d3a', background: '#fdfdf9', border: '1px solid #d8dcd0' }}>
         <form onSubmit={e => { e.preventDefault(); saveNote() }}>
           <h2 id="slide-note-title" style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>第 {pageKey} 页备注</h2>
+          {(ann.notes[pageKey] ?? []).map((text, index) =>
+            <p className="presenter-note" key={index}>{text}</p>)}
           <label htmlFor="slide-note-text" style={{ display: 'block', marginBottom: 8 }}>备注文字（随批注导出）</label>
           <textarea id="slide-note-text" autoFocus value={noteDraft ?? ''}
             onChange={e => setNoteDraft(e.target.value)}
@@ -668,17 +799,6 @@ export default function SlidesOnly() {
         </form>
       </dialog>
 
-      {/* 底部操作提示：浮动胶囊，静止时自动隐去 */}
-      <div
-        className="chrome-pill pointer-events-none fixed bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-0 text-[11px] leading-[14px] transition-opacity duration-500"
-        style={{ opacity: hintOn ? 1 : 0, color: 'var(--c-faint)' }}
-      >
-        → / 空格 / 单击 下一步 · ← / 右键 上一步 · PgUp / PgDn 翻页 · F 全屏 · A 批注
-        {hasAnim && <span> · P 暂停动画 · 拖滑块定格</span>}
-        {!!page.interactions?.length && <span> · Q 互动题</span>}
-        {pageStrokeCount > 0 && <span className="ml-2 text-[#e03131]">●{pageStrokeCount} 笔</span>}
-        <span className="ml-3">{pageIdx + 1} / {pages.length}</span>
-      </div>
     </div>
   )
 }

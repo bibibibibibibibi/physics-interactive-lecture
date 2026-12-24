@@ -1,0 +1,24 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-2.27,0)--(10.45,0);
+\draw[thick,fill=figblue!7](0,1.69)to[bend right=13](0,-1.69)to[bend right=13](0,1.69)node[above]{物镜};
+\draw[thick,fill=figblue!7](7.5,1.19)to[bend right=13](7.5,-1.19)to[bend right=13](7.5,1.19)node[above]{目镜};
+\foreach \h/\col in {-1.1/figblue,0/figmuted,1.1/figred}{
+ \pgfmathsetmacro\y{-.525-.25*\h}
+ \draw[\col,thick,->](-2.21,{\h+.1547})--(0,\h);
+ \draw[\col,thick](0,\h)--(7.5,\y);
+ \draw[\col,thick,->](7.5,\y)--(10,{\y+.7});
+}
+\draw[fig guide](6,1.09)--(6,-1.34);
+\fill(6,-.42)circle(2pt);
+\node[above]at(6,1.09){共同焦面};
+\node[below]at(6,-1.34){中间实像};
+\node[above left]at(6,.05){$F'_{\rm o}=F_{\rm e}$};
+\draw[<->](0,-2.07)--(6,-2.07)node[midway,fill=white]{$f'_{\rm o}$};
+\draw[<->](6,-2.07)--(7.5,-2.07)node[midway,fill=white]{$f'_{\rm e}$};
+\node at(-1.72,-1.83){入射平行};
+\node at(9.26,-1.83){出射平行};
+\end{tikzpicture}
+\end{document}

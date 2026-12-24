@@ -1,6 +1,6 @@
-import { useId, useState } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 import {
-  Atom, Axis3d, BookOpenText, ChevronDown, ClipboardList, Clock3, Compass, FlaskConical, Magnet,
+  Atom, Axis3d, BookOpenText, ChevronDown, ChevronRight, ClipboardList, Clock3, Compass, FileText, FlaskConical, Magnet,
   Orbit, Pause, Play, Presentation, Thermometer, Triangle, Waves,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -19,6 +19,11 @@ const subjectIcons: Record<string, LucideIcon> = {
   '数学基础（预备）': Axis3d,
   '拉格朗日力学': Compass,
   '示范课节段': FlaskConical,
+}
+
+export function SubjectGlyph({ name }: { name: string }) {
+  const Icon = subjectIcons[name] ?? Orbit
+  return <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
 }
 
 export interface CourseEntry {
@@ -45,7 +50,7 @@ interface SubjectCardProps {
   name: string
   chapters: RenderedChapter[]
   positions: ReadonlyMap<string, LecturePosition>
-  chapterPicker?: boolean
+  hideSubjectHeading?: boolean
   groupMaterials?: boolean
   open: boolean
   onToggle: () => void
@@ -73,11 +78,20 @@ function PendulumDemo() {
   )
 }
 
+function LessonDetails({ description }: { description: string }) {
+  const stats = description.match(/^(?:专题 · )?(\d+ 页) · (约 \d+(?:\.\d+)? 分钟|\d+ 分 \d+ 秒)(?:(?: · |（)([^）]+)）?)?$/)
+  if (!stats) return <p className="course-desc">{description}</p>
+  return <p className="course-desc">
+    <span><FileText size={13} aria-hidden="true" />{stats[1]}</span>
+    <span><Clock3 size={13} aria-hidden="true" />{stats[2]}</span>
+    {stats[3] && <span>{stats[3]}</span>}
+  </p>
+}
+
 export default function SubjectCard({
-  index, name, chapters, positions, chapterPicker = false, groupMaterials = false,
+  index, name, chapters, positions, hideSubjectHeading = false, groupMaterials = false,
   open, onToggle, isChapterOpen, onToggleChapter,
 }: SubjectCardProps) {
-  const Icon = subjectIcons[name] ?? Orbit
   const title = name || '课程目录'
   const summaryId = useId()
   const lessonCount = chapters.reduce((count, chapter) => count + chapter.courses.length, 0)
@@ -93,33 +107,39 @@ export default function SubjectCard({
       <span className="chapter-name">{chapter.title.slice(prefix.length)}</span>
       <span className="chapter-count">{empty ? '未制作' : `${chapter.courses.length} 节`}</span>
     </>
-    if (chapterPicker && namedChapters === 1) {
-      return <h2 key={chapter.index} className="chapter-toggle chapter-current">{label}</h2>
-    }
-    return <button key={chapter.index} type="button" className="chapter-toggle" disabled={empty}
-      aria-pressed={chapterPicker ? selected : undefined} aria-expanded={chapterPicker ? undefined : selected}
-      onClick={() => onToggleChapter(chapter.index)}>
+    return <button type="button" className="chapter-toggle" disabled={empty}
+      aria-expanded={selected} aria-controls={selected ? summaryId + '-' + chapter.index : undefined}
+      onClick={event => {
+        const button = event.currentTarget
+        onToggleChapter(chapter.index)
+        if (!selected && hideSubjectHeading) requestAnimationFrame(() => {
+          const top = button.getBoundingClientRect().top
+          if (top < 85 || top > window.innerHeight - 165) button.scrollIntoView({block:'start'})
+        })
+      }}>
       {label}
-      {!empty && !chapterPicker && <ChevronDown className="chapter-chevron" size={15} aria-hidden="true" />}
+      {!empty && <ChevronDown className="chapter-chevron" size={18} aria-hidden="true" />}
     </button>
   }
 
   function chapterContent(chapter: RenderedChapter) {
     const empty = chapter.courses.length === 0
     const chapterTitle = chapter.title?.replace(/\s+/g, ' ')
-    return <>
+    if (chapter.title && !empty && !isChapterOpen(chapter.index)) return null
+    return <div id={summaryId + '-' + chapter.index} className="chapter-content">
       {empty && <p className="chapter-note">{chapter.note ?? '课节尚未制作'}</p>}
       {!!chapter.labs?.length && (
         <div className="chapter-labs">
           {chapter.labs.map(lab => <a key={lab.href} href={lab.href}><FlaskConical size={13} aria-hidden="true" />{lab.label}</a>)}
         </div>
       )}
-      {!empty && (!chapter.title || isChapterOpen(chapter.index)) && (
+      {!empty && (
         <ul className="course-list">
           {chapter.courses.map(course => {
             const position = positions.get(course.id)
             const prefix = `${chapterTitle} · `
             const description = chapterTitle && course.desc?.startsWith(prefix) ? course.desc.slice(prefix.length) : course.desc
+            const code = groupMaterials ? course.title.match(/^\d+-\d+\s+/)?.[0] : undefined
             const slides = <a href={course.slidesUrl ?? `/slides.html?course=${encodeURIComponent(course.id)}`} className="course-slides"
               aria-label={`${course.title} · 静态幻灯片`}>
               <Presentation size={14} aria-hidden="true" />静态幻灯片
@@ -136,20 +156,32 @@ export default function SubjectCard({
             return (
               <li key={course.id} className="course-row">
                 <div className="course-copy">
-                  <h4 className="course-title">{course.title}</h4>
-                  {description && <p className="course-desc">{description}</p>}
-                  {position && <p className="course-desc course-position">上次停在第 {position.page} / {position.total} 页</p>}
+                  <h4 className="course-title">{groupMaterials ?
+                    <a className="course-guide" href={`/learn/study.html?lesson=${encodeURIComponent(course.id)}`}>
+                      {code && <span className="lesson-code">{code.trim()}</span>}
+                      <span>{course.title.slice(code?.length ?? 0)} <span className="guide-label">导学<ChevronRight size={13} aria-hidden="true" /></span></span>
+                    </a> : course.title}</h4>
+                  {description && <LessonDetails description={description} />}
+                  {position && <p className="course-desc course-position">
+                    <progress aria-label="上次课堂位置" value={position.page} max={position.total} />上次停在第 {position.page} / {position.total} 页</p>}
                 </div>
                 <div className={groupMaterials ? 'course-links course-links-compact' : 'course-links'}>
                   {course.lectureAvailable !== false && (
                     <a href={lectureHref(course.id, Boolean(position))} className="course-lecture"
                       aria-label={`${course.title} · ${position ? '继续学习' : '交互课堂'}`}>
-                      <Play size={13} aria-hidden="true" />{position ? '继续学习' : '交互课堂'}
+                      <Play size={13} fill="currentColor" aria-hidden="true" />{position ? '继续学习' : '交互课堂'}
                     </a>
                   )}
                   {groupMaterials ? <>
                     {homework}
-                    <details className="course-materials" name="physics-course-materials" onKeyDown={event => {
+                    <details className="course-materials" name="physics-course-materials" onToggle={event => {
+                      const menu = event.currentTarget
+                      if (!menu.open) return
+                      const panel = menu.querySelector('.course-materials-panel')
+                      const bounds = menu.getBoundingClientRect()
+                      const height = (panel?.getBoundingClientRect().height ?? 0) + 12
+                      menu.classList.toggle('opens-up', innerHeight - bounds.bottom < height && bounds.top > height + 74)
+                    }} onKeyDown={event => {
                       const menu = event.currentTarget
                       if (event.key === 'Escape' && menu.open) {
                         menu.open = false
@@ -169,25 +201,30 @@ export default function SubjectCard({
           })}
         </ul>
       )}
-    </>
+    </div>
   }
 
-  if (chapterPicker) {
-    const activeChapter = chapters.find(chapter => !chapter.title || isChapterOpen(chapter.index))
-    return <section className="subject-card subject-chapter-picker" data-subject={index + 1} aria-label={title}>
-      {namedChapters > 0 && <div className="subject-chapter-options" role={namedChapters > 1 ? 'group' : undefined}
-        aria-label={namedChapters > 1 ? '章节' : undefined}>{chapters.map(chapterButton)}</div>}
-      {activeChapter ? <div className="subject-chapter-content" key={activeChapter.index}>{chapterContent(activeChapter)}</div>
-        : chapters.map(chapter => <div key={chapter.index} className="chapter-row">{chapterContent(chapter)}</div>)}
-    </section>
-  }
+  const rows = chapters.map(chapter => <div key={chapter.index} className="chapter-row">
+    {chapter.title && <h3>{chapterButton(chapter)}</h3>}
+    {chapterContent(chapter)}
+  </div>)
+
+  const chapterGrid = groupMaterials && chapters.every(chapter => chapter.courses.length)
+  if (hideSubjectHeading) return <section className="subject-card subject-chapter-picker" data-subject={index + 1} aria-label={title}>
+    <div className={chapterGrid ? 'subject-chapter-options chapter-grid' : 'subject-chapter-options'}
+      style={{'--chapter-count': chapters.length} as CSSProperties} role="group" aria-label={namedChapters ? '章节' : '课节'}>
+      {rows}
+      {chapterGrid && !chapters.some(chapter => isChapterOpen(chapter.index)) &&
+        <p className="chapter-prompt">选择章节，查看本章课节与资料</p>}
+    </div>
+  </section>
 
   return (
     <section className="subject-card" data-subject={index + 1}>
       <h3 className="subject-heading">
         <button type="button" className="subject-toggle" onClick={onToggle} aria-expanded={open}
           aria-label={title} aria-describedby={summaryId}>
-          <span className="subject-icon" aria-hidden="true"><Icon size={29} strokeWidth={1.65} /></span>
+          <span className="subject-icon" aria-hidden="true"><SubjectGlyph name={name} /></span>
           <span className="subject-label">
             <span className="subject-name">{title}</span>
             <span className="subject-summary" id={summaryId}>{summary}</span>
@@ -195,14 +232,7 @@ export default function SubjectCard({
           <span className="subject-chevron-well" aria-hidden="true"><ChevronDown className="subject-chevron" size={17} /></span>
         </button>
       </h3>
-      {open && (
-        <div className="subject-body">
-          {chapters.map(chapter => <div key={chapter.index} className="chapter-row">
-            {chapterButton(chapter)}
-            {chapterContent(chapter)}
-          </div>)}
-        </div>
-      )}
+      {open && <div className="subject-body">{rows}</div>}
     </section>
   )
 }

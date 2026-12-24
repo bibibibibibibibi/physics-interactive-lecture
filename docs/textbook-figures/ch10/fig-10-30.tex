@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig guide](-5.77,0)--(2.95,0);
+\foreach \k in {1,...,5}{
+ \draw[figblue,thick]({-.312*\k},0)circle({.78*\k});
+ \fill[figmuted]({-.312*\k},0)circle(1.3pt);
+}
+\fill[figred](0,0)circle(2.2pt)node[below left]{$S$};
+\draw[figred,very thick,->](0,0)--(1.45,0)node[above right=1pt,fill=white]{$v_{\rm s}$};
+\foreach \x in {-5.46,-4.368,1.872,2.34}{\draw[fig guide](\x,.07)--(\x,3.54);}
+\draw[<->](-5.46,3.33)--(-4.368,3.33)node[above,midway]{$(u+v_{\rm s})T$};
+\draw[<->,>={Stealth[length=1.38mm]}](1.872,3.33)--(2.34,3.33)node[above,midway]{$(u-v_{\rm s})T$};
+\node at(-5.05,-3.5){后方较疏};
+\node at(2,-3.5){前方较密};
+\end{tikzpicture}
+\end{document}

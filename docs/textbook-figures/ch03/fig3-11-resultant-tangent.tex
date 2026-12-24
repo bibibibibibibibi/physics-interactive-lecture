@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% y=.12(x-2.8)^2. At the bottom, the normal component of force must point up.
+\draw[figmuted,thick] plot[domain=0:5.6,samples=81] (\x,{.12*(\x-2.8)^2});
+\fill (0,.9408) circle(1.45pt) node[above] {$A$};
+\fill (5.6,.9408) circle(1.45pt) node[below right] {$B$};
+\draw[fig blue,->] (0,.9408)--++(1,-.672) node[below left] {$\mathbf v_1$};
+\draw[fig blue,->] (5.6,.9408)--++(1.28,.86016) node[above] {$\mathbf v_2$};
+\draw[fig red,->] (2.8,0)--++(57:2.19) node[above] {$\mathbf F$};
+\draw[fig blue,->] (2.8,0)--++(1.61,0) node[below] {$\mathrm d\mathbf r$};
+\fill (2.8,0) circle(1.7pt) node[below=2pt] {$m$};
+\draw (3.55,0) arc(0:57:.75) node[midway,above right=1pt] {$\theta$};
+\end{tikzpicture}
+\end{document}

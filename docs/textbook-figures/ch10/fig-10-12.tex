@@ -1,0 +1,14 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\path[draw=figmuted,fill=figblue!5](0,0)rectangle(5,1.96);
+\path[fill=figred!20,draw=figred,very thick](5,0)--(5.68,.56)--(5.68,2.52)--(5,1.96)--cycle;
+\draw[figmuted](0,1.96)--(.68,2.52)--(5.68,2.52);
+\draw[fig guide](0,0)--(.68,.56)--(5,.56)(.68,.56)--(.68,2.52);
+\foreach \y in {.43,1.04,1.65}{\draw[fig blue,->](1.06,\y)--(4.55,\y);}
+\node[right,figred]at(5.8,1.11){$S$};
+\node[above]at(2.95,2.6){$u$};
+\draw[<->](0,-.38)--(5,-.38)node[midway,fill=white]{$u\,\mathrm dt$};
+\end{tikzpicture}
+\end{document}

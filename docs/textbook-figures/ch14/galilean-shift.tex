@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\n in{0/{},30/{'}}{
+ \draw[fig axis](\x,0)--++(0,35)node[above]{$y\n$};
+ \draw[fig axis](\x,0)--++(-11,-12)node[below]{$z\n$};
+ \node[below right]at(\x,0){$O\n$};}
+\draw[fig axis](0,0)--(91,0)node[right]{$x,x'$};
+\draw[fig guide](72,0)--(72,23)--(0,23);
+\draw[fig blue,->](30,31)--(48,31)node[above]{$v$};
+\fill[figred](72,23)circle(1)node[above right]{$P$};
+\foreach \a/\z/\s in {0/30/vt,30/72/x'}{\draw[<->](\a,9)--(\z,9)node[midway,fill=white]{$\s$};}
+\draw[fig guide](0,-6)--(0,-20) (72,-2)--(72,-20);
+\draw[<->](0,-18)--(72,-18)node[midway,fill=white]{$x$};
+\end{tikzpicture}
+\end{document}

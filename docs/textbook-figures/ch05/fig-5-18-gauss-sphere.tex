@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[figblue,thick,fill=figblue!5] (0,0) circle (1.7);
+\draw[fig guide] (0,0) ellipse (1.7 and .47);
+\draw[->] (0,0)--(130:1.7) node[midway,left] {$R$};
+\draw[figmuted,thick] (0,0)--(1.7,0);
+\draw[fill=figgold!20,draw=figgold,thick] (1.58,-.22)--(1.82,-.37)--(1.82,.22)--(1.58,.37)--cycle;
+\node[above] at (1.92,.38) {$\mathrm dS$};
+\draw[fig blue,->] (1.7,0)--(3.5,0) node[right] {$\mathbf E$};
+\draw[fig red,->] (1.7,-.17)--(2.76,-.17) node[below] {$\mathbf e_n$};
+\node[fill=figred,circle,text=white] at (0,0) {$+q$};
+\end{tikzpicture}
+\end{document}

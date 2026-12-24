@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(87,0)node[right]{$V/\mathrm L$};
+\draw[fig axis](0,0)--(0,60)node[above]{$p/\mathrm{bar}$};
+\foreach \v in {1,2,3,4}{\draw(18*\v,0)--++(0,-1)node[below]{$\v$};}
+\foreach \v in {1,...,6}{\draw(0,9*\v)--++(-1,0)node[left]{$\v$};}
+\draw[fig guide](0,36)--(36,36)--(36,0) (72,0)--(72,18);
+\draw[fig blue,dashed]plot[domain=1.5:4,samples=101]({18*\x},{72/\x})node[right]{等温};
+\draw[fig red]plot[domain=1.5:4,samples=101]({18*\x},{36*(2/\x)^(5/3)})node[right]{绝热};
+\fill[figink](36,36)circle(1)node[above right]{$A$};
+\end{tikzpicture}
+\end{document}

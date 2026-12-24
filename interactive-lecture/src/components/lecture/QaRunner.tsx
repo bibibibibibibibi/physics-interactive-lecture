@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
-import { stripMath, VIDEO_W } from '@/lib/lecture'
-import { measureContentRect } from '@/components/lecture/SlideStage'
+import { measureContentRect, stripMath, VIDEO_W } from '@/lib/lecture'
 import type { WebLec } from '@/lib/weblec'
 
 export interface QaIssue {

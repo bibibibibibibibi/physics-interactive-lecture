@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \y/\label/\col/\ang in {.91/左/figblue/90,-.91/右/figred/0}{
+ \draw[thick,fill=\col!8](-4.54,{\y-.55})rectangle(-2.56,{\y+.55});
+ \node at(-3.55,\y){\label 眼画面};
+ \draw[\col,thick,->](-2.56,\y)--(-.84,0);
+ \draw[\col,thick,->](.84,0)--(2.31,\y);
+ \draw[\col,thick,->](3.42,\y)--(4.46,\y)node[right]{\label 眼};
+ \draw[\col,thick,fill=\col!7](2.86,\y)circle(.5);
+ \foreach \p in {-1.98,2.86}{
+  \begin{scope}[shift={(\p,\y)}]\draw[\col,very thick,<->](\ang:.31)--({180+\ang}:.31);\end{scope}}
+}
+\draw[thick,fill=figink!5](-.83,-1.14)rectangle(.83,1.14);
+\node at(0,-1.56){保偏银幕};
+\node at(2.86,-1.9){眼镜};
+\draw[figblue,very thick,<->](0,-.78)--(0,.78);
+\draw[figred,very thick,<->](-.58,0)--(.58,0);
+\end{tikzpicture}
+\end{document}

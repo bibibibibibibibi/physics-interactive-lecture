@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node at (0,0){$ {}^{7}_{3}\mathrm{Li}+{}^{1}_{1}\mathrm H$};
+\draw[fig axis](13,0)--(27,0);
+\node at(37,0){$ {}^{8}_{4}\mathrm{Be}^{*}$};
+\draw[fig axis](47,0)--(60,0);
+\fill[figmuted](61,0)circle(.7);
+\foreach \s in {1,-1}{\draw[fig red,->](61,0)--(61,\s*14)node[right]{$ {}^{4}_{2}\mathrm{He}$};}
+\node at (1,-11){初态};
+\node at (37,-11){中间态};
+\node at (75,0){末态};
+\end{tikzpicture}
+\end{document}

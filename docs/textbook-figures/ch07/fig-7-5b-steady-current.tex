@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figmuted,fill=figmuted!5] (0,0)ellipse(1.72 and 1.36);
+\foreach \y in {-1,-.5,...,1}{
+ \draw[figblue,thick](-2.83,\y)--(2.83,\y);
+ \draw[figblue,thick,->](-2.76,\y)--(-2.04,\y);
+ \draw[figblue,thick,->](2.02,\y)--(2.76,\y);}
+\node at (-2.31,1.42){流入};
+\node at (2.31,1.42){流出};
+\node at (0,-1.74){$\mathrm dQ_{\rm i}/\mathrm dt=0$};
+\node at (0,1.68){$S$};
+\end{tikzpicture}
+\end{document}

@@ -5,7 +5,7 @@
  *   时间延缓  Δt = γ·Δt₀       （运动时钟变慢的倍数）
  * 图面：γ(β) 上升曲线（蓝）与 1/γ(β) 下降曲线（红），β ∈ [0,1]，
  *   竖直虚线标记当前 β，两曲线交点 β = 0 处 γ = 1。
- * 规范（5.3）：坐标几何固定（β 窗口恒 0~1，γ 轴恒 0~5），只动标记点；
+ * 规范（5.3）：坐标几何固定（β 窗口恒 0~1，γ 轴恒 0~8），只动标记点；
  *       读数初始即填充（自检脚本无交互读取 #rl-gamma）。
  * ============================================================ */
 window.Sims = window.Sims || {};
@@ -14,7 +14,7 @@ window.Sims['relat-lab'] = (function () {
 
   var W = 640, H = 400;
   var PX0 = 70, PX1 = 620, PY0 = 340, PY1 = 40;   /* 绘图区 */
-  var GMAX = 5.0;                                  /* γ 轴上限 */
+  var GMAX = 8;                                  /* γ 轴上限 */
 
   function gamma(b) { return 1 / Math.sqrt(1 - b * b); }
   function x2px(b) { return PX0 + (PX1 - PX0) * b; }
@@ -24,6 +24,7 @@ window.Sims['relat-lab'] = (function () {
     var canvasHost = hosts.canvasHost, panel = hosts.panelHost;
     var canvas = document.createElement('canvas');
     canvas.className = 'sim-canvas';
+    canvas.style.background = '#fafcfb';
     canvas.width = W; canvas.height = H;
     canvasHost.appendChild(canvas);
     var g = canvas.getContext('2d');
@@ -39,9 +40,7 @@ window.Sims['relat-lab'] = (function () {
       '<div class="row"><span>时间延缓 Δt = γΔt₀</span><span class="val" id="rl-t">—</span></div>' +
       '<div class="row"><span>相对论动能 E_k = (γ−1)m₀c²</span><span class="val" id="rl-ek">—</span></div>' +
       '</div>' +
-      '<label style="margin-top:10px;color:#8B95A7">提示：β &lt; 0.3 时 γ ≈ 1，经典力学足够精确；' +
-      'β 超过 0.9 后 γ 急剧攀升——民航客机 β≈10⁻⁶，γ−1≈10⁻¹³，完全感觉不到相对论效应；' +
-      '这也正是有静质量的物体无法加速到光速的原因</label>';
+      '<label style="margin-top:10px;color:#8B95A7">β = 0.30 时，时间延缓约 4.8%。能否忽略这个差异取决于测量精度。试把 β 调至 0.99，比较同一速度下的两个倒数。</label>';
 
     function draw() {
       g.clearRect(0, 0, W, H);
@@ -52,7 +51,7 @@ window.Sims['relat-lab'] = (function () {
       g.fillStyle = '#64748B'; g.font = '11px sans-serif'; g.textAlign = 'left';
       g.fillText('γ', PX0 + 6, PY1 + 2);
       g.textAlign = 'right';
-      g.fillText('β = v/c', PX1 + 4, PY0 + 20);
+      g.fillText('β = v/c', PX1 + 4, PY0 + 39);
       /* 刻度 */
       g.textAlign = 'center';
       for (var b = 0; b <= 1.001; b += 0.2) {
@@ -61,7 +60,7 @@ window.Sims['relat-lab'] = (function () {
         g.fillText(b.toFixed(1), px, PY0 + 15);
       }
       g.textAlign = 'right';
-      for (var v = 1; v <= 5; v++) {
+      for (var v = 1; v <= GMAX; v++) {
         var py = y2px(v);
         g.beginPath(); g.moveTo(PX0 - 3, py); g.lineTo(PX0 + 3, py); g.stroke();
         g.fillText(String(v), PX0 - 7, py + 4);
@@ -70,8 +69,8 @@ window.Sims['relat-lab'] = (function () {
       g.strokeStyle = '#1D4ED8'; g.lineWidth = 2.4;
       g.beginPath();
       var started = false;
-      for (var i = 0; i <= 400; i++) {
-        var bb = i / 400 * 0.998, gg = gamma(bb);
+      for (var i = 0; i <= 1200; i++) {
+        var bb = i / 1200 * Math.sqrt(1 - 1 / (GMAX * GMAX)), gg = gamma(bb);
         if (gg > GMAX) { started = false; continue; }
         if (!started) { g.moveTo(x2px(bb), y2px(gg)); started = true; }
         else g.lineTo(x2px(bb), y2px(gg));
@@ -81,7 +80,7 @@ window.Sims['relat-lab'] = (function () {
       g.strokeStyle = '#DC2626'; g.lineWidth = 2.4;
       g.beginPath();
       for (var j = 0; j <= 400; j++) {
-        var bj = j / 400, yv = 1 / gamma(bj);
+        var bj = j / 400, yv = Math.sqrt(1 - bj * bj);
         if (j === 0) g.moveTo(x2px(bj), y2px(yv));
         else g.lineTo(x2px(bj), y2px(yv));
       }
@@ -89,7 +88,7 @@ window.Sims['relat-lab'] = (function () {
       /* 图例 */
       g.textAlign = 'left'; g.font = '12px sans-serif';
       g.fillStyle = '#1D4ED8';
-      g.fillText('γ(β)：时间延缓 / 质量放大倍数', PX0 + 16, PY1 + 26);
+      g.fillText('γ(β)：时间延缓倍数 Δt/Δτ', PX0 + 16, PY1 + 26);
       g.fillStyle = '#DC2626';
       g.fillText('1/γ(β)：长度收缩比例 l/l₀', PX0 + 16, PY1 + 44);
       /* 当前 β：竖直虚线 + 两交点 */
@@ -102,10 +101,10 @@ window.Sims['relat-lab'] = (function () {
       g.fillStyle = '#DC2626';
       g.beginPath(); g.arc(x2px(cb), y2px(ci), 5.5, 0, Math.PI * 2); g.fill();
       g.font = '12px sans-serif'; g.textAlign = 'center';
-      g.fillText('l/l₀ = ' + ci.toFixed(3), x2px(cb), y2px(ci) + 20);
+      g.fillText('l/l₀ = ' + ci.toFixed(3), PX0 + 125, PY0 + 39);
       if (cg <= GMAX) {
         g.fillStyle = '#1D4ED8';
-        g.fillText('γ = ' + cg.toFixed(2), x2px(cb), y2px(cg) - 12);
+        g.fillText('γ = ' + cg.toFixed(2), PX0 + 35, PY0 + 39);
       }
     }
 

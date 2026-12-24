@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \y/\lab/\col/\p in {1.2/1/figblue/0,-1.2/2/figred/70}{
+ \draw[\col,->](0,\y)--(7,0);
+ \fill[\col](0,\y)circle(1.9pt)node[left]{$S_\lab$};
+ \begin{scope}[shift={(0,\y)},rotate={-atan(\y/7)}]
+ \foreach \a/\phi in {.36/45,2.8/100,5/200}{
+ \draw[\col,thick]plot[domain=0:1.7,samples=90](\a+\x,{.21*sin(180*\x/1.7)*sin(620*\x+\phi+\p*\a)});
+ }
+ \end{scope}
+}
+\fill(7,0)circle(1.8pt)node[right]{$P$};
+\end{tikzpicture}
+\end{document}

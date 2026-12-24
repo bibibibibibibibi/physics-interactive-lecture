@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \y/\s in{22/无外场,0/有外场}{
+ \node[left]at(-4,\y+4){\s};
+ \draw[fig axis](0,\y)--(80,\y)node[right]{$\lambda$};
+ \draw[fig blue,line width=1.15mm](38,\y)--++(0,12);}
+\foreach \x in{12,64}{\draw[fig red,line width=1.15mm](\x,0)--++(0,12);}
+\draw[fig guide](38,12)--(38,22);
+\foreach \x/\v in{12/422.656,38/422.673,64/422.690}{\node at(\x,-4){$\v$};}
+\node[right]at(78,-4){nm};
+\end{tikzpicture}
+\end{document}

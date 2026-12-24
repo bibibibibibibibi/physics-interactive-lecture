@@ -17,7 +17,9 @@
 
 ## 班级教学
 
-带后台的网站使用 `npm run classroom` 启动。课程目录中每节课均可打开对应作业单，教师可按实际课节布置给班级。首页及课程页面提供登录入口，电子教材可直接进入本章讨论。初始化教师账号、配置 AI 和部署数据库的方式见[班级教学运行说明](../docs/classroom.md)。
+在已备有 `work/classroom/demo.sqlite` 和 `work/classroom/lesson-site/` 的 Mac 上，双击 [open-classroom.command](scripts/open-classroom.command) 可用原有演示账号和数据打开[本机教学站](http://127.0.0.1:8787/)。保留启动服务的终端窗口即可持续访问，可以最小化。按 Control+C 停止服务。下次双击同一文件即可重开。
+
+带后台的网站使用 `npm run classroom` 启动。从大学物理目录打开「学习计划」或点小节标题进入导学。试用 [5-3 高斯定理](http://127.0.0.1:8787/learn/study.html?lesson=kin5-3&week=5&meeting=2) 和 [13-2 第一定律](http://127.0.0.1:8787/learn/study.html?lesson=kin13-2&week=14&meeting=1) 可查看预测、实验、推理示例与独立自测。教师登录后另有课堂安排和复测建议。初始化教师账号、配置 AI 和部署数据库的方式见[班级教学运行说明](../docs/classroom.md)。
 
 ### 教学站和课程系列
 

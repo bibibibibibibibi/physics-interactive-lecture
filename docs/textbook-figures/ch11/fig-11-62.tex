@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \x/\rho/\title/\sign in {0/1.19/正/{>},5.68/2.19/负/{<}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[fig guide](0,-2.16)--(0,2.14)node[above]{光轴}(-2.38,0)--(2.38,0);
+ \draw[fig blue](0,0)circle(1.67);
+ \draw[figred,thick,dashed](0,0)ellipse({\rho} and 1.67);
+ \fill(0,1.67)circle(1.5pt)(0,-1.67)circle(1.5pt);
+ \node at(0,-2.47){\title 晶体\quad $n_{\rm e}\sign n_{\rm o}$};
+ \end{scope}}
+\draw[fig blue](.06,-3.13)--(.78,-3.13)node[right]{$o$ 子波面};
+\draw[figred,thick,dashed](3.43,-3.13)--(4.15,-3.13)node[right]{$e$ 子波面};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[very thick](-2.4,-.91)--(-2.4,.91)node[above]{$M_1$}(-.89,3.66)--(.89,3.66)node[above]{$M_2$};
+\draw[figred,thick,dashed](-3.66,-.91)--(-3.66,.91)node[above]{$M_2'$};
+\draw[very thick](-.88,.88)--(.88,-.88)node[right]{$G_1$};
+\draw[fig axis](0,-2.41)node[below]{$S$}--(0,0);
+\draw[fig blue,<->](-2.4,0)--(0,0);
+\draw[fig red,<->](0,0)--(0,3.66);
+\draw[densely dashed,figred,thick](-3.66,0)--(-2.4,0);
+\draw[fig axis](0,0)--(2.13,0)node[right]{$E$};
+\draw[fig guide](-3.66,-.98)--(-3.66,-2.1)(-2.4,-.98)--(-2.4,-1.52)(.56,0)--(1.95,0)(.91,3.66)--(1.95,3.66);
+\draw[<->](-2.4,-1.27)--(0,-1.27)node[midway,fill=white]{$d_1$};
+\draw[<->](-3.66,-1.93)--(0,-1.93)node[midway,fill=white]{$d_2$};
+\draw[<->](1.7,0)--(1.7,3.66)node[midway,fill=white]{$d_2$};
+\end{tikzpicture}
+\end{document}

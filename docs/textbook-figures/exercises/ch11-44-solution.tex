@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Length scale 0.051 cm per cm along the axis. s=50, f=35, s'=350/3.
+\begin{tikzpicture}[
+  ray/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=2.15mm,width=1.65mm]}}}}
+]
+  \coordinate (A) at (-2.55,.63);
+  \coordinate (P) at (0,.63);
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (5.95,-1.47);
+  \draw[fig guide] (-2.9,0) -- (6.35,0);
+  \draw[<->,thick,figink] (0,-1.08) -- (0,1.28);
+  \draw[fig guide] (-2.55,1.23) -- (-2.55,1.74)
+                   (0,1.42) -- (0,1.74)
+                   (5.95,.13) -- (5.95,1.74);
+  \draw[<->] (-2.55,1.62) -- node[above] {$50\,\mathrm{cm}$} (0,1.62);
+  \draw[<->] (0,1.62) -- node[above] {$s'\approx117\,\mathrm{cm}$} (5.95,1.62);
+  % The first ray exits through F'. The second is undeviated at O.
+  \draw[fig blue,ray=.54] (A) -- (P);
+  \draw[fig blue,ray=.65] (P) -- (B);
+  \draw[figgold,thick,ray=.57] (A) -- (O);
+  \draw[figgold,thick,ray=.48] (O) -- (B);
+  \draw[fig red,->] (-2.55,0) -- (A) node[above] {物};
+  \draw[fig red,->] (5.95,0) -- (B) node[below] {倒立实像};
+  \fill[figink] (-1.785,0) circle[radius=1.5pt] node[below] {$F$};
+  \fill[figink] (O) circle[radius=1.5pt] node[below left] {$O$};
+  \fill[figink] (1.785,0) circle[radius=1.5pt] node[above right] {$F'$};
+  \node[below] at (0,-1.16) {会聚透镜};
+\end{tikzpicture}
+\end{document}

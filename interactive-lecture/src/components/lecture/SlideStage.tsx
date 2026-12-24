@@ -1,20 +1,29 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import katex from 'katex'
 import DIAGRAMS from './diagrams'
+import { isLectureCourse } from '@/lib/lecture-card'
+import { useComposition } from './useComposition'
+import { LecturePaper } from './LecturePaper'
+import { nextLectureStop, revealSteps, stepStops } from '@/lib/lecture-steps'
+import { slideControlOwnsKey, useSlideZoom } from './useSlideZoom'
+import { SlideReading } from './SlideReading'
+import { LectureControls } from './LectureControls'
 import RatePill from './RatePill'
 import Teacher from './Teacher'
-import { renderMath, stripMath, VIDEO_H, VIDEO_W } from '@/lib/lecture'
+import { measureContentRect, renderMath, stripMath, VIDEO_H, VIDEO_W } from '@/lib/lecture'
 import { resolveTheme } from '@/lib/theme'
 import type { PageTheme } from '@/lib/theme'
 import type { Bullet, LaserTarget, Pose, Slide } from '@/lib/lecture'
 import type { WebElement, WebLec, WebPage } from '@/lib/weblec'
-import { COURSE_BASE } from '@/lib/course'
+import { COURSE_BASE, COURSE_ID } from '@/lib/course'
+import { lectureCorrection } from '@/lib/lecture-corrections'
 
 interface Props {
   mediaRef: RefObject<HTMLAudioElement | null>
   /** Quiz cards lock playback and navigation until the learner continues. */
   playbackLocked?: boolean
+  nextQuestion?: number
   weblec: WebLec | null
   curPage: WebPage | null
   t: number
@@ -49,46 +58,6 @@ function fmt(s: number) {
   return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 }
 
-/** 实测元素内容的墨迹边框盒（屏幕 px）。三部分并集：
-    1) 逐文本节点的 Range（必须按文本节点走：「文字+行内公式」混排的 run span
-       因为有子元素（.katex）不是叶子，只看叶子 span 会把裸文本节点丢掉导致虚窄；
-       .katex-mathml 是屏幕阅读器用的隐藏 MathML 源文本，跳过）；
-    2) 无文本但有面积的 span——KaTeX 用 CSS 画的分式线/根号线/上划线；
-    3) 内嵌 SVG（如 \\vec 箭头）。
-    不取 .katex-display 边框盒（带 1em 外边距，用于重叠判定会虚报相撞）。 */
-export function measureContentRect(outer: Element) {
-  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity
-  const add = (rc: DOMRect) => {
-    l = Math.min(l, rc.left); t = Math.min(t, rc.top)
-    r = Math.max(r, rc.right); b = Math.max(b, rc.bottom)
-  }
-  const walker = document.createTreeWalker(outer, NodeFilter.SHOW_TEXT)
-  let node: Node | null
-  while ((node = walker.nextNode())) {
-    if (!node.textContent || !node.textContent.trim()) continue
-    if ((node as Text).parentElement?.closest('.katex-mathml')) continue
-    const range = document.createRange()
-    range.selectNodeContents(node)
-    const rc = range.getBoundingClientRect()
-    if (rc.width < 0.5 && rc.height < 0.5) continue
-    add(rc)
-  }
-  outer.querySelectorAll('span').forEach(s => {
-    if ((s.textContent ?? '').trim()) return
-    if (s.classList.contains('strut') || s.classList.contains('pstrut')) return  // KaTeX 撑行杆不是墨迹
-    const rc = s.getBoundingClientRect()
-    if (rc.width >= 0.5 && rc.height >= 0.5) add(rc)
-  })
-  outer.querySelectorAll('svg').forEach(g => add(g.getBoundingClientRect()))
-  if (r <= l) {
-    const range = document.createRange()
-    range.selectNodeContents(outer)
-    add(range.getBoundingClientRect())
-  }
-  if (r <= l) return null
-  return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t }
-}
-
 type VideoClock = { time: number; playing: boolean; rate: number; readTime?: () => number }
 
 /** Opt-in audio clock. Independent component keeps Element hooks unconditional. */
@@ -112,7 +81,7 @@ function SyncedVideo({ src, clock }: { src: string; clock: VideoClock }) {
     if (!clock.playing || (!video.seeking && drift > 0.12 * playbackRate)) video.currentTime = target
     if (clock.playing) void video.play().catch(() => {})
     else video.pause()
-  }, [clock.time, clock.playing, clock.rate, clock.readTime])
+  }, [clock])
   useEffect(sync, [sync, src])
   useEffect(() => {
     const video = videoRef.current
@@ -122,12 +91,18 @@ function SyncedVideo({ src, clock }: { src: string; clock: VideoClock }) {
     style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 8 }} />
 }
 
+const tones: Record<string, string> = {
+  '#111111': 'ink', '#111': 'ink', '#C00000': 'key', '#0000CD': 'blue', '#666': 'muted', '#777': 'muted',
+  '#2E8B57': 'green', '#0A8A0A': 'green', '#E07000': 'amber', '#A67C1A': 'amber',
+}
+
 /** 单个元素渲染（SlidesOnly 静态导出也复用） */
-export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
+export const Element = memo(function SlideElement({ el, t, iframeRef, onIframeLoad, expandable, videoClock, theme }: {
   el: WebElement; t: number
   /** html 元素用：iframe 引用回调与加载完成回调（步进消息补发兜底） */
   iframeRef?: (node: HTMLIFrameElement | null) => void
   onIframeLoad?: () => void
+  expandable?: boolean
   videoClock?: VideoClock
   /** 主题（色彩/图版/提示框风格）；缺省时按老课件的硬边样式渲染 */
   theme?: PageTheme
@@ -149,7 +124,7 @@ export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
       boxShadow: '0 8px 22px rgba(23,54,98,0.055)',
       boxSizing: 'border-box',
     } : {}
-    return <div style={{ ...base, ...plate }}><D t={t} /></div>
+    return <div className="paper-diagram" style={{ ...base, ...plate }}><D t={t} /></div>
   }
   if (el.type === 'img') {
     return (
@@ -171,21 +146,28 @@ export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
   }
   if (el.type === 'html') {
     /** 嵌入交互模拟页（iframe 自带事件边界，内部拖拽/缩放不会触发播放器手势） */
-    return (
-      <div style={base}>
-        <iframe ref={iframeRef} onLoad={onIframeLoad}
-          src={el.srcDoc ? undefined : `${COURSE_BASE}${el.src}`} srcDoc={el.srcDoc}
-          loading="lazy" allowFullScreen title={el.label ?? '交互模拟'}
-          style={{ width: '100%', height: '100%', border: 'none', borderRadius: 12, background: '#fff' }} />
-      </div>
-    )
+    const frame = <iframe ref={iframeRef} onLoad={onIframeLoad}
+      src={el.srcDoc ? undefined : `${COURSE_BASE}${el.src}`} srcDoc={el.srcDoc}
+      loading="lazy" allowFullScreen title={el.label ?? '交互模拟'}
+      style={{ width: '100%', height: '100%', border: 'none', borderRadius: 12, background: '#fff' }} />
+    // Keep one live document when enlarging or returning so the measured
+    // values, reference frame and paused simulation are preserved.
+    return <div style={base}>
+      {expandable ? <dialog className="lecture-experiment" aria-label="随堂实验">
+        <div className="lecture-experiment-head">
+          <strong>随堂实验</strong>
+          <button type="button" onClick={e => e.currentTarget.closest('dialog')?.close()}>返回课堂</button>
+        </div>
+        {frame}
+      </dialog> : frame}
+    </div>
   }
   if (el.type === 'table') {
     const cols = el.rows?.[0]?.length ?? 1
     const soft = theme?.softBox
     return (
       <div style={{
-        ...base, display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`,
+        ...base, display: 'grid', alignItems: 'stretch', gridTemplateColumns: `repeat(${cols}, 1fr)`,
         borderRadius: soft ? 12 : undefined,
         overflow: soft ? 'hidden' : undefined,
         border: soft ? '1px solid rgba(80,110,150,0.20)' : undefined,
@@ -193,31 +175,31 @@ export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
         {el.rows?.flat().map((c, i) => {
           const head = soft && Math.floor(i / cols) === 0
           return (
-            <div key={i} style={{
+            <div key={i} className="paper-cell" data-head={i < cols} style={{
               background: soft ? tint(el.fill ?? '#FFFFFF', head ? 0.18 : 0.55) : el.fill,
               border: soft ? '1px solid rgba(80,110,150,0.14)' : '2px solid #4472C4',
-              height: el.rowh, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              height: el.rowh, minHeight: el.rowh, display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: el.size, fontFamily: 'SimSun, serif', margin: soft ? 0 : -1,
               fontWeight: head ? 700 : undefined,
               color: soft ? '#1D2B3A' : undefined,
               padding: soft ? '0 10px' : undefined,
-            }}>{c}</div>
+            }}><span dangerouslySetInnerHTML={{ __html: renderMath(c) }} /></div>
           )
         })}
       </div>
     )
   }
   const inner = el.tex != null
-    ? <span style={{ fontSize: el.size, color: el.color }}
+    ? <span className="paper-equation" data-tone={tones[el.color ?? ""]} style={{ fontSize: el.size, color: el.color }}
         dangerouslySetInnerHTML={{ __html: katex.renderToString(el.tex, { throwOnError: false, displayMode: true }) }} />
     : (el.paras ?? []).map((p, pi) => (
         <div key={pi} style={{ textAlign: el.align === 'center' ? 'center' : 'left', width: '100%' }}>
           {p.map((r, ri) => (
-            <span key={ri} style={{
+            <span key={ri} className="paper-run" data-tone={tones[r.color ?? "#111"]} style={{
               fontSize: r.size ?? 40, color: r.color ?? '#111',
               fontWeight: r.b ? 'bold' : 'normal',
               fontFamily: r.font ?? 'SimSun, "Times New Roman", serif', lineHeight: 1.4,
-            }} dangerouslySetInnerHTML={{ __html: renderMath(r.t) }} />
+            }} dangerouslySetInnerHTML={{ __html: renderMath(r.t, true) }} />
           ))}
         </div>
       ))
@@ -225,7 +207,7 @@ export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
     /** 软化：底色混白、边框收细、加圆角——只改「观感」，盒子位置与高度一点不动 */
     const soft = theme?.softBox
     return (
-      <div style={{
+      <div className={(!el.tex && !el.paras?.length) ? undefined : "paper-box"} data-fill={el.fill} style={{
         ...base, height: 'auto', minHeight: el.h,
         background: soft ? tint(el.fill ?? '#FFFFFF', 0.42) : el.fill,
         border: soft ? `1.5px solid ${tint(el.line ?? '#4472C4', 0.42)}` : `${el.lw ?? 3}px solid ${el.line}`,
@@ -235,12 +217,12 @@ export function Element({ el, t, iframeRef, onIframeLoad, videoClock, theme }: {
       }}>{inner}</div>
     )
   }
-  return <div style={base}>{inner}</div>
-}
+  return <div className={el.type === 'text' && ((el.y === 137 && el.x === 170) || el.paperHeading) ? 'paper-heading' : undefined} style={base}>{inner}</div>
+})
 
 /** 网页版课件舞台：HTML 幻灯片 + 音频时钟 + 步进揭示 + 激光/红线/热点 + 授课键盘控制 */
 export default function SlideStage({
-  mediaRef, weblec, curPage, t, onTimeUpdate, laserTarget, underlines, onOpenBullet,
+  mediaRef, weblec, curPage, t, onTimeUpdate, laserTarget, underlines, onOpenBullet, nextQuestion,
   rate, onRateChange, shownPose, character, characterName, charactersSwitchable, onSwitchCharacter,
   onToggleNav, playbackLocked = false,
 }: Props) {
@@ -249,13 +231,64 @@ export default function SlideStage({
   const [fs, setFs] = useState(false)
   const [blackout, setBlackout] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const [audioFailed, setAudioFailed] = useState(false)
+  const retryAt = useRef<number | null>(null)
   const [scale, setScale] = useState(0.5)
   const [narrowCaption, setNarrowCaption] = useState(() => window.innerWidth < 900)
-  const showProjectedSubtitles = fs && !!weblec?.projectedSubtitles
-  const fullscreenFooterHeight = showProjectedSubtitles ? narrowCaption ? 180 : 140 : 64
+  const modern = isLectureCourse(COURSE_ID)
+  const cover = modern && curPage?.heading === '封面' && weblec?.slides[0] === curPage
+  const [teacher, setTeacher] = useState(false)
+  const [caption, setCaption] = useState(false)
+  // A landscape phone can also have a narrow slide after allocating space
+  // for captions. Only stack the opening experiment in portrait projection.
+  const portraitPhone = useMemo(() => window.matchMedia('(max-width: 650px) and (orientation: portrait)'), [])
+  const [portrait, setPortrait] = useState(() => portraitPhone.matches)
+  useEffect(() => {
+    const update = () => setPortrait(portraitPhone.matches)
+    portraitPhone.addEventListener('change', update)
+    return () => portraitPhone.removeEventListener('change', update)
+  }, [portraitPhone])
+  const tallCover = cover && (fs ? portrait : scale < .34)
+  const correction = lectureCorrection(COURSE_ID, t, weblec?.subtitles)
+  const showProjectedSubtitles = fs && ((modern && caption) || !!weblec?.projectedSubtitles || !!correction)
+  // The older demo player uses a fixed footer. The course player allocates
+  // its available space in CSS, including captions that wrap to extra lines.
+  const fullscreenFooterHeight = 64 + (showProjectedSubtitles ? narrowCaption ? 112 : 76 : 0)
   const fullscreenStageWidth = `min(100vw, calc((100vh - ${fullscreenFooterHeight}px) * 16 / 9))`
-  const projectedSubtitle = showProjectedSubtitles
+  const projectedSubtitle = showProjectedSubtitles || (modern && caption)
     ? weblec?.subtitles.find(sub => t >= sub.start && t < sub.end) : null
+
+  // A corrected sentence replaces its old recording in place. The media clock,
+  // page animation, quiz timing and the listener's prior mute setting survive.
+  useEffect(() => {
+    const audio = mediaRef.current
+    if (!audio) return
+    let previous: boolean | undefined
+    let frame = 0
+    function update() {
+      if (!audio) return
+      if (lectureCorrection(COURSE_ID, audio.currentTime, weblec?.subtitles)) {
+        previous ??= audio.muted
+        audio.muted = true
+      } else if (previous !== undefined) {
+        audio.muted = previous
+        previous = undefined
+      }
+    }
+    function tick() {
+      update()
+      frame = requestAnimationFrame(tick)
+    }
+    const events = ['play', 'seeking', 'seeked', 'timeupdate', 'ratechange']
+    events.forEach(event => audio.addEventListener(event, update))
+    update()
+    if (playing) frame = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(frame)
+      events.forEach(event => audio.removeEventListener(event, update))
+      if (previous !== undefined) audio.muted = previous
+    }
+  }, [mediaRef, playing, weblec])
 
   /** 逐帧时钟：播放中由 rAF 直接读音频 currentTime 回传。
       audio 的 timeupdate 只有约 4Hz，动画会一格一格地跳；这里补到逐帧，
@@ -265,19 +298,19 @@ export default function SlideStage({
     if (!playing) return
     let id = requestAnimationFrame(function tick() {
       const a = mediaRef.current
-      if (a && !a.paused && !a.seeking) onTimeUpdate(a.currentTime)
+      if (a && !a.paused && !a.seeking && retryAt.current === null) onTimeUpdate(a.currentTime)
       id = requestAnimationFrame(tick)
     })
     return () => cancelAnimationFrame(id)
   }, [playing, onTimeUpdate, mediaRef])
 
   useEffect(() => {
-    if (!fs || !weblec?.projectedSubtitles) return
+    if (!fs || !showProjectedSubtitles) return
     const updateCaptionWidth = () => setNarrowCaption(window.innerWidth < 900)
     updateCaptionWidth()
     window.addEventListener('resize', updateCaptionWidth)
     return () => window.removeEventListener('resize', updateCaptionWidth)
-  }, [fs, weblec?.projectedSubtitles])
+  }, [fs, showProjectedSubtitles])
 
   /** 全屏圆钮：鼠标在舞台上活动时显示，空闲 3s 自动收起（不挡页码/画面） */
   const [fsBtnOn, setFsBtnOn] = useState(true)
@@ -294,8 +327,10 @@ export default function SlideStage({
 
   /** 整体容器全屏（小人/激光点/倍速条在全屏时仍然可见） */
   function toggleFs() {
-    if (document.fullscreenElement) document.exitFullscreen()
-    else stageRef.current?.requestFullscreen()
+    if (fs && !document.fullscreenElement) setFs(false)
+    else if (document.fullscreenElement) void document.exitFullscreen()
+    else if (stageRef.current?.requestFullscreen) void stageRef.current.requestFullscreen().catch(() => setFs(true))
+    else setFs(v => !v)
   }
   useEffect(() => {
     const onFs = () => setFs(!!document.fullscreenElement)
@@ -307,11 +342,12 @@ export default function SlideStage({
   useEffect(() => {
     const el = innerRef.current
     if (!el) return
-    const ro = new ResizeObserver(() => setScale(el.clientWidth / VIDEO_W))
+    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / VIDEO_W))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
 
+  const firstStep = useMemo(() => modern && curPage ? revealSteps(curPage, cover ? 0 : 1, true)[0] : 0, [curPage, modern, cover])
   /** 当前步序：最后一个揭示时刻 ≤ t 的步 */
   const curStep = useMemo(() => {
     if (!curPage) return 0
@@ -319,8 +355,8 @@ export default function SlideStage({
     for (const [k, v] of Object.entries(curPage.stepTimes)) {
       if (t >= v - 0.05 && +k > s) s = +k
     }
-    return s
-  }, [curPage, t])
+    return Math.max(firstStep, s)
+  }, [curPage, t, firstStep])
 
   /** 换页交叉淡化：旧页的静态元素（文字/公式/盒子/图/表）以快照形式保留一层
       淡出（约 0.45s），新页整层淡入，替代原来的瞬间切换。
@@ -331,12 +367,12 @@ export default function SlideStage({
   useEffect(() => {
     const prev = prevPageRef.current
     prevPageRef.current = curPage
-    if (!prev || !curPage || prev.id === curPage.id) return
+    if (modern || !prev || !curPage || prev.id === curPage.id) return
     const seq = ++leaveSeq.current
     setLeaving({ page: prev, seq })
     const id = setTimeout(() => setLeaving(l => (l?.seq === seq ? null : l)), 480)
     return () => clearTimeout(id)
-  }, [curPage])
+  }, [curPage, modern])
 
   /** html 元素的步进消息：步 reveal 时向 iframe postMessage({type})。
       已发集合按「页:元素:步」记账，换页清空；seek 回退到该步之前则销账，
@@ -360,8 +396,19 @@ export default function SlideStage({
       }
     })
   }, [curPage, curStep])
+  // Hand-operated, same-origin experiments own their input events. The
+  // recording must not replace the page while the student is dragging.
+  const labIndex = modern ? curPage?.elements.findIndex(el =>
+    el.type === 'html' && el.step <= curStep && !el.timelineSync && !el.msgs) ?? -1 : -1
+  function expandExperiment() {
+    const dialog = htmlRefs.current.get(labIndex)?.closest('dialog')
+    if (!dialog || dialog.open) return
+    mediaRef.current?.pause()
+    dialog.showModal()
+  }
+
   /** A course must opt in. Older iframe message behavior is unchanged. */
-  function sendHtmlTimeline(elIdx: number, el: WebElement) {
+  const sendHtmlTimeline = useCallback((elIdx: number, el: WebElement) => {
     if (el.type !== 'html' || !el.timelineSync || !curPage) return
     htmlRefs.current.get(elIdx)?.contentWindow?.postMessage({
       type: 'lecture-state', mode: 'interactive', pageId: curPage.id,
@@ -369,14 +416,25 @@ export default function SlideStage({
       steps: Object.fromEntries(Object.entries(curPage.stepTimes)
         .map(([k, v]) => [k, v - curPage.t_start])),
     }, window.location.origin)
-  }
+  }, [curPage, curStep, t, playing])
   useEffect(() => {
     curPage?.elements.forEach((el, i) => sendHtmlTimeline(i, el))
-  }, [curPage, curStep, t, playing])
+  }, [curPage, sendHtmlTimeline])
 
   /** iframe 加载完成兜底：补发当前已 reveal 步的消息（懒加载晚于步进的场景） */
   function flushHtmlMsgs(elIdx: number, el: WebElement) {
     if (el.type !== 'html') return
+    if (modern && !el.msgs && !el.timelineSync) {
+      const frame = htmlRefs.current.get(elIdx)
+      const doc = frame?.contentDocument
+      const pause = () => mediaRef.current?.pause()
+      doc?.addEventListener('pointerdown', pause, true)
+      doc?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') frame?.closest<HTMLDialogElement>('dialog[open]')?.close()
+        else if (event.key !== 'Tab') pause()
+      }, true)
+      return
+    }
     sendHtmlTimeline(elIdx, el)
     if (!el.msgs || el.timelineSync) return
     const win = htmlRefs.current.get(elIdx)?.contentWindow
@@ -385,6 +443,9 @@ export default function SlideStage({
       if (curStep >= +k) win.postMessage({ type: msg }, '*')
     }
   }
+
+  const th = resolveTheme(weblec?.theme)
+  const { proof, items } = useComposition(Element, curPage, modern, th)
 
   /** 文本/公式实测内容宽度（设计坐标）：热区/红线/激光按真实内容画，
       忽略 author 里拍的宽盒子；box/图/表保持声明尺寸（边框本身就是视觉边界） */
@@ -398,7 +459,7 @@ export default function SlideStage({
     const sc = dr.width / VIDEO_W
     if (!sc) return
     const next: Record<number, { x: number; w: number }> = {}
-    curPage.elements.forEach((el, i) => {
+    items?.forEach((el, i) => {
       if (el.step > curStep) return
       if (el.type !== 'text' && el.type !== 'tex') return
       const outer = design.querySelector(`[data-elidx="${i}"]`)?.firstElementChild
@@ -408,7 +469,7 @@ export default function SlideStage({
       next[i] = { x: Math.round((rc.left - dr.left) / sc), w: Math.round(rc.width / sc) }
     })
     setFit(next)
-  }, [curPage, curStep, scale])
+  }, [curPage, curStep, scale, items])
 
   /** 元素的显示几何：文本/公式用实测宽度，其余用声明宽度 */
   function geoOf(elIdx: number, el: { x: number; w: number }) {
@@ -418,8 +479,7 @@ export default function SlideStage({
 
   const pages = weblec?.slides ?? []
   const pageIdx = curPage ? pages.findIndex(p => p.id === curPage.id) : -1
-  /** 页面版式主题：缺省/未知回落 default（第九章逐像素不变） */
-  const th = resolveTheme(weblec?.theme)
+  const zoom = useSlideZoom(pageIdx, modern && !cover && !playbackLocked && !blackout)
 
   /** 分段导航：slides 带 sections 时，页码按钮改为显示当前所在大段（如「02 · 角动量守恒定律」），
       否则保持「页/总数 短名」逐页行为 */
@@ -433,25 +493,32 @@ export default function SlideStage({
     const a = mediaRef.current
     if (!a) return
     a.currentTime = time
-    if (autoplay) a.play()
+    onTimeUpdate(time)
+    if (autoplay && a.paused) void a.play().catch(() => {})
   }
   function goPage(d: number) {
     const p = pages[pageIdx + d]
-    if (p) {
-      if (playbackLocked && mediaRef.current) {
-        mediaRef.current.pause()
-        mediaRef.current.currentTime = p.t_start + 0.01
-        onTimeUpdate(p.t_start + 0.01)
-      } else seekTo(p.t_start + 0.01, playing)
-    }
+    if (p) seekTo(p.t_start + 0.01, playing)
   }
-  /** 暂停时 ←/→ 按步进翻（翻页笔逻辑），播放时按页跳 */
+  const stops = useMemo(() => modern && curPage ? stepStops(curPage, pageIdx) : [], [modern, curPage, pageIdx])
+  const previousStep = stops.filter(s => s <= t + .05).at(-2)
+  const nextStep = nextLectureStop(stops, t, pages[pageIdx + 1]?.t_start, nextQuestion)
+
+  /** 主课左右键始终暂停并按步走。旧版专题按原控制规则处理。 */
   function stepNav(d: number) {
     if (!curPage) return
+    if (modern) {
+      if (playbackLocked) return
+      mediaRef.current?.pause()
+      const target = d > 0 ? nextStep
+        : previousStep ?? (pageIdx > 0 ? stepStops(pages[pageIdx - 1], pageIdx - 1).at(-1) : undefined)
+      if (target != null) seekTo(target + .01)
+      return
+    }
     if (playing) { goPage(d); return }
     const sts = Object.values(curPage.stepTimes).sort((a, b) => a - b)
     if (d > 0) {
-      const nx = sts.find(s => s > t + 0.1)
+      const nx = nextLectureStop(sts, t, undefined, nextQuestion)
       if (nx != null) seekTo(nx + 0.01)
       else goPage(1)
     } else {
@@ -461,23 +528,43 @@ export default function SlideStage({
       else goPage(-1)
     }
   }
+  function retryAudio() {
+    const a = mediaRef.current
+    if (!a || playbackLocked) return
+    // Reload only the media. A learner may have continued manually while
+    // offline, so use the current slide clock rather than an old bookmark.
+    retryAt.current = t
+    a.load()
+    void a.play().catch(() => { if (a.error) setAudioFailed(true) })
+  }
+
   function togglePlay() {
     if (playbackLocked) return
     const a = mediaRef.current
     if (!a) return
-    if (a.paused) a.play(); else a.pause()
+    if (audioFailed) retryAudio()
+    else if (a.paused) void a.play().catch(() => {})
+    else a.pause()
   }
 
   /** 授课模式键盘控制：空格播放/暂停，←→翻页/步进，B 黑屏，F 全屏 */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || document.querySelector('dialog[open]') || e.altKey || e.metaKey || e.ctrlKey) return
+      if (e.key === 'Escape' && fs && !document.fullscreenElement) setFs(false)
       const tag = (e.target as HTMLElement)?.tagName
       const space = e.code === 'Space' || e.key === ' '
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || space && tag === 'BUTTON') return
-      if (playbackLocked && (space || e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); return }
+      if (slideControlOwnsKey(e) || space && (tag === 'BUTTON' || tag === 'SUMMARY')) return
+      // The prompt owns letter shortcuts and scrolling. F still toggles fullscreen.
+      if (playbackLocked && e.key.toLowerCase() !== 'f') {
+        if (space) e.preventDefault()
+        return
+      }
       if (space) { e.preventDefault(); togglePlay() }
-      else if (e.key === 'ArrowRight') stepNav(1)
-      else if (e.key === 'ArrowLeft') stepNav(-1)
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepNav(1) }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepNav(-1) }
+      else if (modern && e.key === 'PageDown') { e.preventDefault(); goPage(1) }
+      else if (modern && e.key === 'PageUp') { e.preventDefault(); goPage(-1) }
       else if (e.key === 'b' || e.key === 'B') setBlackout(b => !b)
       else if (e.key === 'f' || e.key === 'F') toggleFs()
     }
@@ -489,7 +576,22 @@ export default function SlideStage({
   const pagePosition = curPage && (curSection
     ? `${String(curSectionIdx + 1).padStart(2, '0')} · ${curSection.title}`
     : `${curPage.id}/${pages.length} ${curPage.heading}`)
-  const playerControls = (
+  function leaveFallbackFullscreen() {
+    if (fs && !document.fullscreenElement) setFs(false)
+  }
+
+  function openOutline() {
+    leaveFallbackFullscreen()
+    onToggleNav?.()
+  }
+
+  const playerControls = modern && weblec ? (
+    <LectureControls lecture={weblec} index={pageIdx} time={t} playing={playing} locked={playbackLocked}
+      canStepBack={pageIdx > 0 || previousStep != null} canStepForward={nextStep != null}
+      rate={rate} rateChange={onRateChange} seek={seekTo} play={togglePlay} step={stepNav} page={goPage}
+      zoom={zoom.button} fullscreen={fs} toggleFs={toggleFs} teacher={teacher} toggleTeacher={() => setTeacher(v => !v)}
+      caption={caption} toggleCaption={() => setCaption(v => !v)} outline={openOutline} />
+  ) : (
     <div className={`lesson-player-controls flex items-center gap-3 ${fs ? 'lesson-player-fullscreen mt-3 w-full px-6' : 'mb-3 rounded-xl px-4 py-2.5'}`}
       style={fs ? { maxWidth: fullscreenStageWidth } : undefined}>
       <button onClick={() => goPage(-1)} className="chrome-btn px-2.5 py-1.5 text-sm" title="上一页（←）">⏮</button>
@@ -522,7 +624,7 @@ export default function SlideStage({
         {fmt(t)} / {fmt(weblec?.duration ?? 0)}
       </span>
       {pagePosition && (fs && onToggleNav
-        ? <button type="button" onClick={onToggleNav}
+        ? <button type="button" onClick={openOutline}
             className="lesson-player-index chrome-btn shrink-0 px-2 py-1 text-xs"
             aria-label={`${pagePosition}，打开本节目录`} aria-controls="studio-lesson-outline"
             title="打开本节目录">
@@ -533,7 +635,7 @@ export default function SlideStage({
   )
 
   return (
-    <div ref={stageRef} className={fs ? 'flex h-screen w-screen flex-col items-center justify-center bg-black' : ''}>
+    <div ref={stageRef} data-projecting={modern && fs ? true : undefined} className={(modern ? 'lecture-stage ' : '') + (fs ? 'fixed inset-0 z-50 flex h-screen w-screen flex-col items-center justify-center bg-black' : '')}>
       <style>{`
         @keyframes wl-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
         .wl-in{animation:wl-in .5s ease-out}
@@ -546,24 +648,49 @@ export default function SlideStage({
         @keyframes laser-orbit{to{transform:rotate(360deg)}}
         .laser-orbit{animation:laser-orbit 1.6s linear infinite;transform-origin:0 0}
       `}</style>
-      {!fs && playerControls}
+      {!fs && !modern && playerControls}
+      <div className={modern && fs ? 'lecture-projection-room' : 'contents'} data-tall={tallCover || undefined}>
       <div ref={innerRef} className="group relative"
         onMouseMove={pokeFsBtn} onMouseEnter={pokeFsBtn} onTouchStart={pokeFsBtn}
-        style={fs ? { width: fullscreenStageWidth } : undefined}>
+        style={fs && !modern ? { width: fullscreenStageWidth } : undefined}>
         <div className={`relative w-full aspect-video overflow-hidden ${fs ? '' : 'lesson-stage-viewport rounded-xl shadow-2xl'}`}
-          style={{ background: th.background, transition: 'background .6s ease' }}>
+          onPointerDownCapture={cover ? () => mediaRef.current?.pause() : undefined}
+          onKeyDownCapture={cover ? e => {
+            const target = e.target as HTMLElement
+            if (target.matches('.paper-feature input[type="range"]') && /^(Arrow|Home|End|Page)/.test(e.key) ||
+              target.closest('.paper-feature button') && (e.key === ' ' || e.key === 'Enter'))
+              mediaRef.current?.pause()
+          } : undefined}
+          style={{ aspectRatio: tallCover ? '1920 / 2880' : undefined, background: th.background, transition: 'background .6s ease' }}>
           <audio ref={mediaRef} src={`${COURSE_BASE}audio.mp3${weblec?.build_ts ? `?v=${weblec.build_ts}` : ''}`} preload="auto"
-            onTimeUpdate={e => onTimeUpdate((e.target as HTMLAudioElement).currentTime)}
+            onError={() => {
+              retryAt.current = null
+              setPlaying(false)
+              setAudioFailed(true)
+            }}
+            onLoadedMetadata={e => {
+              if (retryAt.current == null) return
+              e.currentTarget.currentTime = retryAt.current
+              e.currentTarget.playbackRate = rate
+              retryAt.current = null
+              setAudioFailed(false)
+            }}
+            onTimeUpdate={e => {
+              if (!e.currentTarget.error && retryAt.current === null) onTimeUpdate(e.currentTarget.currentTime)
+            }}
             onPlay={e => {
               if (playbackLocked) (e.target as HTMLAudioElement).pause()
               else setPlaying(true)
             }} onPause={() => setPlaying(false)} />
           {/* 1920×1080 设计坐标舞台 */}
-          <div style={{
-            position: 'absolute', width: VIDEO_W, height: VIDEO_H,
-            transform: `scale(${scale})`, transformOrigin: 'top left',
+          <div className={modern ? (tallCover ? 'lecture-paper paper-tall' : 'lecture-paper') : undefined} style={{
+            position: 'absolute', width: VIDEO_W, height: tallCover ? 2880 : VIDEO_H,
+            transform: `scale(${scale})` + zoom.transform, transformOrigin: 'top left',
             color: '#111',
           }}>
+            {modern && weblec
+              ? <LecturePaper courseId={COURSE_ID ?? ''} lecture={weblec} index={pageIdx} />
+              : <>
             {/* 页面版式：课程 logo / 顶部导航 / 页脚（按课程 theme 渲染） */}
             <img src={`${COURSE_BASE}logo.png${weblec?.build_ts ? `?v=${weblec.build_ts}` : ''}`} alt="" style={{
               ...th.logoStyle,
@@ -606,6 +733,9 @@ export default function SlideStage({
               }} />
             )}
 
+            </>}
+
+            {!cover && <>
             {/* 旧页快照：换页时静态元素淡出（媒体元素除外），垫在新页下面 */}
             {leaving && leaving.page.id !== curPage?.id && (
               <div key={`leave-${leaving.seq}`} className="wl-page-out"
@@ -621,17 +751,24 @@ export default function SlideStage({
 
             {/* 页面元素：按步揭示；整层随换页淡入 */}
             <div key={curPage?.id ?? 0} className="wl-page-in" style={{ position: 'absolute', inset: 0 }}>
-              {curPage?.elements.map((el, i) => (
+              {curPage && items?.map((el, i) => (
                 el.step <= curStep
-                  ? <div key={`${curPage.id}-${i}`} data-elidx={i} className="wl-in">
-                      <Element el={el} t={t} theme={th}
+                  ? <div key={`${curPage?.id}-${i}`} data-elidx={i} className="wl-in">
+                      <Element el={el}
+                        t={el.type !== 'diagram' ? 0 : modern
+                          ? Math.max(0, t - (curPage.stepTimes[el.step] ?? curPage.t_start)) : t}
+                        theme={th}
                         videoClock={el.type === 'video' && el.timelineSync ? {
                           time: Math.max(0, t - (curPage.stepTimes[String(el.step)] ?? curPage.t_start)), playing, rate,
                           readTime: () => Math.max(0, (mediaRef.current?.currentTime ?? t)
                             - (curPage.stepTimes[String(el.step)] ?? curPage.t_start)),
                         } : undefined}
-                        iframeRef={el.type === 'html' ? (n => { n ? htmlRefs.current.set(i, n) : htmlRefs.current.delete(i) }) : undefined}
-                        onIframeLoad={el.type === 'html' && (el.msgs || el.timelineSync) ? () => flushHtmlMsgs(i, el) : undefined} />
+                        iframeRef={el.type === 'html' ? (n => {
+                          if (n) htmlRefs.current.set(i, n)
+                          else htmlRefs.current.delete(i)
+                        }) : undefined}
+                        expandable={modern && el.type === 'html' && !el.msgs && !el.timelineSync}
+                        onIframeLoad={el.type === 'html' && (modern || el.msgs || el.timelineSync) ? () => flushHtmlMsgs(i, el) : undefined} />
                     </div>
                   : null
               ))}
@@ -640,12 +777,12 @@ export default function SlideStage({
             {/* 热点：要点元素上的隐形热区，暂停时悬停显描边（播放中不打扰） */}
             {curPage?.bullets.map((b, bi) => {
               if (!b.hotspot) return null
-              const el = curPage.elements[b.elIdx]
+              const el = items?.[b.elIdx]
               if (!el || el.step > curStep) return null
               const g = geoOf(b.elIdx, el)
               return (
                 <button key={bi}
-                  onClick={e => { e.currentTarget.blur(); onOpenBullet(curPage, b, bi) }}
+                  onClick={e => { e.currentTarget.blur(); leaveFallbackFullscreen(); onOpenBullet(curPage, b, bi) }}
                   className="absolute group"
                   style={{
                     left: g.x, top: el.y, width: g.w, height: el.h ?? 90,
@@ -662,13 +799,13 @@ export default function SlideStage({
                 姿态联动（同一 elapsed 信号），光点真的绕目标点画小圈 */}
             {laserTarget && (() => {
               const b = curPage?.bullets[laserTarget.idx]
-              const el = b ? curPage?.elements[b.elIdx] : null
+              const el = b ? items?.[b.elIdx] : null
               const g = el ? geoOf(b!.elIdx, el) : null
               const lx = g ? g.x + g.w / 2 : laserTarget.x
               const circling = (laserTarget.elapsed ?? 0) > 4
               return (
                 <div className="absolute pointer-events-none transition-all duration-700 ease-in-out"
-                  style={{ left: lx, top: laserTarget.y, transform: 'translate(-50%, -50%)', zIndex: 10 }}>
+                  style={{ left: lx, top: modern && el ? el.y + (el.h ?? 60) + 3 : laserTarget.y, transform: 'translate(-50%, -50%)', zIndex: 10 }}>
                   {circling ? (
                     <div className="laser-orbit relative h-0 w-0">
                       <span className="absolute block h-2 w-2 rounded-full bg-red-500 shadow-[0_0_10px_3px_rgba(239,68,68,0.7)]"
@@ -686,7 +823,7 @@ export default function SlideStage({
             {/* 重要知识点下划红线：落在内容下沿、与内容同宽，10 秒，每页最多 3 条 */}
             {curPage && underlines.filter(u => u.until > t).map(u => {
               const b = curPage.bullets[u.i]
-              const el = b ? curPage.elements[b.elIdx] : null
+              const el = b ? items?.[b.elIdx] : null
               if (!el) return null
               const g = geoOf(b.elIdx, el)
               const eh = el.h ?? 90
@@ -694,14 +831,17 @@ export default function SlideStage({
                 <div key={`${u.i}-${u.until}`}
                   className="anim-ul absolute pointer-events-none"
                   style={{
-                    left: g.x, top: el.y + eh + 8, width: g.w, height: 5, zIndex: 10,
+                    left: g.x, top: el.y + eh + (modern ? 1 : 8), width: g.w, height: 5, zIndex: 10,
                     background: '#ef476f', borderRadius: 3,
                     boxShadow: '0 0 8px 2px rgba(239,71,111,0.6)',
                   }} />
               )
             })}
+            </>}
+            {proof}
           </div>
 
+          {zoom.layer}
           {/* 黑屏（授课模式 B 键） */}
           {blackout && (
             <div className="absolute inset-0 z-40 bg-black cursor-pointer"
@@ -709,7 +849,7 @@ export default function SlideStage({
           )}
         </div>
 
-        <RatePill rate={rate} onChange={onRateChange} containerRef={innerRef} />
+        {!modern && <><RatePill rate={rate} onChange={onRateChange} containerRef={innerRef} />
         {/* 全屏按钮：鼠标活动时显示，空闲 3s 自动收起 */}
         <button onClick={toggleFs}
           className={`absolute z-40 rounded-full bg-black/45 px-1.5 py-0.5 text-base leading-none text-slate-100 backdrop-blur-sm transition-opacity duration-300 hover:bg-black/70 ${
@@ -717,27 +857,38 @@ export default function SlideStage({
           } ${fsBtnOn ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
           title={fs ? '退出全屏（F）' : '全屏（F），含讲师与标注'}>
           {fs ? '⤡' : '⛶'}
-        </button>
-        {weblec?.showTeacher !== false && <Teacher
+        </button></>}
+        {(!modern || (teacher && !cover)) && weblec?.showTeacher !== false && <Teacher
           character={character} characterName={characterName}
           switchable={charactersSwitchable} onSwitch={onSwitchCharacter}
           shownPose={shownPose} laserTarget={laserTarget} stageRef={innerRef} fs={fs}
         />}
+      </div>
       </div>
 
       {/* 投影字幕占舞台之外的独立区域；保留原句与原时钟，不遮挡公式或截断内容。 */}
       {showProjectedSubtitles && (
         <div data-projected-subtitles className="flex w-full shrink-0 items-center justify-center px-6 py-2 text-center text-slate-100"
           style={{
-            minHeight: narrowCaption ? 112 : 76,
+            minHeight: narrowCaption ? 'min(112px, 15dvh)' : 76,
             fontSize: narrowCaption ? 'clamp(16px, 2.4vw, 18px)' : 'clamp(22px, 1.8vw, 24px)',
             lineHeight: 1.35, overflowWrap: 'anywhere',
           }}>
-          <span>{projectedSubtitle?.text ?? '\u00a0'}</span>
+          <span>{correction?.text ?? projectedSubtitle?.text ?? '\u00a0'}</span>
         </div>
       )}
 
-      {fs && playerControls}
+      {(fs || modern) && playerControls}
+      {audioFailed && <div role="status" className="lecture-audio-error">
+        <span>音频加载失败，仍可手动翻页。</span>
+        <button type="button" disabled={playbackLocked} onClick={retryAudio}>重试音频</button>
+      </div>}
+      {labIndex >= 0 && <button type="button" className="lecture-lab-open" aria-haspopup="dialog"
+        disabled={playbackLocked} onClick={expandExperiment}>放大实验</button>}
+      {/* Keep the scrubber stationary when a text-only correction begins or ends. */}
+      {!fs && correction && <p role="status" className="lesson-correction">本句以文字讲解 {correction.text}</p>}
+      {!fs && modern && caption && !correction && <p className="transport-caption">{projectedSubtitle?.text}</p>}
+      {modern && !fs && !cover && curPage && <SlideReading key={curPage.id} page={curPage} step={curStep} />}
     </div>
   )
 }

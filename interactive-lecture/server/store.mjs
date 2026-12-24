@@ -43,10 +43,31 @@ export function openStore(file) {
       class_id TEXT PRIMARY KEY REFERENCES classrooms(id) ON DELETE CASCADE,
       draft TEXT NOT NULL, published TEXT, revision TEXT NOT NULL
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS lesson_reflections (
+      id TEXT PRIMARY KEY, class_id TEXT NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+      teacher_id TEXT NOT NULL REFERENCES users(id),
+      lesson_id TEXT NOT NULL, title TEXT NOT NULL, chapter TEXT NOT NULL,
+      meeting_key TEXT NOT NULL, meeting_title TEXT, question_key TEXT NOT NULL,
+      misconception TEXT NOT NULL, adjustment TEXT NOT NULL, followup_plan TEXT NOT NULL,
+      outcome TEXT NOT NULL, advice TEXT NOT NULL, baseline TEXT NOT NULL,
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL, revision TEXT NOT NULL
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS lesson_reflections_owner ON lesson_reflections(teacher_id, class_id, updated_at);
     CREATE TABLE IF NOT EXISTS enrollments (
       class_id TEXT NOT NULL REFERENCES classrooms(id), user_id TEXT NOT NULL REFERENCES users(id),
       PRIMARY KEY(class_id, user_id)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS lesson_checks (
+      class_id TEXT NOT NULL, student_id TEXT NOT NULL, lesson_id TEXT NOT NULL,
+      meeting_key TEXT NOT NULL, meeting_title TEXT,
+      question_key TEXT NOT NULL, question TEXT NOT NULL,
+      first_answer INTEGER NOT NULL, answer INTEGER NOT NULL, followup TEXT,
+      assessment TEXT NOT NULL CHECK(assessment IN ('independent', 'retry')), evidence TEXT NOT NULL,
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL, revision TEXT NOT NULL,
+      PRIMARY KEY(class_id, student_id, lesson_id, meeting_key, question_key),
+      FOREIGN KEY(class_id, student_id) REFERENCES enrollments(class_id, user_id) ON DELETE CASCADE
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS lesson_checks_summary ON lesson_checks(class_id, lesson_id, meeting_key, question_key);
     CREATE TABLE IF NOT EXISTS assignments (
       id TEXT PRIMARY KEY, class_id TEXT NOT NULL REFERENCES classrooms(id),
       title TEXT NOT NULL, chapter TEXT NOT NULL, due_at TEXT, created_at TEXT NOT NULL,
@@ -63,6 +84,12 @@ export function openStore(file) {
       student_id TEXT NOT NULL REFERENCES users(id), answers TEXT NOT NULL,
       submitted_at TEXT NOT NULL, grade TEXT, UNIQUE(assignment_id, student_id)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS grade_drafts (
+      teacher_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      submission_id TEXT NOT NULL REFERENCES submissions(id) ON DELETE CASCADE,
+      revision TEXT NOT NULL, grade_revision TEXT, fields TEXT NOT NULL,
+      PRIMARY KEY(teacher_id, submission_id)
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS submission_attachments (
       id TEXT PRIMARY KEY, submission_id TEXT NOT NULL REFERENCES submissions(id) ON DELETE CASCADE,
       item_id TEXT, name TEXT NOT NULL, mime TEXT NOT NULL, content BLOB NOT NULL
@@ -78,8 +105,30 @@ export function openStore(file) {
       id TEXT PRIMARY KEY, class_id TEXT NOT NULL REFERENCES classrooms(id),
       chapter TEXT NOT NULL, text TEXT NOT NULL, created_at TEXT NOT NULL
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS learning_notes (
+      class_id TEXT NOT NULL, student_id TEXT NOT NULL, lesson_id TEXT NOT NULL,
+      assignment_id TEXT NOT NULL, item_id TEXT NOT NULL,
+      note TEXT NOT NULL, status TEXT NOT NULL, due_at TEXT, updated_at TEXT NOT NULL, revision TEXT NOT NULL,
+      PRIMARY KEY(class_id, student_id, lesson_id, assignment_id, item_id),
+      FOREIGN KEY(class_id, student_id) REFERENCES enrollments(class_id, user_id) ON DELETE CASCADE
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS classroom_polls (
+      id TEXT PRIMARY KEY, class_id TEXT NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+      lesson_id TEXT NOT NULL, meeting_key TEXT NOT NULL,
+      question TEXT NOT NULL, phase TEXT NOT NULL, changed_at TEXT NOT NULL, started_at TEXT NOT NULL
+    ) STRICT;
+    CREATE UNIQUE INDEX IF NOT EXISTS one_active_poll ON classroom_polls(class_id) WHERE phase <> 'closed';
+    CREATE INDEX IF NOT EXISTS class_poll_date ON classroom_polls(class_id, started_at);
+    CREATE TABLE IF NOT EXISTS poll_votes (
+      poll_id TEXT NOT NULL REFERENCES classroom_polls(id) ON DELETE CASCADE,
+      student_id TEXT NOT NULL REFERENCES users(id), round INTEGER NOT NULL, choice INTEGER NOT NULL,
+      PRIMARY KEY(poll_id, student_id, round)
+    ) STRICT;
   `)
   transaction(db, () => {
+    if (!db.prepare('PRAGMA table_info(lesson_checks)').all().some(column => column.name === 'followup')) {
+      db.exec('ALTER TABLE lesson_checks ADD COLUMN followup TEXT')
+    }
     const columns = new Set(db.prepare('PRAGMA table_info(assignments)').all().map(column => column.name))
     if (!columns.has('lesson_id')) db.exec('ALTER TABLE assignments ADD COLUMN lesson_id TEXT')
     if (!columns.has('practice')) db.exec('ALTER TABLE assignments ADD COLUMN practice INTEGER NOT NULL DEFAULT 0')

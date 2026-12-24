@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figink,thick,fill=figmuted!6] (0,0)circle(1.8);
+\fill[figblue](0,0)circle(.13);
+\draw[figmuted,<-](.04,.08)--(1.66,1.53)node[right]{负高压细棒 A};
+\draw[figmuted,<-](1.8,0)--(2.23,0)node[right]{接地外筒 B};
+\draw[thick] (0,-1.8)--(0,-2.21) (-.36,-2.21)--(.36,-2.21) (-.23,-2.35)--(.23,-2.35) (-.11,-2.48)--(.11,-2.48);
+\foreach \a in {12,103,182,289}{
+ \draw[fig blue,->] (\a:.83)--(\a:.25);
+ \draw[fig red,->] (\a:1.01)--(\a:1.73);
+ \node[circle,fill=figmuted,text=white,inner sep=.7pt] at (\a:.91){$-$};}
+\node[text=figblue,anchor=west] at (1.99,-.98){$\mathbf E$ 向内};
+\node[text=figred,anchor=west] at (1.99,-1.56){负尘粒受力向外};
+\end{tikzpicture}
+\end{document}

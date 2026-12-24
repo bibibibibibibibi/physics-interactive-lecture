@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fig axis] (-.5,0)--(6.53,0)node[right]{$x$};
+\foreach \x/\c/\t in {0/figred/{A\ (+\lambda)},5.72/figblue/{B\ (-\lambda)}}{
+ \draw[draw=\c,fill=\c!12,thick] (\x,0)circle(.42)node[above=.48cm]{$\t$};
+ \fill (\x,0)circle(1.35pt);
+ \draw[fig axis](\x,0)--++(45:.42)node[right]{$R$};
+ \draw[fig guide](\x,0)--(\x,-1.65);}
+\draw[fig guide](2.34,0)--(2.34,-.91);
+\draw[fig blue,->](2.34,0)--(3.84,0)node[midway,above]{$\mathbf E$};
+\fill (2.34,0)circle(1.8pt)node[above left]{$P$};
+\draw[<->](0,-.77)--(2.34,-.77)node[fill=white,midway]{$x$};
+\draw[<->](2.34,-.77)--(5.72,-.77)node[fill=white,midway]{$d-x$};
+\draw[<->](0,-1.52)--(5.72,-1.52)node[fill=white,midway]{$d$};
+\end{tikzpicture}
+\end{document}

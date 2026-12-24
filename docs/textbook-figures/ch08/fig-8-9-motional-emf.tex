@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \x in {-1.68,1.68}\foreach \y in {-1.47,-.49,.49,1.47}\node[text=figmuted!65] at(\x,\y){$\times$};
+\draw[draw=figmuted,fill=figblue!6,rounded corners=2pt](-.29,-1.75)rectangle(.29,1.75);
+\node[above] at(0,1.74){$P$};
+\node[below] at(0,-1.74){$O$};
+\node[text=figred] at(0,1.53){$+$};
+\node[text=figblue] at(0,-1.53){$-$};
+\draw[fig blue,->](0,0)--(0,1.17)node[left=8pt]{$\mathbf F_{\rm e}$};
+\draw[fig red,->](0,0)--(0,-1.17)node[left=8pt]{$\mathbf F_{\rm m}$};
+\draw[fig axis](0,0)--(1.41,0)node[above]{$\mathbf v$};
+\fill(0,0)circle(2pt)node[left=5pt]{$\mathrm e^-$};
+\node at(0,-2.48){$\otimes$ 磁场向纸内};
+\draw[thick](3.3,1.52)node[above]{$P\,(+)$}--(3.3,.13) (3.3,-1.52)node[below]{$O\,(-)$}--(3.3,-.13);
+\draw[thick](2.8,.13)--(3.8,.13);
+\draw[very thick](3.03,-.13)--(3.57,-.13);
+\draw[fig red,->](4.22,-.85)--(4.22,.85)node[midway,right]{$\mathcal E_i$};
+\node at(3.47,-2.48){等效电源};
+\end{tikzpicture}
+\end{document}

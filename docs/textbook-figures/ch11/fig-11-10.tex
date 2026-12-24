@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[very thick](0,-1.72)--(0,-.72)(0,-.56)--(0,.56)(0,.72)--(0,1.72);
+\draw[fig guide](0,0)--(5.84,0)node[right]{$O$};
+\draw[very thick](5.84,-1.72)--(5.84,1.72);
+\draw[fill=figgold!18,thick](-.57,.29)rectangle(-.15,.99);
+\node[above]at(-.68,1.01){云母片};
+\draw[<->,>={Stealth[length=1.2mm]}](-.57,.15)--(-.15,.15)node[midway,below]{$e$};
+\foreach \y in {-.64,.64}{\draw[fig axis](-2.3,\y)--(-.024,\y);}
+\draw[figblue,very thick,->](0,.64)--(5.84,.89);
+\draw[figred,very thick,->](0,-.64)--(5.84,.89);
+\draw[thick,->](6.11,.19)--(6.11,.83);
+\node[right]at(6.16,.89){新中央亮纹};
+\end{tikzpicture}
+\end{document}

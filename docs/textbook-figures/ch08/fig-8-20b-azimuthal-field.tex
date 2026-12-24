@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\fill[figblue!6,even odd rule](0,0)circle(2)(0,0)circle(.83);
+\draw[fig red](0,0)circle(.83);
+\draw[fig blue](0,0)circle(2);
+\foreach \a in {0,60,...,310}{
+ \node[text=figred,fill=white,inner sep=0pt]at(\a:.83){$\odot$};
+ \node[text=figblue,fill=white,inner sep=0pt]at(\a:2){$\otimes$};}
+\draw[fig guide](0,0)circle(1.4);
+\draw[fig blue,->](14:1.4)arc(14:47:1.4);
+\draw[fig blue,->](173:1.4)arc(173:214:1.4);
+\draw[fig axis](0,0)--(-37:1.4)node[midway,above]{$r$};
+\node[anchor=west]at(2.52,.74){$\odot$ 内筒电流};
+\node[anchor=west]at(2.52,.02){$\otimes$ 外筒电流};
+\node[anchor=west]at(2.52,-.75){$\mathbf B$ 逆时针};
+\end{tikzpicture}
+\end{document}

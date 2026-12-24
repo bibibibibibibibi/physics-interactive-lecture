@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \i in {1,...,4}{
+ \begin{scope}[shift={(0,{-1.48*\i})}]
+ \draw[figmuted,thick](0,-.6)--(0,.6)(7,-.6)--(7,.6);
+ \draw[figmuted!60](0,0)--(7,0);
+ \draw[fig blue]plot[domain=0:7,samples=181](\x,{.53*sin(180*\i*\x/7)});
+ \draw[figred,dashed,thick]plot[domain=0:7,samples=181](\x,{-.53*sin(180*\i*\x/7)});
+ \foreach \j in {0,...,\i}\fill[figink]({7*\j/\i},0)circle(1.5pt);
+ \node[right] at(7.25,0){$\ell=\i\lambda_{\i}/2$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

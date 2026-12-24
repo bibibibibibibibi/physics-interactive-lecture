@@ -60,7 +60,7 @@ pages.append({
   text(2, 170, 420, 860, [R("A 物受合外力 ", 28), R("$\\vec F=\\mathbf{0}$", 28, BLUE, True),
                           R("，加速度 ", 28), R("$\\vec a=\\mathbf{0}$", 28, BLUE, True)], h=118),
   text(3, 170, 558, 860, [R("满足牛顿第二定律", 46, RED, True)], h=105, important=True),
-  diagram(1, 1050, 285, 780, 350, "noniner_obs_cart"),
+  diagram(1, 1050, 250, 780, 420, "noniner_obs_cart"),
   box(4, 170, 700, 1420, 200, BLUE_FILL, BLUE_LINE,
       [[R("惯性系", 46, BLUE, True),
         R("　在该参考系中观察，一个不受力作用的物体将保持静止", 42)],
@@ -131,7 +131,7 @@ pages.append({
 # ---------------- 第 7 页：三 平动参考系的惯性力（2） ----------------
 pages.append({
  "id": 7,
- "narration": "[[1]]把它代进牛顿第二定律。在 S 系中，合外力 F 等于 m a，也就是 m a 撇加上 m a₀。[[2]]注意 F 是物体真正受到的合外力，它不会因为换参考系而改变。[[3]]把一个参考系无关的东西挪到等式左边：F 减去 m a₀，等于 m a 撇。[[4]]现在给 m a₀ 前面添个负号、记作 F 下标 i，把它叫做惯性力，方程就写成 F 加 F 下标 i 等于 m a 撇——形式上和第二定律一模一样。在非惯性系 S′ 中，牛顿第二定律形式上又成立了。",
+ "narration": "[[1]]把它代进牛顿第二定律。在 S 系中，合外力 F 等于 m a，也就是 m a 撇加上 m a₀。[[2]]注意 F 是物体真正受到的合外力，它不会因为换参考系而改变。[[3]]把含参考系加速度的那一项挪到等式左边：F 减去 m a₀，等于 m a 撇。[[4]]现在给 m a₀ 前面添个负号、记作 F 下标 i，把它叫做惯性力，方程就写成 F 加 F 下标 i 等于 m a 撇——形式上和第二定律一模一样。在非惯性系 S′ 中，牛顿第二定律形式上又成立了。",
  "elements": [
   text(0, 170, 137, 1500, [R("三　平动参考系的惯性力（2）惯性力的引入", 52, RED, True)]),
   tex(1, 170, 250, 880, r"\vec F=m\vec a=m\vec a\,'+m\vec a_0", size=44, h=150),
@@ -251,7 +251,7 @@ pages.append({
                           R("，三力平衡．", 28)], h=118),
   tex(2, 170, 505, 880, r"m\vec g+\vec F_{\mathrm T}-m\vec a=\mathbf{0}", size=42, h=145),
   tex(3, 170, 660, 880,
-      r"F_{\mathrm T}\cos\theta-mg=0,\qquad F_{\mathrm T}\sin\theta-ma=0", size=32, h=145),
+      r"F_{\mathrm T}\cos\theta=mg,\qquad F_{\mathrm T}\sin\theta=ma", size=32, h=145),
   tex(4, 170, 815, 880, r"a=g\tan\theta", size=50, h=150, color=RED),
   html(0, 1030, 245, 800, 590, "sim_inertial.html?mode=pendulum&embed=1",
        label="动力摆模拟"),

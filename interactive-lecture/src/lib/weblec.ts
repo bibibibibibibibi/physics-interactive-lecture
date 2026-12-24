@@ -6,6 +6,7 @@ export interface WebElement {
   type: 'text' | 'tex' | 'box' | 'table' | 'diagram' | 'img' | 'html' | 'video'
   step: number
   x: number; y: number; w: number; h?: number
+  paperHeading?: boolean
   paras?: WebRun[][]
   align?: 'left' | 'center'
   valign?: 'top' | 'center'

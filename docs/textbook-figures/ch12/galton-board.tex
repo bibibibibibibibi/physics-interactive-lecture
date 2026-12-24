@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[thick,fill=figblue!6] (-9,40)--(-2,33)--(-2,30)--(2,30)--(2,33)--(9,40);
+\foreach \i in {0,...,5}{\foreach \j in {0,...,\i}{\fill[figink] ({6*\j-3*\i},{27-4*\i}) circle(.82);}}
+\draw[fig red,->,rounded corners=1.2pt] (0,38)--(0,29)--(-3,25)--(0,21)--(3,17)--(0,13)--(3,9)--(6,5)--(6,0);
+\foreach \x in {-21,-15,...,21}\draw[figmuted] (\x,3)--(\x,-4);
+\draw[thick] (-21,-4)--(21,-4);
+\node at (0,-9){一次落球};
+\draw[fig axis] (30,-4)--(84,-4) node[right] {$k$};
+\foreach \k/\v in {0/1,1/6,2/15,3/20,4/15,5/6,6/1}{
+ \pgfmathsetmacro{\x}{35+7*\k}
+ \draw[thick,fill=figblue!15,figblue] (\x-3,-4) rectangle (\x+3,{-4+1.6*\v});
+ \node[above] at (\x,{-4+1.6*\v}) {$\v$};
+ \node[below] at (\x,-4){$\k$};
+}
+\node at (56,38){各槽对应的路径数};
+\node at (56,-14){向右偏转 $k$ 次};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\path[fill=figblue!4](0,-1.12)--(6,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(0,1.12)arc[start angle=90,end angle=270,x radius=.41,y radius=1.12];
+\draw[figmuted](0,-1.12)--(6,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(0,1.12) (0,0)ellipse(.41 and 1.12);
+
+\draw[figblue,dashed,fill=figblue!10] (3,0)ellipse(.41 and 1.12)node[above=1.15cm]{$S$};
+\foreach \x/\y in {.63/.61,1/-.23,1.76/.19,1.62/-.76,3.6/.31,3.72/-.67,4.8/.7,5.13/-.24}{
+ \draw[fig axis] (\x,\y)--++(.78,0);
+ \node[text=white,fill=figred,circle,inner sep=.5pt]at(\x,\y){$+$};}
+\draw[fig blue,->](1.86,-1.56)--(4.14,-1.56)node[above,midway]{$I$};
+\end{tikzpicture}
+\end{document}

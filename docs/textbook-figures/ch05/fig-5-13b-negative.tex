@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \a in {0,20,...,340}{
+ \draw[figblue,thick] (0,0)--(\a:1.82);
+ \draw[fig blue,->] (\a:1.12)--(\a:{1.12+-.24});
+}
+\node[circle,fill=figblue,inner sep=1.2pt,minimum width=5.3mm,text=white] at (0.000,0.000) {$-$};
+\end{tikzpicture}
+\end{document}

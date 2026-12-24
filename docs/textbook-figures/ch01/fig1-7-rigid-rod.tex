@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,0) node[below left] {$O$} -- (5,0) node[right] {$x$};
+\draw[fig axis] (0,0) -- (0,3.1) node[above] {$y$};
+\draw[figblue,line width=2pt] (0,2.4)--({2.4*sqrt(3)},0) node[midway,above right] {$l$};
+\draw[figred,->] (0,1.5) arc(-90:-30:.9) node[pos=.36,below] {$\alpha$};
+\filldraw[draw=figink,fill=white] (-.16,2.24) rectangle (.16,2.56) (4,-.16) rectangle (4.314,.16);
+\draw[fig red,->] (4,0)--(2.3,0) node[midway,below] {$\mathbf v_A$};
+\node[left] at (-.16,2.4){$B$};\node[above] at (4.26,.16){$A$};
+\end{tikzpicture}
+\end{document}

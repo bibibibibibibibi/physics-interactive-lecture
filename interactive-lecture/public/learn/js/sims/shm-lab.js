@@ -14,7 +14,7 @@ window.Sims['shm-lab'] = (function () {
 
   var W = 640, H = 400;
   var CX = 150, CY = 165, R0 = 92;          /* 旋转矢量圆几何（固定，A=1m 对应 R0 像素） */
-  var OY = 300, OX0 = 58, OX1 = 242;        /* 弹簧振子滑轨 */
+  var OY = 300, wallX = 16;        /* 弹簧振子滑轨 */
   var GX0 = 300, GX1 = 622, GCY = 165, GAMP = 110;  /* x-t 图区 */
 
   function init(hosts) {
@@ -64,7 +64,7 @@ window.Sims['shm-lab'] = (function () {
 
       /* 旋转矢量圆 */
       g.strokeStyle = '#CBD5E1'; g.lineWidth = 1.4;
-      g.beginPath(); g.arc(CX, CY, R0, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(CX, CY, R, 0, Math.PI * 2); g.stroke();
       g.strokeStyle = '#94A3B8'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(CX - R0 - 8, CY); g.lineTo(CX + R0 + 8, CY); g.stroke();
       g.beginPath(); g.moveTo(CX, CY - R0 - 8); g.lineTo(CX, CY + R0 + 8); g.stroke();
@@ -81,12 +81,19 @@ window.Sims['shm-lab'] = (function () {
       g.fillStyle = '#2563EB';
       g.beginPath(); g.arc(ex, ey, 4.5, 0, Math.PI * 2); g.fill();
       g.font = 'bold 13px sans-serif';
-      g.fillText('A', (CX + ex) / 2 + 8, (CY + ey) / 2 - 6);
+      var normal = Math.sin(th) * Math.cos(th) > 0 ? -12 : 12;
+      g.fillText('A', (CX + ex) / 2 + normal * Math.sin(th) - 4, (CY + ey) / 2 + normal * Math.cos(th) + 4);
       /* ω 弧箭头 */
       g.strokeStyle = '#DC2626'; g.lineWidth = 2;
-      g.beginPath(); g.arc(CX, CY, R0 + 12, -0.4, -1.15, true); g.stroke();
+      g.beginPath(); g.arc(CX, CY, R + 12, -0.4, -1.15, true); g.stroke();
+      g.save();
+      g.translate(CX + (R + 12) * Math.cos(1.15), CY - (R + 12) * Math.sin(1.15));
+      g.rotate(-1.15 - Math.PI / 2);
+      g.beginPath(); g.moveTo(3, 0); g.lineTo(-5, 3); g.lineTo(-5, -3); g.closePath();
+      g.fillStyle = '#DC2626'; g.fill();
+      g.restore();
       g.fillStyle = '#DC2626'; g.font = '12px sans-serif';
-      g.fillText('ω', CX + R0 + 6, CY - 30);
+      g.fillText('ω', CX + R + 8, CY - 20);
       /* 投影竖虚线 */
       g.strokeStyle = '#B45309'; g.setLineDash([3, 3]); g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(ex, ey); g.lineTo(px, CY); g.stroke();
@@ -97,17 +104,17 @@ window.Sims['shm-lab'] = (function () {
 
       /* 弹簧振子：墙 + 弹簧（折线） + 滑块 */
       g.strokeStyle = '#334155'; g.lineWidth = 3;
-      g.beginPath(); g.moveTo(OX0 - 10, OY - 30); g.lineTo(OX0 - 10, OY + 8); g.stroke();
+      g.beginPath(); g.moveTo(wallX, OY - 30); g.lineTo(wallX, OY + 8); g.stroke();
       g.lineWidth = 1;
       for (var i = 0; i < 6; i++) {
-        g.beginPath(); g.moveTo(OX0 - 18 + i * 3, OY - 30); g.lineTo(OX0 - 14 + i * 3, OY - 24); g.stroke();
+        g.beginPath(); g.moveTo(wallX - 8 + i * 3, OY - 30); g.lineTo(wallX - 4 + i * 3, OY - 24); g.stroke();
       }
       var bx = px;  /* 滑块中心 */
       g.strokeStyle = '#475569'; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(OX0 - 10, OY - 12);
-      var coils = 7, span = (bx - 14) - (OX0 - 10);
+      g.beginPath(); g.moveTo(wallX, OY - 12);
+      var coils = 7, span = bx - 14 - wallX;
       for (var c = 1; c <= coils * 2; c++) {
-        var sx = (OX0 - 10) + span * c / (coils * 2);
+        var sx = wallX + span * c / (coils * 2);
         g.lineTo(sx, OY - 12 + (c % 2 ? -7 : 7));
       }
       g.lineTo(bx - 14, OY - 12); g.stroke();
@@ -128,7 +135,7 @@ window.Sims['shm-lab'] = (function () {
       g.beginPath(); g.moveTo(GX0, GCY); g.lineTo(GX1, GCY); g.stroke();
       g.beginPath(); g.moveTo(GX0, GCY - GAMP - 12); g.lineTo(GX0, GCY + GAMP + 12); g.stroke();
       g.fillStyle = '#64748B'; g.textAlign = 'left'; g.font = '11px sans-serif';
-      g.fillText('x', GX0 + 4, GCY - GAMP - 2);
+      g.fillText('x', GX0 + 4, GCY - GAMP - 20);
       g.fillText('t', GX1 - 4, GCY + 16);
       /* ±A 虚线 */
       g.strokeStyle = '#E2E8F0'; g.setLineDash([4, 4]);
@@ -155,13 +162,13 @@ window.Sims['shm-lab'] = (function () {
       g.fillStyle = '#DC2626';
       g.beginPath(); g.arc(GX1, cy0, 5, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#64748B'; g.font = '11px sans-serif';
-      g.fillText('窗口 = 2T', GX0 + 4, GCY + GAMP + 24);
+      g.fillText('窗口 = 2T', GX0 + 4, GCY + GAMP + 33);
 
       /* 读数 */
       var ph2 = phase() % (2 * Math.PI);
       setT('sh-ph', 'φ = ' + ph2.toFixed(2) + ' rad');
       setT('sh-x', 'x = ' + xNow().toFixed(2) + ' m');
-      setT('sh-v', 'v = ' + vNow().toFixed(2) + ' m/s');
+      setT('sh-v', 'v = ' + vNow().toFixed(2).replace(/^-0[.]00$/, '0.00') + ' m/s');
       setT('sh-t', 'T = ' + T.toFixed(2) + ' s');
     }
 

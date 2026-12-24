@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fill=figblue!12,thick](-3.41,0)rectangle(3.41,-.67);
+\node at(0,-.33){玻璃 $G$，$n_1=1.50$};
+\filldraw[fill=figgold!14,draw=figgold,thick](-3,0)arc(126.8699:53.1301:5)--cycle;
+\draw[fig guide](0,0)--(0,1);
+\draw[<->](0,0)--(0,1)node[midway,fill=figgold!14]{$h$};
+\draw[<->](1.6,0)--(1.6,.73709)node[midway,right]{$d$};
+\node at(-1.25,.35){油膜 $n_2$};
+\foreach \x in {-1.6,0,1.6}{\draw[figblue,thick,->](\x,2.26)--(\x,1.13);}
+\begin{scope}[shift={(5.76,.75)}]
+ \foreach \d in {.3125,.625,.9375}{
+ \draw[figblue,very thick](0,0)circle({1.65*sqrt((1-\d)*(9+\d))/3});}
+ \draw[figmuted,dashed](0,0)circle(1.65);
+ \node at(0,-2.12){俯视亮环};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figblue!6] (0,0) rectangle (40,35);
+\fill[figred!5] (40,0) rectangle (80,35);
+\draw[fig axis] (0,0)--(85,0) node[right]{$x$};
+\draw[fig axis] (0,0)--(0,38) node[above]{$y$};
+\draw[thick] (40,0)--(40,36) node[above]{$\Delta S$};
+\draw[fig blue,->] (14,4)--(14,17) node[above]{$v_y$};
+\draw[fig blue,->] (66,4)--(66,30) node[above]{$v_y+\Delta v_y$};
+\draw[fig red,->] (36,9)--(36,26) node[above left]{$-F_y$};
+\draw[fig red,->] (44,26)--(44,9) node[below right]{$F_y$};
+\draw[<->] (14,-5)--(66,-5) node[midway,below]{$\Delta x$};
+\end{tikzpicture}
+\end{document}

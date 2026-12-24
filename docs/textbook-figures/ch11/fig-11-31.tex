@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[very thick](0,-1.69)--(0,-1)node[left]{$B$}(0,1.69)--(0,1)node[left]{$A$};
+\draw[<->](-.75,-1)--(-.75,1)node[midway,fill=white]{$b$};
+\draw[fig guide](0,-1)--(.8,.6)node[above]{$C$};
+\draw[figmuted](.715,.43)--(.885,.345)--(.97,.515);
+\draw[thick,fill=figblue!5](3,2.73)to[bend right=9](3,-2.73)to[bend right=9](3,2.73)node[above]{$L$};
+\draw[very thick](7,-2.73)--(7,1.53)node[above]{后焦面};
+\foreach \h in {-1,0,1}{
+ \draw[figblue,thick](0,\h)--(3,\h)--(7,0);
+ \draw[figred,thick](0,\h)--(3,{\h-1.5})--(7,-2);}
+\draw[fig red](0,1)--(.8,.6);
+\draw[figblue,thick,->](1.42,1)--(2.51,1)node[midway,above]{1};
+\draw[figred,thick,->](1.42,-1.71)--(2.51,-2.255)node[midway,below]{2};
+\draw(1.15,0)arc(0:-26.565:1.15);
+\node at(1.58,-.31){$\theta$};
+\node[right]at(7,0){$O$};\node[right]at(7,-2){$Q$};
+\draw[<->](7.77,0)--(7.77,-2)node[midway,fill=white]{$x$};
+\end{tikzpicture}
+\end{document}

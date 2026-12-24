@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fill=figmuted!12](-.85,1.96)--(-.1,1.4)--(-.1,1.23)--(.1,1.23)--(.1,1.4)--(.85,1.96);
+\node at (0,2.29){摩擦带电的颗粒};
+\foreach \y in {1,.5,...,-1}{
+ \node[text=figblue,fill=figblue!10]at(-2.05,\y){$-$};
+ \node[text=figred,fill=figred!10]at(2.05,\y){$+$};}
+\draw[fig guide] (0,1.1)--(0,-1.41);
+\draw[fig blue,->](1.77,.83)--(.74,.83)node[above,midway]{$\mathbf E$};
+\draw[fig red,->](0,1.12)--(-1.29,-1.41);
+\draw[fig blue,->](0,1.12)--(1.29,-1.41);
+\foreach \t in {.28,.56,.84}{
+ \node[fill=figred,text=white,circle,inner sep=.6pt,font=\scriptsize]at(-1.29*\t,{1.12-2.53*\t}){$+$};
+ \node[fill=figblue,text=white,circle,inner sep=.6pt,font=\scriptsize]at(1.29*\t,{1.12-2.53*\t}){$-$};}
+\draw[<->] (0,-1.61)--(1.29,-1.61)node[midway,fill=white]{$x$};
+\draw[<->] (-2.53,1.12)--(-2.53,-1.41)node[midway,left]{$y$};
+\node at (-1.42,-2.02){磷酸盐};
+\node at (1.42,-2.02){石英};
+\end{tikzpicture}
+\end{document}

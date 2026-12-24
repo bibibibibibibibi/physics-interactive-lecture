@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[figmuted,thick] (-2.6,0)--(2.3,0);
+\draw[fig red,->](0,0)--(1.93,0)node[midway,below]{$I\,\mathrm d\boldsymbol\ell$};
+\draw[fig guide](0,0)--(2.13,2.1)node[midway,above left]{$r$};
+\draw[fig blue,->](0,0)--(.92,.907)node[pos=.74,left=5pt]{$\mathbf e_r$};
+\draw(.83,0)arc(0:44.6:.83)node[midway,right]{$\theta$};
+\fill(0,0)circle(1.4pt);
+\node[fill=white,font=\large]at(2.13,2.1){$\odot$};
+\node[above]at(2.13,2.29){$P$};
+\node[anchor=west]at(2.33,2.1){$\mathrm d\mathbf B$};
+\node at (-1.06,1.7){$\odot$ 向纸外};
+\end{tikzpicture}
+\end{document}

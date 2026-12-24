@@ -1,0 +1,268 @@
+/* The sheet uses intrinsic 1920 × 1080 coordinates. Only the surrounding
+   viewport may resize it; the navigation rows are outside those coordinates. */
+html:has(.presenter) { overflow: hidden; scrollbar-gutter: auto }
+.chrome.presenter {
+  --ink: #162a48;
+  --blue: #2359ca;
+  --line: #dce4ef;
+  --muted: #586983;
+  --tint: #eaf1ff;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: #f0f3f8;
+  user-select: none;
+}
+.presenter-view {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  cursor: pointer;
+  overflow: hidden;
+}
+.presenter-sheet {
+  position: relative;
+  box-shadow: 0 3px 24px #17345c12, 0 0 0 1px #17345c08;
+}
+.presenter[data-pen=true] .presenter-view { cursor: crosshair }
+.presenter :is(.presenter-head, .presenter-tools) {
+  position: relative;
+  z-index: 40;
+  background: white;
+  font-weight: 550;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px max(12px, 1.6vw);
+  transition: opacity .18s ease;
+}
+.presenter .presenter-head {
+  border-bottom: 1px solid var(--line);
+  padding-top: max(6px, env(safe-area-inset-top));
+}
+.presenter .presenter-tools {
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+.presenter-title {
+  font-size: 15px;
+  min-width: 0;
+  font-weight: 650;
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.presenter-back + .presenter-title:not(:empty) {
+  border-left: 1px solid var(--line);
+  margin-left: 6px;
+  padding-left: 16px;
+}
+.presenter :is(.presenter-head, .presenter-tools) :is(button, a, .presenter-jump) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  gap: 5px;
+  padding-inline: 9px;
+  white-space: nowrap;
+  border-radius: 7px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.presenter :is(.presenter-head, .presenter-tools) svg { width: 17px; height: 17px }
+.presenter :is(.presenter-head, .presenter-tools) :is(a, button:enabled, .presenter-jump):hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.presenter :is(.presenter-head, .presenter-tools) button:disabled {
+  opacity: .36;
+  cursor: default;
+}
+.presenter :is(.presenter-head, .presenter-tools) :is(a, button, input):focus-visible,
+.presenter-jump:focus-within { outline: 2px solid var(--blue); outline-offset: 1px }
+.presenter .presenter-head :is(.presenter-account, .presenter-back) { color: var(--blue) }
+.presenter .presenter-head .paper-prompt-trigger { background: var(--tint); color: var(--blue) }
+.presenter .presenter-head .presenter-account {
+  display: block;
+  max-width: 11em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 36px;
+}
+.presenter :is(.presenter-tools, .presenter-head) button.presenter-primary {
+  background: var(--blue);
+  color: white;
+}
+.presenter :is(.presenter-tools, .presenter-head) button.presenter-primary:enabled:hover {
+  background: #17439e;
+  color: white;
+}
+.presenter-nav, .presenter-nav > div, .presenter-anim, .presenter-pens {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.presenter-nav { gap: clamp(14px, 3vw, 64px) }
+.presenter-jump {
+  position: relative;
+  background: #f2f5fa;
+}
+.presenter-jump select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 16px;
+}
+.presenter-nav .presenter-mode {
+  gap: 2px;
+  border-radius: 9px;
+  padding: 3px;
+  background: #ebeff5;
+}
+.presenter .presenter-mode button { min-height: 32px; padding-inline: 13px; color: var(--muted) }
+.presenter .presenter-mode button[aria-pressed=true] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #10264618;
+}
+.presenter-steps > span { min-width: 6em; text-align: center; color: var(--muted) }
+.presenter-anim { width: min(100%, 500px); min-width: 0; font-size: 13px; gap: 9px }
+.presenter-anim input { accent-color: var(--blue); min-width: 0; min-height: 32px; touch-action: pan-y; flex: 1; cursor: pointer }
+.presenter-anim output { width: 4em; text-align: right; color: var(--muted) }
+.presenter[data-pen=true] .presenter-head { justify-content: center; flex-wrap: wrap }
+.presenter-pens i { width: 16px; height: 16px; border-radius: 50%; background: currentColor }
+.presenter-pens [aria-pressed=true] i { outline: 2px solid currentColor; outline-offset: 3px }
+.presenter-export { color: var(--blue) }
+.presenter-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #edf2fa;
+  border-radius: 6px;
+}
+.presenter dialog { margin: auto; max-height: 90dvh; overflow: auto }
+.presenter dialog::backdrop { background: #10264659 }
+.presenter-transcript { display: none }
+.presenter-error { display: flex; gap: 20px; align-items: center; justify-content: center; height: 100dvh }
+.presenter-error :is(a, button) { color: #2359ca }
+
+/* Only hidden bars are taken out of flow. Visible controls, including a
+   keyboard-focused control, always have space outside the projected page. */
+.presenter[data-fullscreen=true] { background: #0d1727 }
+.presenter[data-fullscreen=true] :is(.presenter-head, .presenter-tools) { transition: none }
+.presenter[data-controls=none] :is(.presenter-head, .presenter-tools):not(:has(:focus-visible, dialog[open])),
+.presenter[data-controls=bottom] .presenter-head:not(:has(:focus-visible, dialog[open])),
+.presenter[data-controls=top] .presenter-tools:not(:has(:focus-visible)) {
+  position: absolute;
+  inset-inline: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.presenter[data-fullscreen=true] .presenter-head { top: 0 }
+.presenter[data-fullscreen=true] .presenter-tools { bottom: 0 }
+@media (min-width: 900px) {
+  .presenter[data-fullscreen=true] .presenter-tools {
+    flex-direction: row;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 56px);
+  }
+  .presenter[data-fullscreen=true] .presenter-anim { flex: 1; max-width: 500px }
+}
+@media (min-width: 900px) and (max-width: 1179px) {
+  .presenter[data-fullscreen=true] .presenter-tools:has(.presenter-anim) .presenter-wide { display: none }
+}
+
+@media (max-width: 790px) {
+  .presenter-wide { display: none }
+  .presenter :is(.presenter-head, .presenter-tools) { font-size: 13px; gap: 3px; padding-inline: 6px }
+  .presenter :is(.presenter-head, .presenter-tools) :is(button, a, .presenter-jump) { padding-inline: 6px }
+  .presenter-nav { gap: 12px }
+  .presenter .presenter-mode button { padding-inline: 10px }
+  .presenter .presenter-head .presenter-account { max-width: 5em }
+}
+@media (max-width: 570px) {
+  .presenter .presenter-head { justify-content: space-between; flex-wrap: wrap }
+  .presenter .presenter-title { display: none }
+  .presenter-nav { flex-wrap: wrap; gap: 6px 18px }
+  .presenter .presenter-steps { width: 100% }
+  .presenter .presenter-steps button { min-width: 88px }
+  .presenter .presenter-steps .presenter-wide { display: inline }
+}
+@media (max-width: 960px) and (orientation: portrait) {
+  .presenter-transcript {
+    display: block;
+    flex: none;
+    max-height: min(32dvh, max(48px, 100dvh - 56.25vw - 245px));
+    background: white;
+    overflow: auto;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    user-select: text;
+  }
+  .presenter-transcript summary { padding: 12px 18px; color: var(--blue); cursor: pointer }
+  .presenter-transcript p { padding: 0 18px 15px; line-height: 1.8; overflow-wrap: anywhere }
+}
+@media (pointer: coarse) {
+  .presenter :is(.presenter-head, .presenter-tools) :is(button, a, .presenter-jump) { min-height: 42px }
+  .presenter .presenter-head .presenter-account { line-height: 42px }
+}
+@media (max-height: 510px) and (min-width: 540px) {
+  .presenter :is(.presenter-head, .presenter-tools) { padding-block: 2px }
+  .presenter .presenter-tools { flex-direction: row; justify-content: center; gap: 16px }
+  .presenter-anim { flex: 1; max-width: 340px }
+  .presenter-tools:has(.presenter-anim) .presenter-wide { display: none }
+  .presenter-anim output { display: none }
+}
+@media (max-height: 510px) and (min-width: 540px) and (max-width: 740px) {
+  .presenter .presenter-tools { gap: 8px }
+  .presenter-nav { flex-wrap: nowrap; gap: 6px }
+  .presenter .presenter-steps { width: auto }
+  .presenter .presenter-steps > span { min-width: 4.8em }
+  .presenter .presenter-steps button { min-width: 36px }
+  .presenter .presenter-steps .presenter-wide,
+  .presenter-tools:has(.presenter-steps) .presenter-anim button span { display: none }
+  .presenter-anim { gap: 4px }
+}
+/* Leave a useful distance for scrubbing with a thumb, including when the
+   step counter and the animation controls share a small landscape row. */
+@media (max-height: 510px) and (min-width: 540px) and (max-width: 620px) {
+  .presenter .presenter-tools { gap: 3px; font-size: 12px; padding-inline: 3px }
+  .presenter-nav { gap: 4px }
+  .presenter .presenter-mode button { padding-inline: 3px }
+  .presenter-nav > div { gap: 2px }
+  .presenter .presenter-steps > span { min-width: 0 }
+  .presenter .presenter-tools .presenter-jump { padding-inline: 3px; gap: 1px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes presenter-reveal { from { opacity: .25 } to { opacity: 1 } }
+  .presenter-sheet .wl-in { animation: presenter-reveal .15s ease-out }
+}
+@media (max-width: 410px) {
+  .presenter .presenter-head:not(:has(.presenter-pens)) {
+    column-gap: 2px;
+    row-gap: 0;
+    justify-content: flex-start;
+  }
+  .presenter .presenter-head:not(:has(.presenter-pens)) :is(a,button) {
+    min-width: 32px;
+    padding-inline: 4px;
+  }
+  .presenter .presenter-head .presenter-fs { margin-left: auto; }
+  .presenter .presenter-back { margin-right: auto; }
+}

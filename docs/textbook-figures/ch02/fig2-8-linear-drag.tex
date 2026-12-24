@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Unit time m/k. Coordinate scale chosen so that v0x=7.2, v0y=7, g=5.
+% The tangent and drag are evaluated at t=1.5. Velocity arrows share a scale;
+% force arrows use a different scale.
+\draw[fig axis] (0,0) node[below left] {$O$} -- (7,0) node[right] {$x$};
+\draw[fig axis] (0,0)--(0,3.48) node[above] {$y$};
+\draw[thick] plot[domain=0:2.10863,samples=120] ({7.2*(1-exp(-\x))},{12*(1-exp(-\x))-5*\x});
+\draw[fig blue,->] (0,0)--(2.16,2.1) node[above] {$\mathbf v_0$};
+\draw[->] (1.1,0) arc(0:44.193:1.1) node[midway,right] {$\alpha$};
+\coordinate (A) at ({7.2*(1-exp(-1.5))},{12*(1-exp(-1.5))-7.5});
+\draw[fig blue,->] (A)--++({.30*7.2*exp(-1.5)},{.30*(12*exp(-1.5)-5)}) node[right] {$\mathbf v$};
+\draw[fig red,->] (A)--++({-.32*7.2*exp(-1.5)},{-.32*(12*exp(-1.5)-5)}) node[above] {$\mathbf F_{\mathrm r}$};
+\draw[fig red,->] (A)--++(0,-1.6) node[left] {$m\mathbf g$};
+\fill (A) circle(1.2pt) node[right] {$A$};
+\end{tikzpicture}
+\end{document}

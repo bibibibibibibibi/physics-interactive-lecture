@@ -55,7 +55,7 @@ export function observeCourseAccount(render) {
   });
 }
 
-const links = document.querySelectorAll('a[data-course-account]');
+const links = globalThis.document?.querySelectorAll('a[data-course-account]') ?? [];
 if (links.length && location.protocol !== 'file:') {
   observeCourseAccount(({ label, href }) => {
     for (const link of links) {

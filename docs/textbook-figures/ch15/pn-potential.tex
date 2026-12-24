@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figred!6](0,0)rectangle(42,36);
+\fill[figblue!6](42,0)rectangle(84,36);
+\node at(10,31){p 区};\node at(74,31){n 区};
+\draw[fig guide](42,0)--(42,36);
+
+\foreach \x in{26,58}{\draw[fig guide](\x,0)--(\x,36);}
+
+\draw[fig axis](0,0)--(90,0)node[right]{$x$};
+\draw[fig axis](0,0)--(0,39)node[above]{$V$};
+\draw[fig blue] (0,5)--(26,5)parabola(42,14)parabola bend(58,23)(58,23)--(84,23);
+\draw[fig guide](26,5)--(76,5);
+\draw[<->](72,5)--(72,23)node[right,midway]{$U_0$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fig axis](0,-1.53)--(0,1.83)node[above]{$i$};
+\draw[fig axis](-.12,0)--(7.54,0)node[right]{$t$};
+\foreach \x/\t in {.87/{T/4},3.48/T,6.96/{2T}} {
+ \draw (\x,.055)--(\x,-.055)node[below right,fill=white,inner sep=1pt]{$\t$};}
+\draw[fig guide](0,1.31)node[left]{$i_{\rm m}$}--(.87,1.31)--(.87,0);
+\draw[fig guide](0,-1.31)node[left]{$-i_{\rm m}$}--(2.61,-1.31);
+\draw[fig blue,samples=208,domain=0:6.96]plot(\x,{1.31*sin(360*\x/3.48)});
+\fill[figred](.87,1.31)circle(2pt);
+\node[below left]at(0,0){$0$};
+\end{tikzpicture}
+\end{document}

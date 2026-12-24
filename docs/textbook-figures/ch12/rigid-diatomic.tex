@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[ultra thick] (0,0)--(63,0);
+\filldraw[fill=figblue!17,thick] (0,0) circle(4) (63,0) circle(6);
+\fill (42,0) circle(1);
+\node[above] at (0,4){$m_2$};\node[above] at (63,6){$m_1$};
+\node[above] at (42,1){$C$};
+\foreach \x in {0,42,63}\draw[fig guide] (\x,-1)--(\x,-12);
+\draw[<->] (0,-9)--(42,-9) node[below,midway]{$r_2$};
+\draw[<->] (42,-9)--(63,-9) node[below,midway]{$r_1$};
+\node at (26,8){$m_1r_1=m_2r_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \y/\x/\t in{32/0/{t=0},0/12/{t=L/(3c)}}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[figblue,fill=figblue!5,rounded corners=1mm](0,0)rectangle(72,16);
+ \foreach \s in{7,65}{\fill[figmuted](\s,-1.2)circle(1.2);}
+ \draw[fig guide](-\x,-3)--++(88,0);
+ \fill[figink](36-\x,-3)circle(.6)node[below]{$O$};
+ \foreach \pos/\n in{0/A,36/O',72/B}{\fill[figink](\pos,1.5)circle(.65)node[above,fill=figblue!5]{$\n$};}
+ \draw[fig blue,->](52,20)--(71,20)node[midway,above]{$v=c/2$};
+ \node[anchor=east]at(-\x-2,8){$\t$};
+ \end{scope}}
+\node at (20,53){两端闪光};
+\foreach \s in{0,72}{\fill[figred](\s,42)circle(1.15);}
+\draw[fig red,->](0,10)--(24,10);
+\draw[fig red,->](72,10)--(48,10);
+\foreach \x in {24,48}{\fill[figred](\x,10)circle(.85);}
+\end{tikzpicture}
+\end{document}

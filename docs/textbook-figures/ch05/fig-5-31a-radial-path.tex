@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figblue,thick,fill=figblue!4](0,0)circle(1.52);
+\draw[fig axis](0,0)--(128:1.52)node[midway,right]{$R$};
+\draw[fig axis] (0,0)--(4.7+.92,0)node[right]{$r$};
+\draw[fig red,->] (2.1,0)--(4.7,0)node[above,midway]{};
+\foreach \x/\l in {0/O,2.1/A,4.7/B}\fill (\x,0)circle(1.6pt)node[above]{$\l$};
+\draw[fig guide](0,0)--(0,-1.23) (2.1,0)--(2.1,-.65) (4.7,0)--(4.7,-1.23);
+\draw[<->] (0,-.54)--(2.1,-.54)node[midway,above,inner sep=1pt]{$r_A$};
+\draw[<->] (0,-1.14)--(4.7,-1.14)node[midway,below]{$r_B$};
+\draw[fig blue,->] (2.1,.7)--(3.16,.7)node[right]{$\mathbf e_r$};\draw[fig axis] (3.15,0)--(3.81,0)node[midway,below]{$\mathrm d\mathbf r$};
+\end{tikzpicture}
+\end{document}

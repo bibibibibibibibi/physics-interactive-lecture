@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figblue!12] (42,0)--(54,8)--(54,35)--(42,27)--cycle;
+\draw[thick] (0,0) rectangle (42,27) (42,0)--(54,8)--(54,35)--(42,27) (54,35)--(12,35)--(0,27);
+\draw[fig guide] (0,0)--(12,8)--(12,35) (12,8)--(54,8);
+\draw[<->] (0,-4)--(42,-4) node[midway,below]{$x$};
+\draw[<->] (-4,0)--(-4,27) node[midway,left]{$y$};
+\draw[<->] (44,-3)--(56,5) node[midway,below right]{$z$};
+\node at (5,15) {$A_2$};\node at (48,29) {$A_1$};
+\draw[fig blue,->] (18,10)--(47,17) node[midway,below] {入射};
+\draw[fig red,->] (47,17)--(18,24) node[midway,above] {反射};
+\fill (47,17) circle(.8);
+\draw[very thick] (86,1)--(86,34);
+\draw[fig guide] (63,17)--(91,17);
+\draw[fig blue,->] (66,5)--(86,17);
+\draw[fig red,->] (86,17)--(66,29);
+\draw[figblue,thick,->] (66,5)--(86,5) node[midway,below]{$+m|v_x|$};
+\draw[figred,thick,->] (86,29)--(66,29) node[midway,above]{$-m|v_x|$};
+\draw[fig axis] (86,17)--(99,17) node[above]{$+x$};
+\node[align=center] at (76,-6){右壁所得冲量 $2m|v_x|$};
+\end{tikzpicture}
+\end{document}

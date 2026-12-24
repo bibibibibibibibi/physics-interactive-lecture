@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figink,fill=figmuted!13,thick](0,0)circle(1.85);
+\foreach \a in {0,24,...,359} \node[text=figred] at (\a:1.82){$+$};
+\draw[figblue,dashed,thick](0,0)circle(1.46);
+\draw[figblue,<-](40:1.46)--(2.25,1.72)node[right]{高斯面 $S$};
+\draw[figmuted,<-](-38:1.52)--(2.25,-1.31)node[right]{导体};
+\draw[fill=white](0,0)circle(1.1);\node[align=center] at (0,0){空腔\\[3pt]$\mathbf E=0$};
+\end{tikzpicture}
+\end{document}

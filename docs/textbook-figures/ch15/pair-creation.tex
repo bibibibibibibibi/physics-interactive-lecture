@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(0,54)node[above]{$E$};
+\draw[fill=figblue!7](5,40)rectangle(72,50)node[pos=.5]{导带};
+\draw[fill=figblue!24](5,0)rectangle(72,10)node[pos=.5]{价带};
+\draw[<->](13,10)--(13,40)node[midway,right]{$E_g$};
+
+\draw[fig red,->](52,8)--(52,42);
+\draw[figred,thick,fill=white](52,7)circle(1)node[right=1mm]{空穴};
+\fill[figblue](52,43)circle(1)node[right=1mm]{电子};
+\end{tikzpicture}
+\end{document}

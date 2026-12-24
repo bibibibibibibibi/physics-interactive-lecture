@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the private worked solutions from the same Word sources as the question bank."""
+"""Stage the source answers for comparison with the privately edited solutions."""
 import argparse
 import importlib.util
 import json
@@ -383,8 +383,10 @@ def solution(group,chapter,number):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir",type=Path,default=APP.parent/"习题")
-    parser.add_argument("--output",type=Path,default=APP/"server/exercise-solutions.json")
+    parser.add_argument("--output",type=Path,default=bank.IMPORT_DIR/"exercise-solutions.json")
     args=parser.parse_args()
+    if args.output.resolve().parent == (APP/"server").resolve():
+        parser.error("原件解析需逐题核对，请使用默认暂存目录或另选 --output。")
     known=json.loads((APP/"server/exercise-bank.json").read_text())
     answers={}
     for document in json.loads((APP/"server/exercises.json").read_text())["documents"]:
@@ -399,8 +401,9 @@ def main():
                     answer = "同知识点替代例题\n\n" + alternative + "\n\n" + answer
                 answers[key] = answer
     if set(answers)!={q["id"] for q in known}: raise ValueError("Source and question IDs differ: "+str(set(answers)^{q["id"] for q in known}))
+    args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(answers,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
-    print(f"{len(answers)} worked solutions")
+    print(f"{len(answers)} worked solutions staged for review at {args.output}")
 
 REVIEWED.update({
     (1, 12): r"""螺丝松脱时和升降机有相同的向上速度，因此它相对轿厢的初速度为零。轿厢向上加速，螺丝受重力向下加速，所以二者接近的相对加速度大小是 $g+a=11.02\,\mathrm{m/s^2}$。落到底面时相对下降了 $h=2.74\,\mathrm m$，由 $h=(g+a)t^2/2$ 得 $t=0.705\,\mathrm s$。
@@ -432,6 +435,22 @@ A 把代数和为零当成没有电流，一个来回穿过的电流就能贡献
     (11, 47): r"""按显微镜正常调节、眼睛放松观察的约定，中间实像位于目镜物方焦面。两镜相距 $200\,\mathrm{mm}$，目镜焦距 $5\,\mathrm{mm}$，所以物镜像距 $s'_o=200-5=195\,\mathrm{mm}$。用 $1/f_o=1/s_o+1/s'_o$ 解得 $s_o=7\times195/(195-7)=7.26\,\mathrm{mm}$，物体在物镜前方，略在物方焦点之外。
 
 物镜的横向放大率为 $\beta_o=-s'_o/s_o=-188/7\simeq-26.9$，负号表示中间像倒立。取明视距离 $D=250\,\mathrm{mm}$，目镜对该中间像的视角放大倍数是 $D/f_e=50$。整机视角放大率 $M=\beta_oD/f_e\simeq-1.34\times10^3$，即相对于原物方向倒转、视角放大约 1340 倍。""",
+    (6, 26): r"""（1）细胞壁很薄，把两侧看成平行带电面，中间充满均匀电介质。忽略边缘效应，取题给面密度的绝对值 $\sigma=5.2\times10^{-8}\,\mathrm{C/m^2}$ 为自由电荷面密度。由高斯定理，壁内电位移大小 $D=\sigma$。
+
+因此电场从带正电的内表面指向带负电的外表面，大小为
+$E=\dfrac{D}{\varepsilon_0\varepsilon_r}=\dfrac{5.2\times10^{-8}}{8.85\times10^{-12}\times6.0}\,\mathrm{V/m}\simeq9.8\times10^2\,\mathrm{V/m}$。
+
+（2）沿电场方向电势降低。取内表面电势减去外表面电势，得到
+$V_{\text{内}}-V_{\text{外}}=Ed\simeq9.8\times10^2\times5.2\times10^{-9}\,\mathrm V\simeq5.1\times10^{-6}\,\mathrm V$，即约 $5.1\,\mu\mathrm V$。
+
+勘误说明　原配套解答的数量级与题干给出的电荷面密度不符。这里按题干的 $10^{-8}$ 计算。""",
+    (13, 16): r"""取气体吸热为正，气体对外做功为正，第一定律写成 $\Delta E=Q-W$。沿 $ACBDA$ 回到原状态，内能增量为零，因此整个循环的净吸热量等于气体对外做的净功。
+
+先看曲线 $ACB$。图中 $p_AV_A=p_BV_B=400\,\mathrm J$，由 $pV=nRT$ 得 $T_A=T_B$。一定量理想气体的内能只取决于温度，故 $\Delta E_{ACB}=0$，从而 $W_{ACB}=Q_{ACB}=700\,\mathrm J$。只用到了端点温度相等，无须假设全程等温。
+
+$BD$ 等体，$W_{BD}=0$。$DA$ 等压压缩，体积减小，所以 $W_{DA}=p_A(V_A-V_D)=4\times10^5(1-4)\times10^{-3}\,\mathrm J=-1200\,\mathrm J$。
+
+合计 $Q_{\text{净}}=W_{\text{净}}=(700+0-1200)\,\mathrm J=-500\,\mathrm J$，即气体向外界净放热 $500\,\mathrm J$。图上循环沿逆时针方向，压缩时的压强较高，也能判断气体对外做的净功为负。""",
     (13, 22): r"""把氢气近似为刚性双原子理想气体，$C_{V,m}=5R/2$，$C_{p,m}=7R/2$，$\gamma=1.4$。以下取气体对外做功为正，热力学第一定律写为 $Q=\Delta U+W$。
 
 （1）等压时，末体积加倍使温度从 300 K 升到 600 K。气体做功 $W=p(V_2-V_1)=nRT_1\simeq2.49\,\mathrm{kJ}$，吸热 $Q=nC_{p,m}(600-300)\simeq8.73\,\mathrm{kJ}$。

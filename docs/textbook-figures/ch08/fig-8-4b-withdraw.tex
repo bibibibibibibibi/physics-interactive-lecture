@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figmuted,thick](-1.5,0)ellipse(.29 and 1.03);
+\draw[figmuted,thick,fill=figred!18](-.36,-.41)rectangle(.5,.41)node[midway]{$N$};
+\draw[figmuted,thick,fill=figblue!15](.5,-.41)rectangle(1.36,.41)node[midway]{$S$};
+\draw[figblue,thick,->](-.39,0)--(-2.6,0)node[above]{$\mathbf B$};
+\draw[fig axis](-1.5,-.46)--(-2.6,-.46)node[below]{$\mathbf e_{\rm n}$};
+\draw[fig red,->] (-.26,.85)--(1.2,.85) node[above,midway]{远离};
+\draw[fig blue,thick](3.28,0)circle(1.0);
+\draw[fig red,->](3.28,0)++(172:1)arc(172:8:1);
+\node at(3.28,0){$\otimes\;\mathbf B$};
+\node at(3.28,1.51){从磁铁侧看};
+\node at(3.28,-1.4){感应电流顺时针};
+\node at(-.52,-1.4){$\Phi>0,\quad \mathrm d\Phi/\mathrm dt < 0$};
+\end{tikzpicture}
+\end{document}

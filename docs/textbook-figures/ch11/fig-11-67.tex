@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-4.78,0)--(4.78,0);
+\foreach \x/\a/\lab/\col in {-3/90/P_1/figblue,0/123/C/figgold,3/0/P_2/figred}{
+ \filldraw[thick,fill=\col!6](\x,0)circle(1.06);
+ \begin{scope}[shift={(\x,0)}]
+ \draw[\col,very thick,<->](\a:.83)--({180+\a}:.83);
+ \node at(0,-1.54){$\lab$};
+ \end{scope}}
+\node at(123:1.31){$Z$};
+\node at(303:1.31){$Z'$};
+\node at(-3,1.53){起偏器};\node at(0,1.79){晶片};\node at(3,1.53){检偏器};
+\end{tikzpicture}
+\end{document}

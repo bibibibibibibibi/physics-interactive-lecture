@@ -53,7 +53,7 @@ window.Sims['single-slit'] = (function () {
 
     function draw() {
       var W = canvas.width, H = canvas.height;
-      var padL = 56, padR = 16, padT = 16, padB = 44;
+      var padL = 56, padR = 16, padT = 40, padB = 51;
       var bandH = 64;
       var curveB = H - padB - bandH - 12;
       function X(x) { return padL + (W - padL - padR) * (x / XMAX + 1) / 2; }
@@ -79,43 +79,53 @@ window.Sims['single-slit'] = (function () {
 
       /* —— 光强曲线（填充）—— */
       g.beginPath(); g.moveTo(X(-XMAX), Y(0));
-      var N = 480;
+      var N = 4 * (W - padL - padR);
       for (var i = 0; i <= N; i++) {
         var x = -XMAX + 2 * XMAX * i / N;
         g.lineTo(X(x), Y(intensity(x)));
       }
       g.lineTo(X(XMAX), Y(0)); g.closePath();
-      g.fillStyle = 'rgba(124,58,237,.15)'; g.fill();
+      g.fillStyle = 'rgba(33,107,112,.11)'; g.fill();
       g.beginPath();
       for (var j = 0; j <= N; j++) {
         var x2 = -XMAX + 2 * XMAX * j / N;
         if (j === 0) g.moveTo(X(x2), Y(intensity(x2))); else g.lineTo(X(x2), Y(intensity(x2)));
       }
-      g.strokeStyle = '#7C3AED'; g.lineWidth = 2; g.stroke();
+      g.strokeStyle = '#216B70'; g.lineWidth = 2; g.stroke();
 
       /* —— 第一级暗纹标记（±x₁）—— */
       var x1 = state.lambda * 1e-9 * F / (state.b * 1e-3);   /* m */
       if (x1 < XMAX) {
-        g.setLineDash([5, 4]); g.strokeStyle = '#F59E0B'; g.lineWidth = 1.5;
+        g.setLineDash([5, 4]); g.strokeStyle = '#99421C'; g.lineWidth = 1.5;
         g.beginPath(); g.moveTo(X(x1), Y(0)); g.lineTo(X(x1), Y(0.12));
         g.moveTo(X(-x1), Y(0)); g.lineTo(X(-x1), Y(0.12)); g.stroke();
         g.setLineDash([]);
-        g.fillStyle = '#F59E0B'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center';
-        g.fillText('x₁', X(x1), Y(0.16)); g.fillText('−x₁', X(-x1), Y(0.16));
+        g.fillStyle = '#99421C'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center';
+        g.textAlign = 'left';
+        g.fillText('x₁', X(x1) + 3, Y(0.16));
+        g.textAlign = 'right';
+        g.fillText('−x₁', X(-x1) - 3, Y(0.16));
       }
 
-      /* —— 条纹带（亮度 = 光强）—— */
-      var bandT = curveB + 34;
+      /* 暗底模拟观察屏。色相只作波长提示，定量值由上方线性坐标读取。 */
+      var bandT = curveB + 37;
+      g.fillStyle = '#080B10';
+      g.fillRect(padL, bandT, W - padL - padR, bandH);
+      var hue = state.lambda < 580
+        ? 275 - 1.2 * (state.lambda - 400)
+        : Math.max(0, 59 - .98 * (state.lambda - 580));
+      g.fillStyle = 'hsl(' + hue + ', 100%, 60%)';
       for (var px = padL; px < W - padR; px++) {
         var xx = (2 * (px - padL) / (W - padL - padR) - 1) * XMAX;
         var iv = intensity(xx);
-        g.fillStyle = 'rgba(124,58,237,' + iv.toFixed(3) + ')';
+        g.globalAlpha = Math.sqrt(iv);
         g.fillRect(px, bandT, 1, bandH);
       }
+      g.globalAlpha = 1;
       g.strokeStyle = '#9AA3B2'; g.lineWidth = 1;
       g.strokeRect(padL, bandT, W - padL - padR, bandH);
       g.fillStyle = '#5B6472'; g.font = '12px sans-serif'; g.textAlign = 'center';
-      g.fillText('屏上衍射条纹（示意亮度）', (padL + W - padR) / 2, bandT + bandH + 16);
+      g.fillText('屏上条纹（亮度按光强的平方根增强，颜色示意）', (padL + W - padR) / 2, bandT + bandH + 16);
 
       panel.querySelector('#ss-w0').textContent = 'Δx₀ = ' + (2 * x1 * 1e3).toFixed(2) + ' mm';
       panel.querySelector('#ss-x1').textContent = 'x₁ = ' + (x1 * 1e3).toFixed(2) + ' mm';

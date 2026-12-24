@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,0)--(5.65,0) node[right] {$x$};
+\draw[fig axis] (0,0) node[below left] {$O$}--(0,3.4) node[above] {$y$};
+\coordinate (A) at (1.2,1.6); \coordinate (B) at (4.7,2.45);
+\draw[figmuted] (.4,1.1)..controls (.7,1.2) and (1,1.35)..(A);
+\draw[very thick,figgold] (A)..controls (2.5,3.25) and (3.2,3.35)..(B) node[pos=.58,above] {$\Delta s$};
+\draw[figmuted] (B)--(5.4,2.03);
+\draw[fig blue,->] (0,0)--(A) node[midway,left] {$\mathbf r_A$};
+\draw[fig blue,->] (0,0)--(B) node[pos=.6,below right] {$\mathbf r_B$};
+\draw[fig red,->] (A)--(B) node[pos=.44,above] {$\Delta\mathbf r$};
+\fill (A) circle(1pt) node[above left] {$A$} (B) circle(1pt) node[above right] {$B$};
+\end{tikzpicture}
+\end{document}

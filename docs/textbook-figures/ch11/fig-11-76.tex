@@ -1,0 +1,34 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{scope}
+ \draw[figblue,line width=8pt](-.74,.42)to[out=32,in=126](1.44,.23)to[out=-54,in=180](2.49,-.25);
+ \draw[white,line width=4pt](-.74,.42)to[out=32,in=126](1.44,.23)to[out=-54,in=180](2.49,-.25);
+ \draw[figred,thick,->](-.74,.42)to[out=32,in=126](1.44,.23)to[out=-54,in=180](2.49,-.25);
+ \filldraw[fill=figmuted!20](-1.06,.19)rectangle(-.78,.63)(2.47,-.55)rectangle(2.82,.05);
+ \node at(-1.04,1){物镜};
+ \node at(2.61,.36){目镜};
+ \node at(.82,-1.42){(a) 内窥镜传像束};
+\end{scope}
+\begin{scope}[shift={(6.54,0)}]
+ \draw[fill=figblue!8,thick](-1.45,.96)--(1.45,.96)--(0,-.49)--cycle;
+ \draw[figred,very thick,->](-.68,1.72)--(-.68,.19);
+ \draw[figred,very thick,->](-.68,.19)--(.68,.19);
+ \draw[figred,very thick,->](.68,.19)--(.68,1.72);
+ \node at(0,-1.42){(b) 棱镜内两次全反射};
+\end{scope}
+\begin{scope}[shift={(-1.06,-3.72)}]
+ \fill[figmuted!15](0,-1.05)rectangle(9.31,1.05);
+ \fill[figblue!5](0,-.65)rectangle(9.31,.65);
+ \draw[thick](0,-.65)--(9.31,-.65)(0,.65)--(9.31,.65);
+ \draw[figred,very thick,->](0,0)--(1.6,.65)--(4.8,-.65)--(8,.65)--(9.31,.1178);
+ \draw[fig guide](1.6,1.25)--(1.6,-.65);
+ \draw(1.6,.65)++(202.109:.59)arc(202.109:270:.59);
+ \node at(1.22,-.14){$i$};
+ \node at(5.55,.22){纤芯 $n_1$};
+ \node at(5.55,.86){包层 $n_2$};
+ \node at(4.63,-1.56){(c) 光纤局部截面\quad $n_1>n_2$，$i>i_{\rm c}$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

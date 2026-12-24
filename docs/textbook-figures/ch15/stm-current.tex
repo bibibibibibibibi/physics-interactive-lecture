@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figblue!12](-6,-10)--plot[domain=-6:82,samples=181](\x,{6*cos(10*\x)})--(82,-10)--cycle;
+\draw[fig blue]plot[domain=-6:82,samples=181](\x,{6*cos(10*\x)});
+\draw[fig guide]plot[domain=-6:82,samples=181](\x,{18+6*cos(10*\x)});
+\foreach \x/\n in {0/1,9/2,18/3,45/4,72/5}{
+ \pgfmathsetmacro{\y}{18+6*cos(10*\x)}
+ \filldraw[figmuted,fill=figmuted!30](\x,\y)--++(-3,9)--++(6,0)--cycle;
+ \draw[fig red,<->](\x,{6*cos(10*\x)})--(\x,\y);}
+\node at(36,-15){样品表面};
+\node at(36,44){电流固定，高度跟随表面};
+\end{tikzpicture}
+\end{document}

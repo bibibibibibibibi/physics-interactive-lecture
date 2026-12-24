@@ -1,0 +1,25 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \offset in {-2.1,2.1}{
+ \begin{scope}[xshift=\offset cm]
+ \foreach \y in {-1.1,0,1.1}\draw[figblue!46,thick,->](-1.67,\y)--(1.65,\y);
+ \draw[fig axis](0,0)--(1.57,0)node[below]{$\mathbf B$};
+ \draw[fig red,->](0,0)--(56:1.51)node[above]{$\mathbf e_{\rm n}$};
+ \draw(.64,0)arc(0:56:.64)node[midway,right]{$\theta$};
+ \ifdim \offset pt<0pt
+  \draw[fig blue](146:1.74)--(-34:1.74);
+  \node at (-.89,-1.69){(a) 平面 $S$};
+ \else
+  \begin{scope}[rotate=-34]
+   \draw[figblue,thick,domain=-1.38:1.68,samples=60]plot(\x,{-.23*\x*\x});
+   \draw[figgold,line width=2.4pt](-.23,-.012)--(0,0)--(.23,-.012);
+  \end{scope}
+  \node at (-.42,-.49){$\mathrm dS$};
+  \node at (0,-1.69){(b) 曲面上的面元};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\end{document}

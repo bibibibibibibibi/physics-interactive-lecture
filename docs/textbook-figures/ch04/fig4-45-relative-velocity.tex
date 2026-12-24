@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,0)--(7.0,0) node[right] {$x,\ x'$};
+\draw[fig axis] (0,0)--(0,2.53) node[above] {$y$};
+\draw[fig axis] (2.69,0)--(2.69,2.53) node[above] {$y'$};
+\node at (.54,2.08) {$S$};
+\node at (3.28,2.08) {$S'$};
+\fill (0,0) circle(1.55pt) node[below=2pt] {$O$};
+\fill (2.69,0) circle(1.55pt) node[below=2pt] {$O'$};
+\draw[fig blue,->] (2.69,1.21)--++(1.37,0) node[midway,above] {$v_x$};
+\draw[fig red,->] (4.81,0)--++(1.64,0) node[midway,above] {$u'_x$};
+\fill (4.81,0) circle(1.9pt) node[below=2pt] {$P$};
+\end{tikzpicture}
+\end{document}

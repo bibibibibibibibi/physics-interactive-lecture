@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(97,0) node[right]{绝热线编号};
+\draw[fig axis] (0,0)--(0,55) node[above]{$T$};
+
+\foreach \i in {0,...,11}{
+ \pgfmathsetmacro{\h}{20*sqrt(1-((\i-5.5)/6)^2)}
+ \filldraw[fill=figblue!7,draw=figblue!70] ({8+7*\i},26-\h) rectangle ({15+7*\i},26+\h);
+}
+\draw[figred,very thick,postaction={decorate},decoration={markings,mark=at position .2 with {\arrow{Stealth}},mark=at position .7 with {\arrow{Stealth}}}] (92,26) arc (0:-360:42 and 20);
+\node[align=center,fill=white,inner sep=2mm] at (50,26){横边等温\\竖边可逆绝热};
+\end{tikzpicture}
+\end{document}

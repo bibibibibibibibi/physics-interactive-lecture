@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,-3.39)--(0,.63) node[above] {$E_\mathrm p$};
+\draw[fig axis] (-.27,0)--(6.35,0) node[right] {$r$};
+\draw[fig blue] plot[domain=.5:6,samples=141] (\x,{-1.55/\x});
+\node at (3.86,-1.83) {$E_\mathrm p=-\dfrac{Gm_1m_2}{r}$};
+\node[above] at (4.88,0) {$E_\mathrm p\to 0^-$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

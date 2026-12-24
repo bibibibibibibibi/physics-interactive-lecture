@@ -1,0 +1,14 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figblue,fill=figblue!5,thick] (0,0)circle(1.54);
+\foreach \a in {0,90,...,270}\draw[fig blue,->] (\a:1.54)arc(\a:{\a+25}:1.54);
+\node at (-1.9,.01){$I$};
+\node[font=\large] at (0,0){$\odot$};
+\node at (0,.6){$\mathbf m$};
+\node at (0,-.74){$S$};
+\node[align=left] at (3.44,0){$\mathbf m=IS\mathbf e_{\rm n}$\\[5pt]$\odot$ 指向纸外};
+\end{tikzpicture}
+\end{document}

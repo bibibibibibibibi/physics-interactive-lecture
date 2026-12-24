@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](0,-1.72)--(0,2.17)node[above]{$y$};
+\draw[fig axis](-.2,0)--(9.5,0)node[right]{$x$};
+\foreach \d/\f/\y/\x in {figblue/1/1/.55,figred/2/.5/2.44,figgold/3/.33333/4.33}{
+\draw[\d,densely dashed,thick]plot[samples=361,domain=0:9,variable=\u](\u,{\y*sin(80*\u*\f)});
+\draw[\d,densely dashed,thick] (\x,2.43)--++(.55,0)node[right,text=\d]{$y_{\f}$};}
+\draw[figink,very thick]plot[samples=361,domain=0:9](\x,{sin(80*\x)+sin(160*\x)/2+sin(240*\x)/3});
+\draw[figink,very thick](6.22,2.43)--++(.55,0)node[right]{$y_1+y_2+y_3$};
+\end{tikzpicture}
+\end{document}

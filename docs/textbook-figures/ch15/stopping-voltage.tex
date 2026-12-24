@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(88,0)node[right]{$\nu$};
+\draw[fig axis](0,0)--(0,46)node[above]{$U_0$};
+\foreach \x/\m/\s in{13/甲/figblue,34/乙/figred,55/丙/figgold}{
+ \draw[\s,very thick](\x,0)node[below]{$\nu_{0\text{\m}}$}--++(24,38)node[above]{\m};}
+
+\node at (62,43){};
+\end{tikzpicture}
+\end{document}

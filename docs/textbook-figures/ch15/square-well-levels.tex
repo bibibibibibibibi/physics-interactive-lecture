@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(0,58)node[above]{$E$};
+\draw[fig guide](0,0)--(53,0)node[below]{$E=0$};
+\foreach \n/\s in{1/{E_1},2/{4E_1},3/{9E_1},4/{16E_1},5/{25E_1}}{
+ \draw[fig blue](0,2*\n*\n)node[left]{$n=\n$}--(53,2*\n*\n)node[right]{$\s$};}
+\draw[fig red,<->](30,18)--(30,32)node[right,midway]{$7E_1$};
+\end{tikzpicture}
+\end{document}

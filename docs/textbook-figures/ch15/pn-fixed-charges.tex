@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figred!6](0,0)rectangle(42,36);
+\fill[figblue!6](42,0)rectangle(84,36);
+\node at(10,31){p 区};\node at(74,31){n 区};
+\draw[fig guide](42,0)--(42,36);
+
+\foreach \x in{26,58}{\draw[fig guide](\x,0)--(\x,36);}
+
+\foreach \x/\s/\c in{30/-/figblue,38/-/figblue,46/+/figred,54/+/figred}{
+ \foreach \y in {7,14,21}{\draw[\c,thick](\x,\y)circle(2.4)node{$\s$};}}
+\draw[fig red,->](56,29)--(28,29)node[midway,above]{内建电场};
+\draw[<->](26,-3)--(58,-3)node[midway,below]{耗尽区};
+\end{tikzpicture}
+\end{document}

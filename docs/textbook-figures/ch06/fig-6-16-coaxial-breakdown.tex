@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figink,fill=figblue!5] (0,0)circle(1.7);
+\draw[draw=figred,fill=figred!15] (0,0)circle(.72);
+\draw[fig axis] (0,0)--(140:.72)node[above left]{$R_1$};
+\draw[fig axis] (0,0)--(-58:1.7)node[midway,right]{$R_2$};
+\foreach \a in {15,54,98,178,218,259}\draw[fig blue,->] (\a:.75)--(\a:1.62);
+\draw[fig axis] (2.34,-1.1)--(6,-1.1)node[right]{$r$};
+\draw[fig axis] (2.34,-1.1)--(2.34,1.64)node[above]{$E$};
+\draw[fig guide](3.67,-1.1)node[below]{$R_1$}--(3.67,1.26)--(2.34,1.26)node[left]{$E_{\rm b}$};
+\draw[fig guide](5.5,-1.1)node[below]{$R_2$}--(5.5,-.107);
+\draw[fig blue,domain=1.33:3.16,samples=56] plot({\x+2.34},{3.1388/\x-1.1});
+\draw[figred,fill=white](3.67,1.26)circle(2pt) (5.5,-.107)circle(2pt);
+\node at (5.13,1.37){$E\propto 1/r$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% F_i in a single scale, F*r^2=5.4
+\foreach \a/\r/\s/\name/\pos in {64/2/1/A/left,0/3/2/B/above,213/1.5/3/C/below right}{
+ \draw[fig guide] (0,0)--(\a:\r);
+ \draw[fig blue,->] (\a:\r)--(\a:{\r+5.4/\r/\r}) node[anchor=\a+180] {$\mathbf F_{\s}$};
+ \fill[figred] (\a:\r) circle (2pt) node[\pos] {$\name$};
+}
+\node[fill=figred,text=white,circle] at (0,0) {$+Q$};
+\node[align=left] at (-1.95,1.8) {$q_0>0$\\[4pt]$F\propto 1/r^2$};
+\end{tikzpicture}
+\end{document}

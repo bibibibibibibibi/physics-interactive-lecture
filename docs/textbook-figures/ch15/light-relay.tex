@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\l in {0/光电管,29/放大器,58/电磁铁 M,87/衔铁 N}{
+ \draw[thick,rounded corners=1mm,fill=figblue!6](\x-10,-6)rectangle(\x+10,6);
+ \node at (\x,0){\l};}
+\draw[fig red,->](0,20)node[above]{光}--(0,7);
+\foreach \x in{0,29}{\draw[fig blue,->](\x+10,0)--++(8,0);}
+\draw[fig red,->](77,0)--(69,0)node[midway,above]{吸引};
+\draw[fig axis](87,-6)--(87,-16)node[below]{控制机构};
+\node at(14,-10){光电流};
+\node at(43,-10){驱动电流};
+\end{tikzpicture}
+\end{document}

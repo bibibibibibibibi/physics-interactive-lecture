@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \y/\w/\sup/\lab/\d in{25/64/{'}/{S'}/{l_0},0/48/{}/{S}/{l}}{
+\begin{scope}[shift={(0,\y)}]
+ \node[left]at(-6,4){$\lab$};
+ \draw[fig axis](-4,0)--(74,0)node[right]{$x\sup$};
+ \draw[fig blue,line width=1.4mm](0,5)--(\w,5);
+ \foreach \x/\i in{0/1,\w/2}{\draw[fig guide](\x,14)--(\x,0)node[below]{$x\sup_{\i}$};}
+ \draw[<->](0,12)--(\w,12)node[midway,fill=white]{$\d$};
+\end{scope}}
+\draw[fig red,->](52,6)--(66,6)node[above]{$v$};
+\node at (24,-6){$t_1=t_2$};
+\end{tikzpicture}
+\end{document}

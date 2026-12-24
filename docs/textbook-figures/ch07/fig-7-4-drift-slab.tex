@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\path[fill=figblue!4](0,-1.12)--(6,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(0,1.12)arc[start angle=90,end angle=270,x radius=.41,y radius=1.12];
+\draw[figmuted](0,-1.12)--(6,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(0,1.12) (0,0)ellipse(.41 and 1.12);
+
+\draw[draw=figmuted,fill=figblue!10](1.49,-1.12)--(4.54,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(1.49,1.12);
+\draw[draw=figblue,fill=figblue!16](1.49,0)ellipse(.41 and 1.12)node[above=1.17cm]{$\Delta S$};
+\draw[fig guide](4.54,0)ellipse(.41 and 1.12);
+\foreach \x/\y in {2.75/.59,3.18/-.62,4.05/.16}{
+ \draw[fig blue,->] (\x,\y)--++(-.83,0);
+ \node[text=white,fill=figblue,circle,inner sep=.5pt]at(\x,\y){$-$};}
+\draw[fig guide](1.49,-1.12)--(1.49,-1.76) (4.54,-1.12)--(4.54,-1.76);
+\draw[<->](1.49,-1.59)--(4.54,-1.59)node[fill=white,midway]{$v_{\rm d}\Delta t$};
+\draw[fig blue,->] (3.7,1.51)--(2.35,1.51)node[midway,above]{$\mathbf v_{\rm d}$};
+\draw[fig red,->] (4.43,1.51)--(5.78,1.51)node[midway,above]{$\mathbf j$};
+\end{tikzpicture}
+\end{document}

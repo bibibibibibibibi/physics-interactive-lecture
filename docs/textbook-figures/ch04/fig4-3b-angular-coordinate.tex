@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[figmuted,fill=figblue!3] (0,0) circle(2.13);
+\draw[fig axis] (0,0)--(2.73,0) node[right] {$x$};
+\draw[fig blue,->] (0,0)--(46:2.13) node[above right] {$P$} node[midway,above left] {$\mathbf r$};
+\draw[fig red,->] (.89,0) arc(0:46:.89);
+\node at (23:1.23) {$\theta$};
+\fill (0,0) circle(1.65pt) node[below left] {$O$};
+\end{tikzpicture}
+\end{document}

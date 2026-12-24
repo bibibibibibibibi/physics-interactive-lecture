@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,0) node[below left] {$O$}--(5.2,0) node[right] {$x$};
+\draw[fig axis] (0,0)--(0,3.15) node[above] {$y$};
+\draw[figmuted,thick] (.35,1.6) ..controls (1.7,3.3) and (2.1,.4).. (4,2.4)--(4.65,3.08);
+\draw[fig blue,->] (0,0)--(4,2.4) node[midway,below right] {$r$};
+\draw[figred,thick,->] (1.1,0) arc(0:30.964:1.1) node[midway,right] {$\theta$};
+\fill (4,2.4) circle(1.2pt) node[above left] {$A$};
+\end{tikzpicture}
+\end{document}

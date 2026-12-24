@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \row/\label in {0/{x_1/A},-2.3/{x_2/A},-4.8/{(x_1+x_2)/A}}{
+ \draw[fig axis] (0,\row)--++(9.6,0) node[right] {$t$};
+ \draw[fig axis] (0,\row-1.12)--(0,\row+1.09) node[left]{$\label$};
+}
+\draw[fig guide](4.5,1)--(4.5,-6.46);
+\draw[figblue,thick]plot[domain=0:9,samples=721] (\x,{.77*cos(320*\x)});
+\draw[figred,thick]plot[domain=0:9,samples=721] (\x,{-2.3+.77*cos(360*\x)});
+\foreach\s in {-1,1}\draw[fig guide]plot[domain=0:9,samples=121](\x,{-4.8+\s*1.54*cos(20*\x)});
+\draw[figgold,thick]plot[domain=0:9,samples=721](\x,{-4.8+1.54*cos(20*\x)*cos(340*\x)});
+\draw[<->](0,-6.8)--(9,-6.8)node[midway,fill=white]{$T_{\mathrm{beat}}=1/(\nu_2-\nu_1)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[thick,rounded corners=8mm] (16,14) rectangle (64,45);
+\draw[line width=1.4mm,figblue](25,21)--(25,36)node[above]{A};
+\draw[line width=1.4mm,figgold](55,21)--(55,36)node[above]{K};
+\draw[fig red,->](27,56)node[above]{紫外光}--(54,32);
+\draw[fig blue,->](52,26)--(28,26)node[midway,above]{$e^-$};
+\draw[thick](25,28)--(1,28)--(1,0)--(30,0) (55,28)--(79,28)--(79,0)--(50,0);
+\draw[fill=white](1,13)circle(4)node{A};
+\draw[thick](1,0)--(1,-13)--(79,-13)--(79,0);
+\draw[fill=white](40,-13)circle(4)node{V};
+\draw[thick](30,-4)rectangle(50,4);
+\node at(40,0){可调电源};
+\node at (25,-6){$-$};\node at(55,-6){$+$};
+\node at (40,9){$U=V_{\rm A}-V_{\rm K}<0$};
+\end{tikzpicture}
+\end{document}

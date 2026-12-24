@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\fill[figblue!7](-3.68,0)rectangle(3.68,-2.62);
+\draw[thick](-3.68,0)--(3.68,0);
+\draw[fig guide](0,-2.62)--(0,2.31)node[above]{法线};
+\draw[fig axis](-3,2)node[above]{自然光}--(0,0);
+\draw[figblue,thick,->](0,0)--(3,2)node[above]{反射光（仅 $s$）};
+\draw[figred,thick,->](0,0)--(1.62,-2.43)node[right]{折射光};
+\foreach \x in {1.21,1.85,2.49}{
+ \filldraw[figblue,fill=white,thick](\x,{\x*2/3})circle(.088);\fill[figblue](\x,{\x*2/3})circle(.034);}
+\draw(90:.81)arc(90:146.31:.81)(33.69:.81)arc(33.69:90:.81)(270:.81)arc(270:303.69:.81);
+\node at(118.1:1.16){$i_B$};
+\node at(61.9:1.16){$i_B$};
+\node at(286.85:1.23){$r_B$};
+\draw(.27,.18)--(.45,-.09)--(.18,-.27);
+\node[right]at(-3.6,.33){空气 $n_1$};
+\node[right]at(-3.6,-.33){玻璃 $n_2$};
+\end{tikzpicture}
+\end{document}

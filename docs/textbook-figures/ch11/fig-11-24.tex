@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[line width=2pt](-3.81,-.92)--(-3.81,.92)node[above]{$M_1$}(-.92,3.35)--(.92,3.35)node[right]{$M_2$};
+\draw[figmuted,very thick](-.96,.96)--(.96,-.96)node[right]{$G_1$};
+\draw[figmuted,very thick](-.79,2.61)--(.79,1.03)node[right]{$G_2$};
+\draw[figink,thick,fill=figblue!8](-.8,-1.88)to[bend left=13](.8,-1.88)to[bend left=13](-.8,-1.88);
+\node[right]at(.85,-1.88){$L$};
+\draw[fig axis](0,-2.86)node[below]{$S$}--(0,-1.96);
+\draw[fig axis](0,-1.81)--(0,0);
+\draw[fig blue,->](0,0)--(-3.8,0)node[midway,below]{光路 1};
+\draw[fig blue,->](-3.8,.15)--(3.42,.15);
+\draw[fig red,->](0,0)--(0,3.35);
+\draw[fig red,->](.15,3.35)--(.15,-.15);
+\draw[fig red,->](.15,-.15)--(3.42,-.15);
+\node[right]at(.8,2.41){光路 2};
+\node[right]at(3.49,0){$E$};
+\draw[thick,<->](-4.86,0)--(-3.98,0)node[midway,above]{$V_1$};
+\draw[thick,<->](.72,3.57)--(.72,4.19)node[midway,right]{$V_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figmuted,fill=figgold!7,thick](0,0)circle(2.19);
+\draw[fill=figmuted!17,thick](0,0)circle(.66);
+\draw[fig axis](0,0)--(137:2.19)node[pos=.67,above right]{$R_1$};
+\draw[fig axis](0,0)--(-124:.66)node[below left]{$R_2$};
+\draw[figgold,thick,->](7:1.86)arc(7:69:1.86)node[right,midway]{$\omega$};
+\node[above] at (0,0){$O$};
+\draw[fig red,->](.79,0)--(1.99,0)node[midway,below]{$\mathbf v\times\mathbf B$};
+\draw[fig blue,->](1.14,0)--(1.14,.89)node[above]{$\mathbf v$};
+\foreach \a in {95,177,231,314}\node[text=figblue]at(\a:1.6){$\odot$};
+\fill[figink](2.17,-.16)rectangle(2.45,.16);
+\draw[thick](2.45,0)--(3.54,0)node[above]{$a$};
+\fill[figink](-.18,-.89)rectangle(.18,-.65);
+\draw[thick,preaction={draw=white,line width=3pt}](0,-.89)--(0,-1.52)--(3.54,-1.52)node[below]{$b$};
+\node at(3.24,1.48){$\odot~\mathbf B$};
+\node at(3.17,-.77){$V_a>V_b$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-3.7,0)--(3.8,0)node[right]{$\boldsymbol k$};
+\foreach \x in {-3.19,-2.04,-.89,.26,1.41,2.56}{
+ \filldraw[figred,fill=white,thick](\x,0)circle(.112);\fill[figred](\x,0)circle(.043);}
+\foreach \x in {-2.615,-.315,1.985}{\draw[figblue,thick,<->](\x,-.29)--(\x,.29);}
+\node at(0,-.91){垂直纸面的平均强度较大};
+\end{tikzpicture}
+\end{document}

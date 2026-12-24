@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,-27)--(0,30)node[above]{$y$};
+\draw[fig axis](-39,0)--(42,0)node[right]{$x$};
+\draw[fig blue,->](-39,0)--(0,0)node[midway,above]{入射光子 $\nu_0$};
+\draw[fig red,->](0,0)--(26,-22.517)node[right]{电子};
+\draw[fig blue,->](0,0)--(13,22.517)node[right]{光子 $\nu$};
+\draw[thick](12,0)arc(0:-40.893:12)node[midway,right]{$\varphi$};
+\draw[thick](12,0)arc(0:60:12)node[midway,right]{$\theta$};
+\end{tikzpicture}
+\end{document}

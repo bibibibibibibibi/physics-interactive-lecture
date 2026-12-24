@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(0,54)node[above]{$E/E_1(L)$};
+\foreach \x/\y/\s/\l in{10/3/L/3,52/12/{L/2}/12}{
+ \draw[fig blue](\x,\y)--++(25,0);
+ \draw[fig blue](\x,\y*4)--++(25,0);
+ \draw[fig red,<->](\x+12.5,\y)--(\x+12.5,4*\y)node[midway,right]{$\l$};
+ \node at(\x+12.5,-5){阱宽 $\s$};}
+\foreach \y in {1,4,16}{\draw[fig guide](0,3*\y)node[left]{$\y$}--(10,3*\y);}
+\draw[fig guide](35,12)--(52,12) (10,48)--(52,48);
+\draw(0,0)--(84,0);
+\end{tikzpicture}
+\end{document}

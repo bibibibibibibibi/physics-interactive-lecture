@@ -47,8 +47,9 @@ window.TextbookKnowledge = (function () {
     return content.id ? container : content;
   }
 
-  function attach(data, host) {
-    const blocks = Array.from(host.children); // renderer emits one wrapper per source block
+  function attach(data, host, original) {
+    // The enhanced edition interleaves examples and inquiry panels with the original blocks.
+    const blocks = original || Array.from(host.children);
     const header = document.querySelector('.tb-head');
     const back = document.getElementById('tb-concept-back');
     const status = document.getElementById('tb-concept-status');
@@ -108,9 +109,11 @@ window.TextbookKnowledge = (function () {
       clear();
       const id = fragmentId();
       if (!id) return;
+      const viaReview = new URLSearchParams(location.search).get('via') === 'review';
       back.href = graphUrl;
       back.textContent = '返回知识图谱';
-      back.hidden = false;
+      // A prerequisite opens beside the original question, without a map breadcrumb.
+      back.hidden = viaReview;
       let collection;
       try { collection = await concepts(); }
       catch {
@@ -137,6 +140,7 @@ window.TextbookKnowledge = (function () {
       const hit = hits[0];
       const container = blocks[hit.index];
       const target = renderedTarget(container, hit.source, concept.match);
+      target.closest('.rd-solution')?.dispatchEvent(new Event('reader-reveal'));
       active = target.id ? container : target;
       active.id = 'concept-' + id;
       addedTabIndex = !active.hasAttribute('tabindex') && active.tabIndex < 0;

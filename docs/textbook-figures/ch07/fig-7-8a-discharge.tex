@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \y in {-.77,-.38,...,.8}{
+ \node[text=figred] at (-1.77,\y){$+$};
+ \node[text=figblue] at (1.77,\y){$-$};}
+\draw[fig red] (-2,-1.04)--(-2,1.04)node[above]{$A$};
+\draw[fig blue] (2,-1.04)--(2,1.04)node[above]{$B$};
+
+\draw[thick](-2,0)--(-2.8,0)--(-2.8,1.98)--(2.8,1.98)--(2.8,0)--(2,0);
+\draw[fig red,->](-.95,1.98)--(.95,1.98)node[above,midway]{$I$};
+\draw[fig blue,->] (.95,1.41)--(-.95,1.41)node[below,midway]{电子};
+\draw[fig axis](-1.45,-.29)--(1.45,-.29)node[midway,above]{$\mathbf E$};
+\end{tikzpicture}
+\end{document}

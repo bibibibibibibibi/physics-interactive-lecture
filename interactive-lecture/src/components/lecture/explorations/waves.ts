@@ -1,0 +1,260 @@
+import type { Exploration } from './types'
+
+const { PI: pi, sin, cos, sqrt, hypot, asin } = Math
+const deg = pi / 180
+const square = (x: number) => x * x
+const sinc = (x: number) => Math.abs(x) < 1e-9 ? 1 : sin(x) / x
+
+// Steady-state displacement relative to static deflection. r = ω/ω₀.
+const response = (r: number, zeta: number) => 1 / hypot(1 - r * r, 2 * zeta * r)
+const refraction = (angle: number) => asin(sin(angle * deg) / 1.5)
+
+export const waves: Record<string, Exploration> = {
+  shm: {
+    question: '振子在同一位置经过两次，运动状态也相同吗？',
+    instruction: '把时间分别调到 0.5 s 和 1.5 s，比较曲线斜率。',
+    model: '理想弹簧振子　x = 4 cos(πt) cm',
+    x: '时间 / s', y: '位移 / cm', min: 0, max: 4, step: .05, start: .5,
+    fn: t => 4 * cos(pi * t),
+    explain: '两次都过平衡位置，斜率一负一正。还要知道速度，才能确定下一刻的运动。',
+  },
+  rotvec: {
+    question: '旋转矢量转过多少角度，水平投影才第一次为零？',
+    instruction: '从 0° 出发，比较 90° 和 270° 时竖直投影的符号。',
+    model: '半径 2 cm　从正横轴逆时针匀速转动',
+    x: '转角 / °', y: '投影 / cm', min: 0, max: 360, step: 5, start: 45,
+    fn: a => 2 * cos(a * deg), compare: a => 2 * sin(a * deg), legend: ['水平', '竖直'],
+    explain: '90° 时水平投影先过零，竖直投影为正。水平投影速度等于竖直投影乘以负角速度。',
+  },
+  pendulum: {
+    question: '把单摆的摆长加倍，周期会加倍吗？',
+    instruction: '依次比较 0.5 m、1 m 和 2 m 的周期。',
+    model: '小角度单摆　T = 2π√(ℓ/g)，g = 9.8 m/s²',
+    x: '摆长 / m', y: '周期 / s', min: .1, max: 2.5, step: .05, start: 1,
+    fn: l => 2 * pi * sqrt(l / 9.8),
+    explain: '周期与摆长的平方根成正比。要让周期加倍，需把摆长增至原来的四倍。',
+  },
+  energy: {
+    question: '振子从平衡位置移到振幅的一半，势能占总能量的一半吗？',
+    instruction: '让位移从零增至 10 cm，找到两条能量曲线的交点。',
+    model: '弹簧振子　k = 200 N/m，A = 10 cm',
+    x: '位移 / cm', y: '能量 / J', min: -10, max: 10, step: .1, start: 5,
+    fn: x => square(x / 10), compare: x => 1 - square(x / 10), legend: ['势能', '动能'],
+    explain: '总能量为 1 J。势能随位移的平方变化，在 ±7.07 cm 附近才和动能相等。',
+  },
+  compose: {
+    question: '两列同向同频振动反相时，合振幅一定为零吗？',
+    instruction: '把相位差调到 180°，比较等幅和不等幅两组。',
+    model: '同频同向　合振幅为两振幅矢量和的模',
+    x: '相位差 / °', y: '合振幅 / cm', min: 0, max: 360, step: 2, start: 120,
+    fn: a => 4 * Math.abs(cos(a * deg / 2)), compare: a => sqrt(5 + 4 * cos(a * deg)),
+    legend: ['2 和 2 cm', '2 和 1 cm'],
+    explain: '反相时振幅矢量方向相反，合振幅是两振幅差的绝对值。只有等幅时才为零。',
+  },
+  damping: {
+    question: '驱动力大小不变，为什么共振峰会变矮、向低频移动？',
+    instruction: '分别寻找两条位移响应曲线的峰值，和频率比 1 比较。',
+    model: '线性黏滞阻尼　稳态振幅除以静挠度',
+    x: '频率比 ω/ω₀', y: '振幅比', min: 0, max: 2, step: .01, start: .9,
+    fn: r => response(r, .1), compare: r => response(r, .3), legend: ['阻尼比 0.1', '阻尼比 0.3'],
+    explain: '阻尼力随速度增大。阻尼比 ζ 小于 1/√2 时，位移峰出现在频率比 √(1−2ζ²) 处。',
+  },
+  emosc: {
+    question: '电容器刚放完电时，理想 LC 电路的能量去了哪里？',
+    instruction: '从满电开始，找出第一次电场能为零的时刻。',
+    model: 'L = 10 mH，C = 1 μF，初始电压 10 V，电流为零',
+    x: '时间 / μs', y: '能量 / μJ', min: 0, max: 630, step: 1, start: 157,
+    fn: t => 50 * square(cos(t / 100)), compare: t => 50 * square(sin(t / 100)),
+    legend: ['电场能', '磁场能'],
+    explain: '约 157 μs 时，电荷第一次过零，电流的绝对值最大，50 μJ 能量全储存在磁场中。',
+  },
+  nonlinear: {
+    question: '线性近似会高估还是低估大摆角下的回复力矩？',
+    instruction: '比较 5° 和 90° 的两条曲线，再看 180° 的结果。',
+    model: '单摆　力矩除以 mgℓ，公式中的 θ 用弧度',
+    x: '偏角 / °', y: '约化力矩', min: 0, max: 180, step: 1, start: 90,
+    fn: a => -sin(a * deg), compare: a => -a * deg, legend: ['−sin θ', '近似 −θ'],
+    explain: '大角度下线性模型高估了力矩大小。在正上方重力作用线穿过支点，实际力矩为零。',
+  },
+  'kin10-1': {
+    question: '两种波在同一条理想弦上传播，频率加倍时波长如何变化？',
+    instruction: '把频率从 10 Hz 调到 20 Hz，分别算出频率与波长的乘积。',
+    model: '弦上小振幅横波　波速固定为 40 m/s',
+    x: '频率 / Hz', y: '波长 / m', min: 5, max: 40, step: .5, start: 10,
+    fn: f => 40 / f,
+    explain: '一个周期内相位向前推进一个波长。频率加倍，周期减半，波长也就减半。',
+  },
+  'kin10-2': {
+    question: '向右传播的余弦波，波峰从原点到达 1 m 处需要多久？',
+    instruction: '沿时间轴找到两处的相邻波峰，判断哪个质点滞后。',
+    model: '行波　y = 2 cos(πt − πx/2) cm，x 用 m，t 用 s',
+    x: '时间 / s', y: '位移 / cm', min: 0, max: 4, step: .05, start: .5,
+    fn: t => 2 * cos(pi * t), compare: t => 2 * sin(pi * t), legend: ['原点', 'x = 1 m'],
+    explain: '后一处滞后 0.5 s。保持相位不变，得到传播速度为 2 m/s，与读图结果一致。',
+  },
+  'kin10-3': {
+    question: '弦上简谐行波的波峰处，局部能量密度是最大还是最小？',
+    instruction: '比较相位为 0° 和 90° 时的位移与能量密度。',
+    model: '理想弦行波　y/A = cos φ，w/wₘₐₓ = sin²φ',
+    x: '相位 / °', y: '归一化量', min: 0, max: 360, step: 5, start: 90,
+    fn: a => cos(a * deg), compare: a => square(sin(a * deg)), legend: ['位移', '能量密度'],
+    explain: '波峰处横向速度和弦的斜率同时为零，动能与形变势能密度都为零。每周期有两次能量峰。',
+  },
+  'kin10-4': {
+    question: '给一个波源额外加上半个周期的延迟，原来的加强点会怎样？',
+    instruction: '比较波程差为 0、半波长和一波长时两组的合振幅。',
+    model: '两同频同向振动　各自到达观测点的振幅为 A',
+    x: '波程差 / λ', y: '合振幅 / A', min: 0, max: 2, step: .02, start: .5,
+    fn: d => 2 * Math.abs(cos(pi * d)), compare: d => 2 * Math.abs(sin(pi * d)),
+    legend: ['同相源', '反相源'],
+    explain: '延迟半周期使相位差再变 π。原来同相的两项变为反相，加强点和相消点互换。',
+  },
+  'kin10-5': {
+    question: '哪些点始终不动？两个相邻波节之间有几个波腹？',
+    instruction: '滑过整条弦，区分共同的零点和符号相反的极值。',
+    model: '两端固定的弦　第三谐波，最大振幅 2 cm',
+    x: '位置 x/L', y: '位移 / cm', min: 0, max: 1, step: .01, start: .5,
+    fn: x => 2 * sin(3 * pi * x), compare: x => -2 * sin(3 * pi * x),
+    legend: ['初始时刻', '半周期后'],
+    explain: '波节在 0、1/3、2/3 和 1 处，相邻波节之间有一个波腹。相邻两段弦反相振动。',
+  },
+  'kin10-6': {
+    marks: [10, 40, 70, 100, 130, 160],
+    question: '以相同速度相向靠近，移动声源和移动听者产生的音调一样吗？',
+    instruction: '分别由一方运动，比较接近速度为 10 和 100 m/s 时的频率。',
+    model: '静止空气　声速 340 m/s，声源频率 440 Hz',
+    x: '接近速度 / (m/s)', y: '接收频率 / Hz', min: 0, max: 170, step: 1, start: 100,
+    fn: v => 440 * 340 / (340 - v), compare: v => 440 * (1 + v / 340),
+    legend: ['声源动', '听者动'],
+    explain: '声源运动缩短前方波长，听者运动增加遇见波峰的速率。低速时两者近似相等。',
+  },
+  'opt11-1': {
+    question: '保持两束光的强度不变，转动一束的偏振方向能使条纹消失吗？',
+    instruction: '比较偏振方向相同和正交时，光强对相位差的依赖。',
+    model: '近轴等强相干光　无检偏器，单束光强 I₀',
+    x: '相位差 / °', y: '光强 / I₀', min: 0, max: 360, step: 5, start: 180,
+    fn: a => 2 + 2 * cos(a * deg), compare: () => 2, legend: ['同向', '正交'],
+    explain: '干涉项含两个电场振幅矢量的点积。正交时点积为零，直接探测到的总光强恒为 2I₀。',
+  },
+  'opt11-2': {
+    question: '在同一块屏上，红光和蓝光哪一种的明纹间距更大？',
+    instruction: '从中央明纹向右移动，分别找出第一级亮纹的位置。',
+    model: '等强窄双缝　缝距 0.5 mm，屏距 1 m，近轴',
+    x: '屏上位置 / mm', y: '相对光强', min: -2.6, max: 2.6, step: .02, start: .9,
+    fn: x => square(cos(pi * x / 1.3)), compare: x => square(cos(pi * x / .9)),
+    legend: ['650 nm', '450 nm'], colors: ['#b02625', '#194db2'],
+    explain: '明纹间距等于屏距乘波长再除以缝距。两者分别为 1.3 mm 和 0.9 mm，中央明纹重合。',
+  },
+  'opt11-3': {
+    question: '空气中的透明薄膜越来越厚，反射光会一直变亮吗？',
+    instruction: '从零厚度开始，找出第一次最强和随后第一次最弱反射。',
+    model: '无损对称膜　n = 1.5，600 nm 正入射，多束反射',
+    x: '膜厚 / nm', y: '反射率 / %', min: 0, max: 600, step: 2, start: 100,
+    fn: d => {
+      // Air–film–air. Surface reflectance = 0.04, Airy coefficient 4R/(1−R)².
+      const a = .16 / .96 ** 2 * square(sin(pi * d / 200))
+      return 100 * a / (1 + a)
+    },
+    explain: '两界面反射相差一次半波损失。膜厚 100 nm 时往返再增半波长，200 nm 时反射相消。',
+  },
+  'opt11-4': {
+    question: '牛顿环的相邻暗环，越向外间距越大还是越小？',
+    instruction: '对比第 1、4、9 环半径，再比较第 1、2 环和第 8、9 环的间距。',
+    model: '反射暗环　理想接触空气膜，R = 2 m，λ = 500 nm',
+    x: '暗环级次', y: '半径 / mm', min: 0, max: 12, step: 1, start: 4, discrete: true,
+    fn: k => sqrt(k),
+    explain: '近轴时半径的平方为 kRλ，半径只按级次的平方根增长。越靠外，暗环越密。',
+  },
+  'opt11-5': {
+    question: '同一束光通过两个不同大小的孔，何时可以忽略二次相位？',
+    instruction: '把观察距离加大，比较孔半径加倍后菲涅耳数的变化。',
+    model: '平面波　λ = 500 nm，菲涅耳数 F = a²/(λz)',
+    x: '传播距离 / m', y: '菲涅耳数', min: .2, max: 4, step: .1, start: 1,
+    fn: z => .08 / z, compare: z => .32 / z, legend: ['a = 0.2 mm', 'a = 0.4 mm'],
+    explain: '孔边与中心的二次相位差约为 πF。F 远小于 1 时可用远场近似，孔半径加倍需四倍距离。',
+  },
+  'opt11-6': {
+    question: '单缝加宽一倍，中央亮纹的宽度会怎样变？',
+    instruction: '找到中央两侧的第一个暗点，用两点位置差作为宽度。',
+    model: '夫琅禾费单缝　λ = 500 nm，焦距 1 m，近轴',
+    x: '焦面位置 / mm', y: '相对各自峰值', min: -6, max: 6, step: .05, start: 2,
+    fn: x => square(sinc(pi * x / 2)), compare: x => square(sinc(pi * x)),
+    legend: ['缝宽 0.25 mm', '缝宽 0.5 mm'],
+    explain: '第一暗纹位置约为 ±fλ/a。缝加宽一倍，中央亮纹从 4 mm 缩至 2 mm，峰值分别归一。',
+  },
+  'opt11-7': {
+    question: '两星的角距只有 1 角秒，理想圆孔望远镜需要多大口径？',
+    instruction: '找出最小分辨角降到 1 角秒附近所需的口径。',
+    model: '等亮非相干点源　瑞利判据，λ = 550 nm',
+    x: '口径 / cm', y: '分辨角 / 角秒', min: 5, max: 40, step: .1, start: 13.8,
+    fn: d => 1.22 * 550e-9 / (d / 100) * 3600 / deg,
+    explain: '按 1.22λ/D 得口径约 13.8 cm。实际观测还受像差和大气扰动限制。',
+  },
+  'opt11-8': {
+    question: '满足光栅方程的每一级都看得到吗？',
+    instruction: '逐级读出主极大的相对强度，找出第一对缺级。',
+    model: '正入射　光栅常数 d = 3b = 8λ，b 为缝宽',
+    x: '衍射级次', y: '相对中央强度', min: -7, max: 7, step: 1, start: 3, discrete: true,
+    fn: m => square(sinc(pi * m / 3)),
+    explain: '第 ±3 级主极大恰逢单缝第一暗纹，第 ±6 级也缺失。图中只取各级中心的强度。',
+  },
+  'opt11-9': {
+    question: '在两片正交的偏振片中间插入第三片，为什么反而能透光？',
+    instruction: '将中间片从平行于第一片转到平行于末片，找出最亮位置。',
+    model: '自然光过三片理想偏振片　转角从第一片轴起算',
+    x: '中间片角度 / °', y: '总透射率 / %', min: 0, max: 90, step: 1, start: 45,
+    fn: a => 50 * square(cos(a * deg) * sin(a * deg)),
+    explain: '首片透过一半光强，后两次投影再乘 cos²θ 和 sin²θ。45° 时透过入射光强的 1/8。',
+  },
+  'opt11-10': {
+    question: '自然光照到玻璃表面，在哪个角度反射光只剩 s 偏振？',
+    instruction: '移动入射角，寻找 p 分量反射率为零的位置。',
+    model: '空气至玻璃　n = 1.5，单界面菲涅耳反射率',
+    x: '入射角 / °', y: '反射率 / %', min: 0, max: 80, step: .1, start: 56.3,
+    fn: a => {
+      const c = cos(a * deg), t = cos(refraction(a))
+      return 100 * square((1.5 * c - t) / (1.5 * c + t))
+    },
+    compare: a => {
+      const c = cos(a * deg), t = cos(refraction(a))
+      return 100 * square((c - 1.5 * t) / (c + 1.5 * t))
+    },
+    legend: ['p 分量', 's 分量'],
+    explain: '约 56.3° 时 tan i = 1.5。此时反射线垂直于折射线，入射面内的 p 分量没有反射。',
+  },
+  'opt11-11': {
+    question: '沿哪个方向，方解石中两种本征波的相速度相等？',
+    instruction: '让晶体内部波矢从平行光轴转至垂直光轴，比较相折射率。',
+    model: '单轴晶体　nₒ = 1.658，nₑ = 1.486',
+    x: '波矢与光轴夹角 / °', y: '相折射率', min: 0, max: 90, step: 1, start: 45,
+    fn: a => 1 / hypot(cos(a * deg) / 1.658, sin(a * deg) / 1.486),
+    yRange: [1.48, 1.68], compare: () => 1.658, legend: ['e 波', 'o 波'],
+    explain: '沿光轴两者相等。垂直光轴时折射率差最大，但相速度不同不保证光束在空间分离。',
+  },
+  'opt11-12': {
+    question: '在正交偏振片间放一块波片，延迟多少时出射最亮？',
+    instruction: '逐一比较延迟四分之一波、半波和整波时的透射率。',
+    model: '理想波片　快轴与入射线偏振夹角 45°',
+    x: '光程差 / λ', y: '检偏后强度比', min: 0, max: 2, step: .025, start: .25,
+    fn: x => square(sin(pi * x)), compare: x => square(cos(pi * x)),
+    legend: ['正交', '平行'],
+    explain: '以波片入射光强为基准。半波片把偏振方向转过 90°，正交方向全透，平行方向消光。',
+  },
+  'opt11-13': {
+    question: '液晶盒把偏振方向转过 90°，像素一定变暗吗？',
+    instruction: '把出射线偏振的转角从 90° 调到 0°，比较两种检偏方式。',
+    model: '理想旋光模型　忽略损耗，以起偏后光强为基准',
+    x: '偏振转角 / °', y: '透射强度比', min: 0, max: 90, step: 1, start: 90,
+    fn: a => square(cos(a * deg)), compare: a => square(sin(a * deg)),
+    legend: ['平行双片', '正交双片'],
+    explain: '转过 90° 后，平行双片为暗、正交双片为亮。横轴是偏振转角，实际电压响应还受材料影响。',
+  },
+  'opt11-14': {
+    question: '照相机拍摄越来越近的物体，镜头到感光面的距离怎样变？',
+    instruction: '把物体从 60 cm 移向 12 cm，找到物距等于像距的位置。',
+    model: '近轴薄凸透镜　焦距 10 cm，实物在焦点外',
+    x: '物距 / cm', y: '距离 / cm', min: 12, max: 60, step: .5, start: 20,
+    fn: u => 10 * u / (u - 10), compare: u => u, legend: ['像距', '物距'],
+    explain: '物距和像距在两倍焦距处相等。物体再靠近焦点，像距增大，形成放大的倒立实像。',
+  },
+}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fill=figblue!8](-2.39,0)rectangle(2.39,-.34);
+\draw[figblue,thick,fill=figblue!8](0,3.2)++(225:3.2)arc(225:315:3.2)--(2.26274,1.47)--(-2.26274,1.47)--cycle;
+\draw[fig guide](0,3.2)--(0,0)node[below]{$O$};
+\draw[fig axis](0,3.2)node[above]{球心}--(1.45,.35)node[midway,above right]{$R$};
+\draw[fig guide](1.45,.347)--(2.93,.347);
+\draw[<->,>={Stealth[length=1.1mm]}](2.63,.347)--(2.63,0)node[midway,right]{$d$};
+\draw[fig guide](1.45,.347)--(1.45,-.86)(0,0)--(0,-.86)(2.38,0)--(2.9,0);
+\draw[<->](0,-.67)--(1.45,-.67)node[midway,below]{$r$};
+\fill(1.45,.347)circle(1.6pt)(0,0)circle(1.6pt);
+\node at(0,-1.64){(a) 空气膜截面};
+\begin{scope}[shift={(5.56,1.08)}]
+\foreach \k in {1,...,10}{\draw[figblue,thick](0,0)circle({.64*sqrt(\k)});}
+\fill(0,0)circle(2.4pt);
+\node at(0,-2.72){(b) 反射暗环};
+\end{scope}
+\end{tikzpicture}
+\end{document}

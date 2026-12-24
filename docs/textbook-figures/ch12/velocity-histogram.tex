@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(92,0) node[right]{$v$};
+\draw[fig axis] (0,0)--(0,42) node[above]{$\Delta N/(N\,\Delta v)$};
+\foreach \i/\v in {0/1,1/5,2/13,3/23,4/32,5/31,6/23,7/16,8/10,9/6,10/3,11/1}{
+ \draw[figblue,fill=figblue!9] (7*\i,0) rectangle (7*\i+7,\v);
+}
+\filldraw[figred,fill=figred!26] (42,0) rectangle (49,23);
+\draw[figred,<-] (46,18)--(61,30) node[right,align=left] {面积 $=\Delta N/N$};
+\draw[<->] (42,-3)--(49,-3);
+\node[below] at (45.5,-3){$\Delta v$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{document}

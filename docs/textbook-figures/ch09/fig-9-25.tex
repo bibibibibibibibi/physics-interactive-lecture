@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-.2,0)--(8.55,0)node[right]{$t/T$};
+\draw[fig axis](0,-1.92)--(0,2.09)node[above]{$x/A$};
+\foreach \s in {-1,1}{
+ \draw[figred,dashed,thick]plot[domain=0:8,samples=121](\x,{\s*1.7*exp(-.16*\x)});
+ \node[left] at(0,1.7*\s){$\s$};
+}
+\draw[figblue,very thick]plot[domain=0:8,samples=481](\x,{1.7*exp(-.16*\x)*cos(180*\x)});
+\foreach \i in {1,...,4}\node[below]at(2*\i,0){$\i$};
+\node[figred] at(5.4,1.53){$+e^{-\delta t}$};
+\end{tikzpicture}
+\end{document}

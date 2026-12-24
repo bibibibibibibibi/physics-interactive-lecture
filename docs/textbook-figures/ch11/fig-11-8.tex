@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-3.85,0)--(4.15,0)node[right]{$\Delta r/\lambda$};
+\draw[fig axis](-3.85,0)--(-3.85,3.12)node[above]{$I$};
+\foreach \i in {-3,...,3}{\node[below]at(1.16*\i,0){$\i$};}
+\foreach \v in {2,4}{\draw[fig guide](-3.85,.62*\v)node[left]{$\v I_0$}--(3.85,.62*\v);}
+\draw[fig blue]plot[samples=421,domain=-3.3:3.3]({1.16*\x},{2.48*cos(180*\x)^2});
+\draw[figred,dashed,thick](-3.8,1.24)--(3.85,1.24);
+\draw[fig red,dashed](1.12,3)--(1.74,3)node[right]{完全不相干};
+\end{tikzpicture}
+\end{document}

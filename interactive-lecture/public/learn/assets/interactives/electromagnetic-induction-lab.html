@@ -695,7 +695,7 @@ window.addEventListener('load',()=>{
   const M=0.02,G=9.8,LEN=2.2,SCALE=185,TOP=60,HOME_Y=6,T_SLOW=0.35; // 慢放演示
   const MATS={plastic:{k:0,name:'塑料管'},copper:{k:0.15,name:'完整铜管'},slit:{k:0,name:'开缝铜管'}};
   const X={plastic:180,copper:410,slit:640};
-  const S={paused:false,mat:'copper',running:false,done:false,t:0,y:0,v:0,drag:false,home:true,mx:X.copper,my:HOME_Y};
+  const S={paused:false,mat:'copper',running:false,done:false,t:0,y:0,v:0,endTime:0,drag:false,home:true,mx:X.copper,my:HOME_Y};
   const vt=k=>k>0?M*G/k:Infinity, tau=k=>k>0?M/k:0;
   /* ---------- SVG：立体管壁、内腔与材质差异 ---------- */
   const defsT=E('defs',{},svg);
@@ -799,7 +799,7 @@ window.addEventListener('load',()=>{
   window.addEventListener('pointerup',magUp);window.addEventListener('mouseup',magUp);
   function goHome(){S.running=false;S.done=false;S.t=0;S.y=0;S.v=0;S.home=true;S.mx=X[S.mat];S.my=HOME_Y;syncMatBtns();pV.reset();prepareSpeedPlot(MATS[S.mat].k);drawEnergy(M*G*(LEN-0.33),0,0);syncStats();}
   function dropIn(mat){
-    S.mat=mat;syncMatBtns();
+    S.mat=mat;S.endTime=expectedDropTime(MATS[mat].k);syncMatBtns();
     S.running=true;S.done=false;S.home=false;S.t=0;S.y=0;S.v=0;
     S.mx=X[mat];S.my=HOME_Y;pV.reset();prepareSpeedPlot(MATS[mat].k);
     updateInfo();
@@ -828,12 +828,13 @@ window.addEventListener('load',()=>{
   function update(dt){
     const k=MATS[S.mat].k;
     if(S.running&&!S.done){
-      S.t+=dt*T_SLOW;
+      // End at physical impact, not at the following animation frame.
+      S.t=Math.min(S.endTime,S.t+dt*T_SLOW);
       const t=S.t;
       if(k>0){const T=tau(k),V=vt(k);S.v=V*(1-Math.exp(-t/T));S.y=V*t-V*T*(1-Math.exp(-t/T));}
       else{S.v=G*t;S.y=0.5*G*t*t;}
       const yMax=LEN-0.33;
-      if(S.y>=yMax){S.y=yMax;S.done=true;S.running=false;} // 保留触底瞬间速度，不人为跳到 vₜ
+      if(S.t>=S.endTime){S.y=yMax;S.done=true;S.running=false;} // 保留触底瞬间速度，不人为跳到 vₜ
       S.mx=X[S.mat];S.my=TOP+S.y*SCALE;
       pV.push(S.t,S.v);
     }

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-4.71,0)--(-.48,0);
+\draw[fig axis](.48,0)--(4.71,0);
+\draw[thick,fill=figblue!7](-.45,-1.03)rectangle(.45,1.03);
+\draw[figink,very thick,<->](0,-.72)--(0,.72);
+\foreach \x in {-4.22,-3.18,-2.14,-1.1}{
+ \draw[figblue,thick,<->](\x,-.44)--(\x,.44);
+ \draw[figblue,thick,<->](-\x,-.44)--(-\x,.44);}
+\foreach \x in {-3.7,-2.66,-1.62}{
+ \filldraw[figred,fill=white,thick](\x,0)circle(.086);\fill[figred](\x,0)circle(.032);}
+\node at(-2.7,1.04){自然光};\node at(2.7,1.04){线偏振光};
+\node at(-2.7,-1.07){$I_{\rm in}$};\node at(2.7,-1.07){$I_{\rm in}/2$};
+\node at(0,-1.36){理想起偏器};
+\end{tikzpicture}
+\end{document}

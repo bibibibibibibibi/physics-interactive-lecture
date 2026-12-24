@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig guide](-16,0)--(58,0);
+\foreach \x in{0,30}{
+ \fill[figink](\x,0)circle(.9);
+ \draw[figmuted,thick](\x-27,12.59)--(\x+25,-11.66);
+ \draw[fig blue,->](\x,37)--(\x,1);
+ \draw[fig red,->](\x,0)--++(40:43);
+ \draw[fig guide](\x,0)--++(65:39);}
+\draw[<->](0,-18)--(30,-18)node[midway,fill=white]{$d$};
+\draw[fig guide](0,0)--(0,-20) (30,0)--(30,-20);
+\draw[<->](0,0)--(65:12.679); \draw[thin](-9,13)node[left]{$D$}--(65:7);
+\draw[thick](30,15)arc(90:40:15)node[pos=.52,above right]{$\theta$};
+\node[above]at(0,38){入射};
+\node[right]at(63,28){出射};
+\node at(54,-18){$D=d\sin(\theta/2)$};
+\end{tikzpicture}
+\end{document}

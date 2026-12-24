@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Two illustrative choices with common positive Q_1 and R_2 = 2 R_1.
+% y = V/V_* and x = r/R_1. The drop V(R_1)-V(R_2) is the same in both cases.
+\begin{tikzpicture}[x=1.82cm,y=2.35cm]
+  \draw[fig axis] (0,-.04) -- (0,1.82) node[above] {$V/V_*$};
+  \draw[fig axis] (0,0) -- (4.92,0) node[below] {$r$};
+  \node[below left] at (0,0) {$0$};
+  \node[above] at (2.89,1.82) {例取 $R_2=2R_1,\quad V_*=k_{\rm e} Q_1/R_1>0$};
+  \draw[fig guide] (1,1.5) -- (1,0) node[below] {$R_1$};
+  \draw[fig guide] (0,1) node[left] {$1$} -- (2,1) -- (2,0) node[below] {$R_2$};
+  \node[left] at (0,1.5) {$\tfrac32$};
+  \node[left] at (0,.5) {$\tfrac12$};
+  \draw[fig blue] (0,1.5) -- (1,1.5);
+  \draw[fig blue] plot[domain=1:2,samples=52,smooth] (\x,{1/\x+.5});
+  \draw[fig blue] plot[domain=2:4.6,samples=72,smooth] (\x,{2/\x});
+  \draw[fig red] (0,.5) -- (1,.5);
+  \draw[fig red] plot[domain=1:2,samples=52,smooth] (\x,{1/\x-.5});
+  \draw[fig red] (2,0) -- (4.6,0);
+  \foreach \x/\y in {1/1.5,2/1}
+    \fill[figblue] (\x,\y) circle[radius=1.7pt];
+  \foreach \x/\y in {1/.5,2/0}
+    \fill[figred] (\x,\y) circle[radius=1.7pt];
+  \node[above,text=figblue] at (3.28,.8) {$Q_2=Q_1$};
+  \node[above,text=figred] at (3.28,.02) {$Q_2=-Q_1$};
+\end{tikzpicture}
+\end{document}

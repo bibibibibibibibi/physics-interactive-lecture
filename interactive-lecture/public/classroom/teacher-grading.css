@@ -6,6 +6,9 @@
 }
 .grading-roster [hidden] { display: none !important; }
 .grading-roster .grade-roster-header { align-items: center; }
+.grade-draft-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#f2f6fc;border-radius:12px;}
+.grade-draft-tools small {flex:1 1 240px;}
+.grade-draft-tools button:disabled {opacity:.65;}
 .grade-intake-progress {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 10px 24px; padding: 16px 18px; border: 1px solid var(--line);
@@ -89,7 +92,51 @@
   background: var(--card); border-color: var(--line); color: var(--green-dark);
 }
 .grading-editor :is(input,textarea,button,select) { scroll-margin-bottom: 120px; }
+.grade-modes { padding: 3px; border: 1px solid var(--line); border-radius: 10px; }
+.grade-question-area, .grade-question-papers, .grade-comment-field,
+.grade-question-navigation, .grade-question-switch, .grade-feedback-tools, .grade-phrases {
+  min-width: 0;
+}
+.grade-question-area { scroll-margin-block-start: 84px; }
+.grade-question-navigation {
+  position: sticky; top: 8px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 8px 16px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 3px 12px #1c302110;
+}
+.grade-question-switch { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+.grade-question-switch select { width: 100%; min-width: 0; }
+.grade-question-progress, .grade-paper-progress { font-size: 14px; font-variant-numeric: tabular-nums; }
+.grade-question-progress { color: var(--grade-accent); font-weight: 650; }
+.grade-question-intro, .grade-question-paper {
+  padding: clamp(10px, 2.3cqw, 20px); border: 1px solid var(--line); border-radius: 12px;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.grade-question-intro { background: var(--grade-tint); }
+.grade-question-paper { scroll-margin-block-start: 122px; }
+.grade-question-paper .grade-answer { padding: 10px 14px; border-inline-start: 3px solid var(--grade-accent); }
+.grade-question-paper .grade-open-paper:disabled { opacity: .56; cursor: not-allowed; }
+.grade-question-paper .grade-open-paper:enabled { color: var(--grade-accent); border-color: currentColor; }
+.grade-question-paper :is(input, textarea, button) { scroll-margin-block-start: 136px; }
+.grade-comment-field .grade-feedback-tools { margin-top: 4px; padding: 0; border: 0; background: transparent; }
+.grade-feedback-tools > summary { width: fit-content; color: var(--grade-accent); font-size: 14px; padding-block: 6px; }
+.grade-feedback-tools [role="status"]:empty { display: none; }
+.grade-feedback-tools .muted { font-size: 13px; }
+.grade-feedback-tools > .stack, .grade-phrases { display: grid; gap: 6px; }
+.grade-phrase-row { display: flex; align-items: center; gap: 8px; }
+.grade-phrase {
+  flex: 1 1 auto; text-align: left; border: 1px solid var(--line); color: var(--ink);
+  background: var(--card); padding: 8px 10px; border-radius: 7px; overflow-wrap: anywhere; font-size: 14px;
+}
+.grade-phrase:hover { background: var(--grade-tint); border-color: var(--grade-accent); }
+.grade-phrase-row .text-button { flex: none; }
 @container (max-width: 540px) {
+  .grade-question-navigation { top: 0; gap: 4px; padding: 8px; }
+  .grade-question-switch { width: 100%; gap: 4px; }
+  .grade-question-switch .secondary { padding-inline: 7px; white-space: nowrap; }
+  .grade-question-switch select { padding-inline: 5px; font-size: 14px; }
+  .grade-question-progress { font-size: 13px; }
+  .grade-feedback-tools > summary, .grade-phrase { min-height: 44px; }
+  .grade-question-paper .grade-answer { padding-inline: 8px; }
   .grade-roster-controls { display: grid; }
   .grade-filters { column-gap: 2px; }
   .grade-filters button { min-height: 44px; padding-inline: 7px; }

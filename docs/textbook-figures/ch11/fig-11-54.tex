@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \i/\a/\power/\level in {0/0/1/0,1/45/{1/2}/45,2/90/0/100}{
+ \begin{scope}[shift={({3.07*\i},0)}]
+ \filldraw[fill=figink!\level](-.88,-.74)rectangle(.88,.74);
+ \draw[figblue,very thick,<->](-1.17,-.62)--(-1.17,.62)node[above]{$A$};
+ \begin{scope}[shift={(0,1.54)}]
+  \draw[figred,very thick,<->]({90+\a}:.59)--({270+\a}:.59);
+  \node at(.92,0){$B$};
+ \end{scope}
+ \node at(0,-1.15){$\a^\circ$};
+ \node at(0,-1.74){$I/I_0=\power$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

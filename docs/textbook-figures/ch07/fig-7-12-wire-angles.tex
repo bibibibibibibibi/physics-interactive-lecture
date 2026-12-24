@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fig axis](0,-2.12)--(0,2.83)node[above]{$z$};
+\draw[fig axis](0,0)--(4.5,0)node[right]{$y$};
+\draw[fig red](0,-1.86)--(0,2.14);
+\foreach \z/\a/\n/\t in {-1.86/25.55/C/1,2.14/-28.75/D/2}{
+ \draw[fig guide](0,\z)--(3.9,0);
+ \draw(0,{\z+.54})arc(90:\a:.54)node[pos=.51,right]{$\theta_\t$};
+ \fill(0,\z)circle(1.7pt)node[left]{$\n$};}
+\draw (0,.88)--(3.9,0)node[midway,above]{$r$};
+\draw[fig blue,->](0,.88)--(0,1.64)node[left,midway]{$I\,\mathrm dz$};
+\draw(0,1.41)arc(90:-12.71:.53)node[midway,right]{$\theta$};
+\draw[fig axis] (0,-1.51)--(0,-.48)node[midway,left]{$I$};
+\node at (1.52,-.28){$r_0$};
+\node[below left]at(0,0){$O$};
+\node[fill=white,font=\large] at (3.9,0){$\otimes$};
+\node[below right]at(3.9,-.1){$P$};
+\node at (3.24,-1.95){$\otimes~\mathrm d\mathbf B$ 沿 $-x$};
+\end{tikzpicture}
+\end{document}

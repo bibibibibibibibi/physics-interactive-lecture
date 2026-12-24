@@ -14,15 +14,21 @@ window.Sims['projectile'] = (function () {
   var G = 9.8;
   var XMAX = 260, YMAX = 135;          /* 固定坐标窗（m） */
   var W = 640, H = 400;
-  var padL = 52, padR = 14, padT = 18, padB = 40;
+  // Same pixels per metre on both axes. The drag arrow is tangent at launch.
+  var padL = 52, padR = 14, padB = 40;
+  var padT = H - padB - (W - padL - padR) * YMAX / XMAX;
 
   function init(hosts) {
     var canvasHost = hosts.canvasHost, panel = hosts.panelHost;
     var canvas = document.createElement('canvas');
     canvas.className = 'sim-canvas';
-    canvas.width = W; canvas.height = H;
+    var scale = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W*scale); canvas.height = Math.round(H*scale);
+    canvas.style.width='100%'; canvas.style.height='auto';
+    canvas.setAttribute('aria-label','抛体的水平位置和竖直高度，横纵坐标单位均为米');
     canvasHost.appendChild(canvas);
     var g = canvas.getContext('2d');
+    g.scale(canvas.width/W,canvas.height/H);
 
     var state = { v0: 40, angle: 45 };
     var ghosts = [];                     /* 叠加对比轨迹 [{v0, angle, color}] */
@@ -104,12 +110,12 @@ window.Sims['projectile'] = (function () {
       g.lineTo(x1 - ah * Math.cos(a + 0.42), y1 + ah * Math.sin(a + 0.42));
       g.closePath(); g.fill();
       g.font = '12px sans-serif'; g.textAlign = 'left';
-      g.fillText('v₀', x1 + 8, y1 - 4);
+      g.fillText('v₀', state.angle > 68 ? x1 + 8 : x1 - 8, y1 - 12);
       /* 抛射角弧线 */
       g.strokeStyle = '#64748B'; g.lineWidth = 1.2;
       g.beginPath(); g.arc(x0, y0, 30, -a, 0); g.stroke();
       g.fillStyle = '#64748B';
-      g.fillText('α', x0 + 36 * Math.cos(a / 2) + 4, y0 - 36 * Math.sin(a / 2) + 4);
+      g.fillText('α', x0 + 36 * Math.cos(a / 2) + 4, y0 - Math.max(11, 36 * Math.sin(a / 2)) + 4);
     }
 
     function drawFlight() {
@@ -136,13 +142,13 @@ window.Sims['projectile'] = (function () {
         g.strokeStyle = '#DC2626'; g.setLineDash([4, 4]);
         g.beginPath(); g.moveTo(X(xA), Y(0)); g.lineTo(X(xA), Y(Hm)); g.stroke(); g.setLineDash([]);
         g.fillStyle = '#DC2626';
-        g.fillText('H = ' + Hm.toFixed(1) + ' m', X(xA) + 6, Y(Hm) + 14);
+        g.fillText('H = ' + Hm.toFixed(1) + ' m', X(0) + 260, 26);
       }
       if (t >= T) {
         var d0 = state.v0 * state.v0 * Math.sin(2 * a) / G;
         g.fillStyle = '#DC2626';
         g.fillText('d₀ = ' + d0.toFixed(1) + ' m，T = ' + T.toFixed(2) + ' s',
-                   Math.min(X(d0) - 150, X(XMAX) - 160), Y(0) - 10);
+                   X(XMAX) - 205, 26);
       }
     }
 
@@ -151,10 +157,8 @@ window.Sims['projectile'] = (function () {
       drawAxes();
       /* 常驻参考系：同 v₀ 的 45° 参考轨迹 */
       drawTraj(traj(state.v0, 45), '#CBD5E1', [6, 5]);
-      g.fillStyle = '#94A3B8'; g.font = '11px sans-serif'; g.textAlign = 'left';
-      var ref = traj(state.v0, 45);
-      var apex = ref[Math.floor(ref.length / 2)];
-      g.fillText('45° 参考（同 v₀ 射程最大）', X(apex[0]) + 8, Y(apex[1]) - 6);
+      g.fillStyle = '#50617C'; g.font = '12px sans-serif'; g.textAlign = 'left';
+      g.fillText('灰虚线为同初速下 45° 的最远射程轨迹', X(0), 26);
       /* 叠加对比轨迹 */
       ghosts.forEach(function (gh, i) {
         drawTraj(traj(gh.v0, gh.angle), GHOST_COLORS[i % GHOST_COLORS.length], [3, 3]);
@@ -234,10 +238,14 @@ window.Sims['projectile'] = (function () {
       panel.querySelector('#pj-angle-val').textContent = state.angle;
       stopAnim(); flying = null; draw();
     }
-    canvas.addEventListener('mousedown', function (e) { if (arrowHit(e)) { dragging = true; } });
-    canvas.addEventListener('mousemove', function (e) { if (dragging) dragTo(e); });
-    canvas.addEventListener('mouseup', function () { dragging = false; });
-    canvas.addEventListener('mouseleave', function () { dragging = false; });
+    canvas.style.touchAction='none';
+    canvas.addEventListener('pointerdown', function (e) {
+      if (arrowHit(e) && !dragging) { dragging = true; canvas.setPointerCapture(e.pointerId); }
+    });
+    canvas.addEventListener('pointermove', function (e) { if (dragging && canvas.hasPointerCapture(e.pointerId)) dragTo(e); });
+    canvas.addEventListener('lostpointercapture', function () { dragging = false; });
+    panel.querySelector('#pj-v0').setAttribute('aria-label','初速度，米每秒');
+    panel.querySelector('#pj-angle').setAttribute('aria-label','抛射角，度');
 
     draw();
   }

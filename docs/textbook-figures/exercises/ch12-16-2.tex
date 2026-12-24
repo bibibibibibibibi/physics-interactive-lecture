@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% x = v/(1000 m/s), y = 1000 f(v). Both densities integrate to one.
+\begin{tikzpicture}[x=1.8cm,y=2.45cm]
+  \draw[fig axis] (0,0) -- (5.7,0) node[below left] {$v/(\mathrm{m\,s^{-1}})$};
+  \draw[fig axis] (0,0) -- (0,1.95) node[above right] {$f(v)/(10^{-3}\,\mathrm{s\,m^{-1}})$};
+  \node[below left] at (0,0) {$0$};
+  \draw[fig guide] (2,0) node[below] {$2000$} -- (2,{2/sqrt(pi)*exp(-1)});
+  \draw[fig blue] plot[domain=0:1.8,samples=145,smooth] (\x,{8/sqrt(pi)*(2*\x)^2*exp(-(2*\x)^2)});
+  \draw[fig red] plot[domain=0:5.38,samples=160,smooth] (\x,{2/sqrt(pi)*(\x/2)^2*exp(-(\x/2)^2)});
+  \node[above] at (.5,{8/sqrt(pi)*exp(-1)}) {I};
+  \node[above] at (2,{2/sqrt(pi)*exp(-1)}) {II};
+\end{tikzpicture}
+\end{document}

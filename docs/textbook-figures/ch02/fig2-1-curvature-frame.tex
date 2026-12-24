@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% At x=1 on y=x^2/2, the centre of curvature is (-1,2.5).
+\coordinate (A) at (1,.5);
+\draw[fig axis] (-2,-.35) node[below left] {$O$} -- (3.15,-.35) node[right] {$x$};
+\draw[fig axis] (-2,-.35)--(-2,3.2) node[above] {$y$};
+\draw[thick] plot[domain=-1.68:2.46,samples=100] (\x,{.5*\x*\x});
+\draw[fig guide] (A)--(-1,2.5) node[pos=.8,above right] {$\rho$};
+\draw[fig guide] (-.2,1.7)--(1.28,3.18)--(2.48,1.98);
+\draw[fig blue,->] (A)--(-.2,1.7) node[left] {$\mathbf a_{\mathrm n}$};
+\draw[fig blue,->] (A)--(2.48,1.98) node[right] {$\mathbf a_{\mathrm t}$};
+\draw[fig red,->] (A)--(1.28,3.18) node[above] {$\mathbf a$};
+\draw (A)++(45:.22)--++(135:.22)--++(225:.22);
+\fill (A) circle(1.2pt) node[below right] {$A$} (-1,2.5) circle(1.25pt) node[above] {$C$};
+\end{tikzpicture}
+\end{document}

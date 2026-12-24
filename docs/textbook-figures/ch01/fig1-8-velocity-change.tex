@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% The two velocities are drawn to the same scale in both panels.
+\coordinate (A) at (.5,.69); \coordinate (B) at (2.5,2.25);
+\draw[thick] plot[domain=0:3.85,samples=60] (\x,{1.5*\x-.24*\x*\x});
+\draw[fig blue,->] (A)--++(1.3,1.638) node[above left] {$\mathbf v_1$};
+\draw[fig red,->] (B)--++(1.8,.54) node[above] {$\mathbf v_2$};
+\fill (A) circle(1pt) node[right] {$A$} (B) circle(1pt) node[below] {$B$};
+\begin{scope}[shift={(5.35,.5)}]
+\draw[fig blue,->] (0,0)--(1.3,1.638) node[midway,left] {$\mathbf v_1$};
+\draw[fig red,->] (0,0)--(1.8,.54) node[midway,below] {$\mathbf v_2$};
+\draw[very thick,figgold,->] (1.3,1.638)--(1.8,.54) node[midway,right] {$\Delta\mathbf v$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

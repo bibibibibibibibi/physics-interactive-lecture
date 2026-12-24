@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig guide](-.32,0)--(3.17,0)node[right]{$e$ 轴};
+\draw[fig guide](0,-.32)--(0,2.74)node[above]{$o$ 轴};
+\draw[figblue,very thick,->](0,0)--(2.5,1.74)node[above right]{$A$};
+\draw[figred,very thick,->](0,0)--(2.5,0)node[below,midway]{$A_{\rm e}$};
+\draw[figgold,very thick,->](0,0)--(0,1.74)node[left,midway]{$A_{\rm o}$};
+\draw[fig guide](0,1.74)--(2.5,1.74)--(2.5,0);
+\draw(.94,0)arc(0:34.837:.94);
+\node at(17.42:1.29){$\alpha$};
+\node at(1.13,-.99){正视晶片};
+\draw[fill=figblue!8](5.26,-.1)rectangle(6.55,2.27);
+\draw[fig axis](4.14,1.09)--(7.84,1.09)node[right]{$\boldsymbol k$};
+\draw[<->](5.26,-.44)--(6.55,-.44)node[midway,fill=white]{$d$};
+\node at(5.91,-.99){侧视晶片};
+\end{tikzpicture}
+\end{document}

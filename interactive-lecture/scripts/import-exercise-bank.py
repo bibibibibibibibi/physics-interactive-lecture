@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import question stems and reviewed illustrations from the supplied Word files.
+"""Stage stems and illustrations from Word for comparison with the edited bank.
 
 The Word sources interleave exercises and worked solutions. Only paragraphs
 before the solution marker are eligible for automatic import. The audited
@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 LECTURE = Path(__file__).resolve().parents[1]
+IMPORT_DIR = LECTURE.parent / "work" / "classroom" / "exercise-import"
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
     "m": "http://schemas.openxmlformats.org/officeDocument/2006/math",
@@ -659,8 +660,10 @@ def import_document(metadata, source_dir, media_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, default=LECTURE.parent / "习题")
-    parser.add_argument("--out-dir", type=Path, default=LECTURE / "server")
+    parser.add_argument("--out-dir", type=Path, default=IMPORT_DIR)
     args = parser.parse_args()
+    if args.out_dir.resolve() == (LECTURE / "server").resolve():
+        parser.error("导入结果需与校订题库核对，请使用默认暂存目录或另选 --out-dir。")
     metadata = json.loads((LECTURE / "server" / "exercises.json").read_text(encoding="utf-8"))
     media_dir = args.out_dir / "exercise-media"
     media_dir.mkdir(parents=True, exist_ok=True)
@@ -672,7 +675,7 @@ def main():
     (args.out_dir / "exercise-bank.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"共 {len(results)} 题")
+    print(f"共 {len(results)} 题，已暂存至 {args.out_dir}，请与校订题库核对。")
 
 
 if __name__ == "__main__":

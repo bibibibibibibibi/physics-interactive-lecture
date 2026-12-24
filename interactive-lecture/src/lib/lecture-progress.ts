@@ -22,6 +22,16 @@ export function saveLecturePosition(lessonId: string, page: number, total: numbe
   } catch { /* Browser storage is optional for playback. */ }
 }
 
+// Browser Back and a reload should restore this entry's page, independently of
+// the most recent visit saved in another tab. Use the existing page deep link.
+export function bookmarkLecturePage(page: number) {
+  const url = new URL(location.href)
+  if (url.searchParams.get('derive') === String(page)) return
+  url.searchParams.set('derive', String(page))
+  try { history.replaceState(history.state, '', url) }
+  catch { /* Some embedded browsers disallow changing the address. */ }
+}
+
 export function readRecentLecture() {
   let latest: ({ lessonId: string } & LecturePosition) | null = null
   try {

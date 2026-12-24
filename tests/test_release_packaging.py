@@ -14,6 +14,21 @@ checker = runpy.run_path(str(REPO / "interactive-lecture/scripts/check-release.p
 
 
 class ReleasePackagingTest(unittest.TestCase):
+    def test_module_dependencies_ignore_export_labels_and_read_reexports(self):
+        source = """
+            block('handbook-export',
+              note('Export a handbook'))
+            item({className:"presenter-export",children:"Export"});
+            import "./side-effect.js";
+            import player, { render } from "./player.js";
+            export { render } from "./render.js";
+            export * from "./shared.js";
+            const lesson = import("./lesson.js");
+        """
+        self.assertEqual(checker["IMPORT"].findall(source), [
+            "./side-effect.js", "./player.js", "./render.js", "./shared.js", "./lesson.js",
+        ])
+
     def test_unreferenced_copyright_and_licenses_are_archived(self):
         root = make_test_directory("release-notices-")
         for name in pack["LEGAL_FILES"]:

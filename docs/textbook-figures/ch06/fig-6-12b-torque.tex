@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \y in {-1.52,0,1.52}\draw[figblue!55,thick,->] (-2.77,\y)--(2.77,\y);
+\node at (3.04,1.52){$\mathbf E$};
+\draw[fig axis](-.82,-.83)--(.578,.585)node[midway,above left]{$\mathbf p$};
+\draw[fig red,->] (.82,.83)--(2.6,.83)node[above,midway]{$\mathbf F_+$};
+\draw[fig blue,->] (-.82,-.83)--(-2.6,-.83)node[below,midway]{$\mathbf F_-$};
+\node[fill=figblue,text=white,circle] at (-.82,-.83){$-q$};
+\node[fill=figred,text=white,circle] at (.82,.83){$+q$};
+\draw[figgold,thick,->] (-.9,.26)arc(164:92:.94);
+\end{tikzpicture}
+\end{document}

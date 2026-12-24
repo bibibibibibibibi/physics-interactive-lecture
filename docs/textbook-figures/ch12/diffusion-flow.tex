@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[figblue!6] (0,0) rectangle (43,30);\fill[figred!9] (43,0) rectangle (86,30);
+\draw[fig axis] (-2,0)--(92,0) node[right]{$x$};
+\draw[thick] (43,0)--(43,30) node[above]{$\Delta S$};
+\node at (12,22){$n_1$};
+\node at (74,22){$n_2$};
+\draw[fig red,->,line width=1.4pt] (66,11)--(20,11);
+\node[fill=white,rounded corners=1pt] at (43,21){$\Delta N/\Delta t$};
+\foreach \x/\p in {12/A,74/B}{
+ \draw[fig guide] (\x,18)--(\x,-6);
+ \fill (\x,0) circle(.65);
+ \node[below left] at (\x,0){$\p$};
+}
+\draw[<->] (12,-7)--(74,-7) node[midway,below]{$\Delta x$};
+\node at (70,36){$n_2>n_1$};
+\end{tikzpicture}
+\end{document}

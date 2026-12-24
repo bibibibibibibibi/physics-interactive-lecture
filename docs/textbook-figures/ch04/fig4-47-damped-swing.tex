@@ -1,0 +1,24 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Exact underdamped small-angle solution of theta''+2 b theta'+omega0^2 theta=0.
+% t in damped periods, b=.64, theta(0)=12 deg, theta'(0)=0.
+\draw[fig axis] (0,-1.8)--(0,1.98) node[above] {$\theta$};
+\draw[fig axis] (0,0)--(7.72,0) node[right] {$t$};
+\draw[fig guide] plot[domain=0:3.12,samples=85] ({2.3*\x},{1.5*sqrt(1+(.64/(2*pi))^2)*exp(-.64*\x)});
+\draw[fig guide] plot[domain=0:3.12,samples=85] ({2.3*\x},{-1.5*sqrt(1+(.64/(2*pi))^2)*exp(-.64*\x)});
+\draw[fig blue] plot[domain=0:3.12,samples=321] ({2.3*\x},{1.5*exp(-.64*\x)*(cos(360*\x)+.64/(2*pi)*sin(360*\x))});
+\foreach \t in {0,1,2,3}{
+ \fill[figred] (2.3*\t,{1.5*exp(-.64*\t)}) circle(1.8pt);
+}
+\foreach \t in {.5,1.5,2.5}{
+ \fill[figred] (2.3*\t,{-1.5*exp(-.64*\t)}) circle(1.8pt);
+}
+\node[left] at (0,1.5) {$\theta_0$};
+\node[left] at (0,0) {$0$};
+\node at (5,1.57) {摆角在相邻转折点异号};
+\draw[figmuted,->] (3.48,1.36)--(2.44,.90);
+\node at (4.77,-1.53) {每次折返时，摆球的速率为零};
+\end{tikzpicture}
+\end{document}

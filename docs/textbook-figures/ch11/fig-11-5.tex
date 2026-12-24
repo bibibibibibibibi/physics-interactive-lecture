@@ -1,0 +1,25 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[line width=1.4pt](0,-1.74)--(0,-.78)(0,-.62)--(0,.62)(0,.78)--(0,1.74);
+\draw[fig guide](0,0)--(4.23,0);
+\foreach \y/\col in {.7/figblue,-.7/figred}{
+ \foreach \h in {-1.19,0,1.19}{\draw[\col,thick,->](0,\y)--(4.23,\h);}
+}
+\draw[very thick](4.23,-1.74)--(4.23,1.74)node[above]{屏 $P$};
+
+\fill(-4.86,0)circle(2pt)node[left]{光源 $L$};
+\draw[fig axis](-4.86,0)--(-3,0);
+\draw[line width=1.4pt](-3,-1.74)--(-3,-.08)(-3,.08)--(-3,1.74);
+\node[above left]at(-3,0){$S$};
+\foreach \y/\lab/\pos in {.7/1/above left,-.7/2/below left}{
+ \draw[fig axis](-3,0)--(0,\y)node[\pos]{$S_\lab$};
+}
+\node at(-1.7,1.72){(a) 光路};
+\foreach \n in {0,...,120}{
+ \pgfmathsetmacro\shadeval{100*(cos(9*\n))^2}
+ \fill[figink!\shadeval!white](4.7,{-1.796+.03*\n})rectangle(5.84,{-1.76+.03*\n});}
+\node[above]at(5.27,1.83){(b) 条纹};
+\end{tikzpicture}
+\end{document}

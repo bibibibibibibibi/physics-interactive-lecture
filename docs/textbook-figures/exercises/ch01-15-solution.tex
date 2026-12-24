@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+% Equal length units on both axes preserve the geometric slope 2/3.
+\begin{tikzpicture}[x=.33cm,y=.33cm]
+  \draw[fig axis] (0,0) -- (27.3,0) node[below] {$x/\mathrm m$};
+  \draw[fig axis] (0,0) -- (0,11.5) node[above] {$y/\mathrm m$};
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (10,0) {$10$};
+  \foreach \x/\y in {13/2,22/8}
+    \draw[fig guide] (0,\y) node[left] {$\y$} -- (\x,\y) -- (\x,0) node[below] {$\x$};
+  \draw[fig blue,->] (10,0) -- (26.5,11);
+  \foreach \x/\y in {10/0,13/2,22/8}
+    \fill[figblue] (\x,\y) circle[radius=1.9pt];
+  \node[above left=2pt] at (10,0) {$t=0$};
+  \node[below right=2pt] at (13,2) {$1\,\mathrm s$};
+  \node[below right=2pt] at (22,8) {$2\,\mathrm s$};
+  \node[above] at (9.8,8) {$y=\tfrac23(x-10),\quad x\ge 10$};
+\end{tikzpicture}
+\end{document}

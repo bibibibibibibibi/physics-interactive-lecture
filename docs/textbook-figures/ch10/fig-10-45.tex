@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-.15,0)--(9.2,0)node[right]{$t$};
+\draw[fig axis](0,-.3)--(0,3.32)node[above]{幅度};
+\foreach \x/\y/\d/\lbl/\tag in {1/2.9/figblue/T/发射,4.15/1.63/figred/F/缺陷回波,7.84/2.33/figblue/B/底面回波}{
+ \draw[very thick,\d](\x-.23,0)--(\x,\y)--(\x+.23,0);
+ \node[above,text=\d] at(\x,\y){$\lbl$};
+ \node[below] at (\x,-.14){\tag};
+}
+\draw[<->](1,2.5)--(4.15,2.5)node[midway,fill=white]{$\Delta t$};
+\draw[fig guide](4.15,2.5)--(4.15,1.99);
+\end{tikzpicture}
+\end{document}

@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { Readable, Writable } from 'node:stream'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { addTeacher, createApi } from './api.mjs'
+import { loadExerciseBank, loadLessons } from './lessons.mjs'
+import { questionResponse } from '../public/classroom/question-response.js'
 import { openStore } from './store.mjs'
+import library from './exercises.json' with { type: 'json' }
+import courseCards from '../public/learn/lesson-cards.json' with { type: 'json' }
+import studyPlan from '../public/learn/study-plan.json' with { type: 'json' }
 
 const origin = 'https://classroom.example.test'
 const teacherPassword = 'Only-a-test-teacher-password-1'
@@ -22,6 +28,7 @@ const bankExercise = {
   id: 'bank-1-1', lessonId: 'kin1-1', chapter: 'ch01', title: '教材习题 1-1', problemRef: '1-1', documentId: 'scan-exercise',
   prompt: '根据图中的条件求位移。', source: '教材习题 · 1-1', points: 10,
   media: [{ id: 'fig1_15b.png', alt: '习题 1-1 图' }],
+  solutionFigure: { id: 'worked.svg', alt: '位移矢量' },
 }
 const topic = {
   id: 'round-trip', chapter: 'ch01', section: '1.1', title: '回到起点',
@@ -110,7 +117,7 @@ function uploadedFiles(files, answers = []) {
 const photo = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const scan = Buffer.from('%PDF-1.7\n% Test scan\n%%EOF\n')
 
-async function fixture(t, { tutor = { enabled: false }, clock, lessons = [lesson],
+async function fixture(t, { tutor = { enabled: false }, clock, lessons = [lesson], lessonCards, retiredSolutions,
   bankMediaRoot = fileURLToPath(new URL('../public/learn/assets/images/ch01/', import.meta.url)) } = {}) {
   const db = openStore(':memory:')
   t.after(() => db.close())
@@ -122,8 +129,8 @@ async function fixture(t, { tutor = { enabled: false }, clock, lessons = [lesson
         { id: '1.1', title: '质点运动的描述' }, { id: '1.2', title: '圆周运动' },
       ] },
       { id: 'ch02', title: '牛顿运动定律', sections: [{ id: '2.1', title: '牛顿运动定律' }] },
-    ], topics: [topic], tutor, bankSolutions, courseworkSolutions,
-    lessons: new Map(lessons.map(item => [item.id, item])),
+    ], topics: [topic], tutor, bankSolutions, courseworkSolutions, retiredSolutions,
+    lessons: new Map(lessons.map(item => [item.id, item])), lessonCards,
     library: {
       exercises: [exercise],
       documents: [{ id: 'scan-exercise', chapter: 'ch01', title: '测试扫描件', file: 'test-file-missing.docx' }],
@@ -155,6 +162,7 @@ test('original chapter exercises can be selected for a section and their figures
   const vector = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M1 1H9V9H1Z"/></svg>')
   writeFileSync(join(bankMediaRoot, 'fig1_15b.png'), photo)
   writeFileSync(join(bankMediaRoot, 'fig1_15b.svg'), vector)
+  writeFileSync(join(bankMediaRoot, 'worked.svg'), vector)
   writeFileSync(join(bankMediaRoot, 'pages_0_50_fig1_21_coordinate_displacement.png'), photo)
   const app = await fixture(t, { clock: () => at, bankMediaRoot })
   const { handle, teacher, course } = app
@@ -173,6 +181,9 @@ test('original chapter exercises can be selected for a section and their figures
   assert.equal((await student.request('GET', section)).lesson.bankExercises, undefined)
   assert.equal((await guest.request('GET', '/lessons/' + lesson.id)).lesson.bankExercises, undefined)
   const image = exercises[0].media[0]
+  const keyImage = exercises[0].solutionFigure.url.slice('/api/classroom'.length)
+  assert.deepEqual(await teacher.request('GET', keyImage), vector)
+  await student.request('GET', keyImage, undefined, 403)
   const imagePath = image.url.slice('/api/classroom'.length)
   const { body: imageBytes, headers } = await teacher.request('GET', imagePath, undefined, 200, origin, { includeHeaders: true })
   assert.deepEqual(imageBytes, vector)
@@ -204,6 +215,9 @@ test('original chapter exercises can be selected for a section and their figures
   assert.equal(teacherCopy.rubric, item.rubric)
   assert.equal(teacherCopy.solution, bankSolution)
   const assignedImage = assignment + '/media/' + image.id
+  const keyPath = assignment + '/media/worked.svg'
+  assert.equal(teacherCopy.solutionFigure.url, '/api/classroom' + keyPath)
+  await student.request('GET', keyPath, undefined, 404)
   assert.equal(teacherCopy.media[0].url, '/api/classroom' + assignedImage)
   await student.request('GET', assignment, undefined, 404)
   await student.request('GET', assignedImage, undefined, 404)
@@ -224,10 +238,86 @@ test('original chapter exercises can be selected for a section and their figures
   assert.deepEqual(studentCopy.media, teacherCopy.media)
   assert.deepEqual(await student.request('GET', assignedImage), imageBytes)
   await student.request('GET', assignment + '/media/' + exercises[1].media[0].id, undefined, 404)
+  assert.equal(studentCopy.solutionFigure, undefined)
+  await student.request('GET', keyPath, undefined, 404)
+  const other = await enroll(app, 'second-reader')
+  await student.request('POST', assignment + '/submit', { answers: [studentCopy, fixedCopy]
+    .map(({ id }) => ({ itemId: id, text: '已按图作答。' })) })
+  const [worked, edited] = (await student.request('GET', assignment)).assignment.items
+  assert.deepEqual(worked.solutionFigure, teacherCopy.solutionFigure)
+  assert.equal(edited.solutionFigure, undefined)
+  assert.deepEqual(await student.request('GET', keyPath), vector)
+  await other.request('GET', keyPath, undefined, 404)
+  await teacher.request('PATCH', assignment + '/solutions', { items: [
+    { id: studentCopy.id, previousSolution: bankSolution, solution: '改用坐标法求位移。' },
+  ] })
+  await student.request('GET', keyPath, undefined, 404)
+})
+
+test('every reviewed bank exercise can be published and releases its key and drawing to the submitting student only', async t => {
+  const app = fileURLToPath(new URL('../', import.meta.url))
+  const json = file => JSON.parse(readFileSync(join(app, file), 'utf8'))
+  const lessons = loadLessons(join(app, 'public'), app, library.documents)
+  const bank = loadExerciseBank(app, lessons)
+  const keys = json('server/exercise-solutions.json')
+  const chapters = Object.entries(json('public/learn/reading/index.json')).map(([id, c]) => ({
+    id, title: c.title, sections: c.sections.map(({ sec, title }) => ({ id: sec, title })),
+  }))
+  const db = openStore(':memory:')
+  t.after(() => db.close())
+  await addTeacher(db, { username: 'exercise-teacher', password: teacherPassword })
+  const handle = await createApi({
+    db, lessons, chapters, library: { ...library, bank }, topics: [], tutor: { enabled: false },
+    bankSolutions: keys, bankMediaRoot: join(app, 'server/exercise-media'), publicOrigin: origin, secureCookies: true,
+  })
+  const teacher = client(handle)
+  await teacher.request('POST', '/login', { username: 'exercise-teacher', password: teacherPassword })
+  const course = '/classes/' + (await teacher.request('POST', '/classes', { name: '习题复核' })).id
+  const first = await enroll({ handle, teacher, course }, 'review-first')
+  const second = await enroll({ handle, teacher, course }, 'review-second')
+  const seen = new Set()
+  for (const lessonId of new Set(bank.map(q => q.lessonId))) {
+    const { bankExercises } = (await teacher.request('GET', course + '/lessons/' + lessonId)).lesson
+    const items = bankExercises.map(q => ({ bankExerciseId: q.id, prompt: q.prompt, points: 5 }))
+    const { id } = await teacher.request('POST', course + '/assignments', { lessonId, items })
+    const path = course + '/assignments/' + id
+    const before = (await first.request('GET', path)).assignment.items
+    assert.equal(before.length, items.length)
+    const answers = []
+    for (const [i, q] of before.entries()) {
+      const source = bankExercises[i]
+      assert.equal(q.prompt, source.prompt)
+      assert.equal(source.solution, keys[source.id])
+      assert.ok(!('solution' in q || 'solutionFigure' in q || 'rubric' in q))
+      if (source.solutionFigure) await first.request('GET', path + '/media/' + source.solutionFigure.id, undefined, 404)
+      const mode = questionResponse(q)
+      const reply = mode.kind === 'choice' ? { values: mode.groups.map(g => g.options[0].key) }
+        : mode.kind === 'fill' ? { values: Array(mode.blanks).fill('0') } : { text: '测试作答' }
+      answers.push({ itemId: q.id, ...reply })
+    }
+    await first.request('POST', path + '/submit', { answers })
+    const receipt = (await first.request('GET', path)).assignment.items
+    const pending = (await second.request('GET', path)).assignment.items
+    for (const [i, q] of receipt.entries()) {
+      const source = bankExercises[i]
+      assert.equal(q.solution, keys[source.id])
+      assert.equal(q.solutionFigure?.id, source.solutionFigure?.id)
+      assert.ok(!('solution' in pending[i] || 'solutionFigure' in pending[i]))
+      if (q.solutionFigure) {
+        const url = q.solutionFigure.url.slice('/api/classroom'.length)
+        assert.ok((await first.request('GET', url)).length > 100)
+        await second.request('GET', url, undefined, 404)
+      }
+      seen.add(source.id)
+    }
+  }
+  assert.deepEqual(seen, new Set(Object.keys(keys)))
 })
 
 test('historical solutions use the exact question and figures, and class teachers can complete or correct them', async t => {
-  const app = await fixture(t)
+  const old = '旧题库的解析'
+  const digest = createHash('sha256').update(old).digest('hex')
+  const app = await fixture(t, { retiredSolutions: { [bankExercise.id]: [digest] } })
   const { handle, db, classId, course, teacher } = app
   const student = await enroll(app, 'solution-student')
   const second = await enroll(app, 'solution-second')
@@ -240,12 +330,16 @@ test('historical solutions use the exact question and figures, and class teacher
     { ...source, id: 'prompt-edited', bankExerciseId: bankExercise.id, prompt: source.prompt + '两次测量的参考系不同。' },
     { ...source, id: 'known', bankExerciseId: bankExercise.id, solution: '布置时保存的教师解答。' },
     { id: 'template', points: 10, prompt: lesson.items[0].prompt },
+    { ...source, id: 'unmodified', bankExerciseId: bankExercise.id, solution: old },
+    { ...source, id: 'other-diagram', bankExerciseId: bankExercise.id, solution: old, media: [] },
+    { ...source, id: 'other-givens', bankExerciseId: bankExercise.id, solution: old, prompt: source.prompt + '改变测量时间。' },
+    { ...source, id: 'teacher-choice', bankExerciseId: bankExercise.id, solution: old, teacherSolution: true },
   ]
   db.prepare('INSERT INTO assignments (id, class_id, title, chapter, created_at, items, lesson_id) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .run('historical', classId, '老作业', lesson.chapter, '2020-01-01T00:00:00.000Z', JSON.stringify(legacy), lesson.id)
   const path = course + '/assignments/historical'
   const answers = async who => (await who.request('GET', path)).assignment.items.map(item => item.solution)
-  const initial = [bankSolution, '', '', legacy[3].solution, displacementSolution]
+  const initial = [bankSolution, '', '', legacy[3].solution, displacementSolution, bankSolution, old, old, old]
   assert.deepEqual(await answers(teacher), initial)
   assert.deepEqual(await answers(student), legacy.map(() => undefined))
   const revision = (id, solution, previousSolution = '') => ({ id, solution, previousSolution })
@@ -264,6 +358,9 @@ test('historical solutions use the exact question and figures, and class teacher
   assert.deepEqual(await edit(teacher, [supplement]), { updated: true })
   const corrected = [...initial]
   corrected[2] = supplement.solution
+  assert.deepEqual(await answers(student), corrected)
+  await edit(teacher, [revision('unmodified', old, bankSolution)])
+  corrected[5] = old
   assert.deepEqual(await answers(student), corrected)
   assert.deepEqual(await answers(second), legacy.map(() => undefined))
   assert.ok(!(await student.request('GET', course)).assignments.some(row => 'items' in row))
@@ -759,6 +856,72 @@ test('batch migration numbers stored formal assignments and preserves legacy tex
   }
 })
 
+test('class polls protect independent voting, compare matched responses and keep lessons separate', async t => {
+  const app = await fixture(t)
+  const { teacher, course, handle } = app
+  const teacherId = (await teacher.request('GET','/session')).user.id
+  const a = await enroll(app,'first-voter')
+  const b = await enroll(app,'second-voter')
+  const stranger = client(handle)
+  await stranger.request('POST', '/login', {username:'teacher-two', password:teacherPassword})
+  const endpoint = course + '/poll'
+  const start = { actorId:teacherId, action:'start',lessonId:'kin1-1' }
+  await stranger.request('GET',endpoint,undefined,404)
+  await a.request('GET',course+'/teaching-plans',undefined,403)
+  await a.request('POST',endpoint,{...start,actorId:a.id},403)
+  await teacher.request('POST',endpoint,{...start,meetingKey:'1-2'},409)
+  const first = (await teacher.request('POST',endpoint,start)).poll
+  await teacher.request('POST',endpoint,start,409)
+  const vote = {actorId:a.id,id:first.id,phase:'first',action:'vote',choice:0}
+  const res = (await a.request('POST',endpoint,vote)).poll
+  assert.equal(res.choices[1],0)
+  assert.equal(res.counts,undefined)
+  assert.equal(res.correct,undefined)
+  await a.request('POST',endpoint,vote,409)
+  await b.request('POST',endpoint,vote,409)
+  await b.request('POST',endpoint,{...vote,actorId:b.id,choice:1})
+  const advance = phase => teacher.request('POST',endpoint,{actorId:teacherId,id:first.id,phase,action:'advance'})
+  assert.deepEqual((await advance('first')).poll.counts[0], [1,1,0])
+  await a.request('POST',endpoint,{...vote,phase:'discuss'},409)
+  await advance('discuss')
+  await b.request('POST',endpoint,{...vote,actorId:b.id,phase:'second',choice:courseCards['kin1-1'].correct})
+  const closed = (await advance('second')).poll
+  assert.equal(closed.phase,'closed')
+  assert.equal(closed.matched.n,1)
+  assert.equal(closed.matched.after,1)
+  const personal = (await b.request('GET',endpoint)).poll
+  assert.equal(personal.correct,closed.correct)
+  assert.equal(personal.counts,undefined)
+  assert.equal(personal.matched,undefined)
+  assert.equal(personal.choices[2],closed.correct)
+  const history = await teacher.request('GET',course+'/poll-history')
+  assert.equal(history.polls[0].id,first.id)
+  assert.ok(!JSON.stringify(history).includes(b.id))
+  await b.request('GET',course+'/poll-history',undefined,403)
+  const fresh = await teacher.request('POST',endpoint,start)
+  assert.notEqual(fresh.poll.id,first.id)
+  await a.request('POST',endpoint,vote,409)
+})
+
+test('personal revision notes are private, versioned, scheduled and cannot invent homework', async t => {
+  const app = await fixture(t,{clock:()=> '2031-05-01T00:00:00.000Z'})
+  const a = await enroll(app, 'note-owner')
+  const b = await enroll(app, 'another-learner')
+  const endpoint = app.course + '/notebook'
+  await app.teacher.request('GET',endpoint,undefined,403)
+  const draft = {actorId:a.id, lessonId:'kin1-1',note:'位移要保留方向',status:'retry'}
+  const {record} = await a.request('POST',endpoint,draft)
+  assert.equal(record.dueAt, '2031-05-02T00:00:00.000Z')
+  assert.deepEqual((await b.request('GET',endpoint)).notes,[])
+  await a.request('POST',endpoint,draft,409)
+  await a.request('POST',endpoint,{...draft,assignmentId:'missing',itemId:'missing'},404)
+  const update = await a.request('POST',endpoint,{...draft,status:'review',expectedRevision:record.revision})
+  assert.equal(update.record.dueAt,'2031-05-08T00:00:00.000Z')
+  assert.equal((await a.request('GET',endpoint)).notes.length,1)
+  const done = await a.request('POST',endpoint,{...draft,status:'independent',expectedRevision:update.record.revision})
+  assert.equal(done.record.dueAt,null)
+})
+
 async function enroll({ handle, teacher, course }, username) {
   const name = `测试学生 ${username}`
   const { id } = await teacher.request('POST', `${course}/students`, { name, username, password: temporaryPassword })
@@ -771,6 +934,305 @@ async function enroll({ handle, teacher, course }, username) {
   assert.equal(changed.user.mustChangePassword, false)
   return Object.assign(student, { id, name })
 }
+
+const prediction = {
+  prediction: '匀速绕场一圈，位移多大？', options: ['一圈周长', '零', '半圈周长'], correct: 1,
+}
+const predictionAttempt = {
+  lessonId: lesson.id, meetingKey: null, firstAnswer: 0, answer: 0, assessment: 'retry', evidence: '把路程当成了位移。',
+}
+
+test('lesson checks retain the first prediction, count each student once and stay separate from homework', async t => {
+  const createdAt = '2031-05-07T08:00:00.000Z'
+  let at = createdAt
+  const app = await fixture(t, { clock: () => at, lessonCards: { [lesson.id]: prediction } })
+  const { teacher, course, handle } = app
+  const endpoint = course + '/checks'
+  const first = await enroll(app, 'check-first')
+  const second = await enroll(app, 'check-second')
+  const third = await enroll(app, 'check-third')
+  const outsider = client(handle)
+  await outsider.request('GET', endpoint, undefined, 401)
+  await outsider.request('POST', endpoint, predictionAttempt, 401)
+  await outsider.request('POST', '/login', { username: 'teacher-two', password: teacherPassword })
+  await outsider.request('GET', endpoint, undefined, 404)
+  await teacher.request('POST', endpoint, predictionAttempt, 403)
+  const { id } = await teacher.request('POST', '/classes', { name: '另一个测试班' })
+  const otherCourse = '/classes/' + id
+  await first.request('POST', otherCourse + '/checks', predictionAttempt, 404)
+  await teacher.request('POST', otherCourse + '/students', { username: 'check-first' })
+  for (const invalid of [{ answer: 3 }, { firstAnswer: -1 }, { answer: '1' }, { answer: 0.5 },
+    { assessment: 'pass' }, { evidence: '字'.repeat(1201) }, { meetingKey: '1-0' }, { meetingKey: ['1-1'] }]) {
+    await first.request('POST', endpoint, { ...predictionAttempt, ...invalid }, 400)
+  }
+  await first.request('POST', endpoint, { ...predictionAttempt, lessonId: 'missing' }, 404)
+  await first.request('POST', endpoint, { ...predictionAttempt, prediction: '旧版预测题' }, 409)
+  await first.request('POST', endpoint, { ...predictionAttempt, options: [...prediction.options].reverse() }, 409)
+  assert.deepEqual(await teacher.request('GET', endpoint), { studentCount: 3, lessons: [] })
+  const { check } = await first.request('POST', endpoint, {
+    ...predictionAttempt, expectedRevision: null, firstCorrect: true, correct: true, studentId: second.id,
+  })
+  assert.ok(check.revision)
+  assert.deepEqual(check, {
+    ...predictionAttempt, revision: check.revision, firstCorrect: false, correct: false, createdAt, updatedAt: at,
+  })
+  assert.deepEqual(await second.request('GET', endpoint), { checks: [] })
+  assert.deepEqual(await first.request('GET', otherCourse + '/checks'), { checks: [] })
+  assert.deepEqual(await teacher.request('GET', otherCourse + '/checks'), { studentCount: 1, lessons: [] })
+  const retry = {
+    ...predictionAttempt, firstAnswer: 1, answer: 1, assessment: 'independent', evidence: '起点和终点重合。',
+    expectedRevision: check.revision,
+  }
+  at = '2031-05-07T08:10:00.000Z'
+  const { check: updated } = await first.request('POST', endpoint, retry)
+  assert.notEqual(updated.revision, check.revision)
+  assert.deepEqual(updated, {
+    ...check, revision: updated.revision, assessment: 'independent', answer: 1, evidence: retry.evidence,
+    correct: true, updatedAt: at,
+  })
+  await first.request('POST', endpoint, retry, 409)
+  await first.request('POST', endpoint, { ...predictionAttempt, expectedRevision: null }, 409)
+  await second.request('POST', endpoint, { ...predictionAttempt, answer: 2, evidence: '' })
+  await third.request('POST', endpoint, { ...predictionAttempt, firstAnswer: 1, answer: 1, evidence: '' })
+  assert.deepEqual(await first.request('GET', endpoint), { checks: [updated] })
+  const report = await teacher.request('GET', endpoint)
+  const {questionKey}=report.lessons[0]
+  assert.match(questionKey,/^[a-f0-9]{64}$/)
+  assert.deepEqual(report, { studentCount: 3, lessons: [{
+    questionKey,
+    lessonId: lesson.id, chapter: lesson.chapter, title: lesson.title, meetingKey: null, meetingTitle: null,
+    prediction: prediction.prediction, participants: 3, firstCorrect: 1, correct: 2, corrected: 1, independent: 1, retry: 2,
+    wrongOptions: [{ index: 0, text: prediction.options[0], count: 2 }],
+    evidence: [{ text: retry.evidence, assessment: 'independent', firstCorrect: false, correct: true, updatedAt: at }],
+  }] })
+  const view = await first.request('GET', course)
+  assert.deepEqual(view.assignments, [])
+  assert.deepEqual(view.topics, [])
+  assert.ok(!JSON.stringify(view).includes(retry.evidence))
+})
+
+test('public lesson predictions resolve to actual course IDs and use the server-side answer keys', async t => {
+  const root = fileURLToPath(new URL('../', import.meta.url))
+  const lessons = loadLessons(join(root, 'public'), root, library.documents)
+  const app = await fixture(t, { lessons: [...lessons.values()] })
+  const pupil = await enroll(app, 'check-catalog')
+  const endpoint = app.course + '/checks'
+  assert.ok(courseCards['kin5-3'] && courseCards['kin13-2'])
+  for (const [lessonId, { prediction, options, correct }] of Object.entries(courseCards)) {
+    assert.ok(lessons.has(lessonId), lessonId)
+    const { check } = await pupil.request('POST', endpoint, {
+      lessonId, prediction, options, firstAnswer: (correct + 1) % options.length, answer: correct,
+      assessment: 'independent', expectedRevision: null,
+    })
+    assert.equal(check.firstCorrect, false, lessonId)
+    assert.equal(check.correct, true, lessonId)
+  }
+  const report = await app.teacher.request('GET', endpoint)
+  assert.equal(report.lessons.length, Object.keys(courseCards).length)
+  assert.ok(report.lessons.every(entry => entry.corrected === 1 && !entry.evidence.length))
+})
+
+test('an optional transfer answer belongs to its original student and published lesson, without changing the prediction', async t => {
+  const app = await fixture(t, { lessonCards: { [lesson.id]: prediction } })
+  const pupil = await enroll(app, 'transfer-one')
+  const other = await enroll(app, 'transfer-two')
+  const endpoint = app.course + '/checks'
+  const semester = app.course + '/semester'
+  const { draft: plan } = await app.teacher.request('GET', semester)
+  plan.startDate = '2031-05-05'
+  plan.weeks[0].meetings[1] = { title: '位置与速度', activity: '', lessonIds: [lesson.id] }
+  await app.teacher.request('PUT', semester, {plan,expectedRevision:null,publish:true})
+  const { check } = await pupil.request('POST', endpoint, {...predictionAttempt, meetingKey:'1-2'})
+  const answer = {lessonId:lesson.id,meetingKey:'1-2',expectedRevision:check.revision,followup:true,
+    assessment:'independent',question:studyPlan.meetings[1].recall.question,evidence:'转向前后的位移要按方向合成。'}
+  await other.request('POST',endpoint,answer,409)
+  await pupil.request('POST',endpoint,{...answer,question:'已过期的题目'},409)
+  const { check: updated } = await pupil.request('POST', endpoint, answer)
+  assert.equal(updated.followup.evidence,answer.evidence)
+  assert.equal(updated.assessment,check.assessment)
+  assert.equal(updated.evidence,check.evidence)
+  assert.equal(updated.answer,check.answer)
+  assert.deepEqual(await other.request('GET',endpoint),{checks:[]})
+  await pupil.request('POST',endpoint,answer,409)
+  const report = await app.teacher.request('GET',endpoint)
+  assert.equal(report.lessons[0].participants,1)
+  assert.deepEqual(report.lessons[0].followups,[updated.followup])
+})
+
+test('meeting checks follow published custom slots, never drafts, and repeated lessons remain independent', async t => {
+  const app = await fixture(t, { lessonCards: { [lesson.id]: prediction } })
+  const { teacher, course } = app
+  const pupil = await enroll(app, 'check-plan')
+  const semester = course + '/semester'
+  const endpoint = course + '/checks'
+  const attempt = { ...predictionAttempt, meetingKey: '16-4' }
+  await pupil.request('POST', endpoint, attempt, 409)
+  const { draft: plan } = await teacher.request('GET', semester)
+  plan.startDate = '2031-05-05'
+  plan.weeks[15].meetings[3] = { title: '期末再测', activity: '', lessonIds: [lesson.id] }
+  plan.weeks[0].meetings[1] = { title: '开学预测', activity: '', lessonIds: [lesson.id] }
+  const save = (expectedRevision, publish) => teacher.request('PUT', semester, { plan, expectedRevision, publish })
+  const draft = await save(null, false)
+  await pupil.request('POST', endpoint, attempt, 409)
+  const published = await save(draft.revision, true)
+  const { check } = await pupil.request('POST', endpoint, attempt)
+  assert.equal(check.meetingKey, '16-4')
+  await pupil.request('POST', endpoint, { ...attempt, meetingKey: '1-2', firstAnswer: 1, answer: 1 })
+  await pupil.request('POST', endpoint, predictionAttempt)
+  plan.weeks[15].meetings[3].lessonIds = []
+  const changed = await save(published.revision, false)
+  await pupil.request('POST', endpoint, { ...attempt, answer: 1 })
+  await save(changed.revision, true)
+  await pupil.request('POST', endpoint, attempt, 409)
+  const { lessons } = await teacher.request('GET', endpoint)
+  assert.equal(lessons.length, 3)
+  assert.equal(lessons.find(row => row.meetingKey === '1-2').firstCorrect, 1)
+  const last = lessons.find(row => row.meetingKey === '16-4')
+  assert.equal(last.meetingTitle, '期末再测')
+  assert.equal(last.corrected, 1)
+  assert.equal(lessons.find(row => !row.meetingKey).correct, 0)
+})
+
+test('lesson reflections freeze anonymous checks and released section scores and reuse only finished advice', async t => {
+  let at = '2031-05-07T08:00:00.000Z'
+  const app = await fixture(t, { clock: () => at, lessons: [lesson, forceLesson], lessonCards: { [lesson.id]: prediction } })
+  const { teacher, course, handle } = app
+  const pupil = await enroll(app, 'reflection-one')
+  const second = await enroll(app, 'reflection-two')
+  const colleague = client(handle)
+  await colleague.request('POST', '/login', { username: 'teacher-two', password: teacherPassword })
+  const { id: otherId } = await teacher.request('POST', '/classes', { name: '后续班' })
+  const { id: externalId } = await colleague.request('POST', '/classes', { name: '同事的班级' })
+  const path = course + '/reflections'
+  const other = '/classes/' + otherId + '/reflections'
+  const data = { lessonId: lesson.id, meetingKey: '1-2', misconception: '把路程当作位移',
+    adjustment: '先画首尾位置', followupPlan: '改用不闭合路线', advice: '先标出起点和终点。' }
+  await client(handle).request('GET', path, undefined, 401)
+  await pupil.request('GET', path, undefined, 403)
+  await pupil.request('POST', path, data, 403)
+  await colleague.request('GET', path, undefined, 404)
+  await colleague.request('POST', path, data, 404)
+  const { draft: plan } = await teacher.request('GET', course + '/semester')
+  plan.startDate = '2031-05-05'
+  plan.weeks[0].meetings[1] = { title: '首测课', activity: '', lessonIds: [lesson.id] }
+  plan.weeks[0].meetings[2] = { title: '另一课次', activity: '', lessonIds: [lesson.id] }
+  await teacher.request('PUT', course + '/semester', { plan, publish: true, expectedRevision: null })
+  await teacher.request('POST', path, { ...data, lessonId: 'missing' }, 404)
+  await teacher.request('POST', path, { ...data, lessonId: forceLesson.id }, 409)
+  await teacher.request('POST', path, { ...data, meetingKey: '0-2' }, 400)
+  await teacher.request('POST', path, { ...data, adjustment: '' }, 400)
+  await teacher.request('POST', path, { ...data, advice: '字'.repeat(1201) }, 400)
+  const releaseAt = '2031-05-07T09:00:00.000Z'
+  const { id: assignment } = await teacher.request('POST', course + '/assignments', {
+    lessonIds: [forceLesson.id, lesson.id], releaseAt,
+    items: [forceLesson, lesson].map(entry => ({ ...entry.items[0], lessonId: entry.id })),
+  })
+  const checks = course + '/checks'
+  const { check } = await pupil.request('POST', checks, { ...predictionAttempt, meetingKey: '1-2', evidence: '学生的私密原文' })
+  await second.request('POST', checks, { ...predictionAttempt, meetingKey: '1-3' })
+  await second.request('POST', checks, predictionAttempt)
+  const {questionKey} = (await teacher.request('GET', checks)).lessons.find(row=>row.meetingKey==='1-2')
+  await teacher.request('POST', path, {...data,questionKey:'no-such-version'},409)
+  await teacher.request('POST', other, {...data,questionKey},409)
+  const { reflection } = await teacher.request('POST', path, { ...data, questionKey, before: { participants: 999 } })
+  assert.equal(reflection.title, lesson.title)
+  assert.equal(reflection.meetingTitle, '首测课')
+  assert.deepEqual(reflection.before, {
+    studentCount: 2, participants: 1, firstCorrect: 0, correct: 0, corrected: 0,
+    independent: 0, retry: 1, noResponse: 1, followups: 0, followupIndependent: 0, followupRetry: 0, assignment: null,
+  })
+  assert.deepEqual(reflection.current, reflection.before)
+  assert.deepEqual((await teacher.request('GET', other)).reusable, [])
+  at = releaseAt
+  await pupil.request('POST', checks, { lessonId: lesson.id, meetingKey: '1-2', followup: true,
+    question: studyPlan.meetings[1].recall.question, assessment: 'independent', evidence: '复测原文', expectedRevision: check.revision })
+  await pupil.request('POST', checks, { ...predictionAttempt, meetingKey: '1-2', answer: 1 })
+  const batch = course + '/assignments/' + assignment
+  const { assignment: detail } = await pupil.request('GET', batch)
+  const answers = detail.items.map(({ id }) => ({ itemId: id, text: '作业原文' }))
+  const { id: submission } = await pupil.request('POST', batch + '/submit', { answers })
+  assert.deepEqual((await teacher.request('GET', path)).reflections[0].current.assignment,
+    { batchNumber: 1, submitted: 1, graded: 0, averagePercent: null })
+  await teacher.request('PUT', batch + '/submissions/' + submission + '/grade', {
+    items: detail.items.map(({ id, lessonId }) => ({ itemId: id, score: lessonId === lesson.id ? 9 : 1 })),
+  })
+  const route = path + '/' + reflection.id
+  const update = { expectedRevision: reflection.revision, outcome: '变式中能说明方向。' }
+  await pupil.request('PUT', route, update, 403)
+  await colleague.request('PUT', route, update, 404)
+  await teacher.request('PUT', other + '/' + reflection.id, update, 404)
+  await teacher.request('PUT', route, { ...update, meetingKey: '1-3' }, 409)
+  const { reflection: reviewed } = await teacher.request('PUT', route, update)
+  await teacher.request('PUT', route, update, 409)
+  assert.equal(reviewed.outcome, update.outcome)
+  assert.equal(reviewed.advice, data.advice)
+  assert.notEqual(reviewed.revision, reflection.revision)
+  assert.deepEqual(reviewed.before, reflection.before)
+  assert.deepEqual(reviewed.current, { ...reflection.before, correct: 1, corrected: 1, followups: 1,
+    followupIndependent: 1, assignment: { batchNumber: 1, submitted: 1, graded: 1, averagePercent: 90 } })
+  const report = await teacher.request('GET', path)
+  assert.deepEqual(report.reflections, [reviewed])
+  assert.doesNotMatch(JSON.stringify(report), /原文|reflection-one|reflection-two/)
+  assert.deepEqual((await teacher.request('GET', other)).reusable, [
+    { classId: app.classId, className: '测试班级一', lessonId: lesson.id, chapter: lesson.chapter, title: lesson.title, advice: data.advice },
+  ])
+  assert.deepEqual(await colleague.request('GET', '/classes/' + externalId + '/reflections'),
+    { reflections: [], reusable: [], sources: [] })
+  assert.ok(!JSON.stringify(await pupil.request('GET', course)).includes(data.misconception))
+})
+
+test('copying a semester only changes the destination draft, with ownership and both revisions checked', async t => {
+  const app = await fixture(t)
+  const { teacher, course, handle } = app
+  const pupil = await enroll(app, 'copy-student')
+  const colleague = client(handle)
+  await colleague.request('POST', '/login', { username: 'teacher-two', password: teacherPassword })
+  const { id: foreignId } = await colleague.request('POST', '/classes', { name: '他人的班' })
+  const { id: sourceId } = await teacher.request('POST', '/classes', { name: '上学期' })
+  const source = '/classes/' + sourceId
+  const endpoint = course + '/semester'
+  const copy = endpoint + '/copy'
+  const { draft: plan } = await teacher.request('GET', endpoint)
+  plan.startDate = '2031-05-05'
+  const original = await teacher.request('PUT', endpoint, { plan, publish: true, expectedRevision: null })
+  plan.startDate = '2031-02-03'
+  plan.weeks[0].meetings[0] = { title: '旧班的第一课', activity: '先预测再讨论', lessonIds: [lesson.id] }
+  const save = (expectedRevision, publish) => teacher.request('PUT', source + '/semester', { plan, publish, expectedRevision })
+  const draft = await save(null, false)
+  const request = { sourceClassId: sourceId, source: 'published', sourceRevision: draft.revision, expectedRevision: original.revision }
+  await teacher.request('POST', copy, request, 409)
+  const published = await save(draft.revision, true)
+  plan.weeks[0].meetings[0].title = '仅教师可见的改进'
+  const later = await save(published.revision, false)
+  await teacher.request('POST', source + '/assignments', { lessonId: lesson.id, items: lesson.items })
+  await teacher.request('POST', source + '/students', { name: '旧班学生', username: 'copy-old', password: temporaryPassword })
+  const { sources } = await teacher.request('GET', course + '/reflections')
+  assert.deepEqual(sources, [{ classId: sourceId, className: '上学期', revision: later.revision, hasPublished: true }])
+  await teacher.request('POST', copy, { ...request, sourceRevision: published.revision }, 409)
+  const valid = { ...request, sourceRevision: later.revision }
+  await teacher.request('POST', copy, { ...valid, sourceClassId: app.classId }, 400)
+  await teacher.request('POST', copy, { ...valid, sourceClassId: foreignId }, 404)
+  await teacher.request('POST', copy, { ...valid, source: 'revision' }, 400)
+  await pupil.request('POST', copy, valid, 403)
+  await colleague.request('POST', copy, valid, 404)
+  const copied = await teacher.request('POST', copy, { ...valid, publish: true })
+  assert.notEqual(copied.revision, original.revision)
+  assert.deepEqual(copied.published, original.published)
+  assert.deepEqual(copied.draft.weeks, published.published.weeks)
+  assert.equal(copied.draft.startDate, original.draft.startDate)
+  await teacher.request('POST', copy, valid, 409)
+  const current = await teacher.request('POST', copy, { ...valid, source: 'draft', expectedRevision: copied.revision })
+  assert.deepEqual(current.draft.weeks, later.draft.weeks)
+  assert.deepEqual((await pupil.request('GET', endpoint)).published, original.published)
+  const destination = await teacher.request('GET', course)
+  assert.deepEqual(destination.assignments, [])
+  assert.deepEqual(destination.students.map(row => row.id), [pupil.id])
+  assert.deepEqual(await teacher.request('GET', source + '/semester'), later)
+  const { id: fresh } = await teacher.request('POST', '/classes', { name: '新学期' })
+  const freshPlan = await teacher.request('POST', '/classes/' + fresh + '/semester/copy', { ...valid, expectedRevision: null })
+  assert.equal(freshPlan.published, null)
+  assert.equal(freshPlan.draft.startDate, '')
+})
 
 test('semester plans preserve the published snapshot and show only the class’s visible resources', async t => {
   let at = '2031-05-04T15:59:59.999Z'
@@ -1164,6 +1626,87 @@ test('attachment size and type checks and rollbacks prevent partial receipts', a
   assert.equal(db.prepare('SELECT count(*) AS n FROM submission_attachments').get().n, 1)
 })
 
+test('partial grading drafts are teacher-only, atomic across papers and revision checked through publication', async t => {
+  const app = await fixture(t, { lessons: [lesson, laterLesson] })
+  const { teacher, course, handle } = app
+  const teacherId = (await teacher.request('GET', '/session')).user.id
+  const secondTab = client(handle, teacher.cookie)
+  const colleague = client(handle)
+  await colleague.request('POST', '/login', { username: 'teacher-two', password: teacherPassword })
+  const pupil = await enroll(app, 'draft-pupil')
+  const other = await enroll(app, 'draft-other')
+  const first = await teacher.request('POST', course + '/assignments', { lessonId: lesson.id, items: lesson.items })
+  const second = await teacher.request('POST', course + '/assignments', { lessonId: laterLesson.id, items: laterLesson.items })
+  const path = course + '/assignments/' + first.id
+  const otherPath = course + '/assignments/' + second.id
+  const submit = async (student, route) => {
+    const [{ id: itemId }] = (await student.request('GET', route)).assignment.items
+    const { id: submissionId } = await student.request('POST', route + '/submit', { answers: [{ itemId, text: '位移为零。' }] })
+    return { submissionId, itemId }
+  }
+  const { submissionId, itemId } = await submit(pupil, path)
+  const { submissionId: secondId } = await submit(other, path)
+  const { submissionId: foreignId } = await submit(pupil, otherPath)
+  const endpoint = path + '/grade-drafts'
+  const gradePath = path + '/submissions/' + submissionId + '/grade'
+  const payload = drafts => ({ actorId: teacherId, drafts })
+  const mark = 'score-' + itemId
+  const comment = 'feedback-' + itemId
+  const a = { submissionId, expectedRevision: null, gradeRevision: null, values: { [mark]: '', [comment]: '  未公开的评语  ' } }
+  const b = { ...a, submissionId: secondId, values: { [mark]: '0' } }
+  await client(handle).request('GET', endpoint, undefined, 401)
+  await pupil.request('GET', endpoint, undefined, 403)
+  await pupil.request('PUT', endpoint, payload([a]), 403)
+  await colleague.request('GET', endpoint, undefined, 404)
+  await colleague.request('PUT', endpoint, payload([a]), 404)
+  await teacher.request('PUT', endpoint, { actorId: pupil.id, drafts: [a] }, 409)
+  await teacher.request('PUT', endpoint, payload([a, a]), 400)
+  await teacher.request('PUT', endpoint, payload([a, { ...b, submissionId: foreignId }]), 404)
+  for (const values of [null, [], { grade: '10' }, { 'feedback-missing': '错题' },
+    { [mark]: 2 }, { [mark]: '-1' }, { [mark]: 'NaN' }, { [mark]: '11' },
+    { [mark]: '1.111' }, { feedback: '字'.repeat(3001) }, { [comment]: false }]) {
+    await teacher.request('PUT', endpoint, payload([{ ...a, values }]), 400)
+  }
+  await teacher.request('PUT', endpoint, payload([{ ...a, gradeRevision: undefined }]), 400)
+  await teacher.request('PUT', endpoint, payload([{ ...a, expectedRevision: 123 }]), 400)
+  assert.deepEqual(await teacher.request('GET', endpoint), { drafts: [] })
+  const { drafts: [saved, untouched] } = await teacher.request('PUT', endpoint, payload([a, b]))
+  assert.ok(saved.revision)
+  assert.deepEqual(saved, { submissionId, gradeRevision: null, revision: saved.revision, values: a.values })
+  const load = async () => new Map((await secondTab.request('GET', endpoint)).drafts.map(v => [v.submissionId, v]))
+  assert.deepEqual((await load()).get(secondId), untouched)
+  assert.deepEqual((await load()).get(submissionId), saved)
+  const repeated = { ...a, expectedRevision: saved.revision, values: { [comment]: a.values[comment], [mark]: '' } }
+  assert.deepEqual(await teacher.request('PUT', endpoint, payload([repeated])), { drafts: [saved] })
+  assert.deepEqual(await teacher.request('GET', otherPath + '/grade-drafts'), { drafts: [] })
+  const original = await pupil.request('GET', path)
+  assert.equal(original.assignment.myStatus, 'submitted')
+  assert.ok(!JSON.stringify(original).includes('未公开'))
+  assert.equal((await teacher.request('GET', path)).assignment.gradedCount, 0)
+  const changed = { ...a, expectedRevision: saved.revision, values: { [mark]: '8.50', feedback: '未定稿' } }
+  const { drafts: [latest] } = await teacher.request('PUT', endpoint, payload([changed]))
+  assert.notEqual(latest.revision, saved.revision)
+  const otherChange = { ...b, expectedRevision: untouched.revision, values: { [mark]: '3' } }
+  await secondTab.request('PUT', endpoint, payload([otherChange, repeated]), 409)
+  assert.deepEqual((await load()).get(secondId), untouched)
+  const finalGrade = { items: [{ itemId, score: 8.5 }], expectedRevision: null }
+  await secondTab.request('PUT', gradePath, finalGrade, 409)
+  await secondTab.request('PUT', gradePath, { ...finalGrade, expectedDraftRevision: saved.revision }, 409)
+  await teacher.request('PUT', gradePath, { items: [], expectedDraftRevision: latest.revision }, 400)
+  assert.deepEqual((await load()).get(submissionId), latest)
+  const { grade } = await teacher.request('PUT', gradePath, { ...finalGrade, expectedDraftRevision: latest.revision })
+  assert.deepEqual(await teacher.request('GET', endpoint), { drafts: [untouched] })
+  assert.equal((await pupil.request('GET', path)).submissions[0].grade.total, 8.5)
+  await secondTab.request('PUT', endpoint, payload([a]), 409)
+  const { drafts: [regrade] } = await teacher.request('PUT', endpoint, payload([{ ...a, gradeRevision: grade.revision }]))
+  assert.equal(regrade.gradeRevision, grade.revision)
+  assert.deepEqual((await pupil.request('GET', path)).submissions[0].grade, grade)
+  await teacher.request('PUT', gradePath, { ...finalGrade, expectedDraftRevision: regrade.revision }, 409)
+  const version = { ...finalGrade, expectedRevision: grade.revision, expectedDraftRevision: regrade.revision }
+  await teacher.request('PUT', gradePath, version)
+  assert.deepEqual(await teacher.request('GET', endpoint), { drafts: [untouched] })
+})
+
 test('grade revisions protect approved marks from concurrent or outdated saves', async t => {
   const app = await fixture(t)
   const { db, teacher, course } = app
@@ -1245,6 +1788,7 @@ test('discussion records one tutor reply per turn and reports a student-authored
   await first.request('POST', `${course}/topics/start`, { chapter: topic.chapter, section: '1.2' }, 404)
   await teacher.request('POST', `${course}/topics/start`, { chapter: topic.chapter }, 403)
   const scope = { chapter: topic.chapter, section: topic.section }
+  assert.deepEqual((await first.request('GET', course)).startableSections, [scope])
   const [started, repeat] = await Promise.all([
     first.request('POST', `${course}/topics/start`, scope),
     first.request('POST', `${course}/topics/start`, scope),
@@ -1254,6 +1798,7 @@ test('discussion records one tutor reply per turn and reports a student-authored
   assert.deepEqual(repeat, started)
   assert.deepEqual(await first.request('GET', discussion), started)
   assert.deepEqual((await first.request('GET', course)).topics, [])
+  assert.deepEqual((await first.request('GET', course)).startableSections, [scope])
   await first.request('POST', `${discussion}/reflection`, { text: '测试结论' }, 409)
   const pendingStats = await teacher.request('GET', `${course}/analytics`)
   assert.equal(pendingStats.topics[0].participants, 0)
@@ -1274,6 +1819,8 @@ test('discussion records one tutor reply per turn and reports a student-authored
   const conclusion = '都回到出发点，位移均为零。路程则由所走路径的长度决定。'
   await first.request('POST', `${discussion}/reflection`, { text: conclusion })
   assert.deepEqual((await first.request('GET', course)).topics, [started.topic])
+  assert.deepEqual((await first.request('GET', course)).startableSections, [])
+  assert.deepEqual((await second.request('GET', course)).startableSections, [scope])
   assert.deepEqual(await first.request('GET', `${course}/topics`), { topics: [started.topic] })
   await first.request('POST', `${course}/topics/start`, scope, 404)
   assert.deepEqual((await second.request('GET', course)).topics, [])
@@ -1311,6 +1858,24 @@ test('discussion records one tutor reply per turn and reports a student-authored
   await teacher.request('POST', `${course}/notes`, note)
   assert.equal((await teacher.request('GET', course)).notes[0].text, note.text)
   assert.deepEqual((await first.request('GET', course)).notes, [])
+})
+
+test('a legacy empty discussion can be opened but never counts as participation', async t => {
+  const app = await fixture(t)
+  const { db, teacher, classId, course } = app
+  const pupil = await enroll(app, 'empty-discussion')
+  db.prepare('INSERT INTO conversations VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(
+    classId, topic.id, pupil.id, '[]', '[]', null, '2031-05-07T08:00:00.000Z', 1,
+  )
+  const scope = { chapter: topic.chapter, section: topic.section }
+  const before = await pupil.request('GET', course)
+  assert.deepEqual(before.topics, [])
+  assert.deepEqual(before.startableSections, [scope])
+  const current = await pupil.request('POST', course + '/topics/start', scope)
+  assert.equal(current.topic.id, topic.id)
+  assert.deepEqual(current.conversation.messages, [])
+  await pupil.request('POST', course + '/topics/' + topic.id + '/reflection', { text: '尚未发言' }, 409)
+  assert.deepEqual((await teacher.request('GET', course + '/analytics')).conversations, [])
 })
 
 test('Socratic history and direct access preserve conversations created before explicit start', async t => {
@@ -1367,6 +1932,12 @@ test('teacher-defined discussion opens only in its class and contributes to teac
   assert.equal((await student.request('GET', otherCourse)).topics.some(row => row.id === id), false)
   await student.request('GET', `${otherCourse}/topics/${id}`, undefined, 404)
   const scope = { chapter: draft.chapter, section: draft.section }
+  assert.deepEqual((await student.request('GET', course)).startableSections, [
+    { chapter: topic.chapter, section: topic.section }, scope,
+  ])
+  assert.deepEqual((await student.request('GET', otherCourse)).startableSections, [
+    { chapter: topic.chapter, section: topic.section },
+  ])
   await student.request('POST', `${otherCourse}/topics/start`, scope, 404)
   const started = await student.request('POST', `${course}/topics/start`, scope)
   assert.deepEqual(started.topic, publicTopic)

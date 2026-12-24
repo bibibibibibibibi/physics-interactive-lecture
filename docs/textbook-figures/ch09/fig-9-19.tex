@@ -1,0 +1,24 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-1.95,0)--(7.3,0)node[right]{$x$};
+\draw[fig axis](0,-2.73)--(0,5.07)node[above]{$y$};
+\draw[figmuted](0,3.6) circle(1.15) (4.52,0) circle(2.30);
+\draw[fig blue,->](0,3.6)--++(45:1.15) coordinate (A) node[above right]{$a$};
+\draw[fig red,->](4.52,0)--++(180:2.30) coordinate (B) node[above]{$a'$};
+\draw[thin](0,3.6)--(1.55,3.6)(4.52,0)--(4.52,1.3);
+\draw[figblue,->](.61,3.6) arc(0:45:.61);
+\draw[figred,->](4.52,.74) arc(90:180:.74);
+\node[left] at (-1.18,3.60){$A_1$};
+\node[right] at (6.87,-.46){$A_2$};
+\draw[fig guide](A)--(A |- B)--(B);
+\draw[figgold,very thick]plot[samples=181,domain=0:360,variable=\a]({1.15*cos(\a+45)},{2.30*cos(\a+90)});
+\draw[figgold,very thick,->]plot[samples=20,domain=-63:-35,variable=\a]({1.15*cos(\a+45)},{2.30*cos(\a+90)});
+\foreach \i/\spot in {0/above right,1/below right,2/below,3/left,4/below left,5/above left,6/above,7/right}{
+ \fill[figblue]({1.15*cos(\i*45+45)},{3.6+1.15*sin(\i*45+45)})circle(1.45pt);
+ \fill[figred]({4.52+2.30*cos(\i*45+180)},{2.30*sin(\i*45+180)})circle(1.45pt);
+ \fill[figgold]({1.15*cos(\i*45+45)},{2.30*cos(\i*45+90)})circle(1.8pt) node[font=\small,\spot=1pt]{$\i$};
+}
+\end{tikzpicture}
+\end{document}

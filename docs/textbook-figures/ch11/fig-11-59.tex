@@ -1,0 +1,32 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[scale=.85]
+\coordinate(A)at(0,0);
+\coordinate(B)at(1.500375,-2);
+\coordinate(C)at(-8.05875,0);
+\fill[figblue!7](-8.42,0)rectangle(5.64,-3.3);
+\draw[thick](-8.42,0)--(5.64,0);
+\draw[fig guide](0,-2.54)--(0,2.72)(C)--(B);
+\draw[fig axis](-3.35,2.51)--(A);
+\draw[figblue,very thick,->](A)--(3.35,2.51)node[right]{反射光};
+\draw[figred,very thick,->](A)--(B);
+\draw[figblue,very thick,->](B)--++(29.49:3.28);
+\begin{scope}[shift={(B)},rotate=-11.82]
+ \filldraw[thick,fill=figblue!18](-1.17,0)rectangle(3.13,-.21);
+ \draw[fig guide](0,-.91)--(0,1.75);
+ \draw(90:.7)arc(90:138.69:.7);
+ \node at(114.34:1.02){$i_2$};
+ \node at(1.69,-.52){玻璃板};
+\end{scope}
+\draw(90:.88)arc(90:143.12:.88)(270:.88)arc(270:306.88:.88);
+\draw(-6.17,0)arc(0:-11.82:1.886);
+\node at(-5.28,-.28){$\theta$};
+\node at(116.56:1.28){$i_1$};\node at(288.44:1.33){$r$};
+\node at(-.41,-.33){$A$};
+\node at(1.08,-2.57){$B$};
+\node[above]at(C){$C$};
+\node at(-6.43,1.06){空气};
+\node at(-6.43,-1.78){水};
+\end{tikzpicture}
+\end{document}

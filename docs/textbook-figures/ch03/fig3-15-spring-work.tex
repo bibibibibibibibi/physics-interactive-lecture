@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\fill[figred!15] (1.65,0)--(1.65,-.7425)--(5,-2.25)--(5,0)--cycle;
+\draw[fig axis] (0,-2.86)--(0,.74) node[above] {$F_x$};
+\draw[fig axis] (-.28,0)--(6.5,0) node[right] {$x$};
+\draw[fig guide] (0,-.7425) node[left] {$-kx_1$}--(1.65,-.7425)--(1.65,0) node[above] {$x_1$}
+(0,-2.25) node[left] {$-kx_2$}--(5,-2.25)--(5,0) node[above] {$x_2$};
+\draw[fig red] (0,0)--(6,-2.7);
+\node at (3.44,-.62) {$W<0$};
+\node at (1.94,-1.61) {$F_x=-kx$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

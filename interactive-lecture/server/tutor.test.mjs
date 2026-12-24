@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createTutor, topics } from './tutor.mjs';
+import semester from './semester-template.json' with { type: 'json' };
+import textbook from '../src/lib/textbook-map.json' with { type: 'json' };
+import { labExperiments } from '../public/labs/lab-experiments.js';
 
 const reading = new URL('../public/learn/reading/', import.meta.url);
 const chapterIndex = JSON.parse(readFileSync(new URL('index.json', reading), 'utf8'));
@@ -42,6 +45,20 @@ test('discussion seeds cover every chapter and link to actual textbook sections'
     }
   }
   assert.equal(ids.size, topics.length);
+});
+
+test('every default meeting and experiment can open a discussion through its actual textbook section', () => {
+  const available = new Set(topics.map(topic => topic.section));
+  const meetings = semester.weeks.flatMap(week => week.meetings);
+  assert.equal(meetings.length, 64);
+  for (const meeting of meetings) {
+    const sections = meeting.lessonIds.map(id => new URL(textbook[id], 'https://course.example.test').searchParams.get('sec'));
+    assert.ok(sections.some(section => available.has(section)), meeting.title);
+  }
+  for (const { section, related = [] } of labExperiments) {
+    for (const candidate of [section, ...related]) assert.ok(available.has(candidate), candidate);
+  }
+  for (const section of ['8.1', '10.5', '11.7', '11.8', '15.3', '15.8']) assert.ok(available.has(section), section);
 });
 
 test('local questions respond to a stated misconception and then progress without repeating', async () => {

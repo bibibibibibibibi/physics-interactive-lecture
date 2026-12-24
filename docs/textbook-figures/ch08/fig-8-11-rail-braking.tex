@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \x in {.81,1.77,...,6.01}
+ \foreach \y in {-.76,.76}\node[text=figmuted!70]at(\x,\y){$\times$};
+\draw[very thick](6.11,1.26)--(0,1.26)--(0,.53) (6.11,-1.26)--(0,-1.26)--(0,-.53);
+\draw[thick](-.13,-.53)rectangle(.13,.53)node[midway,left=5pt]{$R$};
+\draw[figblue,line width=2.5pt] (4.1,-1.26)node[below]{$M$}--(4.1,1.26)node[above]{$N$};
+\draw[figblue,line width=1.4pt,-{Stealth[length=3.5mm,width=3.2mm]}](4.1,-.12)--(4.1,.87);
+\draw[fig blue,->](3.14,1.26)--(2.04,1.26)node[above,midway]{$I$};
+\draw[fig red,->](4.1,0)--(2.23,0)node[midway,above]{$\mathbf F$};
+\draw[fig axis](4.1,0)--(5.94,0)node[above,midway]{$\mathbf v$};
+\draw[<->](1.28,-1.26)--(1.28,1.26)node[midway,left]{$l$};
+\node at (1.17,1.79){$\otimes~\mathbf B$};
+\node at (2.3,-1.99){$I\colon M\longrightarrow N$};
+\end{tikzpicture}
+\end{document}

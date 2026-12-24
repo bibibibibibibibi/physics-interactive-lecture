@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\fill[figmuted!13] (-3,-1)rectangle(3,0);
+\draw[thick](-3,0)--(3,0);
+\foreach \x in {-2.6,-2.08,...,2.8}\node[text=figred] at (\x,0){$+$};
+\draw[figblue,dashed](-1.26,-.33) --(-1.26,.33) (1.26,-.33)--(1.26,.33) (0,-.33)ellipse(1.26 and .18) (0,.33)ellipse(1.26 and .18);
+\foreach \x in {-.8,0,.8}\draw[fig blue,->] (\x,.05)--(\x,1.58);
+\draw[fig red,->] (-2.1,.12)--(-2.1,1.19)node[above]{$\mathbf n$};
+\draw[figmuted,<-] (1.2,.39)--(2,1.04)node[right]{$\Delta S$};
+\node at (0,1.86){$\mathbf E_{\rm out}$};
+\node at (0,-.74){金属内 $\mathbf E=0$};
+\node at (2.35,-.42){$\sigma>0$};
+\end{tikzpicture}
+\end{document}

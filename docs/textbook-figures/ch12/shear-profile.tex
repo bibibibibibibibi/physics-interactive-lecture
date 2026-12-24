@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(80,0) node[right]{$x$};
+\draw[fig axis] (0,0)--(0,46) node[above]{$y$};
+\foreach \i in {0,...,6}{
+ \pgfmathsetmacro{\x}{8+10*\i}
+ \pgfmathsetmacro{\h}{9+5*\i}
+ \draw[fig blue,->] (\x,0)--(\x,\h);
+}
+\draw[fig guide] (8,9)--(68,39);
+\node[above left] at (33,25){$v_y(x)$};
+\draw[figred,thick,dashed] (43,-2)--(43,38) node[above]{界面};
+\node[below] at (20,-1){慢层};
+\node[below] at (63,-1){快层};
+\end{tikzpicture}
+\end{document}

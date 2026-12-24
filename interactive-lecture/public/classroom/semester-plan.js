@@ -8,8 +8,8 @@ function weekDates(startDate, week) {
   return `${dateLabel.format(start)}至${dateLabel.format(start + 6 * dayMs)}`;
 }
 
-export function semesterPlanPage({ schedule, week, edit, working, teacher, catalog, assignments, ui, changeWeek,
-  toggleEdit, save, discard, refresh, composeWeek, assignmentSections, assignmentCards, chapterName }) {
+export function semesterPlanPage({ schedule, week, edit, working, teacher, catalog, assignments, ui, changeWeek, classId,
+  toggleEdit, save, discard, refresh, composeWeek, assignmentSections, assignmentCards, chapterName, className, studyPlan }) {
   const { el, box, panel, heading, muted, paragraph, empty, link, field, input, textarea, action, select, tag, details } = ui;
   const plan = teacher ? working?.plan ?? schedule.draft : schedule.published;
   if (!plan) return panel(heading('本班还没有发布学期课表'),
@@ -37,12 +37,12 @@ export function semesterPlanPage({ schedule, week, edit, working, teacher, catal
   const range = weekDates(plan.startDate, week);
   const statusTag = status ? tag(status, ['草稿', '示例课表', '有未发布调整', '有未保存修改'].includes(status) ? 'tag-due' : '') : null;
 
-  const titleRow = panel(box('row', box('semester-title', heading(`第 ${week} 周`), currentWeek === week ? tag('本周') : null,
+  const titleRow = panel(box('row', box('semester-title', heading(`第 ${week} 周`, teacher ? 'h2' : 'h1'), currentWeek === week ? tag('本周') : null,
     statusTag),
     teacher ? box('controls', !edit && !conflict && unassigned.length ? action('按本周布置作业', () => composeWeek(unassigned), 'primary') : null,
       action(edit ? '返回课表' : '编辑课表', () => toggleEdit(!edit), 'secondary'))
       : weekAssignments.length ? link(`本周关联作业 · ${weekAssignments.length} 份`, '#week-assignments', 'text-button') : null),
-  box('semester-summary muted', range ? el('span', null, range) : null, el('span', null, '4 次课 × 45 分钟')),
+  box('semester-summary muted', !teacher && el('span', null, className), range ? el('span', null, range) : null, el('span', null, '4 次课 × 45 分钟')),
   box('semester-week-controls',
     el('button', { type: 'button', class: 'secondary', 'data-week-control': 'previous',
       disabled: week === 1, onclick: () => changeWeek(week - 1) }, '上一周'),
@@ -119,13 +119,25 @@ export function semesterPlanPage({ schedule, week, edit, working, teacher, catal
       action('发布给学生', () => save(true), 'primary', { disabled: Boolean(conflict) })))];
   }
 
-  const scheduleContent = panel(heading('本周四次课'), el('ol', { class: 'semester-meetings' }, meetings.map((meeting, index) =>
+  function activity(meeting, index) {
+    const original = studyPlan?.meetings.find(m => m.week === week && m.number === index + 1);
+    if (!teacher && original?.lessonIds.join('|') === meeting.lessonIds.join('|') && original.activity === meeting.activity) {
+      return paragraph(original.check.goal);
+    }
+    return meeting.activity ? paragraph(meeting.activity) : null;
+  }
+  const scheduleContent = panel(box('row',heading('本周四次课'), link('学习计划','/learn/study.html?' +
+    new URLSearchParams({class:classId,week,...(teacher && !published && {preview:1})}), 'text-button')),
+    el('ol', { class: 'semester-meetings' }, meetings.map((meeting, index) =>
     el('li', { class: 'semester-meeting stack compact' },
       box('row', heading(meeting.title || '未命名课次', 'h3'), muted(`第 ${index + 1} 次 · 45 分钟`)),
-      meeting.activity ? paragraph(meeting.activity) : null,
+      activity(meeting,index),
       meeting.lessonIds.length ? el('ul', { class: 'semester-resources' }, meeting.lessonIds.map(id => {
         const lesson = lessons.get(id);
         return el('li', null, el('strong', null, lesson?.title ?? id), box('controls',
+          !['analytical', 'special'].includes(lesson?.chapter) && !working?.dirty ? link(teacher ? '备课导学' : '开始导学',
+            '/learn/study.html?' + new URLSearchParams({ lesson:id, class:classId, week, meeting:index + 1,
+              ...(teacher && !published && {preview:'1'}) })+(teacher?'#teaching':''), 'primary') : null,
           id.startsWith('reading-') ? null : link('交互课堂', '/?course=' + encodeURIComponent(id), 'secondary'),
           lesson?.textbookUrl ? link('课本内容', lesson.textbookUrl, 'text-button') : null));
       })) : null))));
@@ -135,5 +147,9 @@ export function semesterPlanPage({ schedule, week, edit, working, teacher, catal
   const overview = panel(details('查看 16 周总览', el('ol', { class: 'semester-overview' }, plan.weeks.map(entry =>
     el('li', null, action(`第 ${entry.number} 周`, () => changeWeek(entry.number), 'text-button'),
       muted(entry.meetings.map(meeting => meeting.title || '未命名课次').join('；')))))));
-  return [titleRow, scheduleContent, connected, overview, teacher ? action('刷新课表', refresh, 'text-button') : null];
+  const prior = week > 1 && plan.weeks[week-2].meetings.some(slot => studyPlan?.meetings.some(
+    m => m.recall && slot.lessonIds.join('|') === m.lessonIds.join('|')));
+  return [titleRow, scheduleContent, connected, prior && link('上周的变式复测 →',
+    '/learn/study.html?' + new URLSearchParams({class:classId,week,...(teacher && !published && {preview:1})}) + '#last-week',
+    'text-button'),overview, teacher ? action('刷新课表', refresh, 'text-button') : null];
 }

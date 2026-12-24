@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Ft=1.9-.5s, zero crossing s=3.8, endpoints at s=.6 and 6.2.
+\fill[figblue!15] (.6,0)--(.6,1.6)--(3.8,0)--cycle;
+\fill[figred!15] (3.8,0)--(6.2,-1.2)--(6.2,0)--cycle;
+\draw[fig axis] (0,-1.5)--(0,2.24) node[above] {$F\cos\theta$};
+\draw[fig axis] (-.16,0)--(7,0) node[right] {$s$};
+\draw[fig blue] (.6,1.6)--(3.8,0);
+\draw[fig red] (3.8,0)--(6.2,-1.2);
+\draw[fig guide] (.6,1.6)--(.6,0) node[below] {$s_1$} (6.2,-1.2)--(6.2,0) node[above] {$s_2$};
+\node at (1.52,.48) {$+$};
+\node at (5.57,-.43) {$-$};
+\draw[figgold,fill=figgold!33] (2.04,0) rectangle (2.29,.8175);
+\draw[figgold] (2.165,0)--++(0,-.46) node[below] {$\mathrm ds$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fig red] (0,0) ellipse(.61 and 1.7);
+\draw[fig blue,line width=2.6pt] (.211,1.598) arc[start angle=70,end angle=110,x radius=.61,y radius=1.7];
+\draw[fig axis] (0,0)--(0,1.7)node[midway,left]{$R$}node[above]{$\mathrm dl$};
+\draw[fig guide] (0,1.7)--(4.8,0)node[above,midway,sloped]{$r=\sqrt{x^2+R^2}$};
+\draw (.19,0)--(.19,.19)--(0,.19);
+\draw[fig axis] (0,0)--(5.6,0)node[right]{$x$};
+\fill (0,0)circle(1.5pt)node[below left]{$O$} (4.8,0)circle(1.6pt)node[above]{$P$};
+\draw[fig guide] (0,-1.85)--(0,-2.2) (4.8,0)--(4.8,-2.2);
+\draw[<->] (0,-2.07)--(4.8,-2.07)node[midway,fill=white]{$x$};
+\end{tikzpicture}
+\end{document}

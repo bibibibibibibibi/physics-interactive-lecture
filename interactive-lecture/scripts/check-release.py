@@ -28,7 +28,13 @@ MENUS = {
 }
 POSES = "wave point_up explain laser think emphasis nod shrug write laser_up laser_down laser_high laser_low laser_far laser_circle laser_lean".split()
 ID = re.compile(r"^[a-z][a-z0-9_-]*$")
-IMPORT = re.compile(r"(?:\b(?:import|export)\s*(?:[^;\n]*?\bfrom\s*)?|\bimport\s*\()\s*['\"]([^'\"]+)['\"]")
+MODULE_BINDINGS = r"(?:\{[^{}]*\}|\*\s+as\s+[\w$]+)"
+IMPORT = re.compile(
+    # Exports only name a module when they re-export bindings with "from".
+    rf"(?<![\w$.])(?:"
+    rf"import\s*(?:\(\s*|(?:{MODULE_BINDINGS}|[\w$]+(?:\s*,\s*{MODULE_BINDINGS})?)\s*from\s*)?"
+    rf"|export\s*(?:{MODULE_BINDINGS}|\*)\s*from\s*)['\"]([^'\"]+)['\"]"
+)
 CSS_URL = re.compile(r"url\(\s*['\"]?([^)'\"\s]+)|@import\s+['\"]([^'\"]+)", re.I)
 DOCUMENT_URL = re.compile(r"(?:\bfetch\s*\(|\.(?:src|href)\s*=\s*)['\"]([^'\"]+)['\"]")
 MODULE_URL = re.compile(r"\bnew\s+URL\s*\(\s*['\"]([^'\"]+)['\"]\s*,\s*import\.meta\.url\s*\)")

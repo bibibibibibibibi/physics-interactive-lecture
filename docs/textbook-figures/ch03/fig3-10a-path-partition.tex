@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Four chord approximations on a curved path.
+\draw[figmuted,thick] plot[domain=0:6,samples=81] (\x,{.13*\x*(6-\x)});
+\foreach \x/\i/\ang/\length in {0/1/73/1.26,1.5/2/61/1.56,3/3/83/1.32,4.5/4/119/1.10}{
+ \coordinate (p) at (\x,{.13*\x*(6-\x)});
+ \coordinate (q) at (\x+1.5,{.13*(\x+1.5)*(4.5-\x)});
+ \draw[fig blue,->] (p)--(q) node[midway,below=3pt] {$\Delta\mathbf r_\i$};
+ \draw[fig red,->] (p)--++(\ang:\length) node[above] {$\mathbf F_\i$};
+ \fill (p) circle(1.3pt);
+}
+\node[left] at (0,0) {$A$};
+\fill (6,0) circle(1.3pt) node[right] {$B$};
+\end{tikzpicture}
+\end{document}

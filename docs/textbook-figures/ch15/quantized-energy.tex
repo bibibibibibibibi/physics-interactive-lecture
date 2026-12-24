@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(0,50)node[above]{$n$};
+\draw[fig axis](46,0)--(46,50)node[above]{$\varepsilon$};
+\foreach \n in{0,...,5}{
+ \draw[fig blue](0,9*\n)node[left]{$\n$}--(46,9*\n)node[right]{\ifnum\n=0 $0$\else\ifnum\n=1 $h\nu$\else$\n h\nu$\fi\fi};}
+\draw[fig red,<->](19,18)--(19,27)node[midway,right]{$h\nu$};
+\end{tikzpicture}
+\end{document}

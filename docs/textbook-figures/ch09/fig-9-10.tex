@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[very thick](-1,0)--(1,0);
+\foreach \i in {-5,...,4} \draw[figmuted] (.2*\i,0)--++(.13,.13);
+\draw[fig guide](0,0)--(0,-3.6) node[below]{$O$};
+\draw[figmuted!65] (-110:3.6) arc (-110:-39:3.6);
+\draw[thick](0,0)--(-56:3.6) coordinate (m) node[pos=.62,below left]{$\ell$};
+\draw[figgold,->](0,-1.05) arc(-90:-56:1.05);
+\node at(-73:1.38){$\theta$};
+\fill(0,0) circle(1.6pt) node[above=5pt]{$A$};
+\draw[fill=figink!12](m) circle(4pt) node[right=4pt]{$m$};
+\draw[fig blue,->](m)--++(124:1.35) node[right]{$\boldsymbol F_{\mathrm T}$};
+\draw[fig red,->](m)--++(0,-1.35) node[right]{$m\boldsymbol g$};
+\end{tikzpicture}
+\end{document}

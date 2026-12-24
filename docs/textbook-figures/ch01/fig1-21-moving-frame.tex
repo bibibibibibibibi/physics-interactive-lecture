@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis] (0,0) node[below] {$O=O'$}--(2.2,0) node[right] {$x,x'$};
+\draw[fig axis] (0,0)--(0,2.85) node[above] {$y,y'$};
+\fill (.92,1.2) circle(1.25pt) node[above] {$P=P'$};
+\draw[fig guide] (.92,0)--(.92,1.2);
+\node at (1,-.9){(a) $t=0$};
+\begin{scope}[shift={(3.85,0)}]
+\draw[fig axis] (0,0) node[below] {$O$}--(4.45,0) node[right] {$x,x'$};
+\draw[fig axis] (0,0)--(0,2.85) node[above] {$y$};
+\draw[fig axis] (1.47,0) node[below] {$O'$}--(1.47,2.85) node[above] {$y'$};
+\draw[fig guide] (.92,0)--(.92,1.2) (2.39,0)--(2.39,1.2);
+\draw[fig blue,->] (.92,1.2)--(2.39,1.2) node[midway,below=1pt,fill=white] {$\mathbf u\Delta t$};
+\draw[fig blue,->] (2.39,1.2)--(4,2.35) node[midway,below right] {$\Delta\mathbf r'$};
+\draw[fig red,->] (.92,1.2)--(4,2.35) node[pos=.53,above] {$\Delta\mathbf r$};
+\fill (.92,1.2) circle(1pt) node[left] {$P$} (2.39,1.2) circle(1pt) node[above] {$P'$} (4,2.35) circle(1pt) node[right] {$Q$};
+\node at (2,-.9){(b) $t=\Delta t$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[line width=1.4pt](0,-1.74)--(0,-.78)(0,-.62)--(0,.62)(0,.78)--(0,1.74);
+\draw[fig guide](0,0)--(4.23,0);
+\foreach \y/\col in {.7/figblue,-.7/figred}{
+ \foreach \h in {-1.19,0,1.19}{\draw[\col,thick,->](0,\y)--(4.23,\h);}
+}
+\draw[very thick](4.23,-1.74)--(4.23,1.74)node[above]{屏 $P$};
+
+\draw[fill=figblue!7](-3.8,-1.07)rectangle(-2,1.07);
+\node at(-2.9,0){激光器};
+\foreach \y in {-.7,0,.7}{\draw[figink,thick,->](-2,\y)--(-.07,\y);}
+\node[above left]at(-.05,.7){$A$};
+\node[below left]at(-.05,-.7){$B$};
+\draw[fig axis](4.61,-1.74)--(4.61,1.87)node[above right]{位置};
+\draw[fig axis](4.61,-1.74)--(6.4,-1.74)node[right]{$I$};
+\draw[fig blue]plot[samples=401,domain=-1.7:1.7]({4.61+1.7*cos(450*\x)^2*(abs(\x)<.0001?1:(sin(90*\x)/(pi*\x/2))^2)},\x);
+\end{tikzpicture}
+\end{document}

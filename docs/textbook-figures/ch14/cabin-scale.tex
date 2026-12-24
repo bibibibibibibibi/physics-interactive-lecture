@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[thick](0,0)rectangle(42,43);
+\draw[fig blue,->](49,8)--(49,35)node[above]{$\vec a$};
+\draw[fill=figblue!8](7,0)rectangle(35,6);
+\node at(21,3){体重计};
+\draw[figink,very thick](21,31)circle(3.4) (21,27.6)--(21,17)--(15,6) (21,17)--(27,6) (12,18)--(21,25)--(30,18);
+\draw[fig red,->](34,6)--(34,25)node[above]{$N$};
+\node[right] at(57,30){引力可忽略};
+\node[right] at(57,19){人与舱同加速};
+\node[right] at(57,8){$N=ma$};
+\end{tikzpicture}
+\end{document}

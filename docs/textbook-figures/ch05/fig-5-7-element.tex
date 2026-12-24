@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fill=figblue!8,thick] (-2,-.1) .. controls (-2.25,1.1) and (-1.4,1.8) .. (.2,1.3)
+ .. controls (1,.9) and (2,1.3) .. (1.65,.26)
+ .. controls (1.3,-.8) and (.2,-.25) .. (-.7,-.81)
+ .. controls (-1.4,-1.3) and (-1.9,-.85) .. cycle;
+\fill[figred] (0,0) circle (.11cm) node[above left] {$\mathrm dq$};
+\draw[fig guide] (0,0)--(4,-1.6) node[pos=.7,above] {$r$};
+
+\draw[thick,->] (.27,-.108)--(1.32,-.528) node[below] {$\mathbf e_r$};
+\fill (4,-1.6) circle (2pt) node[above] {$P$};
+\draw[fig blue,->] (4,-1.6)--(5.5,-2.2) node[right] {$\mathrm d\mathbf E$};
+\end{tikzpicture}
+\end{document}

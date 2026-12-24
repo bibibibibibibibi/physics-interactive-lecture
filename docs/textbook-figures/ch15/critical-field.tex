@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(83,0)node[right]{$T$};
+\draw[fig axis](0,0)--(0,53)node[above]{$B_{\mathrm c}$};
+\fill[figblue!9](0,0)--plot[domain=0:1,samples=81]({72*\x},{44*(1-\x*\x)})--cycle;
+\draw[fig blue]plot[domain=0:1,samples=81]({72*\x},{44*(1-\x*\x)});
+\draw[fig guide](0,33)node[left]{$3B_0/4$}--(36,33)--(36,0)node[below]{$T_{\rm c}/2$};
+\fill[figred](36,33)circle(1);
+\node[below]at(72,0){$T_{\rm c}$};\node[left]at(0,44){$B_0$};
+\node at (25,15){超导态};\node at (64,39){正常态};
+\end{tikzpicture}
+\end{document}

@@ -82,6 +82,34 @@ function rewriteAssets(node) {
   return node
 }
 
+// Reserve space for lazy figures before a reader jumps to a proof or a solution.
+// Use the asset itself as the source of truth. Unknown formats keep native sizing.
+function figureRatio(src) {
+  if (!src.startsWith('/learn/assets/images/')) return null
+  const file = path.resolve(SRC, src.slice('/learn/'.length))
+  if (!file.startsWith(SRC + path.sep) || !fs.existsSync(file)) return null
+  const bytes = fs.readFileSync(file)
+  const ratio = (w,h) => w > 0 && h > 0 ? +(w/h).toFixed(6) : null
+  if (file.endsWith('.svg')) {
+    const box = bytes.toString('utf8',0,4096).match(/\bviewBox\s*=\s*["']([^"']+)["']/)
+    const [, , w,h] = box?.[1].trim().split(/[\s,]+/).map(Number) ?? []
+    return ratio(w,h)
+  }
+  if (bytes.length < 25) return null
+  if (bytes.toString('ascii',12,16) === 'IHDR') return ratio(bytes.readUInt32BE(16),bytes.readUInt32BE(20))
+  if (bytes.toString('ascii',12,16) === 'VP8L') {
+    const size = bytes.readUInt32LE(21)
+    return ratio(1+(size & 0x3fff),1+((size >>> 14) & 0x3fff))
+  }
+  if (bytes.readUInt16BE(0) === 0xffd8) {
+    for (let i=2; i+9 < bytes.length && bytes[i] === 0xff; i+=2+bytes.readUInt16BE(i+2)) {
+      if ([0xc0,0xc1,0xc2].includes(bytes[i+1])) return ratio(bytes.readUInt16BE(i+7),bytes.readUInt16BE(i+5))
+      if (bytes[i+1] === 0xda) break
+    }
+  }
+  return null
+}
+
 for (const f of fs.readdirSync(path.join(SRC, 'data/chapters')).sort()) {
   if (!/^ch\d+\.json$/.test(f)) continue
   const data = JSON.parse(fs.readFileSync(path.join(SRC, 'data/chapters', f), 'utf-8'))
@@ -111,6 +139,7 @@ for (const f of fs.readdirSync(path.join(SRC, 'data/chapters')).sort()) {
   }
   for (const s of sections) {
     const outBlocks = [s.head, ...s.blocks].map(b => rewriteAssets(JSON.parse(JSON.stringify(b))))
+    const figureRatios = outBlocks.filter(b => b.type === 'figure').map(b => figureRatio(b.src))
     totalOut += outBlocks.length
     const file = `${String(s.sec).replace('.', '-')}.json`
     const ids = secToCourse[`${chId}@${s.sec}`] ?? []
@@ -120,6 +149,7 @@ for (const f of fs.readdirSync(path.join(SRC, 'data/chapters')).sort()) {
       sec: s.sec, secTitle: s.title, courseId: ids[0] ?? null,
       ...(!ids.length && Object.hasOwn(exerciseSections, readingLesson) ? { homeworkLessonId: readingLesson } : {}),
       ...(ids.length > 1 ? { courseIds: ids } : {}),
+      ...(figureRatios.length ? { figureRatios } : {}),
       blocks: outBlocks,
     }))
     index[chId].sections.push({ sec: s.sec, title: s.title, blocks: outBlocks.length })

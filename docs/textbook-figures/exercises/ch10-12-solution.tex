@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Two periods at the fixed coordinate x=0. Each step is 0.05 seconds.
+\foreach \s/\t in {0/0,1/0.05,2/0.10,3/0.15,4/0.20,5/0.25,6/0.30,7/0.35,8/0.40}{
+  \draw[fig guide,draw=figmuted!35] (\s,1.29)--(\s,-1.47);
+  \node[below] at (\s,-1.47) {$\t$};
+}
+\foreach \h/\amp in {1.2/0.05,-1.2/-0.05}
+  \draw[draw=figmuted!35] (8,\h)--(0,\h) node[left] {$\amp$};
+\draw[fig axis] (0,-1.48)--(0,1.78) node[above] {$y/\mathrm m$};
+\draw[fig axis] (0,0)--(8.57,0) node[right] {$t/\mathrm s$};
+\node[left] at (0,0) {$0$};
+\draw[fig blue,line width=1.2pt] plot[domain=0:8,samples=161]
+  (\x,{1.2*sin(90*\x)});
+\foreach \s in {0,...,4}
+  \filldraw[fill=figblue,draw=white,line width=.45pt]
+    (\s,{1.2*sin(90*\s)}) circle (1.85pt);
+\draw[fig guide,draw=figgold] (1,1.32)--(1,1.85) (5,1.32)--(5,1.85);
+\draw[figgold,thick,<->] (1,1.85)--(5,1.85)
+  node[midway,above,text=figgold] {$T=0.20\,\mathrm s$};
+\node[anchor=east] at (8.20,1.90) {固定 $x=0$};
+\end{tikzpicture}
+\end{document}

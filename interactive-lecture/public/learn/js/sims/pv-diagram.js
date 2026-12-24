@@ -9,8 +9,8 @@ window.Sims['pv-diagram'] = (function () {
   'use strict';
 
   var R = 8.314, CV = 1.5 * R, GAMMA = 5 / 3;
-  /* 坐标范围：V ∈ [0.5, 6] L → 用 m³×10⁻³；P ∈ [0.5, 6] atm → Pa×10⁵ */
-  var VMIN = 0.5, VMAX = 6, PMIN = 0.5, PMAX = 6;
+  /* 坐标范围：V ∈ [0.5, 6] L → 用 m³×10⁻³；P 以 bar 表示，1 bar = 10⁵ Pa；纵轴从零起 */
+  var VMIN = 0.5, VMAX = 6, PMIN = 0, PMAX = 6;
 
   function init(hosts) {
     var canvasHost = hosts.canvasHost, panel = hosts.panelHost;
@@ -21,7 +21,7 @@ window.Sims['pv-diagram'] = (function () {
     canvasHost.appendChild(canvas);
     var g = canvas.getContext('2d');
 
-    /* 状态：A、B 两点（V 单位 L，P 单位 atm）；物质的量固定 1 mol，
+    /* 状态：A、B 两点（V 单位 L，P 单位 bar）；物质的量固定 1 mol，
        坐标刻度与参考等温线全部固定，避免「线不动只变温度数」的错觉 */
     var state = { n: 1, process: 'isothermal', A: { V: 1.5, P: 4 }, B: { V: 3.2, P: 0 } };
     state.B.P = pOnCurve(state.process, state.A, state.B.V);
@@ -78,7 +78,7 @@ window.Sims['pv-diagram'] = (function () {
     }
 
     /* ----- 坐标映射 ----- */
-    var ML = 60, MR = 20, MT = 20, MB = 48;
+    var ML = 60, MR = 32, MT = 32, MB = 52;
     function x(V) { return ML + (V - VMIN) / (VMAX - VMIN) * (canvas.width - ML - MR); }
     function y(P) { return canvas.height - MB - (P - PMIN) / (PMAX - PMIN) * (canvas.height - MT - MB); }
     function invX(px) { return VMIN + (px - ML) / (canvas.width - ML - MR) * (VMAX - VMIN); }
@@ -88,6 +88,12 @@ window.Sims['pv-diagram'] = (function () {
     function draw() {
       var A = state.A;
       if (state.process !== 'isochoric') {
+        // 端点必须留在可操作的图幅内。压缩时由过程方程求可达的最小体积。
+        var exponent = state.process === 'adiabatic' ? GAMMA : 1;
+        if (state.process !== 'isobaric') {
+          var floor = A.V * Math.pow(A.P / PMAX, 1 / exponent);
+          state.B.V = Math.max(state.B.V, floor);
+        }
         state.B.P = pOnCurve(state.process, A, state.B.V);
       } else {
         state.B.V = A.V;          /* 等容：B 始终锁在过 A 的竖直线上（拖动 A 也不脱线） */
@@ -104,8 +110,13 @@ window.Sims['pv-diagram'] = (function () {
       line(x(VMIN), y(PMIN), x(VMAX), y(PMIN));
       line(x(VMIN), y(PMIN), x(VMIN), y(PMAX));
       g.fillStyle = '#8B95A7'; g.font = '13px sans-serif';
-      g.fillText('V / L', canvas.width - 46, canvas.height - 18);
-      g.fillText('P / atm', 12, 26);
+      g.fillText('V / L', canvas.width - 64, canvas.height - 8);
+      g.fillText('P / bar', 15, 19);
+      for (var tick = 0; tick <= 6; tick++) {
+        g.fillText(String(tick), ML - 20, y(tick) + 4);
+        if (tick) g.fillText(String(tick), x(tick) - 4, y(0) + 18);
+      }
+      g.fillText('0.5', ML - 9, y(0) + 18);
 
       /* 固定温度的参考等温线：n 固定 1 mol，p(v) = nRT/V，T = PV·100/8.314。
          坐标刻度与参考线都不随操作变化，拖动 A/B 时可直观读出
@@ -117,7 +128,7 @@ window.Sims['pv-diagram'] = (function () {
         g.beginPath();
         var started = false, lastPx = 0, lastPy = 0;
         for (var v = VMIN; v <= VMAX; v += 0.05) {
-          var p = 0.08314 * Tref / v; // atm（n=1，V 单位 L）
+          var p = 0.08314 * Tref / v; // bar（n=1，V 单位 L）
           if (p < PMIN || p > PMAX) continue;
           var px = x(v), py = y(p);
           if (!started) { g.moveTo(px, py); started = true; } else g.lineTo(px, py);
@@ -130,41 +141,31 @@ window.Sims['pv-diagram'] = (function () {
         }
       }
 
-      /* 过程曲线 A→B */
-      g.strokeStyle = '#EF4444'; g.lineWidth = 2.5;
+      // 沿实际过程从 A 采到 B。压缩和膨胀均封闭到 p = 0，符号由行进方向给出。
+      g.strokeStyle = '#f87171'; g.lineWidth = 2.5;
       g.beginPath();
-      if (state.process === 'isochoric') {
-        g.moveTo(x(A.V), y(A.P)); g.lineTo(x(A.V), y(B.P));
-      } else {
-        var v0 = Math.min(A.V, B.V), v1 = Math.max(A.V, B.V);
-        for (var vv = v0; vv <= v1; vv += 0.02) {
-          var pp = pOnCurve(state.process, A, vv);
-          if (pp == null) continue;
-          var xx = x(vv), yy = y(pp);
-          if (vv === v0) g.moveTo(xx, yy); else g.lineTo(xx, yy);
+      g.moveTo(x(A.V), y(A.P));
+      if (state.process !== 'isochoric') {
+        for (var k = 1; k < 180; k++) {
+          var volume = A.V + (B.V - A.V) * k / 180;
+          g.lineTo(x(volume), y(pOnCurve(state.process, A, volume)));
         }
       }
+      g.lineTo(x(B.V), y(B.P));
       g.stroke();
-
-      /* 做功面积 */
-      g.fillStyle = 'rgba(239,68,68,.12)';
-      g.beginPath();
-      g.moveTo(x(A.V), y(PMIN));
-      if (state.process === 'isochoric') {
-        g.lineTo(x(A.V), y(A.P));
-      } else {
-        var va = Math.min(A.V, B.V), vb = Math.max(A.V, B.V);
-        for (var v2 = va; v2 <= vb; v2 += 0.02) {
-          var p2 = pOnCurve(state.process, A, v2);
-          g.lineTo(x(v2), y(p2));
-        }
-        g.lineTo(x(B.V), y(PMIN));
+      if (A.V !== B.V) {
+        g.lineTo(x(B.V), y(0));
+        g.lineTo(x(A.V), y(0));
+        g.closePath();
+        g.fillStyle = A.V < B.V ? 'rgba(251,146,60,.19)' : 'rgba(96,165,250,.22)';
+        g.fill();
       }
-      g.closePath(); g.fill();
+      g.fillStyle = '#d1dedf'; g.font = '13px sans-serif';
+      g.fillText(B.V === A.V ? '等容，W = 0' : B.V > A.V ? '膨胀，W > 0' : '压缩，W < 0', ML + 20, 19);
 
       /* 状态点 */
       dot(x(A.V), y(A.P), '#7DD3FC', 'A');
-      dot(x(B.V), y(B.P), '#F59E0B', 'B ◇');
+      dot(x(B.V), y(B.P), '#F59E0B', 'B');
 
       /* 读数 */
       var TA = T_of(A.V, A.P), TB = T_of(B.V, B.P);
@@ -177,9 +178,13 @@ window.Sims['pv-diagram'] = (function () {
     function line(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
     function dot(px, py, color, label) {
       g.fillStyle = color;
-      g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.fill();
+      g.beginPath();
+      if (label === 'B') {
+        g.moveTo(px, py - 9); g.lineTo(px + 9, py); g.lineTo(px, py + 9); g.lineTo(px - 9, py); g.closePath();
+      } else g.arc(px, py, 7, 0, Math.PI * 2);
+      g.fill();
       g.fillStyle = '#E5E7EB'; g.font = 'bold 13px sans-serif';
-      g.fillText(label, px + 10, py - 8);
+      g.fillText(label, px + (label === 'A' ? -15 : 10), py < MT + 17 ? py + 19 : py - 8);
     }
     function set(id, v) { panel.querySelector('#' + id).textContent = v; }
     function fmtJ(v) { return (v >= 0 ? '+' : '') + v.toFixed(1) + ' J'; }
@@ -202,7 +207,7 @@ window.Sims['pv-diagram'] = (function () {
       if (!dragTarget) return;
       var p = pos(e);
       var V = Math.min(VMAX, Math.max(VMIN, invX(p.x)));
-      var P = Math.min(PMAX, Math.max(PMIN, invY(p.y)));
+      var P = Math.min(PMAX, Math.max(0.2, invY(p.y)));
       if (dragTarget === 'A') {
         state.A = { V: V, P: P };
       } else {
@@ -213,6 +218,7 @@ window.Sims['pv-diagram'] = (function () {
     });
     canvas.addEventListener('pointerup', function () { dragTarget = null; });
 
+    canvas.addEventListener('pointercancel', function () { dragTarget = null; });
     draw();
   }
 

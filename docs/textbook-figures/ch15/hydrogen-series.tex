@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,-70)--(0,7)node[above]{$E\,/\,\mathrm{eV}$};
+\foreach \n in {1,2,3,4,5,6}{
+ \draw[figmuted](0,{-68/(\n*\n)})--(90,{-68/(\n*\n)});}
+\draw[fig guide](0,0)--(90,0);
+\foreach \n/\e in{1/-13.60,2/-3.40,3/-1.51}{
+ \node[left]at(0,{-68/(\n*\n)}){$\e$};
+ \node[right]at(90,{-68/(\n*\n)}){$n=\n$};}
+\node[left]at(0,0){$0$};
+\node[right]at(90,1){电离限};
+\foreach \n/\x/\s/\c/\u in{1/14/莱曼/figred/紫外,2/44/巴耳末/figblue/可见等,3/74/帕邢/figgold/红外}{
+ \foreach \j in{1,2,3}{
+  \draw[thick,\c,-{Stealth[length=1.35mm]}](\x+\j*4-8,{-68/((\n+\j)*(\n+\j))})--(\x+\j*4-8,{-68/(\n*\n)});}
+ \node[below,align=center,text=\c]at(\x,{-68/(\n*\n)-1}){\s 系\\（\u）};}
+\end{tikzpicture}
+\end{document}

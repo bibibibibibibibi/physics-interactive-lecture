@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\fill[figblue!7](-2.6,-1.65)rectangle(0,1.83);
+\draw[figblue,very thick](0,-1.65)--(0,1.83);
+\draw[fig red](0,.96)--(0,.4)node[midway,left]{$\mathrm d S$};
+\node[left]at(0,-1.23){波面 $S$};
+\draw[fig axis](0,.68)--(3,.68)node[above]{法线 $\boldsymbol e_n$};
+\draw[figblue,thick,->](0,.68)--(4.6,-1.47)node[midway,below]{$r$};
+\fill(4.6,-1.47)circle(2pt)node[right]{$P$};
+\draw(1.15,.68)arc(0:-25.05:1.15);
+\node at(1.49,.355){$\theta$};
+\end{tikzpicture}
+\end{document}

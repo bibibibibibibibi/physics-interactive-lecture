@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% Cross section of a thin cone; the gold segment is perpendicular to the radial direction.
+\draw[figblue!40,fill=figblue!4,thick] (1.2,-1.35) ellipse (2.588436 and 2.126617);
+\draw[fill=figgold!14,draw=figmuted] (0,0)--(3.2,-.64)--(3.2,.64)--cycle;
+\draw[fig guide] (0,0)--(2.6667,.5333) (0,0)--(4,-.8);
+\draw[figblue,line width=2pt] (2.6667,.5333)--(4,-.8) node[below right] {$\mathrm dS$};
+\draw[figgold,very thick] (3.2,-.64)--(3.2,.64) node[above] {$\mathrm dS'$};
+\draw[fig guide] (0,0)--(3.2,0) node[pos=.57,below] {$r$};
+\draw[fig axis] (3.2,0)--(5.1,0) node[right] {$\mathbf e_r$};
+\draw[fig red,->] (3.2,0)--++(45:1.85) node[right] {$\mathbf e_n$};
+\draw (3.99,0) arc (0:45:.79);
+\node at (4.2,.39) {$\theta$};
+\fill[figred] (0,0) circle (2.2pt) node[left] {$O$};
+\draw[figmuted,->] (1,1.1) node[above] {$\mathrm d\Omega$}--(1,.09);
+\end{tikzpicture}
+\end{document}

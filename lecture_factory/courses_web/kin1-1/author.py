@@ -155,12 +155,12 @@ pages.append({
  "narration": "第三个小节，位移。[[1]]看右图：位移 Δr 从 A 指向 B。[[2]]先看平面运动：A、B 两点各有一个位矢，rA 等于 xA i 加 yA j，rB 等于 xB i 加 yB j。[[3]]从 A 到 B 的位移，就是末位矢减初位矢：Δr 等于 rB 减 rA，等于 xB 减 xA 的 i 加 yB 减 yA 的 j。[[4]]三维运动同理，再加上 z 方向的分量差。",
  "elements": [
   text(0, 170, 137, 1044, [R("3　位移", 52, RED, True), R("　$\\Delta\\vec r$", 48, RED, True)]),
-  text(2, 170, 260, 300, [R("平面运动：", 44, BLUE, True)], h=90),
-  tex(2, 450, 255, 620, "\\vec r_A=x_A\\vec i+y_A\\vec j,\\ \\ \\vec r_B=x_B\\vec i+y_B\\vec j", 38, h=105),
+  text(2, 170, 260, 230, [R("平面运动：", 44, BLUE, True)], h=90),
+  tex(2, 405, 255, 680, "\\vec r_A=x_A\\vec i+y_A\\vec j,\\ \\ \\vec r_B=x_B\\vec i+y_B\\vec j", 38, h=105),
   tex(3, 170, 400, 860,
       "\\Delta\\vec r=\\vec r_B-\\vec r_A=(x_B-x_A)\\vec i+(y_B-y_A)\\vec j", 40, h=120),
   text(4, 170, 550, 300, [R("三维运动：", 44, BLUE, True)], h=90),
-  tex(4, 170, 660, 860,
+  tex(4, 170, 660, 930,
       "\\Delta\\vec r=(x_B-x_A)\\vec i+(y_B-y_A)\\vec j+(z_B-z_A)\\vec k", 40, h=120),
   diagram(1, 1120, 200, 740, 580, "curve_ab"),
  ]})
@@ -477,12 +477,12 @@ pages.append({
  "elements": [
   text(0, 170, 137, 1500, [R("$v=v_0\\mathrm{e}^{-kt}$，$y=\\dfrac{v_0}{k}(1-\\mathrm{e}^{-kt})$", 52, RED, True)]),
   diagram(1, 170, 240, 1580, 340, "exp3_curves"),
-  table(2, 260, 567, 1400,
+  table(2, 260, 606, 1400,
         [["v", "v₀/10", "v₀/100", "v₀/1 000", "v₀/10 000"],
          ["t / s（约）", "2.3", "4.6", "6.9", "9.2"],
          ["y / m", "9.000 0", "9.900 0", "9.990 0", "9.999 0"]],
         rowh=83, size=38),
-  text(3, 260, 820, 1400,
+  text(3, 260, 870, 1400,
        [R("t ≈ 9.21 s 时，$v\\approx 0.001$ m/s，$y\\approx 10$ m：按此精度可认为停止。", 40, RED, True)],
        h=100, important=True, label="结论"),
  ]})

@@ -1,0 +1,93 @@
+.week-studio,.teaching-pack,.instructor-plan,.teaching-part,.teaching-board,.teaching-clock,
+.review-form,.review-form label,.reflection-body,.review-archive,.personal-editor,.review-section,.review-line,
+.voting-content,.voting-results,.voting-choice,.poll-options,.snapshot {
+  display:grid; gap:12px; min-width:0; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere;
+}
+.week-sessions { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.week-studio .controls { gap:10px; }
+.week-studio summary {cursor:pointer;font-weight:600;color:#284674;}
+.handbook-export {display:grid;gap:10px;padding:12px 0 0;overflow-wrap:anywhere;}
+.handbook-export label,.handbook-export .buttons {display:flex;gap:10px;align-items:baseline;}
+.handbook-export .buttons {flex-wrap:wrap;}
+.handbook-export input[type=checkbox] {width:17px;height:17px;flex-shrink:0;}
+.handbook-export .note {margin:0;color:#4c627c;font-size:14px;}
+.week-studio a.studio-slot {
+  text-decoration:none;
+  display:flex; align-items:center; border:1px solid #dbe6f1; background:#f6f9fe; padding:13px 15px;
+  color:#183765; font-size:15px; line-height:1.55; font-weight:620; border-radius:12px;
+}
+.week-studio a.studio-slot:hover { border-color:#527bd9; color:#214ba8; background:#edf4ff; }
+.teacher-tools,.vote-header,.live-vote .buttons,.teaching-reflection .buttons,.personal-editor .buttons {
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+}
+.vote-header { justify-content:space-between; }
+.preview-caption {display:none;}
+.preview-lesson .preview-caption {display:inline;}
+.preview-lesson :is(#teaching,.teacher-tools a,a[href="#teaching"],#live-vote,#resources>a,#follow) {display:none!important;}
+.teaching-pack,.instructor-plan { gap:20px; }
+.instructor-plan h3,.teaching-pack > h3 { margin:0; }
+.teaching-part,.review-line + .review-line { padding-top:17px; border-top:1px solid #dce6f4; }
+.teaching-material {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;}
+.teaching-material a.action {min-height:40px; padding:8px 12px; text-align:center;}
+.teaching-clock output { font:600 1.4rem/1.5 ui-monospace,monospace; color:#214575; }
+.teaching-clock .timeline { list-style:none; margin:0; padding:0; }
+.teaching-clock .timeline li { padding:12px; border-left:3px solid #d5e3f6; }
+.teaching-clock .timeline li.teaching-now { border-color:#17685c; background:#eaf8f5; }
+.teaching-board,.snapshot { background:#f2f6fc; padding:16px 18px; border-radius:12px; gap:6px; }
+.teaching-board p,.review-line p { white-space:pre-line; }
+.teaching-reflection,.personal-fold {
+  border:1px solid #dce6f4; border-radius:12px; padding:10px 15px; min-width:0; color:#253d61; background:white;
+}
+.teaching-reflection summary,.personal-fold summary { font-weight:600; cursor:pointer; line-height:1.7; color:#244fb2; }
+.reflection-body,.personal-editor { margin:13px 0 4px; }
+.review-archive,.review-form,.review-section { gap:17px; }
+.review-archive details { min-width:0; overflow-wrap:anywhere; }
+.review-form label { color:#223d68; font-weight:600; gap:6px; }
+.review-form textarea,.personal-editor textarea {
+  width:100%; box-sizing:border-box; font:400 16px/1.65 inherit; border:1px solid #bdcbdf; border-radius:9px;
+  color:#203856; background:white; padding:10px; resize:vertical;
+}
+.review-form textarea,.personal-editor textarea {font-family:inherit; font-size:16px; line-height:1.65; font-weight:400;}
+.snapshots,.review-map { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; }
+.snapshot p { margin:0; font-size:14px; line-height:1.7; }
+.review-map a { padding:8px; }
+.personal-editor .note,.reflection-body .note,.live-vote .note,.review-archive .note { font-size:14px; color:#516480; line-height:1.65; margin:0; }
+.live-vote { background:#f1f7ff; border:1px solid #c3d9ff; border-radius:16px; padding:19px 23px; scroll-margin-top:82px; }
+.live-vote[hidden] {display:none!important;}
+.live-vote[data-active=true] ~ #predict,
+.layout:has(.live-vote[data-active=true]) a[href="#predict"] {display:none!important;}
+.vote-projector {
+  box-sizing:border-box; width:100vw; max-width:none; height:100dvh; max-height:none; margin:0; padding:5vh 8vw;
+  border:0; color:#162945; background:white; font-size:clamp(18px,2.25vw,36px); line-height:1.65; overflow-wrap:anywhere;
+}
+.vote-projector::backdrop { background:#12203a; }
+.vote-projector h3 { font-size:1.2em; margin:1.2em 0; line-height:1.5; }
+.vote-projector .buttons {margin:14px 0;}
+.vote-projector .buttons:first-child {justify-content:end;}
+.live-vote .poll-options button { background:white; color:#223f6b; justify-content:start; text-align:left; white-space:normal; }
+.live-vote .poll-options button:hover { border-color:#2549c0; background:#f9fbff; }
+.live-vote ol {list-style:none;padding-left:0;}
+.vote-bar { display:grid; align-items:center; grid-template-columns:auto minmax(40px,1fr) auto; gap:10px; font-size:.94em; }
+.vote-bar meter { width:100%; height:16px; accent-color:#294db9; }
+.vote-bar meter::-webkit-meter-optimum-value { background:#456cd6; }
+.vote-bar + .vote-bar meter::-webkit-meter-optimum-value { background:#148273; }
+@media(max-width:610px) {
+  .teaching-material {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .teaching-material a:first-child {grid-column:1/-1;}
+  .week-sessions { grid-template-columns:minmax(0,1fr); }
+  .week-studio a.studio-slot {padding:11px 12px;}
+  .live-vote {padding:14px;}
+  .teaching-clock .timeline li { display:block; }
+  .teaching-reflection,.personal-fold {padding:9px 11px;}
+  .teaching-board,.snapshot {padding:11px;}
+}
+@media print {
+  #teaching .teaching-material a:first-child {display:block!important;color:inherit;text-decoration:none;}
+  #teaching .teaching-material {display:block;}
+  body:has(.teaching-pack) { background:white; color:black; }
+  body:has(.teaching-pack) :is(header,aside,.mast,.steps>:not(#teaching),#teaching .buttons,.teaching-reflection,#teaching a) { display:none!important; }
+  body:has(.teaching-pack) :is(.content,.layout,.steps,#teaching,.instructor-plan,.teaching-pack) { display:block; padding:0; width:100%; border:0; }
+  .instructor-plan { font-size:11pt; line-height:1.55; }
+  .instructor-plan .teaching-part,.instructor-plan .teaching-board,.instructor-plan li { break-inside:avoid; margin:8pt 0; }
+  .instructor-plan .timeline li {padding:4pt;}
+}

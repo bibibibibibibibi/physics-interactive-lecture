@@ -1,0 +1,32 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \xx/\a/\ta/\tb/\tt in {0/90/0/.75/{(a) 光轴垂直界面},4.43/45/.2133/.8642/{(b) 光轴倾斜},8.86/0/0/.965/{(c) 光轴平行界面}}{
+ \begin{scope}[shift={(\xx,0)}]
+ \draw[very thick](-2.01,0)--(2.01,0);
+ \foreach \x/\lab in {-.994/A,.994/B}{
+ \draw[fig axis](\x,.98)--(\x,.04);
+ \node[above left]at(\x,0){$\lab$};
+ \draw[figblue,thick]({\x-.75},0)arc(180:360:.75);
+ \begin{scope}
+  \clip(-2,-1.6)rectangle(2,0);
+  \draw[figred,thick,dashed,rotate around={\a:(\x,0)}](\x,0)ellipse(.75 and .965);
+ \end{scope}
+ \draw[figblue,thick,->](\x,0)--(\x,-.75);
+ \draw[figred,dashed,->](\x,0)--({\x+\ta},-\tb);
+ \fill(\x,0)circle(1.5pt);
+ }
+ \draw[figblue,very thick](-1.78,-.75)--(1.78,-.75);
+ \draw[figred,thick,dashed](-1.78,-\tb)--(1.78,-\tb);
+ \begin{scope}[shift={(0,-1.98)}]
+  \draw[figgold,very thick](\a:.53)--({180+\a}:.53);
+ \end{scope}
+ \node at(0,-2.94){\tt};
+ \end{scope}
+}
+\draw[fig blue](.06,-3.72)--(.78,-3.72)node[right]{$o$ 波};
+\draw[figred,thick,dashed](3.48,-3.72)--(4.2,-3.72)node[right]{$e$ 波};
+\draw[figgold,very thick](6.88,-3.72)--(7.6,-3.72)node[right]{光轴方向};
+\end{tikzpicture}
+\end{document}

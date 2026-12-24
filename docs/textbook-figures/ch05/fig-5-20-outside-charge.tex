@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fill=figblue!6,draw=figblue,thick] (0,0) circle(1.6);
+\foreach \a in {-17,0,17}{
+ \draw[figmuted] (-3.7,0)--++(\a:6.15);
+ \draw[figblue,thick,->] ($(-3.7,0)+(\a:1.2)$)--++(\a:.55);
+ \draw[figblue,thick,->] ($(-3.7,0)+(\a:5.55)$)--++(\a:.55);
+}
+\foreach \s/\n in {-1/A,1/B}{
+ \fill (1.6*\s,0) circle(2pt) node[above left] {$\n$};
+ \draw[fig red,->] (1.6*\s,-.18)--++(.86*\s,0) node[below] {$\mathbf e_n$};
+}
+\node[fill=figred,circle,text=white] at (-3.7,0) {$+q$};
+\node at (0,-.54) {$\Phi=0$};
+\end{tikzpicture}
+\end{document}

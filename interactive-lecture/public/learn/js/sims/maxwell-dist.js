@@ -16,6 +16,7 @@ window.Sims['maxwell-dist'] = (function () {
 
     var canvas = document.createElement('canvas');
     canvas.className = 'sim-canvas';
+    canvas.style.background = '#fafcfb';
     canvas.width = 640; canvas.height = 400;
     canvasHost.appendChild(canvas);
     var g = canvas.getContext('2d');
@@ -52,9 +53,9 @@ window.Sims['maxwell-dist'] = (function () {
       var vrms = Math.sqrt(3 * K * state.T / m);
       return { vp: vp, vavg: vavg, vrms: vrms };
     }
-    function f(v, m) {
-      var a = m / (2 * Math.PI * K * state.T);
-      return 4 * Math.PI * Math.pow(a, 1.5) * v * v * Math.exp(-m * v * v / (2 * K * state.T));
+    function f(v, m, temperature = state.T) {
+      var a = m / (2 * Math.PI * K * temperature);
+      return 4 * Math.PI * Math.pow(a, 1.5) * v * v * Math.exp(-m * v * v / (2 * K * temperature));
     }
 
     function draw() {
@@ -62,8 +63,10 @@ window.Sims['maxwell-dist'] = (function () {
       var padL = 56, padR = 16, padT = 18, padB = 42;
       var sp = speeds();
       var m = state.M / 1000 / 6.022e23;
-      var vmax = Math.max(3.2 * sp.vrms, 500);
-      var fmax = f(sp.vp, m);
+      var refM = 0.032 / 6.022e23;
+      var refPeak = Math.sqrt(2 * K * 300 / refM);
+      var vmax = 2.9 * Math.max(sp.vp, refPeak);
+      var fmax = Math.max(f(sp.vp, m), f(refPeak, refM, 300));
       function X(v) { return padL + (W - padL - padR) * v / vmax; }
       function Y(fv) { return H - padB - (H - padT - padB) * fv / (fmax * 1.12); }
 
@@ -80,7 +83,19 @@ window.Sims['maxwell-dist'] = (function () {
       }
       g.fillText('v / (m·s⁻¹)', (padL + W - padR) / 2, H - 8);
       g.save(); g.translate(14, (padT + H - padB) / 2); g.rotate(-Math.PI / 2);
-      g.fillText('f(v)', 0, 0); g.restore();
+      g.fillText('f(v) / (s/m)', 0, 0); g.restore();
+      g.setLineDash([5,4]); g.strokeStyle = '#536f79';
+      g.beginPath();
+      for (var k = 0; k <= 500; k++) {
+        var speed = vmax * k / 500;
+        g.lineTo(X(speed), Y(f(speed, refM, 300)));
+      }
+      g.stroke(); g.setLineDash([]);
+      g.textAlign = 'right'; g.fillStyle = '#445962';
+      g.fillText('虚线参照：300 K，32 g/mol', W - padR - 4, padT + 29);
+      g.fillText('纵轴峰值刻度 ' + fmax.toPrecision(3) + ' s/m', W - padR - 4, padT + 48);
+      g.beginPath(); g.moveTo(padL-4,Y(fmax)); g.lineTo(padL+4,Y(fmax)); g.stroke();
+      g.textAlign = 'center';
 
       /* 分布曲线（填充） */
       g.beginPath(); g.moveTo(X(0), Y(0));
@@ -101,7 +116,7 @@ window.Sims['maxwell-dist'] = (function () {
       var marks = [
         { v: sp.vp, label: 'v_p', color: '#F59E0B', id: '#mw-vp' },
         { v: sp.vavg, label: 'v̄', color: '#3B82F6', id: '#mw-vavg' },
-        { v: sp.vrms, label: '√v²̄', color: '#7C3AED', id: '#mw-vrms' }
+        { v: sp.vrms, label: 'vᵣₘₛ', color: '#7C3AED', id: '#mw-vrms' }
       ];
       marks.forEach(function (mk, idx) {
         g.setLineDash([5, 4]);
@@ -109,14 +124,14 @@ window.Sims['maxwell-dist'] = (function () {
         g.beginPath(); g.moveTo(X(mk.v), Y(0)); g.lineTo(X(mk.v), Y(f(mk.v, m))); g.stroke();
         g.setLineDash([]);
         g.fillStyle = mk.color; g.font = 'bold 13px sans-serif';
-        g.fillText(mk.label, X(mk.v), Y(f(mk.v, m)) - 8 - idx * 0);
+        g.fillText(mk.label, X(mk.v) + (idx-1)*13, Y(f(mk.v, m)) - 9 - (idx===1 ? 17 : 0));
         var el = panel.querySelector(mk.id);
         if (el) el.textContent = Math.round(mk.v) + ' m/s';
       });
 
       /* 曲线下面积恒为 1 的提示 */
       g.fillStyle = '#8B95A7'; g.font = '12px sans-serif'; g.textAlign = 'right';
-      g.fillText('曲线下总面积 = 1（归一化）', W - padR - 4, padT + 10);
+      g.fillText('全速率范围内积分为 1', W - padR - 4, padT + 10);
     }
 
     draw();

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% First-order displacement at P. The angular guide to P' is for orientation only.
+\begin{scope}
+ \draw[fig axis] (0,0) node[below left] {$O$}--(5,0) node[right] {$x$};
+ \coordinate (P) at (18:3.12);
+ \coordinate (A) at (18:4.44);
+ \coordinate (B) at ($(P)+(108:1.35)$);
+ \coordinate (Q) at ($(A)+(108:1.35)$);
+ \draw[fig guide] (0,0)--(Q);
+ \draw[thick] (0,0)--(P) node[pos=.8,below=1pt] {$r$};
+ \draw[figmuted,->] (1.12,0) arc(0:18:1.12);
+ \node at (8:1.43) {$\theta$};
+ \draw[figmuted,->] (1.37,0.44515) arc(18:34.91:1.4405);
+ \node at (26.4:2.18) {$\mathrm d\theta$};
+ \draw[fig guide] (A)--(Q)--(B);
+ \draw[fig blue,->] (P)--(A) node[right] {$\mathrm dr\,\mathbf e_r$};
+ \draw[fig blue,->] (P)--(B) node[above left] {$r\,\mathrm d\theta\,\mathbf e_\theta$};
+ \draw[fig red,->] (P)--(Q) node[above] {$\mathrm d\mathbf r$};
+ \fill (P) circle(1.7pt) node[below=2pt] {$P$};
+ \node at (2.4,-.53) {位移微元};
+\end{scope}
+\begin{scope}[xshift=7.3cm,yshift=.64cm]
+ \coordinate (P) at (0,0);
+ \coordinate (A) at (18:1.68);
+ \coordinate (B) at (108:1.71818);
+ \coordinate (Q) at ($(A)+(B)$);
+ \draw[fig guide] (A)--(Q)--(B);
+ \draw[fig blue,->] (P)--(A) node[right=2pt] {$v_r\,\mathbf e_r$};
+ \draw[fig blue,->] (P)--(B) node[above] {$v_\theta\,\mathbf e_\theta$};
+ \draw[fig red,->] (P)--(Q) node[above] {$\mathbf v$};
+ \fill (P) circle(1.7pt) node[below=2pt] {$P$};
+ \node at (.38,-1.17) {瞬时速度};
+\end{scope}
+\end{tikzpicture}
+\end{document}

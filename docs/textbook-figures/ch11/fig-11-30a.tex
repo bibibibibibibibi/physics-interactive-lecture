@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[thick,fill=figblue!6](-2.1,1.41)to[bend right=15](-2.1,-1.41)to[bend right=15](-2.1,1.41)node[above]{准直透镜};
+\draw[very thick](0,-1.43)--(0,-.57)(0,.57)--(0,1.43)node[above]{单缝};
+\draw[thick,fill=figblue!6](1.94,1.41)to[bend right=15](1.94,-1.41)to[bend right=15](1.94,1.41)node[above]{透镜 $L$};
+\draw[very thick](5.44,-1.43)--(5.44,1.43)node[above]{屏 $P$};
+\fill(-4.34,0)circle(1.8pt)node[left]{$S$};
+\foreach \h in {-.48,0,.48}{
+ \draw[figblue,thick](-4.34,0)--(-2.1,\h)--(1.94,\h)--(5.44,0);
+ \draw[figred,thick](0,\h)--(1.94,{\h-.485})--(5.44,-.875);
+}
+\draw[figred,thick,->](.2,-.05)--(1.18,-.295);
+\draw[figblue,thick,->](-1.9,0)--(-.45,0);
+\node[right]at(5.44,0){$O$};
+\node[right]at(5.44,-.875){$Q$};
+\draw[<->](1.94,-1.72)--(5.44,-1.72)node[midway,fill=white]{$f$};
+\end{tikzpicture}
+\end{document}

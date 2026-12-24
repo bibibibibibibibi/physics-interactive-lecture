@@ -72,7 +72,7 @@ window.Renderer = (function () {
       if (b.number) n.appendChild(el('span', 'sec-chip', b.number));
       n.appendChild(el('span', 'sec-title', b.title));
       /* 点按本节横幅上的按钮，就本节内容调出 AI 讨论 */
-      var db = el('button', 'sec-discuss', '💬 讨论本节');
+      var db = el('button', 'sec-discuss', '教材问答');
       db.type = 'button';
       db.addEventListener('click', function (ev) {
         ev.stopPropagation();

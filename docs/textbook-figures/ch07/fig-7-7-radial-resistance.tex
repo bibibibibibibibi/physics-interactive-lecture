@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fill=figmuted!8](0,0)circle(1.92);
+\draw[fill=white](0,0)circle(.78);
+\fill[figgold!37,even odd rule](0,0)circle(1.39)(0,0)circle(1.21);
+\draw[fig axis](0,0)--(145:.78)node[above left]{$R_1$};
+\draw[fig axis](0,0)--(-50:1.92)node[below]{$R_2$};
+\draw[fig axis](0,0)--(30:1.21)node[midway,above]{$r$};
+\foreach \a in {0,92,203,254}\draw[fig blue,->](\a:.81)--(\a:1.88);
+\draw[draw=figink,fill=figmuted!8] (3,-1.59)rectangle(4.82,1.59);
+\fill[figgold!37] (3.67,-1.58)rectangle(3.96,1.58);
+\draw[fig guide] (3,1.59)--(2.35,1.59) (3,-1.59)--(2.35,-1.59);
+\draw[<->](2.49,1.59)--(2.49,-1.59)node[midway,fill=white]{$l$};
+\draw[fig blue,->](3.15,0)--(4.67,0)node[midway,above]{$\mathbf j$};
+\draw[<-](3.81,1.19)--(4.33,1.94)node[right]{$\mathrm dr$};
+\node at (3,-1.94){内壁};
+\node at (4.82,-1.94){外壁};
+\end{tikzpicture}
+\end{document}

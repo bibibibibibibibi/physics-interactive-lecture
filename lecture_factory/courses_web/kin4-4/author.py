@@ -215,7 +215,7 @@ pages.append({
   tex(2, 170, 312, 1580, r"\frac{1}{2}\left(\frac{1}{3}m'l^2+ma^2\right)\omega^2"
       r"=mga(1-\cos30^\circ)+m'g\frac{l}{2}(1-\cos30^\circ)", size=24, h=180, align="center"),
   text(3, 170, 520, 1580, [R("代入 ", 32), R("ω = mva/J", 32, BLUE, True),
-                           R("，两边约去 ", 32), R("(1 − cos30°) = (2 − √3)/2", 32), R("：", 32)],
+                           R("，并代入 ", 32), R("(1 − cos30°) = (2 − √3)/2", 32), R("：", 32)],
        h=56, align="center"),
   tex(4, 170, 610, 1580, r"v=\frac{1}{ma}\sqrt{\frac{g}{6}(2-\sqrt{3})"
       r"(m'l+2ma)(m'l^2+3ma^2)}", size=30, h=160, color=RED, align="center"),

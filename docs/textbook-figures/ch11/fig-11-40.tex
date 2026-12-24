@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[line width=1.4pt](0,-1.94)--(0,-1.12)(0,-.88)--(0,.88)(0,1.12)--(0,1.94);
+\draw[<->](-.59,-1)--(-.59,1)node[midway,fill=white]{$d$};
+\draw[thick,fill=figblue!6](3,2.72)to[bend right=10](3,-2.72)to[bend right=10](3,2.72)node[above]{$L$};
+\draw[very thick](7,-2.73)--(7,1.53)node[above]{后焦面};
+\foreach \h in {-1,1}{
+ \draw[figblue,thick](0,\h)--(3,\h)--(7,0);
+ \draw[figred,thick](0,\h)--(3,{\h-1.5})--(7,-2);}
+\draw[fig guide](-.15,0)--(7,0)(0,-1)--(.8,.6);
+\draw[figmuted](.715,.43)--(.885,.345)--(.97,.515);
+\draw[fig red](0,1)--(.8,.6);
+\draw(1.41,1)arc(0:-26.565:1.41);
+\node at(1.82,.61){$\theta$};
+\node at(1.05,1.51){$d\sin\theta$};
+\draw[figmuted,->](.99,1.34)--(.43,.87);
+\node[right]at(7,0){$O$};\node[right]at(7,-2){$Q$};
+\end{tikzpicture}
+\end{document}

@@ -1,6 +1,6 @@
 /* ============================================================
  * sims/efield-lab.js — 电场实验室（第 5 章核心仿真）
- * 模型：二维点电荷系，k = 9.0（相对单位），电势 V = Σkq/r，
+ * 模型：三维点电荷场的平面截面，k ≈ 9.0 V·m/nC，电势 V = Σkq/r，
  *       场强 E = Σkq·r̂/r²。五种预设电荷布局：
  *         正点电荷 / 负点电荷 / 电偶极子 / 双正电荷 / 平行板
  *       背景为电势 colormap（红正蓝负，截断 ±VMAX），
@@ -15,7 +15,7 @@ window.Sims['efield-lab'] = (function () {
 
   var W = 640, H = 400;
   var X0 = -3.2, X1 = 3.2, Y0 = -2.0, Y1 = 2.0;   /* 世界坐标（m） */
-  var K = 9.0;                                     /* 相对库仑常量 */
+  var K = 9.0;                                     /* 以 nC 输入电荷，以米输入距离，k ≈ 9 V·m/nC */
   var VMAX = 60;                                   /* 电势色标截断 */
   var GW = 128, GH = 80;                           /* 电势网格 */
 
@@ -25,7 +25,7 @@ window.Sims['efield-lab'] = (function () {
     'minus':  { name: '单个负点电荷', charges: [[-2, 0, 0]] },
     'dipole': { name: '电偶极子（等量异号）', charges: [[1.5, -0.9, 0], [-1.5, 0.9, 0]] },
     'twice':  { name: '两个等量正电荷', charges: [[1.5, -0.9, 0], [1.5, 0.9, 0]] },
-    'plates': { name: '平行板（两排 ± 电荷）', charges: (function () {
+    'plates': { name: '两列异号点电荷（平行板近似）', charges: (function () {
                   var c = [], i, y;
                   for (i = 0; i < 5; i++) { y = -1.2 + i * 0.6; c.push([1.2, -1.7, y]); }
                   for (i = 0; i < 5; i++) { y = -1.2 + i * 0.6; c.push([-1.2, 1.7, y]); }
@@ -51,7 +51,7 @@ window.Sims['efield-lab'] = (function () {
       '<option value="minus">单个负点电荷</option>' +
       '<option value="dipole" selected>电偶极子（等量异号）</option>' +
       '<option value="twice">两个等量正电荷</option>' +
-      '<option value="plates">平行板（两排 ± 电荷）</option>' +
+      '<option value="plates">两列异号点电荷（平行板近似）</option>' +
       '</select>' +
       '<label>探针 x = <span id="ef-px-val">0.6</span> m</label>' +
       '<input type="range" id="ef-px" min="-3.2" max="3.2" step="0.05" value="0.6">' +
@@ -63,7 +63,7 @@ window.Sims['efield-lab'] = (function () {
       '</div>' +
       '<label style="margin-top:10px;color:#8B95A7">提示：背景色表示电势（红正蓝负），白线为电场线；' +
       '把探针沿电场线方向拖动，看 V 单调下降——电场线总是指向电势降低的方向。' +
-      '数值为相对单位制（k = 9.0），重在比较大小与方向</label>';
+      '距离用米，电荷量用纳库。单点电荷大小为 2 nC，双电荷每个 1.5 nC，两列各点每个 1.2 nC。点电荷本身的位置不定义场强和电势。</label>';
 
     function charges() { return PRESETS[state.preset].charges; }
 
@@ -72,7 +72,7 @@ window.Sims['efield-lab'] = (function () {
       for (i = 0; i < cs.length; i++) {
         dx = x - cs[i][1]; dy = y - cs[i][2];
         r = Math.sqrt(dx * dx + dy * dy);
-        if (r < 0.08) r = 0.08;
+        if (r < 1e-9) return NaN;
         v += K * cs[i][0] / r;
       }
       return v;
@@ -82,7 +82,7 @@ window.Sims['efield-lab'] = (function () {
       for (i = 0; i < cs.length; i++) {
         dx = x - cs[i][1]; dy = y - cs[i][2];
         r = Math.sqrt(dx * dx + dy * dy);
-        if (r < 0.06) continue;
+        if (r < 1e-9) return [NaN, NaN];
         r3 = r * r * r;
         ex += K * cs[i][0] * dx / r3;
         ey += K * cs[i][0] * dy / r3;
@@ -128,9 +128,13 @@ window.Sims['efield-lab'] = (function () {
       for (i = 0; i < 1600; i++) {
         e = field(x, y);
         m = Math.sqrt(e[0] * e[0] + e[1] * e[1]);
-        if (m < 1e-6) break;
-        nx = x + e[0] / m * 0.03;
-        ny = y + e[1] / m * 0.03;
+        if (!Number.isFinite(m) || m < 1e-6) break;
+        // Midpoint integration avoids bending a near-tangent through a source.
+        var mid = field(x + e[0] / m * 0.015, y + e[1] / m * 0.015);
+        var norm = Math.hypot(mid[0], mid[1]);
+        if (!Number.isFinite(norm) || norm < 1e-6 || e[0]*mid[0]+e[1]*mid[1] < 0) break;
+        nx = x + mid[0] / norm * 0.03;
+        ny = y + mid[1] / norm * 0.03;
         hit = false;
         for (var c = 0; c < cs.length; c++) {
           var dx = nx - cs[c][1], dy = ny - cs[c][2];
@@ -151,7 +155,8 @@ window.Sims['efield-lab'] = (function () {
         for (i = 0; i < cs.length; i++) {
           if (cs[i][0] <= 0) continue;
           for (k = 0; k < 12; k++) {
-            th = 2 * Math.PI * k / 12;
+            // Keep seeds away from saddles between adjacent plate charges.
+            th = 2 * Math.PI * (k + (state.preset === 'plates' ? 0.5 : 0)) / 12;
             seeds.push([cs[i][1] + 0.10 * Math.cos(th), cs[i][2] + 0.10 * Math.sin(th)]);
           }
         }
@@ -166,24 +171,38 @@ window.Sims['efield-lab'] = (function () {
       g.lineWidth = 1.4;
       for (i = 0; i < seeds.length; i++) {
         var pts = traceLine(seeds[i][0], seeds[i][1]);
-        if (pts.length < 4) continue;
-        g.beginPath();
-        g.moveTo(wx(pts[0][0]), wy(pts[0][1]));
-        for (k = 1; k < pts.length; k++) g.lineTo(wx(pts[k][0]), wy(pts[k][1]));
-        g.stroke();
-        /* 中途箭头 */
-        var a = pts[Math.floor(pts.length * 0.55)];
-        var b2 = pts[Math.floor(pts.length * 0.55) + 2] || pts[pts.length - 1];
-        var ang = Math.atan2(wy(b2[1]) - wy(a[1]), wx(b2[0]) - wx(a[0]));
-        g.save();
-        g.translate(wx(a[0]), wy(a[1]));
-        g.rotate(ang);
-        g.beginPath();
-        g.moveTo(0, 0); g.lineTo(-7, -3.5); g.lineTo(-7, 3.5); g.closePath();
-        g.fillStyle = 'rgba(255,255,255,0.9)';
-        g.fill();
-        g.restore();
+        // For antisymmetric charges, mirror the return segment in reverse.
+        // A streamline that exits the viewport has two disconnected visible arcs.
+        if (state.preset === 'dipole' || state.preset === 'plates') {
+          var end = pts.findIndex(function (p) { return p[0] >= 0; });
+          if (end >= 0) pts.length = end;
+          var reflected = pts.slice().reverse().map(function (p) { return [-p[0], p[1]]; });
+          if (end >= 0) pts = pts.concat(reflected);
+          else drawStreamline(reflected);
+        }
+        drawStreamline(pts);
       }
+    }
+
+    function drawStreamline(pts) {
+      if (pts.length < 4) return;
+      var k;
+      g.beginPath();
+      g.moveTo(wx(pts[0][0]), wy(pts[0][1]));
+      for (k = 1; k < pts.length; k++) g.lineTo(wx(pts[k][0]), wy(pts[k][1]));
+      g.stroke();
+      /* 中途箭头 */
+      var a = pts[Math.floor(pts.length * 0.55)];
+      var b2 = pts[Math.floor(pts.length * 0.55) + 2] || pts[pts.length - 1];
+      var ang = Math.atan2(wy(b2[1]) - wy(a[1]), wx(b2[0]) - wx(a[0]));
+      g.save();
+      g.translate(wx(a[0]), wy(a[1]));
+      g.rotate(ang);
+      g.beginPath();
+      g.moveTo(0, 0); g.lineTo(-7, -3.5); g.lineTo(-7, 3.5); g.closePath();
+      g.fillStyle = 'rgba(255,255,255,0.9)';
+      g.fill();
+      g.restore();
     }
 
     function drawCharges() {
@@ -230,8 +249,8 @@ window.Sims['efield-lab'] = (function () {
       var v = potential(state.px, state.py);
       var e = field(state.px, state.py);
       var m = Math.sqrt(e[0] * e[0] + e[1] * e[1]);
-      document.getElementById('ef-v').textContent = 'V = ' + v.toFixed(2) + ' V';
-      document.getElementById('ef-e').textContent = 'E = ' + m.toFixed(2) + ' V/m';
+      document.getElementById('ef-v').textContent = Number.isFinite(v) ? 'V = ' + v.toFixed(2) + ' V' : '源点处未定义';
+      document.getElementById('ef-e').textContent = Number.isFinite(m) ? 'E = ' + m.toFixed(2) + ' V/m' : '源点处未定义';
       document.getElementById('ef-px-val').textContent = state.px.toFixed(2);
       document.getElementById('ef-py-val').textContent = state.py.toFixed(2);
     }
@@ -265,6 +284,27 @@ window.Sims['efield-lab'] = (function () {
       draw();
     });
 
+    // Keep pointer and keyboard sliders on the same physical grid.
+    function probeAt(ev) {
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var x = X0 + (X1-X0)*(ev.clientX-rect.left)/rect.width;
+      var y = Y1 - (Y1-Y0)*(ev.clientY-rect.top)/rect.height;
+      state.px = Math.round(20*Math.max(X0,Math.min(X1,x)))/20;
+      state.py = Math.round(20*Math.max(Y0,Math.min(Y1,y)))/20;
+      panel.querySelector('#ef-px').value = state.px;
+      panel.querySelector('#ef-py').value = state.py;
+      draw();
+    }
+    canvas.style.touchAction = 'none';
+    canvas.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 || !ev.isPrimary) return;
+      canvas.setPointerCapture(ev.pointerId);
+      probeAt(ev);
+    });
+    canvas.addEventListener('pointermove', function (ev) {
+      if (canvas.hasPointerCapture(ev.pointerId)) probeAt(ev);
+    });
     draw();   /* 初始即渲染并填充读数 */
   }
 

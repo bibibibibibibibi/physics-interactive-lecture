@@ -140,7 +140,19 @@ window.MediaBlocks = (function () {
       var s = shell(b, '外部嵌入');
       lazy(s.root, function () {
         var ifr = el('iframe');
-        ifr.src = b.src;
+        // A native fragment jump inside a lazy iframe can scroll the parent
+        // away from #independent. Position the local canvas in its own window.
+        if (b.src === '/labs/circular-aperture-diffraction-principles.html#airyCanvas') {
+          ifr.src = b.src.split('#')[0];
+          ifr.addEventListener('load', function () {
+            var canvas = ifr.contentDocument && ifr.contentDocument.getElementById('airyCanvas');
+            if (!canvas) return;
+            var frame = ifr.contentWindow;
+            frame.scrollTo({ top: frame.scrollY + canvas.getBoundingClientRect().top, behavior: 'instant' });
+          });
+        } else {
+          ifr.src = b.src;
+        }
         ifr.title = b.title || '外部交互内容';
         if (b.allow) ifr.setAttribute('allow', b.allow);
         ifr.setAttribute('loading', 'lazy');
@@ -174,17 +186,29 @@ window.MediaBlocks = (function () {
       var s = shell(b, '3D 交互场景');
       var host = el('div', 'd3-host');
       s.body.appendChild(host);
+      // Keep the same projection available with and without WebGL.
+      var projection;
+      if (b.fallback) {
+        projection = el('details', 'd3-projection');
+        projection.appendChild(el('summary', null,
+          b.sceneId === 'pvt-surface' ? '对照三条等温线的 p–V 图' : '查看静态图'));
+        var img = el('img');
+        img.src = b.fallback;
+        img.alt = b.caption || b.title || '静态示意图';
+        img.style.maxWidth = '100%';
+        projection.appendChild(img);
+        s.body.appendChild(projection);
+      }
       lazy(s.root, function () {
         var scene = window.Scenes3D && window.Scenes3D[b.sceneId];
-        if (!scene) { fallback(s.body, '未注册的 3D 场景：' + b.sceneId); return; }
-        try { scene(host, b.params || {}, function () { fallbackWithImage(); }); }
+        if (!scene) { fallbackWithImage(); return; }
+        try { scene(host, b.params || {}, fallbackWithImage); }
         catch (e) { fallbackWithImage(); }
         function fallbackWithImage() {
-          if (b.fallback) {
-            host.innerHTML = '';
-            var img = el('img');
-            img.src = b.fallback; img.style.width = '100%';
-            host.appendChild(img);
+          if (projection) {
+            host.replaceChildren();
+            host.hidden = true;
+            projection.open = true;
           } else {
             fallback(s.body, '当前设备不支持 WebGL，已跳过 3D 场景。');
           }

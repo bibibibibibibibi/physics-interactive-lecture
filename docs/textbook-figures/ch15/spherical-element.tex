@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis](0,0)--(0,48)node[left]{$z$};
+\draw[fig axis](0,0)--(52,0)node[right]{径向投影};
+\draw[fig blue](0,0)--(48:51) (0,0)--(34:51);
+\filldraw[draw=figblue,fill=figblue!12](34:41)arc(34:48:41)--(48:51)arc(48:34:51)--cycle;
+\draw[fig guide](48:41)--(0,30.469)node[midway,above]{$r\sin\theta$};
+\draw(0,15)arc(90:48:15)node[midway,above]{$\theta$};
+\draw(24:0)++(34:23)arc(34:48:23)node[midway,right]{$\mathrm d\theta$};
+\node at(29,39){$\mathrm dr$};\node at(50,33){$r\,\mathrm d\theta$};
+\begin{scope}[shift={(84,25)}]
+\draw[fig guide](0,0)circle(18);
+\draw[fig blue](35:18)--(0,0)--(75:18);
+\draw[fig red](35:18)arc(35:75:18);
+\draw(35:9)arc(35:75:9)node[midway,below=1mm]{$\mathrm d\varphi$};
+\node at(7,23){$r\sin\theta\,\mathrm d\varphi$};
+\node at (0,-24){俯视纬圈};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\fill[figblue!8](-5.35,-.61)rectangle(-4.48,.61);
+\draw[thick](-5.35,-.61)rectangle(-4.48,.61)node[above left]{$T$};
+\foreach \x in {-3.56,-2.92}{\draw[line width=1.63pt](\x,-.8)--(\x,-.07)(\x,.8)--(\x,.07);}
+\node[above]at(-3.23,.83){$L$};
+\draw[figblue,thick,->](-4.92,0)--(0,0);
+\draw[fig guide](0,0)--(3.2,0)(-1.56,-.9)--(2.5,1.443);
+\draw[figink,very thick](-1,-.577)--(1,.577);
+\draw[figred,thick,->](0,0)--(60:3);
+\draw[figmuted,dashed](-6:3.1)arc(-6:88:3.1);
+\draw[line width=3pt](1.09,2.95)--(2.01,2.42)node[right]{$D$};
+\draw(180:.87)arc(180:210:.87)(30:.87)arc(30:60:.87)(0:1.97)arc(0:60:1.97);
+\node at(195:1.19){$\theta$};
+\node at(45:1.23){$\theta$};
+\node at(15:2.41){$2\theta$};
+\node[below]at(0,-.17){$C$};
+\end{tikzpicture}
+\end{document}

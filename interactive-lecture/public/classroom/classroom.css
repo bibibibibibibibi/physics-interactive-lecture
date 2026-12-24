@@ -267,6 +267,23 @@ body:has(.student-workbench) { background: #f7f9fd; }
   color: var(--homework-ink);
 }
 .student-workbench .surface { gap: 16px; }
+.student-workbench.workbench-semester :is(h1,h2,h3) { font-family:inherit; color:#132241; letter-spacing:0; }
+.student-workbench.workbench-semester h1 { font-size:1.45rem; }
+.student-workbench.workbench-semester h1:focus { outline:none; }
+.student-workbench.workbench-semester h2 { font-size:1.16rem; }
+.student-workbench.workbench-semester .semester-meeting { border-color:#dce5ef; }
+.student-workbench.workbench-semester .semester-resources > li { background:#f4f7ff; }
+.student-workbench.workbench-semester .semester-resources .primary { background:#264abe; border-color:#264abe; color:#fff; }
+.student-workbench.workbench-semester .semester-resources .controls { gap:6px; }
+.student-workbench.workbench-semester .semester-resources a { padding-inline:9px; font-size:.9rem; }
+@media(min-width:980px) {
+  .student-workbench.workbench-semester .semester-meetings { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:650px) {
+  .student-workbench.workbench-semester .semester-week-controls .field > span { position:absolute; width:1px; height:1px; overflow:hidden; }
+  .student-workbench.workbench-semester .semester-meeting { padding:11px; }
+  .student-workbench.workbench-semester .semester-resources > li { padding:8px; }
+}
 .student-workbench :is(a, button, select, summary):focus-visible { outline: 2px solid #315bd0; }
 .student-workbench-bar {
   display: flex;
@@ -570,6 +587,10 @@ summary.grading-summary:hover, .grading-editor[open] > .grading-summary { backgr
   line-height: 1.78;
 }
 .worked-solution-body > .assignment-math { display: block; }
+.solution-figure { margin: 1rem auto 0; width: min(100%, 32rem); }
+.solution-figure .exercise-bank-figure { display: block; padding: .6rem; }
+.solution-figure .exercise-bank-figure img { width: 100%; max-height: 24rem; }
+.solution-figure figcaption { margin-top: .4rem; font-size: .9rem; color: var(--green-dark); line-height: 1.6; }
 .review-answer-heading { margin: 8px 0 0; font-size: 15px; }
 .assignment-math-inline, .assignment-math-block {
   max-inline-size: 100%;

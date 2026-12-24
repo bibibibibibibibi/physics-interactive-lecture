@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\fill[figblue!5] (0,-1.41)rectangle(6,1.41);
+\draw[draw=figred,fill=figred!15] (0,-.45)rectangle(6,.45);
+\draw[fig blue] (0,-1.41)--(6,-1.41) (0,1.41)--(6,1.41);
+\draw[fig guide] (-.38,0)--(6.24,0);
+\foreach \x in {.45,2.2,3.95,5.7}
+ \foreach \s in {1,-1}
+ {\node[text=white,fill=figred,circle,font=\scriptsize,inner sep=.8pt]at (\x,\s*.45){$+$};
+  \node[text=white,fill=figblue,circle,font=\scriptsize,inner sep=.8pt]at(\x,\s*1.41){$-$};
+  \draw[fig axis] (\x,\s*.65)--(\x,\s*1.24);}
+\draw[fig axis] (1.36,0)--(1.36,1.41)node[left,pos=.61]{$R_2$};
+\draw[fig axis] (1.36,0)--(1.36,-.45)node[below]{$R_1$};
+\node at (3.1,.91){$\varepsilon_{\mathrm r}$};
+\node[fill=figred!15] at (4.42,0){内导体};
+\node at (3.1,-.94){$\mathbf D$};
+\node at (3,1.84){同轴圆柱的纵剖面};
+\end{tikzpicture}
+\end{document}

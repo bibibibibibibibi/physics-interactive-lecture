@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \y/\t/\c in {40/1/figred,0/2/figblue}{
+ \draw[\c,thick,fill=\c!6,rounded corners=1mm] (0,\y-4) rectangle (88,\y+4);
+ \node at (44,\y){热源 $T_\t$};
+}
+\node[draw,rounded corners,minimum width=27mm,minimum height=9mm] (L) at (19,20){假想装置};
+\node[draw,rounded corners,minimum width=20mm,minimum height=9mm] (R) at (65,20){热机};
+\draw[fig blue,->] (19,4)--(L) node[midway,right]{$Q_2$};
+\draw[fig red,->] (L)--(19,36) node[midway,right]{$Q_2$};
+\draw[fig red,->] (65,36)--(R) node[midway,right]{$Q_1$};
+\draw[fig blue,->] (R)--(65,4) node[midway,right]{$Q_2$};
+\draw[fig axis] (R)--(103,20) node[midway,above]{$W$};
+\node at (44,-10){低温热源净得热量 $Q_2-Q_2=0$};
+\end{tikzpicture}
+\end{document}

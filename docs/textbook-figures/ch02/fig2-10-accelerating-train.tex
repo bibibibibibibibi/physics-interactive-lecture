@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[figmuted,thick] (-.45,-.38)--(6.55,-.38);
+\foreach \x in {1,5}{\draw[thick,fill=white] (\x,-.19) circle(.19);}
+\draw[thick,rounded corners=3pt] (0,0) rectangle (6,2.58);
+\draw[very thick] (.7,1)--(5.3,1) (1.16,0)--(1.16,1) (4.84,0)--(4.84,1);
+\draw[fig guide] (4,1.23) circle(.23);
+\draw[fig blue,fill=figblue!15] (2.36,1.23) circle(.23);
+\draw[fig red,->] (4.1,2.9)--(5.85,2.9) node[midway,above] {$\mathbf a_0$};
+\draw[fig red,->] (2.36,1.78)--(.61,1.78) node[midway,above] {$-\mathbf a_0$};
+\node at (4,1.8) {原位置};
+\node at (2.36,.6) {相对车厢向后滑};
+\end{tikzpicture}
+\end{document}

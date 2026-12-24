@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[figmuted!60] (0,0) circle(1.9);
+\draw[fig axis] (-2.35,0) -- (2.5,0) node[right]{$x$};
+\node[below] at (0,0){$O$};
+\foreach \a/\d/\b/\t/\s in {60/figblue/above right/0/{+A/2},120/figred/above left/1/{-A/2}}{
+ \draw[very thick,\d,->] (0,0)--(\a:1.9) coordinate (M\t) node[\b=3pt,text=\d]{$M_{\t}$};
+ \draw[fig guide] (M\t) -- (M\t |- 0,0) node[below]{$\s$};
+ \fill[\d] (M\t |- 0,0) circle(1.55pt);
+}
+\draw[figblue,->](.65,0) arc (0:60:.65) node[pos=.42,right]{$\varphi$};
+\draw[figgold,thick,->] (60:2.17) arc (60:120:2.17) node[midway,above]{$\Delta\varphi=\pi/3$};
+\end{tikzpicture}
+\end{document}

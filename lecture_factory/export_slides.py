@@ -11,6 +11,7 @@
      file:// 双击可开，无需服务器、无需联网。
 
 用法（在仓库根或任意目录执行均可，路径按脚本位置推导）：
+  python lecture_factory/export_slides.py --build --collection  # 整门大学物理离线放映
   python lecture_factory/export_slides.py --build   # 一条命令：构建 + 打包（日常就用这条）
   python lecture_factory/export_slides.py           # 只打包（dist-slides/ 已是最新时）
 """
@@ -38,52 +39,24 @@ def data_url(p: Path) -> str:
     return f"data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description='导出单文件静态幻灯片')
-    ap.add_argument('--course', default='shm', help='课程目录名（public/weblec/<课名>/），默认 shm')
-    ap.add_argument('--build', action='store_true',
-                    help='先执行 npm run build:slides 再打包（日常一条命令走这个）')
-    ap.add_argument('--out', default=None, help='输出文件名（默认 大学物理-<标题>-幻灯片.html，放 slides-export/）')
-    args = ap.parse_args()
+def encode(value):
+    """嵌入脚本数据时保留公式反斜线，防止模拟页里的结束标签截断外层页面。"""
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 
-    media_dir = WEBLEC / args.course
-    if not (media_dir / 'weblec.json').exists():
-        print(f'× 未找到课程数据 {media_dir}/weblec.json（--course 指定课程目录名）')
-        return 1
 
-    if args.build:
-        r = subprocess.run('npm run build:slides', cwd=APP, shell=True)
-        if r.returncode != 0:
-            print('× npm run build:slides 失败')
-            return 1
-
-    html_path = DIST / 'slides.html'
-    if not html_path.exists():
-        print('× 未找到 dist-slides/slides.html，请先在 interactive-lecture/ 运行 npm run build:slides')
-        return 1
-    html = html_path.read_text(encoding='utf-8')
-
-    # 1) 内联 JS（单 chunk，inlineDynamicImports 已保证无外部 import）
-    m = re.search(r'<script type="module" crossorigin src="(\./assets/[^"]+)"></script>', html)
-    if not m:
-        print('× slides.html 中未找到入口 <script>，构建产物结构有变化')
-        return 1
-    js = (DIST / m.group(1)).read_text(encoding='utf-8')
-    if '</script' in js.lower():
-        js = re.sub(r'</script', r'<\\/script', js, flags=re.IGNORECASE)
-
-    # 2) 内联 CSS（KaTeX 字体已是 data URL）
-    mcss = re.search(r'<link rel="stylesheet" crossorigin href="(\./assets/[^"]+)">', html)
-    if not mcss:
-        print('× slides.html 中未找到 <link> 样式，构建产物结构有变化')
-        return 1
-    css = (DIST / mcss.group(1)).read_text(encoding='utf-8')
-
+def payload(course, cards, collection=False):
+    media_dir = WEBLEC / course
+    if not (media_dir / 'weblec.json').is_file():
+        raise FileNotFoundError(media_dir / 'weblec.json')
     # 3) 课件数据与媒体内联
     weblec = json.loads((media_dir / 'weblec.json').read_text(encoding='utf-8'))
     media: dict[str, str] = {}
     used = {e.get('src') for p in weblec['slides'] for e in p['elements'] if e['type'] == 'img'}
-    used.add('logo.png')
+    if course in cards:
+        # Some diagrams replace older raster images at layout time.
+        used.update(f.name for f in media_dir.glob('*.svg'))
+    if not collection:
+        used.add('logo.png')
     for name in sorted(u for u in used if u):
         f = media_dir / name
         if f.exists():
@@ -116,31 +89,130 @@ def main() -> int:
             el['srcDoc'] = doc
             nsim += 1
 
-    data_json = json.dumps(weblec, ensure_ascii=False).replace('<', r'\u003c')
-    # 本科属于哪个目录页（同目录单文件）：幻灯片右上角「← 目录」用
-    #   分析力学 → index-analysis.html；教学节段 sp1–sp8 → index-special.html；
-    #   其余（大学物理课程）→ index.html
-    if args.course == 'analytical-mechanics':
-        home = {'href': 'index-analysis.html', 'label': '分析力学'}
-    elif re.fullmatch(r'sp\d+', args.course):
-        home = {'href': 'index-special.html', 'label': '教学节段专题'}
+    return weblec, media, nsim
+
+
+def all_lessons(cards):
+    """每节只保存数据和媒体，共用一套放映程序和字体。打开时只解析当前讲。"""
+    registry = json.loads((APP / 'src/lib/textbook-map.json').read_text(encoding='utf-8'))
+    if not cards or set(cards) != set(registry):
+        raise ValueError('课堂清单和教材目录不一致，无法生成完整的离线课件。')
+    directory, scripts = [], []
+    for course, card in cards.items():
+        if not re.fullmatch(r'[a-z0-9_-]+', course):
+            raise ValueError(course)
+        deck, media, _ = payload(course, cards, collection=True)
+        # A few lectures combine textbook sections. Match the projection
+        # header first and use the book's section for unnumbered lectures.
+        match = re.match(r'^(\d+-\d+)\s', deck['title'])
+        number = match.group(1) if match else re.search(
+            r'[?&]sec=(\d+\.\d+)', registry[course]).group(1).replace('.', '-')
+        title = re.sub(r'^\d+-\d+\s*', '', deck['title'])
+        directory.append(dict(id=course, number=number, title=title, chapter=deck['footer'],
+                              goal=card['goal'], pages=len(deck['slides'])))
+        doc = encode(dict(deck=deck, media=media, lesson=dict(id=course, card=card)))
+        scripts.append(f'<script id="lesson-{course}" type="application/json">{doc}</script>')
+    scripts.append('<script>window.__WEBLEC_DIRECTORY__=' + encode(directory) + """;
+    const params = new URLSearchParams(location.search);
+    const selected = window.__WEBLEC_DIRECTORY__.find(item => item.id === params.get('course'));
+    if (selected) {
+      const item = JSON.parse(document.getElementById('lesson-' + selected.id).textContent);
+      window.__WEBLEC__ = item.deck;
+      window.__WEBLEC_LESSON__ = item.lesson;
+      window.__WEBLEC_MEDIA__ = item.media;
+      params.delete('course');
+      params.delete('page');
+      params.delete('frame');
+      window.__WEBLEC_HOME__ = {href:'?' + params.toString() + '#' + selected.id, label:'放映目录'};
+    }
+    </script>""")
+    return '\n'.join(scripts), sum(v['pages'] for v in directory)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description='导出单文件静态幻灯片')
+    target = ap.add_mutually_exclusive_group()
+    target.add_argument('--collection', action='store_true', help='将大学物理所有讲次和可搜索的目录放入同一个离线文件')
+    target.add_argument('--course', default='shm', help='课程目录名（public/weblec/<课名>/），默认 shm')
+    ap.add_argument('--build', action='store_true',
+                    help='先执行 npm run build:slides 再打包（日常一条命令走这个）')
+    ap.add_argument('--out', default=None, help='输出文件名（默认 大学物理-<标题>-幻灯片.html，放 slides-export/）')
+    args = ap.parse_args()
+
+    media_dir = WEBLEC / args.course
+    if not args.collection and not (media_dir / 'weblec.json').exists():
+        print(f'× 未找到课程数据 {media_dir}/weblec.json（--course 指定课程目录名）')
+        return 1
+
+    if args.build:
+        r = subprocess.run('npm run build:slides', cwd=APP, shell=True)
+        if r.returncode != 0:
+            print('× npm run build:slides 失败')
+            return 1
+
+    html_path = DIST / 'slides.html'
+    if not html_path.exists():
+        print('× 未找到 dist-slides/slides.html，请先在 interactive-lecture/ 运行 npm run build:slides')
+        return 1
+    html = html_path.read_text(encoding='utf-8')
+
+    # 1) 内联 JS（单 chunk，inlineDynamicImports 已保证无外部 import）
+    m = re.search(r'<script type="module" crossorigin src="(\./assets/[^"]+)"></script>', html)
+    if not m:
+        print('× slides.html 中未找到入口 <script>，构建产物结构有变化')
+        return 1
+    js = (DIST / m.group(1)).read_text(encoding='utf-8')
+    if '</script' in js.lower():
+        js = re.sub(r'</script', r'<\\/script', js, flags=re.IGNORECASE)
+
+    # 2) 内联 CSS（KaTeX 字体已是 data URL）
+    mcss = re.search(r'<link rel="stylesheet" crossorigin href="(\./assets/[^"]+)">', html)
+    if not mcss:
+        print('× slides.html 中未找到 <link> 样式，构建产物结构有变化')
+        return 1
+    css = (DIST / mcss.group(1)).read_text(encoding='utf-8')
+
+    card_file = APP / 'public' / 'learn' / 'lesson-cards.json'
+    cards = json.loads(card_file.read_text(encoding='utf-8')) if card_file.is_file() else {}
+    if args.collection:
+        if '__WEBLEC_DIRECTORY__' not in js:
+            print('× 请先用 --build 更新离线放映程序。')
+            return 1
+        inject, count = all_lessons(cards)
+        summary = f'{len(cards)} 讲，{count} 页'
+        title = '全课程'
     else:
-        home = {'href': 'index.html', 'label': '大学物理课程'}
-    inject = ('<script>window.__WEBLEC__=' + data_json
-              + ';window.__WEBLEC_MEDIA__=' + json.dumps(media, ensure_ascii=False)
-              + ';window.__WEBLEC_HOME__=' + json.dumps(home, ensure_ascii=False) + ';</script>')
+        weblec, media, nsim = payload(args.course, cards)
+        lesson = {'id': args.course, 'card': cards[args.course]} if args.course in cards else None
+        title = weblec.get('title', '课件')
+        summary = f'{len(media)} 个内联媒体、{nsim} 个内联交互模拟'
+        data_json = encode(weblec)
+        # 本科属于哪个目录页（同目录单文件）：幻灯片右上角「← 目录」用
+        #   分析力学 → index-analysis.html；教学节段 sp1–sp8 → index-special.html；
+        #   其余（大学物理课程）→ index.html
+        if args.course == 'analytical-mechanics':
+            home = {'href': 'index-analysis.html', 'label': '分析力学'}
+        elif re.fullmatch(r'sp\d+', args.course):
+            home = {'href': 'index-special.html', 'label': '教学节段专题'}
+        else:
+            home = {'href': 'index.html', 'label': '大学物理课程'}
+        inject = ('<script>window.__WEBLEC__=' + data_json
+                  + ';window.__WEBLEC_MEDIA__=' + encode(media)
+                  + ';window.__WEBLEC_LESSON__=' + encode(lesson)
+                  + ';window.__WEBLEC_HOME__=' + encode(home) + ';</script>')
 
     # 4) 拼装：数据注入在最前，保证 React 启动前可用
     html = html.replace(m.group(0), inject + '\n    <script type="module">' + js + '</script>')
     html = html.replace(mcss.group(0), '<style>' + css + '</style>')
 
-    out_name = args.out or f"大学物理-{weblec.get('title', '课件')}-幻灯片.html"
+    html = html.replace('href="./favicon.svg"', 'href="data:,"')
+    out_name = args.out or f"大学物理-{title}-幻灯片.html"
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / out_name
     out.write_text(html, encoding='utf-8')
     size_mb = out.stat().st_size / 1024 / 1024
     print(f'√ 单文件幻灯片已导出：{out}')
-    print(f'  大小 {size_mb:.1f} MB（含 {len(media)} 个内联媒体、{nsim} 个内联交互模拟、KaTeX 字体）')
+    print(f'  大小 {size_mb:.1f} MB（含 {summary}、KaTeX 字体）')
     return 0
 
 

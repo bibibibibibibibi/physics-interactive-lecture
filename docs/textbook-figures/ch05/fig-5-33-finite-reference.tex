@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fig red] (0,-1.53)--(0,1.28)node[above]{$\lambda>0$};
+\draw[fig axis](0,0)--(5.55,0)node[right]{$r$};
+\foreach \x/\l in {0/O,1.9/B,4.6/P}\fill (\x,0)circle(1.5pt)node[above left]{$\l$};
+\draw[fig blue,->] (2,.82)--(4.58,.82)node[midway,above]{$\mathbf E$ 向外};
+\draw[fig guide](1.9,0)--(1.9,-.8) (4.6,0)--(4.6,-1.42);
+\draw[<->](0,-.65)--(1.9,-.65)node[midway,fill=white]{$r_B$};
+\draw[<->](0,-1.26)--(4.6,-1.26)node[midway,fill=white]{$r$};
+\node at (2.84,-1.89){$V_B=0,\qquad V_P<0$};
+\end{tikzpicture}
+\end{document}

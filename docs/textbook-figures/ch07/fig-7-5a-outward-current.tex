@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=figmuted,fill=figmuted!5] (0,0)circle(1.44);
+\draw[fig red,->](0,1.44)--(0,2.63)node[above]{$\mathbf e_{\rm n}$};
+\draw[fig blue,->](0,1.44)--(1.56,2.69)node[right]{$\mathbf j$};
+\draw(0,2.05)arc(90:38.7:.61)node[midway,above right]{$\alpha$};
+\draw[figgold,line width=2pt](78:1.44)arc(78:102:1.44);
+\node[anchor=east]at(-.31,1.57){$\mathrm dS$};
+\foreach \a in {8,153,209,287,333}\draw[fig blue,->](\a:.98)--(\a:1.98);
+\node[align=center] at (0,0){净流出\\[3pt]$\mathrm dQ_{\rm i}/\mathrm dt<0$};
+\node at (1.62,.79){$S$};
+\end{tikzpicture}
+\end{document}

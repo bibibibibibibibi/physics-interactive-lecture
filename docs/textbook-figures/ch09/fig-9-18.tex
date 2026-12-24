@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \x/\y/\p/\s/\t in {0/0/0/1.55/a,3.55/0/180/1.55/b,7.1/0/90/1/c,0/-4.4/90/1.55/d,3.55/-4.4/45/1.55/e,7.1/-4.4/315/1.55/f}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[fig axis,thin](-1.32,0)--(1.38,0) node[right]{$x$};
+ \draw[fig axis,thin](0,-1.66)--(0,1.83) node[right]{$y$};
+ \draw[fig blue] plot[domain=0:360,samples=181,variable=\a] ({cos(\a)},{\s*cos(\a+\p)});
+ \ifnum\p>0 \ifnum\p=180 \else
+ \draw[fig red,->] plot[domain=-19:11,samples=16,variable=\a] ({cos(\a)},{\s*cos(\a+\p)});
+ \fi\fi
+ \node[below] at(0,-1.75){(\t) $\p^\circ$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

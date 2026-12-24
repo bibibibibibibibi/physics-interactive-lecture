@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x in {-39,39}{
+ \draw[line width=1mm,figgold](\x,0)ellipse(4 and 15);
+ \node at(\x,-20){线圈};}
+\foreach \n in{-3,...,3}{
+\draw[figblue,thick,postaction={decorate},decoration={markings,mark=at position .54 with {\arrow{Stealth}}}]
+ plot[domain=-52:52,samples=121] (\x,{\n*(2.5+4*(cos(180*\x/39)+1)/2)});
+}
+\draw[fig red,<->](-30,4)--(30,4);
+\node[above,fill=white]at(0,4){导引中心往返};
+\node at(0,25){弱场};
+\foreach \x in{-39,39}{\node at(\x,22){强场};}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[figmuted] (0,0) circle(1.8);
+\coordinate (A) at (24:1.8);
+\draw (0,0) node[below] {$O$}--(A) node[midway,below] {$r$};
+\draw[fig guide] ($(A)+(114:2.35)$)--($(A)+(-66:1.4)$);
+\draw[fig red,->] (A)--++(114:2.1) node[right] {$\mathbf v$};
+\draw[fig blue,->] (A)--++(114:1.03) node[right] {$\mathbf e_{\mathrm t}$};
+\draw (A)++(204:.19)--++(114:.19)--++(24:.19);
+\fill (A) circle(1pt) node[right] {$A$};
+\end{tikzpicture}
+\end{document}

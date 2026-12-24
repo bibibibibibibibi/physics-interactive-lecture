@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[scale=1.04]
+\draw[figink,line width=1.2pt](-.33,1)--(12.82,1)node[right]{公路};
+\fill[figblue!10](0,0)--(2.10887,1)--(12.3473,1)--cycle;
+\draw[figred,thick,->](0,0)--(2.10887,1)node[above=3pt]{近端};
+\draw[figred,thick,->](0,0)--(12.3473,1)node[above=3pt]{远端};
+\draw[figblue,thick,dashed](0,0)--(3.732,1)node[above=3pt]{轴线交点};
+\fill(0,0)circle(2pt)node[below]{雷达};
+\draw[fig guide](0,0)--(0,1);
+\draw[<->](-.26,0)--(-.26,1)node[left,midway]{$15\,\mathrm{m}$};
+\draw[<->](2.10887,1.82)--(12.3473,1.82)node[midway,fill=white]{监视路段 $s$};
+\draw[fig guide](0,0)--(4.1,0);
+\draw(1.58,0)arc(0:15:1.58);
+\node[below]at(1.58,0){$15^\circ$};
+\node at(8.4,-.38){两条红线与公路夹角为 $15^\circ\pm\theta$};
+\end{tikzpicture}
+\end{document}

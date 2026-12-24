@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(97,0) node[right]{绝热线编号};
+\draw[fig axis] (0,0)--(0,55) node[above]{$T$};
+
+\fill[figblue!6] (14,10) rectangle (40,37);
+\fill[figblue!12] (40,10) rectangle (66,48);
+\fill[figblue!6] (66,20) rectangle (92,48);
+\foreach \y/\n/\w in {48/1/40,37/2/14,20/3/66,10/4/14}
+ \draw[fig guide] (0,\y)node[left]{$T_\n$}--(\w,\y);
+\foreach \x/\k in {14/1,40/2,66/3,92/4}\node[below] at (\x,0){\k};
+\foreach \a/\y/\z in {14/37/40,40/48/66,66/48/92,92/20/66,66/10/40,40/10/14}
+ \draw[fig red,postaction={decorate},decoration={markings,mark=at position .6 with {\arrow{Stealth}}}] (\a,\y)--(\z,\y);
+\foreach \x/\a/\z in {40/37/48,92/48/20,66/20/10,14/10/37}
+ \draw[fig blue,postaction={decorate},decoration={markings,mark=at position .65 with {\arrow{Stealth}}}] (\x,\a)--(\x,\z);
+\draw[figblue,dashed,thick] (40,10)--(40,37) (66,20)--(66,48);
+\foreach \x/\y/\n/\s in {14/37/A/above,40/37/B/below left,40/48/C/above,66/48/C'/above,92/48/D/above,92/20/E/below,66/20/F/above right,66/10/G/below,40/10/G'/below,14/10/H/below}
+ \fill (\x,\y) circle(.68) node[\s]{$\n$};
+\foreach \x/\y/\s in {27/24/I,53/29/II,79/33/III} \node[text=figmuted] at (\x,\y){\s};
+\end{tikzpicture}
+\end{document}

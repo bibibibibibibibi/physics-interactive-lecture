@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fill=figblue!5,draw=figmuted,thick] (0,0) ellipse (2.4 and 1.38);
+\foreach \y in {-.86,-.43,0,.43,.86,1.38}
+ \draw[figblue!65,->] (-3.75,\y)--(3.75,\y);
+\draw[fig red,->] (-2.4,0)--(-3.5,0) node[midway,below] {$\mathbf e_n$};
+\draw[fig red,->] (2.4,0)--(3.5,0) node[midway,below] {$\mathbf e_n$};
+\draw[fig red,->] (0,1.38)--(0,2.35) node[left] {$\mathbf e_n$};
+\foreach \x/\y/\n in {-2.4/0/A,2.4/0/B,0/1.38/C}\fill (\x,\y) circle (2pt) node[above right] {$\n$};
+\draw[fig blue,->] (-3.76,2.08)--(-2.35,2.08) node[right] {$\mathbf E$};
+
+\node at (-2.86,-1.73) {$\mathrm d\Phi_A<0$};
+\node at (0,-1.73) {$\mathrm d\Phi_C=0$};
+\node at (2.86,-1.73) {$\mathrm d\Phi_B>0$};
+\end{tikzpicture}
+\end{document}

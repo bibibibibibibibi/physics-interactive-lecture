@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig guide](0,0)--(43,0);
+\draw[fig guide](-75:35)arc(-75:75:35);
+\draw[thick,fill=figmuted!10](-52,-4)rectangle(-44,4);
+\node at (-48,9){放射源};
+\foreach \s in{1,-1}{\draw[line width=1.2mm](-32,\s*2)--(-32,\s*10);}
+\node at(-32,-14){准直缝};
+\draw[fig blue,->](-44,0)--(-2,0)node[midway,above right]{$\alpha$};
+\draw[very thick,figgold](0,-7)--(0,7)node[below]{金箔 F};
+\draw[fig red,->](0,0)--(42:33);
+\draw[thick](13,0)arc(0:42:13)node[midway,right]{$\theta$};
+\begin{scope}[rotate=42]
+ \draw[thick,fill=figblue!10](33,-4)rectangle(37,4);
+ \node[right]at(38,0){探测器};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% A is upstream. The head H runs from the open free surface to the branch mouth.
+\fill[figblue!6] (0,1.02)--(1.89,1.02) .. controls (2.85,1.02) and (2.74,.32)..(3.49,.32)--(4.30,.32)
+ .. controls (4.79,.32) and (4.91,.84)..(5.78,.84)--(7.48,.84)--(7.48,-.84)--(5.78,-.84)
+ .. controls (4.91,-.84) and (4.79,-.32)..(4.30,-.32)--(3.49,-.32)
+ .. controls (2.74,-.32) and (2.85,-1.02)..(1.89,-1.02)--(0,-1.02)--cycle;
+\foreach \s in {-1,1}{
+ \begin{scope}[yscale=\s]
+  \draw[thick] (0,1.02)--(1.89,1.02) .. controls (2.85,1.02) and (2.74,.32)..(3.49,.32)--(3.59,.32);
+  \draw[thick] (3.85,.32)--(4.30,.32) .. controls (4.79,.32) and (4.91,.84)..(5.78,.84)--(7.48,.84);
+ \end{scope}
+}
+\draw[thick] (3.59,.32)--(3.85,.32);
+\draw[fig blue,->] (.21,0)--(.86,0) node[midway,above] {$v_A$};
+\fill (1.52,0) circle(1.4pt) node[below=2pt] {$A$};
+\draw[fig blue,->] (2.67,0)--(4.72,0);
+\fill (3.72,0) circle(1.45pt);
+\node at (3.72,.74) {$B,\ p_B$};
+\fill[figblue!22] (2.07,-2.93) rectangle (5.37,-3.78);
+\draw[thick] (2.07,-2.34)--(2.07,-3.78)--(5.37,-3.78)--(5.37,-2.34);
+\draw[figblue,thick] (2.07,-2.93)--(5.37,-2.93);
+\fill[figblue!22] (3.59,-2.93) rectangle (3.85,-.32);
+\draw[thick] (3.59,-.32)--(3.59,-3.4) (3.85,-.32)--(3.85,-3.4);
+\draw[fig red,->] (3.72,-2.92)--(3.72,-.72);
+\draw[fig guide] (3.85,-.32)--(4.67,-.32) (5.37,-2.93)--(4.67,-2.93);
+\draw[<->] (4.16,-.32)--(4.16,-2.93) node[midway,right] {$H$};
+\node at (2.64,-2.52) {$p_0$};
+\node at (2.67,-3.35) {液体};
+\node at (3.05,-1.79) {供液管};
+\foreach \a/\b in {4.19/-.15,4.57/-.21,4.93/.18,5.51/-.28,5.30/.30,6.05/.31,6.34/-.49,6.80/.32,7.10/-.19,6.1/-.05,7.23/.54}{
+ \fill[figblue] (\a,\b) circle(1.42pt);
+}
+\draw[figmuted,->,thick] (6.78,0)--(7.83,0);
+\end{tikzpicture}
+\end{document}

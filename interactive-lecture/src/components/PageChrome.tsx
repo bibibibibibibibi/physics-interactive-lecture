@@ -19,7 +19,7 @@ interface PageChromeProps {
 export default function PageChrome({ title, back, textbookHref, slidesHref, nav, lessonId, context, children }: PageChromeProps) {
   const { chapter, tone, minutes, pages } = context
   return (
-    <div className="chrome studio-lesson min-h-screen" data-lesson-tone={tone}>
+    <div className="chrome studio-lesson min-h-screen" data-lesson-tone={tone} data-lecture={!!(lessonId && textbookHref)}>
       <title>{`${title} · 物含妙理`}</title>
       <SiteHeader nav={nav} />
       <header className="studio-lesson-masthead studio-lesson-wrap">

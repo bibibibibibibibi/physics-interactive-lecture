@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \i in {0,1,2} \foreach \j in {0,1,2}
+ \filldraw[draw=figblue!70,fill=figblue!6] (10*\i,10*\j) circle(5);
+
+\foreach \i in {-5,5,15,25}
+ \draw[fig guide] (\i,-5)--(\i,25) (-5,\i)--(25,\i);
+\draw[fig red] (5,5) rectangle (15,15);
+\draw[<->] (5,-9)--(15,-9) node[below,midway]{$d$};
+\draw[fig guide] (5,-5)--(5,-10) (15,-5)--(15,-10);
+\draw[fig guide] (15,5)--(48,-4) (15,15)--(48,19);
+\draw[figred,thick] (48,-4) rectangle (71,19) (48,19)--(57,26)--(80,26)--(71,19) (71,-4)--(80,3)--(80,26);
+\draw[fig guide] (57,26)--(57,3)--(80,3) (57,3)--(48,-4);
+\draw[<->] (48,-9)--(71,-9) node[below,midway]{$d$};
+\node at (60,10){单格体积};
+\node at (60,4){$d^3$};
+\end{tikzpicture}
+\end{document}

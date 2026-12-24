@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \y in {-1.68,-.56,.56,1.68} \draw[figblue!55,thick,->] (-2.67,\y)--(2.67,\y);
+\node[right]at(2.67,1.68){$\mathbf B$};
+
+\begin{scope}[shift={(-.8,0.56)}]
+\draw[fig axis] (0,0)--++(0,.64)node[right]{$\mathbf v$};
+\node[circle,text=white,fill=figred,inner sep=1.4pt]at(0,0){$+ q$};
+\node[text=figred,fill=white]at(2.51,0){\large $\otimes\,\mathbf F$};\end{scope}
+
+\begin{scope}[shift={(-.8,-0.56)}]
+\draw[fig axis] (0,0)--++(0,.64)node[right]{$\mathbf v$};
+\node[circle,text=white,fill=figblue,inner sep=1.4pt]at(0,0){$- q$};
+\node[text=figblue,fill=white]at(2.51,0){\large $\odot\,\mathbf F$};\end{scope}
+\node at (0,-2.18){$\otimes$ 向纸内\qquad $\odot$ 向纸外};
+\end{tikzpicture}
+\end{document}

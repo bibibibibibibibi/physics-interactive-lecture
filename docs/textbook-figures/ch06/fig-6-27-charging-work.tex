@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\fill[figred!15](-2,-1.14)rectangle(-1.82,1.14);
+\fill[figblue!15](2,-1.14)rectangle(1.82,1.14);
+\foreach \y in {-1,-.5,...,1}{
+ \node[text=figred]at(-1.91,\y){$+$};
+ \node[text=figblue]at(1.91,\y){$-$};}
+\foreach \y in {-.71,0,.71}\draw[fig blue,->] (-1.57,\y)--(1.57,\y);
+\node[above] at (0,.04){$\mathbf E$};
+\draw[fig red,->] (1.91,1.22) to[bend right=32]node[midway,above]{外力移送 $+\mathrm dq$} (-1.91,1.22);
+\node at (-1.91,-1.51){高电势};
+\node at (1.91,-1.51){低电势};
+\node at (0,-1.49){$u>0$};
+\end{tikzpicture}
+\end{document}

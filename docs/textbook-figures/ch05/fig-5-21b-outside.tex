@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[fig red] (0,0) circle (1.35);
+\foreach \a in {0,30,...,330}\node[text=figred] at (\a:1.53) {$+$};
+\draw[figblue,thick,dashed] (0,0) circle (1.9305);
+\draw[thick,->] (0,0)--(225:1.35) node[pos=.4,below right] {$R$};
+\draw[fig blue,->] (0,0)--(45:1.9305) node[midway,above left] {$r$};
+\fill (45:1.9305) circle (1.7pt) node[right] {$P$};
+\fill (0,0) circle (1.3pt) node[below right] {$O$};
+\draw[figblue,thin] (0:1.9305)--(2.26,.42) node[right] {高斯面};
+\draw[figred,thin] (-30:1.35)--(2.26,-.92) node[right] {带电球面};
+\end{tikzpicture}
+\end{document}

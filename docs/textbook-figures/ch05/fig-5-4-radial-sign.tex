@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \y/\sgn/\col/\dx in {1.55/>/figred/1.35,0/</figblue/-1.35}{
+ \draw[fig guide] (0,\y)--(5,\y);
+ \fill[\col] (0,\y) circle (2.8pt) node[left=3pt] {$Q\sgn0$};
+ \draw[thick,->] (.3,\y)--(1.27,\y) node[midway,above] {$\mathbf e_r$};
+ \fill (3.35,\y) circle (2pt) node[below] {$P$};
+ \draw[fig blue,->] (3.35,\y)--++(\dx,0) node[midway,above] {$\mathbf E$};
+}
+\draw[figmuted,<->] (0,-.65)--(3.35,-.65) node[midway,below] {$r$};
+\end{tikzpicture}
+\end{document}

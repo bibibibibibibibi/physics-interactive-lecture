@@ -1,0 +1,105 @@
+.lecture-stage { --control: #32486a; --hover: #edf3fd; --active: #2059d5; container-type: inline-size; }
+.lecture-stage[data-projecting] { scrollbar-gutter: auto; --control: #e4edff; --hover: #263858; --active: #8ac4ff; background: #101828; }
+.lecture-stage[data-projecting] .lecture-transport {
+  flex: none;
+  width: min(100%, 1350px);
+  padding-inline: clamp(3px, 6vw - 16px, 14px);
+}
+/* The caption and transport keep their intrinsic heights. Fit the 16:9
+   sheet to both dimensions of the remaining space, without cropping it. */
+.lecture-projection-room {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  max-height: 56.25cqw;
+  container-type: size;
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: center;
+}
+.lecture-projection-room > div { width: min(100%, 100cqh * 16 / 9); }
+.lecture-stage[data-projecting] [data-projected-subtitles] { text-wrap: pretty; }
+@media (max-height: 480px) {
+  .lecture-stage[data-projecting] [data-projected-subtitles] { padding: 4px 12px; }
+}
+.lecture-audio-error {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: min(100%, 1350px);
+  padding: 4px 12px;
+  color: var(--control);
+  font-size: 14px;
+}
+.lecture-audio-error button {
+  flex: none;
+  color: var(--active);
+  min-height: 40px;
+  padding-inline: 10px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lecture-transport { color: var(--control); font: 500 14px/1.4 system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+.transport-track, .transport-buttons, .transport-buttons button { display: flex; align-items: center; }
+.transport-track { gap: 16px; padding: 5px 5px 1px; font-size: 13px; }
+.transport-track input {
+  flex: 1;
+  appearance: none;
+  min-width: 30px;
+  height: 32px;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--active) var(--progress), #dce5f2 var(--progress)) center / 100% 5px no-repeat;
+}
+.transport-track input::-webkit-slider-thumb {
+  appearance: none; width: 15px; height: 15px; border: 2px solid #fff; border-radius: 100%;
+  background: var(--active); box-shadow: 0 1px 6px #2f49784a;
+}
+.transport-track input::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid #fff; border-radius: 100%; background: var(--active); }
+.transport-buttons { gap: 4px; }
+.transport-buttons button, .transport-buttons select {
+  justify-content: center;
+  height: 40px;
+  min-width: 40px;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0 5px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.transport-buttons option { color: #102646; background: white; }
+.transport-buttons button:disabled { opacity: .35; cursor: default; }
+.transport-buttons :is(button,select):not(:disabled):hover,
+.transport-buttons button[aria-pressed="true"] { background: var(--hover); color: var(--active); }
+.transport-buttons button svg { width: 20px; height: 20px; }
+.transport-buttons .transport-play { background: #2059d5; color: white; border-radius: 50%; margin-right: 6px; }
+.transport-buttons .transport-play:not(:disabled):hover { background: #1945ac; color: white; }
+.transport-buttons .transport-number { font-weight: 650; }
+.transport-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.transport-caption { margin: 7px 0 0; font-size: 17px; line-height: 1.6; min-height: 3.2em; color: #183457; padding: 5px 14px; background: #f1f5fb; border-radius: 8px; }
+@container (max-width: 640px) {
+  .transport-buttons { gap: 0; justify-content: space-between; }
+  .transport-buttons .transport-play { margin-right: 0; }
+  .transport-buttons button { min-width: 36px; padding: 0 2px; }
+  .transport-buttons .transport-teacher { display: none; }
+  .transport-name { max-width: 0; }
+}
+@container (max-width: 468px) {
+  .lecture-transport { position: relative; }
+  .transport-track { min-height: 46px; padding-right: 108px; gap: 10px; font-size: 12px; }
+  .transport-buttons button { min-width: 34px; height: 42px; }
+  .transport-buttons .transport-play { min-width: 36px; height: 36px; }
+  .transport-buttons select, .transport-buttons [aria-label="同步字幕"] { position: absolute; top: 1px; height: 40px; }
+  .transport-buttons select { right: 42px; padding: 0; font-size: 13px; }
+  .transport-buttons [aria-label="同步字幕"] { right: 0; }
+  .transport-number { font-size: 13px !important; }
+}
+@container (max-width: 330px) {
+  .transport-buttons button { min-width: 30px; }
+}

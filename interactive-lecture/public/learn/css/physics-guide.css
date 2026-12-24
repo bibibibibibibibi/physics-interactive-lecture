@@ -1,0 +1,54 @@
+.physics-guide {
+  --accent:var(--lesson-subject,#264abe);
+  display:grid; min-width:0; grid-template-columns:minmax(0,1fr); gap:18px;
+  color:#273952; font-size:16px; line-height:1.85; overflow-wrap:anywhere; text-align:left;
+}
+.physics-guide [hidden] { display:none!important; }
+.physics-guide h3,.physics-guide p,.physics-guide ol { margin:0; padding:0; }
+.physics-guide h3 { font-size:1.13em; line-height:1.6; color:#142440; font-weight:650; }
+.physics-guide strong { font-size:.88em; font-weight:680; color:var(--accent); display:block; margin-bottom:4px; }
+.physics-guide ol { list-style:none; }
+.physics-guide li { display:grid; grid-template-columns:28px minmax(0,1fr); gap:12px; scroll-margin-top:90px; }
+.physics-guide li::before {
+  content:attr(data-order); display:block; border-radius:50%; text-align:center; font:600 14px/28px system-ui;
+  width:28px; height:28px; color:var(--accent); background:#edf2ff; margin-top:1px;
+}
+.physics-guide li + li { margin-top:16px; }
+.proof-display { display:block; overflow-x:auto; margin:7px 0; color:#142440; }
+.proof-display .katex-display { margin:.45em 0; min-width:max-content; }
+.proof-inline { display:inline-block; vertical-align:middle; max-width:100%; overflow:auto hidden; }
+.physics-guide .katex { font-size:1.1em; }
+.proof-givens,.proof-check { padding:13px 17px; background:#f0f5fc; border-radius:11px; }
+.proof-check { background:#edf8f5; }
+.proof-check strong { color:#116457; }
+.proof-tools { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; font-size:14px; }
+.proof-count { color:#56637a; font-variant-numeric:tabular-nums; }
+.proof-tools button,.proof-tools a {
+  min-height:42px; font:inherit; font-weight:610; padding:5px 9px; color:var(--accent); border:none;
+  display:inline-flex; align-items:center; border-radius:9px; text-decoration:none; background:none; cursor:pointer;
+}
+.proof-tools a { margin-left:auto; }
+.proof-tools button:hover,.proof-tools a:hover { background:#eef3ff; }
+.proof-tools .proof-next { background:var(--accent); color:white; padding-inline:17px; }
+.proof-tools .proof-next:hover { background:#143792; }
+.proof-trap,.proof-more,.proof-bridge { border-top:1px solid #dfe6f0; padding-top:16px; }
+.physics-guide details summary { cursor:pointer; color:var(--accent); font-size:.96em; font-weight:600; padding:7px 0; min-height:42px; }
+.physics-guide details[open] summary { margin:0; }
+.physics-guide details p + p { margin-top:9px; }
+.physics-guide .proof-more details + details { border-top:1px solid #e6ebf3; }
+.physics-guide :focus-visible { outline:3px solid #5679de; outline-offset:2px; }
+.lesson-physics { margin:2px 0 10px; padding:0 12px; border-block:1px solid var(--c-rule); }
+.lesson-physics > summary { color:var(--lesson-subject); padding:11px 0; font-size:15px; font-weight:610; cursor:pointer; }
+.lesson-physics > div { padding:6px 0 20px; }
+@media(max-width:540px) {
+  .physics-guide li { grid-template-columns:22px minmax(0,1fr); gap:8px; }
+  .physics-guide li::before { width:22px; height:22px; font-size:12px; line-height:22px; margin-top:4px; }
+  .proof-tools { gap:4px 8px; }
+  .proof-tools a { margin-left:0; padding-inline:0; }
+  .physics-guide .proof-givens,.physics-guide .proof-check { padding:11px 13px; }
+}
+@media print {
+  .physics-guide li[hidden] { display:grid!important; }
+  .physics-guide .proof-check[hidden] { display:block!important; }
+  .physics-guide .proof-tools { display:none; }
+}

@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% Same oblique frame and point as Fig. 1-1.
+\begin{scope}[x={(1cm,0cm)},y={(0cm,.86cm)},z={(-.60cm,-.44cm)}]
+ \coordinate (P) at (3,2,1.4);
+ \draw[fig axis] (0,0,0) node[above left] {$O$}--(4.4,0,0) node[right] {$x$};
+ \draw[fig axis] (0,0,0)--(0,2.9,0) node[above] {$y$};
+ \draw[fig axis] (0,0,0)--(0,0,2.5) node[left] {$z$};
+ \draw[fig guide] (0,0,1.4)--(3,0,1.4)--(3,0,0) (P)--(3,0,1.4);
+ \draw[fig blue,->] (0,0,0)--(P) node[pos=.57,above left] {$\mathbf r(t)$};
+ \draw[<->] (0,-.4,1.4)--(3,-.4,1.4) node[midway,below] {$x(t)$};
+ \draw[<->] (3.48,0,1.4)--(3.48,2,1.4) node[midway,right] {$y(t)$};
+ \draw[<->] (-.38,0,0)--(-.38,0,1.4) node[midway,above left] {$z(t)$};
+ \draw[fig red] (.6,2.45,0) node[above] {$A$} ..controls (1.1,1.62,0) and (1.55,1.42,0)..(P)..controls (2.77,.58,0) and (3.5,.69,0)..(4,1.35,0) node[above] {$B$};
+ \fill (P) circle(1.3pt) node[above] {$P$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

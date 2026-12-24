@@ -1,0 +1,31 @@
+.slide-reading { display: none; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .slide-reading {
+    display: block;
+    position: relative;
+    min-width: 0;
+    background: white;
+    color: #183451;
+    border-top: 1px solid #dbe4ef;
+    overflow: auto;
+    user-select: text;
+    padding: 12px 16px;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  .slide-reading > div { margin-bottom: 5px; }
+  .slide-reading > div:first-child { font-size: 18px; font-weight: 700; }
+  .slide-reading > [data-current=true] { color: #194baa; }
+  .slide-reading .katex { font-size: 1.08em; }
+  .slide-reading .reading-point { margin-top: 8px; border-left: 3px solid #3471d9; padding-left: 10px; }
+  .slide-reading .reading-math, .slide-reading p:has(.katex) { overflow-x: auto; padding-block: 5px; }
+  .slide-reading .reading-math { font-size: 18px; white-space: nowrap; }
+  .slide-reading table { font-size: 15px; }
+  .slide-reading :is(th,td) { border: 1px solid #ccd7e7; padding: 5px 9px; }
+  .lecture-stage .slide-reading { margin-top: 14px; max-height: 34dvh; border-radius: 10px; }
+  .presenter .slide-reading { flex: 1 1 0; min-height: 60px; }
+  .presenter .presenter-view:has(+ .slide-reading) { flex: 0 1 max(56.25vw, 25dvh); }
+  .presenter:has(.presenter-transcript[open]) .slide-reading { display: none; }
+  .presenter:has(.presenter-transcript[open]) .presenter-view { flex: 1; }
+}

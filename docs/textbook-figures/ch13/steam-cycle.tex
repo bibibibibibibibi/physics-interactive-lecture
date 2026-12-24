@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\tikzset{unit/.style={draw,rounded corners=1mm,minimum height=10mm,minimum width=21mm,fill=figblue!6}}
+\node[unit,fill=figred!8] (H) at (10,29){锅炉};
+\node[unit] (E) at (68,29){膨胀做功};
+\node[unit] (C) at (68,1){冷凝器};
+\node[unit] (P) at (10,1){给水泵};
+\draw[fig red,->] (H)--(E) node[above,midway]{高压蒸汽};
+\draw[fig axis] (E)--(C) node[right,midway]{乏汽};
+\draw[fig blue,->] (C)--(P) node[above,midway]{冷凝水};
+\draw[fig blue,->] (P)--(H) node[right,midway]{高压水};
+\draw[fig red,->] (10,46)--(H) node[midway,right]{吸热};
+\draw[fig blue,->] (C)--(68,-15) node[midway,right]{放热};
+\draw[fig axis] (E)--(99,29) node[midway,above]{输出功};
+\draw[fig axis] (-20,1)--(P) node[midway,above]{耗功};
+\end{tikzpicture}
+\end{document}

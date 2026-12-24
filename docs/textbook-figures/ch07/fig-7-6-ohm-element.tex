@@ -1,0 +1,18 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\path[fill=figblue!4](0,-1.12)--(6,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(0,1.12)arc[start angle=90,end angle=270,x radius=.41,y radius=1.12];
+\draw[figmuted](0,-1.12)--(6,-1.12)arc[start angle=-90,end angle=90,x radius=.41,y radius=1.12]--(0,1.12) (0,0)ellipse(.41 and 1.12);
+
+\draw[fig guide] (6,-1.12)arc[start angle=-90,end angle=-270,x radius=.41,y radius=1.12];
+\draw[fig blue,->](1.59,.53)--(4.54,.53)node[midway,above]{$\mathbf E$};
+\draw[fig red,->](1.59,-.51)--(4.54,-.51)node[midway,above]{$\mathbf j$};
+\draw[fig guide](0,-1.12)--(0,-1.85) (6,-1.12)--(6,-1.85);
+\draw[<->](0,-1.69)--(6,-1.69)node[midway,fill=white]{$\mathrm dl$};
+\node at (0,1.54){$V$};
+\node at (6,1.54){$V-\mathrm dU$};
+\node at (.02,0){$\mathrm dS$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \y/\a/\d/\word in {24/0/72/伸长,12/8/64/平衡,0/16/56/压缩}{
+ \node[left] at (-6,\y){\word};
+ \pgfmathsetmacro{\period}{(\d-\a-6)/14}
+ \draw[thick,decorate,decoration={coil,aspect=.44,segment length=\period mm,amplitude=1.65mm}] (\a+3,\y)--(\d-3,\y);
+ \filldraw[fill=figblue!20,thick] (\a,\y) circle(3) (\d,\y) circle(3);
+}
+\draw[fig guide] (36,-5)--(36,29) node[above]{$C$};
+\foreach \x/\z in {0/13,72/59}\draw[fig red,->] (\x,29)--(\z,29);
+\foreach \x/\z in {16/3,56/69}\draw[fig red,->] (\x,-5)--(\z,-5);
+\node at (36,-10){红箭头表示回复力};
+\end{tikzpicture}
+\end{document}

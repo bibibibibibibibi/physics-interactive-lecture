@@ -1,0 +1,14 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig axis](-.35,0)--(9.43,0) node[right]{$x$};
+\foreach \x/\l in {0/C,3.2/B,5.2/A,8.8/D}{
+ \fill(\x,0)circle(2pt)node[above]{\l};
+ \draw[fig guide](\x,-.1)--(\x,-.87);
+}
+\foreach \x/\y/\t in {0/3.2/8,3.2/5.2/5,5.2/8.8/9}{
+ \draw[<->](\x,-.7)--(\y,-.7)node[midway,fill=white]{$\t\,\mathrm m$};}
+\draw[fig red,->](5.2,.93)--(8.7,.93)node[midway,above]{$u$};
+\end{tikzpicture}
+\end{document}

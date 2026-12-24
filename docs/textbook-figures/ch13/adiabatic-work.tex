@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fig axis] (0,0)--(88,0) node[right]{$V$};
+\draw[fig axis] (0,0)--(0,48) node[above]{$p$};
+\node[below left] at (0,0){$O$};
+
+\def\expo{1.4}
+\fill[figblue!9] (16,0)--plot[domain=16:76,samples=120] (\x,{40*(16/\x)^\expo}) --(76,0)--cycle;
+\foreach \x/\n in {16/1,76/2}{
+ \draw[fig guide] (0,{40*(16/\x)^\expo})--(\x,{40*(16/\x)^\expo})--(\x,0) node[below]{$V_\n$};
+ \node[left] at (0,{40*(16/\x)^\expo}){$p_\n$};
+}
+\filldraw[draw=figgold,fill=figgold!30] (31,0) rectangle (35,{40*(16/33)^\expo});
+\draw[fig blue,postaction={decorate},decoration={markings,mark=at position .38 with {\arrow{Stealth}}}] plot[domain=16:76,samples=151] (\x,{40*(16/\x)^\expo});
+\fill (16,40) circle(.8) node[above=1mm]{$A$} (76,{40*(16/76)^\expo}) circle(.8) node[above right]{$B$};
+\draw[<-,thick] (33,9)--(54,26) node[above right]{$p\,\mathrm dV$};
+\node at (60,39){$pV^\gamma=\mathrm{const}$};
+\end{tikzpicture}
+\end{document}

@@ -43,7 +43,7 @@ export default function RatePill({ rate, onChange, containerRef }: Props) {
   return (
     <div
       onMouseDown={startRateDrag}
-      className="absolute z-20 flex cursor-move gap-1 rounded-lg bg-white/85 p-1 shadow-md ring-1 ring-[#d8dcd0] backdrop-blur-sm select-none"
+      className="lesson-rate-pill absolute z-20 flex cursor-move gap-1 rounded-lg bg-white/85 p-1 shadow-md ring-1 ring-[#d8dcd0] backdrop-blur-sm select-none"
       style={ratePos
         ? { left: ratePos.x, top: ratePos.y }
         : { left: '50%', top: 8, transform: 'translateX(-50%)' }}

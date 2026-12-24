@@ -1,0 +1,21 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \x/\title in {0/地面系,5.16/随转系}{
+\begin{scope}[xshift=\x cm]
+ \draw[thin,figmuted,fill=figblue!4] (-1.16,0) circle(2.11);
+ \draw[figmuted,decorate,decoration={coil,aspect=.29,segment length=3.9pt,amplitude=3.7pt}] (-1.16,0)--(.62,0);
+ \draw[figmuted] (-1.16,-.15)--(-1.16,.15);
+ \fill (-1.16,0) circle(1.4pt) node[below left] {$O$};
+ \fill (.62,0) circle(2pt) node[below=2pt] {$m$};
+ \draw[fig blue,->,preaction={draw=white,line width=2.4pt,-}] (.62,0)--(-.37,0) node[midway,above=2pt] {$\mathbf F$};
+ \draw[fig guide] (-1.16,-.45)--(-1.16,-.92) (.62,-.45)--(.62,-.92);
+ \draw[<->] (-1.16,-.81)--(.62,-.81) node[midway,fill=white] {$l$};
+ \node at (-1.16,-2.46) {\title};
+\end{scope}
+}
+\draw[fig red,->] (.62,0)--++(0,1.17) node[right] {$\mathbf v$};
+\draw[fig red,->] (5.78,0)--++(.99,0) node[midway,above] {$\mathbf F_{\mathrm i}$};
+\end{tikzpicture}
+\end{document}

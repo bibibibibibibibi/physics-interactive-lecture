@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fill=figblue!4] (0,0) rectangle (84,31);
+\draw[fig guide] (42,0)--(42,31);
+\node at (21,36){左半边 A};
+\node at (63,36){右半边 B};
+\foreach \x/\y/\c/\s in {11/23/figred/a,31/16/figblue/b,59/20/figgold/c,15/7/figink/d}
+ \node[circle,draw=\c,thick,fill=\c!12,minimum size=7mm] at (\x,\y){$\s$};
+\node at (42,-6){$A:\{a,b,d\}\qquad B:\{c\}$};
+\end{tikzpicture}
+\end{document}

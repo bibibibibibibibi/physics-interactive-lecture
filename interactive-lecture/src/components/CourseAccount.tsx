@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, UserRound } from 'lucide-react'
 import { classroomEntries, useCourseAccount, type CourseAccountState } from '@/lib/course-account'
 
 export default function CourseAccount({ className = 'site-account', account, menu = false }: {
@@ -32,7 +32,7 @@ export default function CourseAccount({ className = 'site-account', account, men
         trigger.current?.focus()
       }
     }}>
-      <summary ref={trigger} className={className} data-site-account>{label}<ChevronDown size={13} aria-hidden="true" /></summary>
+      <summary ref={trigger} className={className} data-site-account><UserRound className="site-account-icon" size={16} aria-hidden="true" />{label}<ChevronDown size={13} aria-hidden="true" /></summary>
       <nav className="site-account-links" aria-label="班级教学">
         {state.status === 'loading' ? <span role="status">正在确认登录状态…</span>
           : classroomEntries(state).map(entry => <a key={entry.href} href={entry.href}>{entry.label}</a>)}

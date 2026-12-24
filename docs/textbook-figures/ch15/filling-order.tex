@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \n/\s in{1/1s,2/2s,3/2p,4/3s,5/3p,6/4s,7/3d,8/4p,9/5s,10/4d,11/5p,12/6s,13/4f,14/5d,15/6p,16/7s,17/5f,18/6d}{
+ \pgfmathtruncatemacro{\x}{mod(\n-1,6)*16}
+ \pgfmathtruncatemacro{\y}{-floor((\n-1)/6)*17}
+ \draw[fill=figblue!7,draw=figblue,rounded corners=1mm](\x-5,\y-3)rectangle(\x+5,\y+3);
+ \node at(\x,\y){$\s$};
+ \pgfmathtruncatemacro{\test}{mod(\n,6)}
+ \ifnum\test>0\draw[fig axis](\x+5,\y)--++(5,0);\fi}
+\foreach \y in{0,-17}{\draw[fig red,->,rounded corners=2mm](86,\y)--(90,\y)--(90,\y-8)--(-10,\y-8)--(-10,\y-17)--(-6,\y-17);}
+\end{tikzpicture}
+\end{document}

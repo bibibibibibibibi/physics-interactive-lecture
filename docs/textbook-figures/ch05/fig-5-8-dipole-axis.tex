@@ -1,0 +1,19 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% x=3a. The ratio of field lengths is (4a/2a)^2=4.
+\draw[fig axis] (-1.45,0)--(6,0) node[right] {$x$};
+\foreach \x/\txt in {-1/-q,1/+q,0/O,3/A}{
+ \fill (\x,0) circle (1.9pt) node[above] {$\txt$};
+ \draw[fig guide] (\x,-.04)--(\x,-1.17);
+}
+\draw[<->] (-1,-.6)--(1,-.6) node[midway,fill=white] {$r_0$};
+\draw[<->] (0,-1.17)--(3,-1.17) node[midway,fill=white] {$x$};
+\draw[fig guide] (3,.44)--(3,1.72);
+\draw[fig red,->] (3,.76)--(2.4,.76) node[left] {$\mathbf E_-$};
+\draw[fig blue,->] (3,.76)--(5.4,.76) node[right] {$\mathbf E_+$};
+\draw[very thick,->] (3,1.55)--(4.8,1.55) node[right] {$\mathbf E$};
+\end{tikzpicture}
+\end{document}

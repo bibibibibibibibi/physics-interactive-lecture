@@ -25,9 +25,13 @@ window.Sims['rotation-lab'] = (function () {
     var canvasHost = hosts.canvasHost, panel = hosts.panelHost;
     var canvas = document.createElement('canvas');
     canvas.className = 'sim-canvas';
-    canvas.width = W; canvas.height = H;
+    var scale = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
+    canvas.style.width = '100%'; canvas.style.height = 'auto';
+    canvas.setAttribute('aria-label', '从正轴上方俯视转盘，逆时针为正。右侧显示转动惯量、角速度和角动量');
     canvasHost.appendChild(canvas);
     var g = canvas.getContext('2d');
+    g.scale(canvas.width / W, canvas.height / H);
 
     var state = { m: 1.5, r: 0.8, torque: 4, mode: 'law' };
     var anim = null;
@@ -53,7 +57,7 @@ window.Sims['rotation-lab'] = (function () {
       '<div class="row"><span>角动量</span><span class="val" id="rt-l">—</span></div>' +
       '</div>' +
       '<label style="margin-top:10px;color:#8B95A7">提示：守恒模式下先 ▶ 开始，再把 r 从 1.0 m 收到 0.2 m，' +
-      '看 ω 自动增大而 L 保持不变；转动定律模式下固定 M，把滑块拉远（J 变大）看 α 变小</label>';
+      '看 ω 增大而 L 保持不变。改变滑块质量会重置实验；转动定律模式下固定 M，把滑块拉远（J 变大）看 α 变小</label>';
 
     /* ---- 物理量 ---- */
     function J() { return J0 + 2 * state.m * state.r * state.r; }
@@ -71,7 +75,7 @@ window.Sims['rotation-lab'] = (function () {
       g.beginPath(); g.arc(CX, CY, DISK_R, 0, Math.PI * 2); g.fill(); g.stroke();
       /* 导轨（随盘转动的直径杆） */
       var rp = state.r * R_PX;
-      var dx = Math.cos(theta), dy = Math.sin(theta);
+      var dx = Math.cos(theta), dy = -Math.sin(theta);
       g.strokeStyle = '#94A3B8'; g.lineWidth = 3;
       g.beginPath();
       g.moveTo(CX - DISK_R * dx, CY - DISK_R * dy);
@@ -81,39 +85,39 @@ window.Sims['rotation-lab'] = (function () {
       g.strokeStyle = '#2563EB'; g.lineWidth = 3;
       g.beginPath(); g.moveTo(CX, CY);
       g.lineTo(CX + (DISK_R - 12) * Math.cos(theta + Math.PI / 2),
-               CY + (DISK_R - 12) * Math.sin(theta + Math.PI / 2)); g.stroke();
+               CY - (DISK_R - 12) * Math.sin(theta + Math.PI / 2)); g.stroke();
       /* 轴心 */
       g.fillStyle = '#334155';
       g.beginPath(); g.arc(CX, CY, 5, 0, Math.PI * 2); g.fill();
       g.font = '11px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#64748B';
-      g.fillText('转轴 ⊥ 纸面（俯视图）', CX - 60, CY + DISK_R + 20);
+      g.fillText('俯视时逆时针为正', CX - 60, CY + DISK_R + 20);
       /* 两个对称滑块 */
-      var bw = 14 + 7 * Math.sqrt(state.m);
+      var bw = 13 + 6 * Math.sqrt(state.m);
       [[1, '#DBEAFE', '#1D4ED8'], [-1, '#FEF3C7', '#B45309']].forEach(function (c) {
         var sx = CX + c[0] * rp * dx, sy = CY + c[0] * rp * dy;
-        g.save(); g.translate(sx, sy); g.rotate(theta);
+        g.save(); g.translate(sx, sy); g.rotate(-theta);
         g.fillStyle = c[1]; g.strokeStyle = c[2]; g.lineWidth = 1.6;
         g.fillRect(-bw / 2, -bw / 2, bw, bw); g.strokeRect(-bw / 2, -bw / 2, bw, bw);
         g.restore();
         g.fillStyle = c[2]; g.font = '11px sans-serif'; g.textAlign = 'center';
-        g.fillText('m', sx, sy - bw / 2 - 5);
+        g.fillText('m', sx, sy + 4);
       });
       /* r 标注 */
       g.fillStyle = '#B45309'; g.font = '12px sans-serif'; g.textAlign = 'center';
-      g.fillText('r = ' + state.r.toFixed(2) + ' m', CX + rp * dx / 2, CY + rp * dy / 2 - 10);
+      g.fillText('r = ' + state.r.toFixed(2) + ' m', CX, CY + DISK_R + 42);
 
       /* ω 弧形箭头（盘外缘，逆时针） */
       var om = omegaNow();
       if (om > 0.01) {
         g.strokeStyle = '#DC2626'; g.lineWidth = 2.4;
-        g.beginPath(); g.arc(CX, CY, DISK_R + 14, -0.9, 0.55); g.stroke();
-        var ax = CX + (DISK_R + 14) * Math.cos(0.55), ay = CY + (DISK_R + 14) * Math.sin(0.55);
+        g.beginPath(); g.arc(CX, CY, DISK_R + 14, 0.9, -0.55, true); g.stroke();
+        var ax = CX + (DISK_R + 14) * Math.cos(0.55), ay = CY - (DISK_R + 14) * Math.sin(0.55);
         g.fillStyle = '#DC2626';
         g.beginPath();
-        g.moveTo(ax, ay); g.lineTo(ax - 11, ay - 2); g.lineTo(ax - 4, ay + 10);
+        g.moveTo(ax, ay); g.lineTo(ax + 1.4, ay + 11.7); g.lineTo(ax + 9.9, ay + 6.5);
         g.closePath(); g.fill();
         g.font = 'bold 13px sans-serif'; g.textAlign = 'left';
-        g.fillText('ω = ' + om.toFixed(2) + ' rad/s', ax - 38, ay - 14);
+        g.fillText('ω = ' + om.toFixed(2) + ' rad/s', 395, 315);
       }
 
       /* 模式说明 */
@@ -125,9 +129,9 @@ window.Sims['rotation-lab'] = (function () {
         else
           g.fillText('按 ▶ 开始，盘从静止以 α = M/J 加速', 18, 44);
       } else {
-        g.fillText('角动量守恒：无力矩，L₀ = J·ω₀ = ' + L0().toFixed(2) + ' kg·m²/s（r = 1.0 m 时 ω₀ = 3 rad/s）', 18, 26);
+        g.fillText('角动量守恒　无外力矩，L₀ = J(1 m) ω₀ = ' + L0().toFixed(2) + ' kg·m²/s（r = 1.0 m 时 ω₀ = 3 rad/s）', 18, 26);
         g.fillText(running ? '收拢滑块（r↓）→ J↓ → ω = L₀/J ↑，L 不变'
-                           : '按 ▶ 开始，盘以当前 ω 持续转动', 18, 44);
+                           : '按 ▶ 开始，盘以设定的角动量转动', 18, 44);
       }
     }
 
@@ -136,8 +140,8 @@ window.Sims['rotation-lab'] = (function () {
       var bx = 400, bwMax = 150, bh = 16, y0 = 96, gap = 62;
       var rows = [
         { label: 'J（kg·m²）', val: J(), max: 8, color: '#2563EB', txt: J().toFixed(2) },
-        { label: 'ω（rad/s）', val: omegaNow(), max: 15, color: '#DC2626', txt: omegaNow().toFixed(2) },
-        { label: 'L（kg·m²/s）', val: J() * omegaNow(), max: 25, color: '#059669', txt: (J() * omegaNow()).toFixed(2) }
+        { label: 'ω（rad/s）', val: omegaNow(), max: 25, color: '#DC2626', txt: omegaNow().toFixed(2) },
+        { label: 'L（kg·m²/s）', val: J() * omegaNow(), max: 50, color: '#059669', txt: (J() * omegaNow()).toFixed(2) }
       ];
       rows.forEach(function (r, i) {
         var y = y0 + i * gap;
@@ -155,8 +159,8 @@ window.Sims['rotation-lab'] = (function () {
         g.fillStyle = '#059669'; g.font = 'bold 12px sans-serif';
         g.fillText('✓ L 守恒', bx + bwMax + 8, y0 + 2 * gap + 38);
       }
-      g.fillStyle = '#94A3B8'; g.font = '11px sans-serif';
-      g.fillText('条长为固定满刻度：J ≤ 8、ω ≤ 15、L ≤ 25', bx, y0 + 2 * gap + 64);
+      g.fillStyle = '#526782'; g.font = '12px sans-serif';
+      g.fillText('条长为固定满刻度：J ≤ 8、ω ≤ 25、L ≤ 50', bx, y0 + 2 * gap + 64);
     }
 
     function draw() {
@@ -167,7 +171,7 @@ window.Sims['rotation-lab'] = (function () {
       panel.querySelector('#rt-j').textContent = 'J = ' + J().toFixed(2) + ' kg·m²';
       panel.querySelector('#rt-a').textContent = state.mode === 'law'
         ? 'α = ' + alpha().toFixed(2) + ' rad/s²'
-        : 'α = 0.00 rad/s²（无力矩）';
+        : '半径固定时 α = 0，收拢时 ω 增大';
       panel.querySelector('#rt-om').textContent = 'ω = ' + omegaNow().toFixed(2) + ' rad/s';
       panel.querySelector('#rt-l').textContent = 'L = ' + (J() * omegaNow()).toFixed(2) + ' kg·m²/s' +
         (state.mode === 'conserve' && running ? '（守恒）' : '');
@@ -179,7 +183,7 @@ window.Sims['rotation-lab'] = (function () {
       panel.querySelector('#' + id).addEventListener('input', function (e) {
         state[key] = Number(e.target.value);
         panel.querySelector('#' + id + '-val').textContent = state[key].toFixed(fmt);
-        if (state.mode === 'law') { stopAnim(); running = false; tLaw = 0; omega = 0; theta = 0; }
+        if (state.mode === 'law' || key === 'm') { stopAnim(); running = false; tLaw = 0; omega = 0; theta = 0; }
         /* conserve 模式：不中断转动，ω = L₀/J 随参数实时变化 */
         draw();
       });
@@ -190,6 +194,12 @@ window.Sims['rotation-lab'] = (function () {
 
     function setMode(mode) {
       state.mode = mode;
+      panel.querySelector('#rt-t').disabled = mode === 'conserve';
+      if (mode === 'conserve') {
+        state.r = 1;
+        panel.querySelector('#rt-r').value = '1';
+        panel.querySelector('#rt-r-val').textContent = '1.00';
+      }
       panel.querySelector('#rt-law').className = mode === 'law' ? 'on' : '';
       panel.querySelector('#rt-conserve').className = mode === 'conserve' ? 'on' : '';
       stopAnim(); running = false; theta = 0; omega = 0; tLaw = 0; draw();
@@ -199,7 +209,7 @@ window.Sims['rotation-lab'] = (function () {
 
     panel.querySelector('#rt-start').addEventListener('click', function () {
       stopAnim();
-      if (state.mode === 'law') { tLaw = 0; omega = 0; }
+      if (state.mode === 'law') { tLaw = 0; omega = 0; theta = 0; }
       running = true;
       var last = null;
       function step(ts) {
@@ -208,7 +218,7 @@ window.Sims['rotation-lab'] = (function () {
         if (state.mode === 'law') {
           tLaw = Math.min(tLaw + dt, T_END);
           omega = alpha() * tLaw;
-          theta += omega * dt;
+          theta = 0.5 * alpha() * tLaw * tLaw;
           if (tLaw >= T_END) { running = false; draw(); anim = null; return; }
         } else {
           theta += omegaNow() * dt;

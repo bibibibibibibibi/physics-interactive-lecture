@@ -64,34 +64,30 @@ window.Sims['rc-lab'] = (function () {
     function drawCircuit() {
       var cx = 165, top = 70, bot = 300;
       g.strokeStyle = '#334155'; g.lineWidth = 2;
-      /* 外框回路 */
+      // Leave actual gaps in the wires at the capacitor, source and resistor.
       g.beginPath();
-      g.moveTo(60, top); g.lineTo(270, top);          /* 顶边 */
-      g.moveTo(60, bot); g.lineTo(270, bot);          /* 底边 */
-      g.moveTo(60, top); g.lineTo(60, bot);           /* 左边 */
-      g.moveTo(270, top); g.lineTo(270, bot);         /* 右边 */
-      g.stroke();
-      /* 电源（左，充电模式）或短接（放电模式） */
+      g.moveTo(190, top); g.lineTo(60, top);
       if (state.mode === 'charge') {
-        g.beginPath(); g.moveTo(52, 150); g.lineTo(68, 150); g.stroke();       /* 长 */
-        g.lineWidth = 4; g.beginPath(); g.moveTo(55, 165); g.lineTo(65, 165); g.stroke();
+        g.lineTo(60, 150); g.moveTo(60, 165);
+      }
+      g.lineTo(60, bot); g.lineTo(270, bot); g.lineTo(270, 184);
+      g.moveTo(270, 168); g.lineTo(270, top); g.lineTo(240, top);
+      g.stroke();
+      if (state.mode === 'charge') {
+        g.beginPath(); g.moveTo(44, 150); g.lineTo(76, 150); g.stroke();
+        g.lineWidth = 4; g.beginPath(); g.moveTo(52, 165); g.lineTo(68, 165); g.stroke();
         g.lineWidth = 2;
         g.fillStyle = '#334155'; g.font = '12px sans-serif'; g.textAlign = 'right';
-        g.fillText('ℇ', 46, 160);
-        /* 断开缺口示意：顶边开关 */
-      } else {
-        g.strokeStyle = '#94A3B8';
-        g.beginPath(); g.moveTo(52, 157); g.lineTo(68, 157); g.stroke();
-        g.strokeStyle = '#334155';
-        g.fillStyle = '#64748B'; g.font = '11px sans-serif'; g.textAlign = 'right';
-        g.fillText('短接', 46, 160);
+        g.fillText('ℰ', 36, 160);
+        g.fillText('+', 90, 151); g.fillText('−', 90, 170);
       }
-      /* 开关 S（顶边） */
-      g.beginPath(); g.arc(105, top, 3, 0, Math.PI * 2); g.fillStyle = '#334155'; g.fill();
-      g.beginPath(); g.arc(145, top, 3, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.moveTo(105, top); g.lineTo(142, top - 16); g.stroke();
+      // The plotted solution is for t ≥ 0, after closing the switch.
+      g.fillStyle = '#334155';
+      [105, 145].forEach(function (x) {
+        g.beginPath(); g.arc(x, top, 3, 0, Math.PI * 2); g.fill();
+      });
       g.font = '12px sans-serif'; g.textAlign = 'center';
-      g.fillText('S', 125, top - 22);
+      g.fillText('S 已闭合', 125, top - 16);
       /* 电阻 R（顶边右侧锯齿） */
       g.beginPath();
       var rx0 = 190, rx1 = 240, n = 6, amp = 7;
@@ -114,20 +110,16 @@ window.Sims['rc-lab'] = (function () {
       g.fillText('+' , 250, 172);
       g.fillText('−', 250, 192);
       g.font = '11px sans-serif'; g.fillStyle = '#DC2626'; g.textAlign = 'left';
-      g.fillText('q = ' + Math.round(f * 100) + '% q₀', 210, 210);
+      g.fillText('q = ' + (f * 100).toFixed(1) + '% q₀', 188, 212);
       /* 电流方向箭头 */
-      if (state.tq < 4.8) {
-        g.strokeStyle = '#047857'; g.lineWidth = 2;
-        var dir = state.mode === 'charge' ? 1 : -1;   /* 充电顺时针 */
-        var ay = 250;
-        g.beginPath(); g.moveTo(100 - 12 * dir, ay); g.lineTo(100 + 12 * dir, ay); g.stroke();
-        g.beginPath();
-        g.moveTo(100 + 12 * dir, ay);
-        g.lineTo(100 + 5 * dir, ay - 4); g.moveTo(100 + 12 * dir, ay); g.lineTo(100 + 5 * dir, ay + 4);
-        g.stroke();
-        g.fillStyle = '#047857'; g.font = '11px sans-serif'; g.textAlign = 'center';
-        g.fillText('I', 100, ay + 16);
-      }
+      var dir = state.mode === 'charge' ? -1 : 1;  // bottom wire
+      var tip = 165 + dir * 29;
+      g.strokeStyle = '#047857'; g.lineWidth = 2.6;
+      g.beginPath(); g.moveTo(165 - dir * 29, bot); g.lineTo(tip, bot);
+      g.lineTo(tip - 8*dir, bot - 5); g.moveTo(tip, bot);
+      g.lineTo(tip - 8*dir, bot + 5); g.stroke();
+      g.fillStyle = '#047857'; g.font = '13px sans-serif'; g.textAlign = 'center';
+      g.fillText('I', 165, bot - 12);
       g.fillStyle = '#64748B'; g.font = '11px sans-serif'; g.textAlign = 'center';
       g.fillText(state.mode === 'charge' ? '充电回路：ℇ → R → C' : '放电回路：C → R（电流反向）',
                  cx, 345);
@@ -140,13 +132,13 @@ window.Sims['rc-lab'] = (function () {
       g.beginPath(); g.moveTo(PX0 - 6, PY0); g.lineTo(PX1 + 8, PY0); g.stroke();
       g.fillStyle = '#64748B'; g.font = '11px sans-serif';
       g.textAlign = 'left'; g.fillText('q/q₀', PX0 + 4, PY1 - 2);
-      g.textAlign = 'right'; g.fillText('t/τ', PX1 + 4, PY0 + 16);
+      g.textAlign = 'right'; g.fillText('t / τ', PX1 + 4, PY0 + 34);
       /* 刻度：x 每 1τ，y 标 0.37/0.63/1.0 */
       g.textAlign = 'center';
       for (var k = 1; k <= 5; k++) {
         var px = x2px(k);
         g.beginPath(); g.moveTo(px, PY0 - 3); g.lineTo(px, PY0 + 3); g.stroke();
-        g.fillText(k === 1 ? 'τ' : String(k) + 'τ', px, PY0 + 14);
+        g.fillText(String(k), px, PY0 + 14);
       }
       g.textAlign = 'right';
       g.fillText('1.0', PX0 - 8, y2px(1.0) + 4);
@@ -179,7 +171,9 @@ window.Sims['rc-lab'] = (function () {
       g.fillStyle = '#DC2626';
       g.beginPath(); g.arc(mx, my, 4.5, 0, Math.PI * 2); g.fill();
       g.font = '11px sans-serif'; g.textAlign = 'left';
-      g.fillText((fx * 100).toFixed(1) + '%', mx + 7, my - 6);
+      var rightLabel = (state.mode === 'discharge' && mx < PX1 - 46) || mx < PX0 + 46;
+      g.textAlign = rightLabel ? 'left' : 'right';
+      g.fillText((fx * 100).toFixed(1) + '%', mx + (rightLabel ? 7 : -7), my - 9);
     }
 
     function draw() {
@@ -192,7 +186,7 @@ window.Sims['rc-lab'] = (function () {
         'q = ' + (frac() * 100).toFixed(1) + ' % q₀（q₀ = ' +
         (q0() * 1e6).toFixed(0) + ' μC）';
       document.getElementById('rc-i').textContent =
-        'I = ' + (iNow() * 1e3).toFixed(2) + ' mA' +
+        '|I| = ' + (iNow() * 1e3).toPrecision(3) + ' mA' +
         (state.mode === 'discharge' ? '（与充电反向）' : '');
       document.getElementById('rc-r-val').textContent = state.r;
       document.getElementById('rc-c-val').textContent = state.c;

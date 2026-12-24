@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\foreach \y in {-1.68,-.84,...,1.7}\draw[figblue!50,->](-2.72,\y)--(2.72,\y);
+\draw[fig blue,->](0,0)--(2.62,0)node[right]{$\mathbf B$};
+\draw[draw=figink,line width=2.6pt](133:1.91)--(-47:1.91)node[right]{$N$ 匝};
+\draw[fig red,->](0,0)--(43:2.02)node[above]{$\mathbf e_{\rm n}$};
+\draw(.91,0)arc(0:43:.91)node[midway,right]{$\theta$};
+\draw[figgold,thick,->](184:1.21)arc(184:249:1.21)node[midway,left=2pt,fill=white]{$\omega$};
+\fill (0,0)circle(2pt)node[left=6pt,fill=white,inner sep=.4pt]{$OO'$};
+\node at(0,-2.18){沿转轴看，$\theta=\omega t$};
+\end{tikzpicture}
+\end{document}

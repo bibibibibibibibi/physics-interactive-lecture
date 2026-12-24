@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x in{-4,...,4}{\foreach \y in{-4,...,4}{
+ \ifnum\numexpr\x*\x+\y*\y\relax<17
+ \fill[figmuted!70](7*\x,7*\y)circle(1.1);\fi}}
+\foreach \x/\s in {0/4,28/1}{
+ \draw[fig red](\x,0)circle(2.3);
+ \draw[fig blue](\x-2.3,0)--(\x-7,0);
+ \ifnum\x=0\foreach \a in {0,90,-90}{\draw[fig blue](\a:2.3)--(\a:7);}\fi}
+\node[right,align=left]at(35,6){内部标记点\\有四个近邻};
+\node[right,align=left]at(35,-10){最右端的角点\\只剩一个近邻};
+\end{tikzpicture}
+\end{document}

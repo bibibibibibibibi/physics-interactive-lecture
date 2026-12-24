@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figure-style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[fill=figblue!8](21,9)--(57,9)--(57,17)--(21,17)--cycle; \draw[fig guide,->](65,1)--(65,15)node[above]{$\nabla B$};
+\draw[fill=figred!8](21,-11)rectangle(57,-17);
+\node at(39,13){N};\node at(39,-14){S};
+\draw[line width=1.4mm](6,1)--(6,9)node[above]{D} (6,-1)--(6,-9);
+\draw[line width=1mm](92,-19)--(92,19)node[above]{屏 P};
+\draw[fig guide](21,0)--(92,0);
+\draw[fig axis](-10,0)node[left]{银原子}--(21,0);
+\foreach \s/\c in {1/figblue,-1/figred}{
+ \draw[very thick,\c](21,0)parabola(57,4*\s)--(92,11.778*\s);
+ \fill[\c](92,11.778*\s)ellipse(1 and 2);}
+\node at (39,23){非均匀磁场};
+\node at(74,-23){虚线为无场对照};
+\end{tikzpicture}
+\end{document}

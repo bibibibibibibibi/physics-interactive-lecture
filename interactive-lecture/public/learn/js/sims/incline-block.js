@@ -3,7 +3,7 @@
  * 交互：调倾角 θ（5°~60°）、摩擦因数 μ（0~0.80）、沿斜面向上外力 F（0~15 N），
  *       释放后由坡中点出发，右侧绘制有符号的 v-t 图；
  *       常驻参考：同参数无摩擦（μ=0）v-t 虚线；
- *       画布左侧常驻受力示意图（mg 分解、N、摩擦力 f、外力 F）。
+ *       画布左侧常驻受力示意图（重力 mg、N、摩擦力 f、外力 F）。
  * 模型：m = 2.0 kg 固定；沿斜面取向下为正，
  *       驱动力 D = m·g·sinθ − F；最大摩擦 ≈ μ·m·g·cosθ
  *       |D| 超过静摩擦上限时，滑动摩擦反向作用；否则保持静止。
@@ -23,9 +23,13 @@ window.Sims['incline-block'] = (function () {
     var canvasHost = hosts.canvasHost, panel = hosts.panelHost;
     var canvas = document.createElement('canvas');
     canvas.className = 'sim-canvas';
-    canvas.width = W; canvas.height = H;
+    var scale = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
+    canvas.style.width = '100%'; canvas.style.height = 'auto';
+    canvas.setAttribute('aria-label', '斜面上滑块的运动和受力，右图为速度随时间的变化，沿斜面向下为正');
     canvasHost.appendChild(canvas);
     var g = canvas.getContext('2d');
+    g.scale(canvas.width / W, canvas.height / H);
 
     var state = { theta: 30, mu: 0.10, fext: 0 };
     var anim = null, sliding = null;      /* sliding = {t} 释放后计时 */
@@ -63,8 +67,8 @@ window.Sims['incline-block'] = (function () {
     function TX(t) { return vtX0 + vtW * t / TMAX; }
     function VY(v) { return vtY0 + vtH * (1 - v / VMAX) / 2; }
 
-    /* 斜面几何：顶点（坡顶）固定在 (268,88)，底端沿斜面向左下 */
-    var apexX = 268, apexY = 88, sLen = 250;   /* 斜面视觉长度 px */
+    /* 斜面几何：顶点（坡顶）固定在 (253,47)，底端沿斜面向左下 */
+    var apexX = 253, apexY = 47, sLen = 170;   /* 斜面视觉长度 px */
     function slopePoint(s) {   /* s ∈ [0,1] 从顶端到底端 */
       var a = rad();
       return [apexX - s * sLen * Math.cos(a), apexY + s * sLen * Math.sin(a)];
@@ -72,15 +76,15 @@ window.Sims['incline-block'] = (function () {
 
     function drawArrow(x0, y0, x1, y1, color, label, ldx, ldy) {
       var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
-      if (len < 2) return;
-      var ux = dx / len, uy = dy / len;
+      if (len < .1) return;
+      var ux = dx / len, uy = dy / len, tip = Math.min(8, len);
       g.strokeStyle = color; g.lineWidth = 2;
       g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
       g.fillStyle = color;
       g.beginPath();
       g.moveTo(x1, y1);
-      g.lineTo(x1 - 9 * ux + 4.5 * uy, y1 - 9 * uy - 4.5 * ux);
-      g.lineTo(x1 - 9 * ux - 4.5 * uy, y1 - 9 * uy + 4.5 * ux);
+      g.lineTo(x1 - tip * ux + tip / 2 * uy, y1 - tip * uy - tip / 2 * ux);
+      g.lineTo(x1 - tip * ux - tip / 2 * uy, y1 - tip * uy + tip / 2 * ux);
       g.closePath(); g.fill();
       if (label) {
         g.font = '12px sans-serif'; g.textAlign = 'left';
@@ -107,7 +111,7 @@ window.Sims['incline-block'] = (function () {
       g.strokeStyle = '#64748B'; g.lineWidth = 1.2;
       g.beginPath(); g.arc(base[0], base[1], 34, -a, 0); g.stroke();
       g.fillStyle = '#64748B'; g.font = '12px sans-serif'; g.textAlign = 'left';
-      g.fillText('θ', base[0] + 40 * Math.cos(a / 2), base[1] - 40 * Math.sin(a / 2) + 4);
+      g.fillText('θ = ' + state.theta + '°', 42, 46);
 
       /* 滑块位置 */
       var s = sliding ? Math.max(0, Math.min(1, 0.5 + 0.5 * accel() * sliding.t * sliding.t / LEN)) : 0.5;
@@ -116,38 +120,49 @@ window.Sims['incline-block'] = (function () {
       var ux = -Math.cos(a), uy = Math.sin(a);            /* 沿斜面向下单位向量 */
       var nx = -Math.sin(a), ny = -Math.cos(a);           /* 斜面法向（向外） */
       var bw = 30, bh = 22;
-      var cx = c[0] + nx * 2, cy = c[1] + ny * 2;
+      var cx = c[0], cy = c[1];
       g.save();
       g.translate(cx, cy); g.rotate(-a);
       g.fillStyle = '#2563EB'; g.strokeStyle = '#1D4ED8'; g.lineWidth = 1.5;
       g.fillRect(-bw / 2, -bh, bw, bh); g.strokeRect(-bw / 2, -bh, bw, bh);
       g.restore();
 
-      /* ---- 常驻受力示意图（画在滑块质心处） ---- */
-      var px = cx + nx * bh / 2, py = cy + ny * bh / 2;
+      // Use a fixed, magnified force diagram: labels cannot fall off the
+      // canvas as the block moves. All arrows use the same scale in px/N.
       var acc = accel();
-      /* 重力分量 mgsinθ（沿斜面向下） */
-      var gs = M * G * Math.sin(a), gc = M * G * Math.cos(a);
-      drawArrow(px, py, px + ux * gs * 1.6, py + uy * gs * 1.6, '#DC2626', 'mgsinθ', 6, 12);
-      /* 重力法向分量 mgcosθ（压向斜面） */
-      drawArrow(px, py, px - nx * gc * 1.3, py - ny * gc * 1.3, '#94A3B8', 'mgcosθ', -58, 20);
-      /* 支持力 N */
-      drawArrow(px, py, px + nx * gc * 1.3, py + ny * gc * 1.3, '#059669', 'N', 6, -8);
-      var frictionForce = -Math.sign(drive()) * Math.min(fric(), Math.abs(drive()));
-      drawArrow(px, py, px + ux * frictionForce * 1.6, py + uy * frictionForce * 1.6,
-                '#F59E0B', 'f', -26, 14);
-      /* 外力 F（沿斜面向上） */
-      if (state.fext > 0) {
-        drawArrow(px, py, px - ux * state.fext * 1.6, py - uy * state.fext * 1.6, '#7C3AED', 'F', -22, -8);
+      var normal = M * G * Math.cos(a);
+      var friction = -Math.sign(drive()) * Math.min(fric(), Math.abs(drive()));
+      var ox = 177, oy = 303, k = 3.05;
+      g.fillStyle = '#FFFFFF'; g.fillRect(28, 205, 301, 190);
+      g.fillStyle = '#475569'; g.textAlign = 'center'; g.font = '12px sans-serif';
+      g.fillText('滑块受力　相同标度，平行箭头略错开', ox, 222);
+      g.setLineDash([4, 4]); g.strokeStyle = '#CBD5E1';
+      g.beginPath(); g.moveTo(ox - 83 * ux, oy - 83 * uy); g.lineTo(ox + 83 * ux, oy + 83 * uy); g.stroke();
+      g.setLineDash([]);
+      function force(f, x, y, offset, color, name) {
+        var px = ox + offset * nx, py = oy + offset * ny;
+        var dx = x * k * f, dy = y * k * f;
+        if (Math.abs(f) < .001) return;
+        drawArrow(px, py, px + dx, py + dy, color, null);
+        g.fillStyle = color; g.textAlign = 'center';
+        g.fillText(name, px + dx + 11 * Math.sign(f) * x, py + dy + 11 * Math.sign(f) * y + 4);
       }
+      force(M * G, 0, 1, 0, '#DC2626', 'mg');
+      force(normal, nx, ny, 0, '#059669', 'N');
+      force(friction, ux, uy, -9, '#B45309', 'f');
+      force(-state.fext, ux, uy, 9, '#7C3AED', 'F');
+      g.fillStyle = '#334155'; g.beginPath(); g.arc(ox, oy, 2.8, 0, Math.PI * 2); g.fill();
+      g.font = '11px sans-serif';
+      g.fillText('N = ' + normal.toFixed(2) + ' N　| f | = ' + Math.abs(friction).toFixed(2) + ' N　F = ' + state.fext.toFixed(1) + ' N', ox, 395);
+      g.textAlign = 'left';
       /* 加速度指示 */
       if (acc !== 0) {
-        drawArrow(apexX + 16, apexY + 30, apexX + 16 + ux * Math.sign(acc) * 32, apexY + 30 + uy * Math.sign(acc) * 32, '#059669', null);
+        drawArrow(apexX + 44, apexY + 30, apexX + 44 + ux * Math.sign(acc) * 32, apexY + 30 + uy * Math.sign(acc) * 32, '#059669', null);
         g.fillStyle = '#059669'; g.font = '12px sans-serif'; g.textAlign = 'left';
-        g.fillText('a = ' + acc.toFixed(2) + ' m/s²', apexX + 16, apexY + 52);
+        g.fillText('a = ' + acc.toFixed(2) + ' m/s²', apexX + 13, apexY + 75);
       } else {
         g.fillStyle = '#64748B'; g.font = '12px sans-serif'; g.textAlign = 'left';
-        g.fillText('滑块静止（静摩擦平衡）', apexX - 40, apexY + 52);
+        g.fillText('静摩擦平衡', apexX + 5, apexY + 75);
       }
     }
 
@@ -180,8 +195,8 @@ window.Sims['incline-block'] = (function () {
         g.beginPath(); g.moveTo(TX(0), VY(0));
         g.lineTo(TX(T0), VY(a0 * T0));
         g.stroke(); g.setLineDash([]);
-        g.fillStyle = '#94A3B8'; g.font = '11px sans-serif'; g.textAlign = 'left';
-        g.fillText('无摩擦参考', TX(T0) - 58, VY(a0 * T0) - 8);
+        g.fillStyle = '#526782'; g.font = '12px sans-serif'; g.textAlign = 'left';
+        g.fillText('灰虚线为无摩擦参考', TX(0), VY(VMAX) - 10);
       }
 
       /* 当前 v-t：v = a·t，到端点 L 为止 */
@@ -201,8 +216,8 @@ window.Sims['incline-block'] = (function () {
         if (sliding && sliding.t >= Tend && Tend <= TMAX) {
           var vend = acc * Tend;
           g.fillStyle = '#DC2626'; g.font = '12px sans-serif'; g.textAlign = 'left';
-          g.fillText('v = ' + vend.toFixed(2) + ' m/s', Math.min(TX(Tend) - 96, TX(TMAX) - 110), VY(vend) - 8);
-          g.fillText('T = ' + Tend.toFixed(2) + ' s', Math.min(TX(Tend) - 96, TX(TMAX) - 110), VY(vend) + 8);
+          g.fillText('v = ' + vend.toFixed(2) + ' m/s', TX(TMAX) - 107, VY(-VMAX) - 28);
+          g.fillText('T = ' + Tend.toFixed(2) + ' s', TX(TMAX) - 107, VY(-VMAX) - 12);
         }
       }
     }

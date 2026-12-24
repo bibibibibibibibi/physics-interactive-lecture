@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[fig guide](0,1.2)--(0,-1.2)--(4,0)(6,0)--(6,2.25)node[above]{$P'$};
+\draw[very thick](.6,0)--(6,0)node[below]{$L$};
+\node[below]at(2.05,0){玻璃面 $M$};
+\draw[very thick](8,-.26)--(8,2.25)node[above]{$P$};
+\draw[figblue,thick,->](0,1.2)--(8,1.2)node[midway,above]{直射};
+\draw[figred,thick,->](0,1.2)--(4,0);
+\draw[figred,thick,->](4,0)--(8,1.2);
+\node[below right,figred]at(4,0){反射};
+\fill(0,1.2)circle(2pt)node[left]{$S_1$}(8,1.2)circle(2pt);
+\draw[dashed](0,-1.2)circle(2pt)node[left]{$S_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% A consistent instantaneous example. m_k=m, N=mg=1.16, f=.52,
+% f_ground=.52, F'=2.60, N_ground=2N. The two friction torques on the board cancel.
+\draw[thick,fill=figblue!7] (0,1.03) circle(.94);
+\fill (0,1.03) circle(1.4pt);
+\draw[fig red,->] (-.045,1.03)--++(0,-1.16) node[below] {$mg$};
+\draw[fig blue,->] (.045,.09)--++(0,1.16) node[above] {$N$};
+\draw[fig blue,->] (0,.09)--++(.52,0) node[right] {$f$};
+\node at (0,-1.04) {圆柱};
+\begin{scope}[xshift=3.36cm,yshift=.44cm]
+\draw[thick,fill=figgold!9] (-1.60,-.23) rectangle (1.60,.23);
+\draw[fig red,->] (1.60,0)--++(2.60,0) node[midway,above] {$F'$};
+\draw[fig red,->] (0,0)--++(0,-1.16) node[left] {$m_k g$};
+\draw[fig blue,->] (1.21,.23)--++(0,-1.16) node[right] {$N$};
+\draw[fig blue,->] (1.21,.23)--++(-.52,0) node[pos=.50,above=2pt] {$f$};
+\draw[figgold,very thick,->] (.605,-.23)--++(0,2.32) node[above] {$N_{\text{地}}$};
+\draw[figgold,very thick,->] (-.68,-.23)--++(-.52,0) node[midway,below] {$f_{\text{地}}$};
+\node at (0,-1.48) {木板};
+\end{scope}
+\end{tikzpicture}
+\end{document}

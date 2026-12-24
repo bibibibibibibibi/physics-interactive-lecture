@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}
+% v along +x. Unit of acceleration on paper is 0.28 cm/(m/s^2).
+\coordinate (P) at (0,0);
+\draw[figmuted] (205:0)++(0,-3.35)++(40:3.35) arc(40:140:3.35);
+\draw[fig guide] (0,-2.24)--(0,-3.35) node[below] {$O$} (0,-2.24)--(-1.68,-2.24)--(-1.68,0);
+\draw[fig blue,->] (P)--(2.1,0) node[right] {$\mathbf v$};
+\draw[fig red,->] (P)--(-1.68,0) node[above] {$\mathbf a_{\mathrm t}$};
+\draw[fig red,->] (P)--(0,-2.24) node[right] {$\mathbf a_{\mathrm n}$};
+\draw[figblue,ultra thick,->] (P)--(-1.68,-2.24) node[below left] {$\mathbf a$};
+\draw[figgold,thick,->] (.92,0) arc(0:-126.87:.92) node[pos=.45,below right] {$\varphi$};
+\fill (P) circle(1.2pt) node[above] {$P$} (0,-3.35) circle(1.2pt);
+\end{tikzpicture}
+\end{document}

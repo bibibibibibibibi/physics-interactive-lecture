@@ -1,35 +1,16 @@
-/* 专题首屏：阿强直接站在浅绿课堂背景中，不再嵌套独立动画卡片。 */
 .atlas-intro.atlas-intro-special {
-  color: #273d3a;
-  border: 1px solid #d2ddcd;
-  background: radial-gradient(ellipse at 85% 20%, #f3f6ec 0, #e7eee1 52%, #dfe9dc 100%);
-}
-.atlas-intro-special::before {
-  background-image: radial-gradient(#6f88733d .8px, transparent .8px);
-  background-size: 20px 20px;
-  mask-image: none;
-  opacity: .58;
+  background: radial-gradient(ellipse at 74% 55%, #e1ecff, transparent 60%), linear-gradient(110deg, #fafdff, #eef5ff);
 }
 .atlas-intro.atlas-intro-special .atlas-opening {
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  min-height: 446px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
   gap: 26px;
-  padding: 32px 48px 24px;
+  padding-block: 15px 6px;
 }
-.atlas-intro-special .atlas-intro-copy { width: min(550px, 100%); }
-.atlas-intro-special h1 {
-  max-width: none;
-  color: #203f32;
-  font-size: clamp(46px, 4.6vw, 66px);
-  letter-spacing: .015em;
-}
-.atlas-intro-special p { color: #52685c; }
-.atlas-intro-special .atlas-cta-secondary { color: #304c40; border-color: #809886; }
-.atlas-intro-special .atlas-cta-secondary:hover { color: #203f32; background: #f7f8f080; border-color: #47675b; }
 
 .aqiang-hero { position: relative; z-index: 1; width: 100%; min-width: 0; align-self: center; }
-.aqiang-scene { position: relative; width: 100%; height: 344px; }
+.aqiang-scene { position: relative; width: 100%; height: 234px; }
 .aqiang-scene::after {
   content: '';
   position: absolute;
@@ -39,7 +20,7 @@
   bottom: 5%;
   height: 16px;
   border-radius: 50%;
-  background: #273d3a1a;
+  background: #2038771a;
   filter: blur(8px);
   transition: opacity 240ms ease-out;
 }
@@ -50,7 +31,7 @@
   z-index: 1;
   top: 16px;
   left: 10px;
-  color: #47675b;
+  color: var(--accent);
   font-size: 12px;
   font-weight: 650;
   letter-spacing: .12em;
@@ -60,7 +41,7 @@
   z-index: 1;
   top: 54px;
   right: 8%;
-  color: #47675b80;
+  color: #3f6296a6;
   font: 500 25px/1.2 Georgia, serif;
   transform: rotate(5deg);
 }
@@ -71,7 +52,7 @@
   right: 8%;
   width: 68px;
   height: 10px;
-  border-top: 2px solid #47675b59;
+  border-top: 2px solid #3f62966b;
   border-radius: 50%;
   transform: rotate(-4deg);
 }
@@ -118,7 +99,7 @@
   place-content: center;
   justify-items: center;
   gap: 10px;
-  color: #47675b;
+  color: var(--accent);
   text-align: center;
   opacity: 0;
   transform: scale(.95);
@@ -126,7 +107,7 @@
   pointer-events: none;
 }
 .aqiang-finish-mark strong { font-size: 21px; }
-.aqiang-finish-mark span { color: #52685c; font-size: 13px; }
+.aqiang-finish-mark span { color: #52647e; font-size: 13px; }
 .aqiang-hero.is-finished .aqiang-finish-mark { opacity: 1; transform: scale(1); }
 .aqiang-hero-footer {
   min-height: 46px;
@@ -134,12 +115,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid #b9c9b380;
-  color: #52685c;
+  border-top: 1px solid #c7d4e8;
+  color: #52647e;
   font-size: 12px;
 }
 .aqiang-play-state { display: inline-flex; align-items: center; gap: 7px; }
-.aqiang-play-state::before { content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%; background: #64836b; }
+.aqiang-play-state::before { content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--accent); }
 .aqiang-replay {
   min-height: 44px;
   padding: 8px 0 8px 12px;
@@ -148,7 +129,7 @@
   gap: 6px;
   flex: none;
   border: 0;
-  color: #385545;
+  color: var(--accent);
   background: transparent;
   font-family: inherit;
   font-size: 12px;
@@ -157,36 +138,25 @@
   cursor: pointer;
   transition: color 160ms ease-out, transform 160ms ease-out;
 }
-.aqiang-replay:hover { color: #203f32; transform: translateY(-1px); }
+.aqiang-replay:hover { color: var(--ink); transform: translateY(-1px); }
 .aqiang-replay:active { transform: translateY(0) scale(.98); }
 .aqiang-replay:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
+
 @media (max-width: 940px) {
-  .atlas-intro.atlas-intro-special .atlas-opening { min-height: 410px; padding: 30px; gap: 16px; }
-  .atlas-intro-special h1 { font-size: 44px; }
-  .aqiang-scene { height: 310px; }
-  .aqiang-formula { right: 4%; }
-  .aqiang-chalk-line { right: 4%; }
+  .aqiang-formula, .aqiang-chalk-line { right: 1%; }
+  .aqiang-board-label { left: 0; }
+  .aqiang-scene { height: 200px; }
 }
 @media (max-width: 720px) {
   .atlas-intro.atlas-intro-special .atlas-opening {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    gap: 18px;
-    padding: 28px 26px 18px;
+    gap: 0;
+    padding-block: 24px 3px;
   }
-  .atlas-intro-special h1 { max-width: none; font-size: 46px; }
-  .atlas-intro-special .atlas-hero-actions { margin-top: 20px; }
-  .aqiang-scene { height: 310px; }
-  .aqiang-board-label { left: 4px; }
-  .aqiang-pose-box { width: min(78%, 330px); }
-}
-@media (max-width: 440px) {
-  .atlas-intro.atlas-intro-special .atlas-opening { padding: 26px 22px 16px; }
-  .atlas-intro-special h1 { font-size: 37px; }
-  .aqiang-scene { height: 280px; }
+  .atlas-intro-special h1 { font-size: clamp(33px, 9.2vw, 42px); }
+  .aqiang-scene { height: 175px; }
   .aqiang-hero-footer { gap: 6px; font-size: 11px; }
-  .aqiang-replay { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .aqiang-hero *, .aqiang-hero *::before, .aqiang-hero *::after {
