@@ -1,0 +1,125 @@
+/* The ordinary canvas and the tall sheet use the same 1920-unit width.
+   Project the mathematical argument alone. Notes, instructions and timers
+   belong to the companion window. */
+ .ct-slide.gt-slide { grid-template-columns:minmax(0,1fr); background:#fff; padding:0 91px 40px; grid-template-rows:160px minmax(0,1fr) }
+.ct-slide .ct-head { min-width:0; display:flex; gap:38px; align-items:center; justify-content:space-between; border-bottom:2px solid var(--gt-rule) }
+.ct-head h1 { min-width:0; max-width:100%; white-space:nowrap; font-size:66px; font-weight:710; letter-spacing:.008em; line-height:1.25 }
+.ct-head span { display:flex; align-items:center; gap:20px; color:var(--gt-gray); font-size:30px; font-weight:520; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap }
+.ct-head i { width:45px; height:2px; background:var(--gt-rule) }
+.ct-head b { color:var(--gt-blue); font-size:35px; font-weight:640 }
+.ct-content { min-width:0; display:grid; grid-template-columns:minmax(0,1.075fr) minmax(0,1fr); gap:62px; min-height:0; padding:34px 0 8px }
+.ct-slide[data-left=true][data-tall=false] .ct-content { grid-template-columns:minmax(0,1fr) minmax(0,1.075fr) }
+.ct-slide[data-left=true][data-tall=false] .ct-figure { grid-row:1; grid-column:1 }
+.ct-slide[data-layout=proof] .ct-content { grid-template-columns:minmax(0,1fr); margin-inline:72px }
+.ct-slide[data-layout=opening] { grid-template-rows:minmax(0,1fr); padding-top:24px }
+.ct-slide .ct-writing { min-height:0; min-width:0; display:flex; align-items:center }
+.ct-copy { width:100%; min-width:0; text-wrap:pretty; overflow-wrap:break-word; line-height:1.47; font-weight:510; display:flex; flex-direction:column; gap:.89em; font-size:46px }
+.ct-opening { margin-bottom:.17em }
+.ct-opening span { display:block; color:var(--gt-blue); font-size:.87em; font-weight:630; letter-spacing:.055em; margin-bottom:.75em }
+.ct-opening h1 { font-size:2.32em; line-height:1.25; font-weight:740; letter-spacing:.016em; text-wrap:balance; word-break:normal; overflow-wrap:anywhere }
+.ct-opening h1[data-size=medium] { font-size:1.95em }
+.ct-opening h1[data-size=long] { font-size:1.68em; word-break:normal }
+.ct-slide .ct-stage { display:grid; grid-template-columns:minmax(0,1fr); align-content:center; gap:.28em }
+.ct-stage[aria-hidden=true] { visibility:hidden; pointer-events:none }
+@media (prefers-reduced-motion:no-preference) {
+  .ct-slide[data-animate=true] .ct-stage[aria-hidden=false] { animation:ct-ink .16s ease-out }
+  @keyframes ct-ink { from { opacity:0 } to { opacity:1 } }
+}
+.ct-slide .ct-stage .ct-lead { font-size:.87em; line-height:1.4; color:var(--gt-green); font-weight:680 }
+.ct-slide .ct-stage [data-accent=true] { color:var(--gt-blue) }
+.ct-slide .ct-point[data-accent=true] { font-weight:625 }
+.ct-copy .katex { font-size:1.075em }
+.ct-slide .ct-eq { font-size:1.22em; line-height:1.2; margin-block:.04em }
+.ct-slide .ct-eq .katex-display { padding:3px 0; margin:0; text-align:left; overflow:visible }
+.ct-slide .ct-eq .katex-display > .katex { display:inline-block; text-align:left; font-size:1em }
+.ct-table { border-collapse:collapse; width:100%; font-size:.83em; line-height:1.4 }
+.ct-table td { padding:.37em .54em; border-bottom:2px solid var(--gt-rule); text-align:left }
+.ct-table tr:first-child { background:#edf3fb; color:#16498f; font-weight:640 }
+.ct-slide[data-layout=proof] .ct-copy { gap:.84em }
+.ct-slide[data-layout=proof] .ct-stage:has(.ct-lead) { padding-left:.66em; border-left:5px solid #b9ddd7 }
+.ct-figure, .ct-panels, .ct-controls, .ct-lens { display:flex; align-items:center; min-height:0; min-width:0 }
+.ct-slide .ct-figure { flex-direction:column; align-self:stretch; justify-content:center; padding:6px 0; gap:15px; user-select:none }
+.ct-panels { width:100%; flex:1 1 0; align-items:stretch; gap:1.2em }
+.ct-panels .ct-art { min-height:0; min-width:0; cursor:ew-resize; overflow:visible; position:relative }
+.ct-panels .ct-art>svg, .ct-panels .ct-svg { position:absolute; inset:0; display:block }
+.ct-art svg { user-select:none; pointer-events:none; overflow:visible; font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; font-variant-numeric:tabular-nums }
+.ct-lens .ct-svg, .ct-slide .ct-svg.paper-diagram { min-width:0; min-height:0; width:100%; height:100%; box-shadow:none; border:0; background:white; border-radius:0; line-height:normal }
+.ct-art svg svg[overflow=hidden] { overflow:hidden }
+.ct-svg>svg { width:100%; height:100%; display:block; overflow:visible }
+.ct-controls { width:100%; flex-direction:column; gap:2px; flex:none }
+.ct-variable { font:560 31px/1.24 'PingFang SC','Microsoft YaHei',sans-serif; color:var(--gt-gray) }
+.ct-controls .gt-plot-controls { width:100%; max-width:100%; padding-inline:10px }
+.ct-controls .gt-plot-controls .ct-value { color:var(--gt-blue); font-weight:630; min-width:3.2em; text-align:right; font-variant-numeric:tabular-nums }
+.ct-slide[data-tall=true] { padding-inline:82px; grid-template-rows:240px minmax(0,1fr) }
+.ct-slide[data-tall=true][data-layout=opening] { grid-template-rows:minmax(0,1fr) }
+.ct-slide[data-tall=true] .ct-content { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:30px; padding:34px 0 10px }
+.ct-slide[data-tall=true][data-layout=proof] .ct-content { grid-template-rows:minmax(0,1fr); margin-inline:0 }
+.ct-slide[data-tall=true] .ct-head h1 { font-size:91px }
+.ct-slide[data-tall=true] .ct-head span { font-size:0; gap:0 }
+.ct-slide[data-tall=true] .ct-head i { display:none }
+.ct-slide[data-tall=true] .ct-head b { font-size:62px }
+.ct-slide[data-tall=true] .ct-variable { font-size:55px }
+.ct-slide[data-tall=true] .ct-controls .gt-plot-controls { --button:151px; --knob:59px; min-height:170px; gap:36px; font-size:62px }
+.ct-slide[data-tall=true] .ct-controls .gt-plot-switch { width:2.35em }
+dialog.ct-lens {
+  --gt-ink:#132d4a; --gt-blue:#164ec1; --gt-green:#006e65; --gt-gray:#425b78;
+  display:none; position:fixed; inset:0; background:white; color:var(--gt-ink); padding:1em 1.6em;
+  width:96vw; height:94dvh; margin:auto; max-width:98vw; max-height:98dvh; border:0; border-radius:16px;
+  font:510 clamp(16px,1.8vw,32px)/1.4 'PingFang SC','Microsoft YaHei',sans-serif; text-align:center;
+}
+.ct-lens::backdrop { background:#081d3ccd }
+dialog.ct-lens[open] { display:flex; flex-direction:column; gap:.35em }
+.ct-lens header { display:flex; justify-content:space-between; align-items:center; gap:.55em; width:100%; border-bottom:1px solid #b9cae0; padding-bottom:.5em; text-align:left }
+.ct-lens h2 { font-size:1.24em; line-height:1.25; font-weight:660 }
+.ct-lens header button, .ct-compare button { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:.3em; background:#ebf2fd; color:#174592; border-radius:.5em; padding:.4em .7em; min-height:40px; font-size:.83em; font-weight:600; cursor:pointer; border:none; font-variant-numeric:tabular-nums }
+.ct-lens button[aria-pressed=true],.ct-lens button:hover { background:var(--gt-blue); color:white }
+.ct-lens .ct-controls { width:min(100%,1150px); flex-direction:row; gap:.8em; flex-wrap:nowrap }
+.ct-lens .ct-variable { width:auto; white-space:nowrap; font-size:.92em; flex:none }
+.ct-lens .gt-plot-controls { width:auto; flex:1 1 0; font-size:1em; gap:.46em; min-height:43px; --button:clamp(40px,2.2em,64px); --knob:clamp(19px,.95em,29px) }
+.ct-lens .ct-svg { flex:1 1 0; height:auto; align-self:stretch }
+.ct-lens .ct-art .ct-svg { height:100% }
+.ct-compare { flex:none; color:var(--gt-green) }
+.ct-compare>div { display:flex; gap:.44em; justify-content:center; flex-wrap:wrap }
+.ct-compare p { margin-top:.32em; font-size:.86em; min-height:1.4em; font-variant-numeric:tabular-nums }
+@media(max-aspect-ratio: 4/5) {
+  .ct-lens .ct-panels { flex-direction:column; gap:.3em }
+  .ct-lens .ct-controls { flex-direction:column; gap:0 }
+  .ct-lens .gt-plot-controls { flex:none; width:100%; gap:8px }
+  .ct-lens header button svg { display:none }
+  .ct-lens .ct-compare button { min-height:36px }
+  dialog.ct-lens { width:100%; height:97dvh; padding:.65em }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  dialog.ct-lens { padding:.42em .75em; gap:.18em; font-size:15px }
+  .ct-lens header { padding-bottom:.22em }
+  .ct-lens .ct-compare button, .ct-lens header button { min-height:31px; padding:.3em .58em }
+  .ct-lens .gt-plot-controls { padding-block:0; min-height:37px; --button:36px }
+}
+
+.ct-slide[data-layout=opening] { background:linear-gradient(111deg,#fff 24%,#f5f9ff) }
+.ct-opening h1 em { font-style:normal; display:block; white-space:nowrap }
+.ct-slide .ct-head b { margin-left:14px }
+.ct-head .ct-subject { max-width:17em; text-overflow:ellipsis; overflow:hidden }
+.ct-slide[data-tall=true] .ct-subject { display:none }
+.ct-toolbar { display:flex; align-items:center; justify-content:center; gap:.5em }
+.ct-preset {
+  border:0; color:#126359; background:#eaf6f5; border-radius:.4em; line-height:1.3;
+  font-size:.95em; font-weight:570; white-space:nowrap; padding:.31em .57em; cursor:pointer;
+}
+.ct-toolbar .ct-preset:hover,.ct-toolbar .ct-preset[aria-pressed=true] { color:#fff; background:#087268 }
+.ct-slide .ct-toolbar { font-size:28px }
+.ct-slide .ct-toolbar:has(button) .ct-variable { margin-right:.46em }
+.ct-slide .ct-reading { min-height:1.58em; font-size:39px; line-height:1.42; color:var(--gt-blue); text-align:center; flex:none }
+.ct-slide .ct-reading .katex { font-size:1.09em }
+.ct-slide[data-tall=true] .ct-toolbar { font-size:54px }
+.ct-slide[data-tall=true] .ct-reading { font-size:63px }
+.ct-lens .ct-reading { color:var(--gt-blue); font-size:.91em }
+@media(max-height:465px) and (orientation:landscape) {
+  .ct-lens .ct-model { display:none }
+}
+
+.ct-controls[hidden] { display:none }
+.ct-panels .ct-art[data-locked=true] { cursor:default }
+.ct-slide .ct-head .ct-subject { display:block }
+.ct-slide[data-tall=true] .ct-head .ct-subject { display:none }
+.ct-slide .ct-head span:has(>b) { gap:26px }

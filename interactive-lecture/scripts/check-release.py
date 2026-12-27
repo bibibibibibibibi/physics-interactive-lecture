@@ -177,8 +177,10 @@ class ReleaseCheck:
             for group in rx.findall(text):
                 for value in QUOTED.findall(group):
                     if Path(urlsplit(value).path).suffix.lower() in RUNTIME_EXT:
-                        # Vite's preload map is relative to the deployment root.
-                        base = webroot / "index.html" if rx is VITE_DEPS else owner
+                        # With base: './', Vite resolves preload URLs against
+                        # import.meta.url. Other builds use root-based assets/.
+                        rooted = rx is VITE_DEPS and not value.startswith(("./", "../"))
+                        base = webroot / "index.html" if rooted else owner
                         self.reference(value, base, webroot, "literal runtime allowlist", imports=imports, document=document)
 
     def css(self, text, owner, webroot):
@@ -320,13 +322,46 @@ class ReleaseCheck:
                     if row.get("slidesUrl"):
                         self.reference(row["slidesUrl"], webroot / "index.html", webroot, "menu slidesUrl")
 
+    def live_recordings(self):
+        """The classroom selects these tracks dynamically, unlike the teacher decks."""
+        roots = (APP / "public", self.dist)
+        plan = roots[0] / "learn/study-plan.json"
+        if not self.require(plan, "student lesson guide"):
+            return
+        try:
+            lessons = json.loads(plan.read_text(encoding="utf-8-sig"))["lessons"]
+            if not isinstance(lessons, dict):
+                raise ValueError("invalid lesson map")
+        except (KeyError, ValueError, TypeError):
+            self.fail("Invalid lesson guide: %s" % self.label(plan))
+            return
+        files = [Path("learn/study-plan.json")]
+        for course, lesson in lessons.items():
+            if isinstance(lesson, dict) and lesson.get("edition") == "live":
+                if not ID.fullmatch(course):
+                    self.fail("Invalid narrated lesson ID: %s" % course)
+                    continue
+                files.extend(Path("weblec", course, "live", name) for name in ("weblec.json", "audio.mp3"))
+        for rel in files:
+            paths = [(root / rel).resolve() for root in roots]
+            if all(self.require(p, "live classroom") for p in paths):
+                source, installed = (self.inputs[p] for p in paths)
+                if not source["bytes"] or source["sha256"] != installed["sha256"]:
+                    self.fail("Empty or different public/dist classroom asset: %s" % rel)
+
+    def player_entries(self):
+        for leaf in ("index.html", "slides.html"):
+            path = self.dist / leaf
+            if self.require(path, "deployment entry"):
+                self.walk(path, self.dist)
+
     def run(self):
         self.menus()
+        self.live_recordings()
         webroot = self.dist
-        for leaf in ("index.html", "slides.html", "启动交互课堂-win.bat", "启动交互课堂-mac.command", "serve-win.ps1", "serve-mac.py"):
-            path = webroot / leaf
-            if self.require(path, "deployment entry"):
-                self.walk(path, webroot)
+        self.player_entries()
+        for leaf in ("启动交互课堂-win.bat", "启动交互课堂-mac.command", "serve-win.ps1", "serve-mac.py"):
+            self.require(webroot / leaf, "deployment entry")
         # Maintained HTML routes include compatibility links.
         for folder, root in ((self.dist, webroot), (APP / "public" / "weblec", APP / "public")):
             for path in sorted(folder.rglob("*.html")):
@@ -396,6 +431,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--no-git-check", action="store_true", help="Development check before staging; does not prove clone completeness")
     mode.add_argument("--check-index", action="store_true", help="Also require current inputs to match staged Git blobs")
+    mode.add_argument("--entry-assets", action="store_true", help="List verified player entry files and their transitive build assets as JSON for local updates")
     parser.add_argument("--report", type=Path, help="Write exact input SHA-256 and scope to a path inside work/")
     parser.add_argument("--dist-dir", type=Path, help="Check an isolated deployment directory inside this repository")
     args = parser.parse_args()
@@ -406,6 +442,17 @@ def main():
     if not dist.is_relative_to(REPO):
         parser.error("--dist-dir must be inside the repository")
     check = ReleaseCheck(dist)
+    if args.entry_assets:
+        if args.report:
+            parser.error("--entry-assets does not generate a full release report")
+        check.player_entries()
+        check.seal_inputs()
+        if check.errors:
+            parser.error("\n".join(sorted(set(check.errors))))
+        files = {p.relative_to(dist).as_posix(): item["sha256"] for p, item in check.inputs.items()
+                 if p.is_relative_to(dist / "assets") or p in (dist / "index.html", dist / "slides.html")}
+        print(json.dumps(files, sort_keys=True))
+        return 0
     check.run()
     if not args.no_git_check:
         check.git_check(args.check_index)

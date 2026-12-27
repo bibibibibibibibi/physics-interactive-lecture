@@ -7,7 +7,9 @@ import type { Msg, QA, Sub } from '@/lib/lecture'
 interface Props {
   /** Increment for every external request, including an already selected hotspot. */
   revealVersion?: number
+  closePanel?: () => void
   questionPaused?: boolean
+  localLesson?: boolean
   subs: Sub[]
   curSubStart: number | null
   textOnly?: boolean
@@ -25,7 +27,7 @@ interface Props {
 
 /** 右侧栏：可滚动字幕列表 + 常驻聊天框，宽度与分区高度均可拖拽，可整体收起 */
 export default function Sidebar({
-  revealVersion = 0, questionPaused, subs, curSubStart, textOnly, t, onOpenSubtitle,
+  closePanel, revealVersion = 0, questionPaused, localLesson, subs, curSubStart, textOnly, t, onOpenSubtitle,
   messages, thinking, input, onInputChange, onAsk, suggestions, contextLabel, onClearContext,
 }: Props) {
   const [sideW, setSideW] = useState(380)
@@ -99,13 +101,13 @@ export default function Sidebar({
             <div className="flex items-center gap-2">
               <span className="text-xs" style={{ color: 'var(--c-faint)' }}>点击句子提问</span>
               <button
-                onClick={() => setCollapsedAt(revealVersion)}
+                onClick={closePanel ?? (() => setCollapsedAt(revealVersion))}
                 className="min-w-9 min-h-8 text-lg leading-none"
-                aria-label="收起侧栏"
+                aria-label={closePanel ? "关闭字幕与答疑" : "收起侧栏"}
                 style={{ color: 'var(--c-faint)' }}
-                title="收起侧栏"
+                title={closePanel ? "关闭字幕与答疑" : "收起侧栏"}
               >
-                »
+                {closePanel ? "×" : "»"}
               </button>
             </div>
           </div>
@@ -125,7 +127,9 @@ export default function Sidebar({
             title="拖动调整字幕区高度"
           />
           <TutorPanel
+            typesetSuggestions={!!closePanel}
             questionPaused={questionPaused}
+            localLesson={localLesson}
             messages={messages}
             thinking={thinking}
             input={input}

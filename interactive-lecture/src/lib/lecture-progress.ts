@@ -27,6 +27,11 @@ export function saveLecturePosition(lessonId: string, page: number, total: numbe
 export function bookmarkLecturePage(page: number) {
   const url = new URL(location.href)
   if (url.searchParams.get('derive') === String(page)) return
+  const id = url.searchParams.get('course')
+  if (id === 'kin5-3' || id === 'shm' || url.searchParams.get('studio') === '1') {
+    url.searchParams.delete('at')
+    url.searchParams.delete('step')
+  }
   url.searchParams.set('derive', String(page))
   try { history.replaceState(history.state, '', url) }
   catch { /* Some embedded browsers disallow changing the address. */ }

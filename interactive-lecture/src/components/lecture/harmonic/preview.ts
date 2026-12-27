@@ -1,0 +1,42 @@
+import type { StudyPrompt, WebLec, WebPage } from '@/lib/weblec'
+import { COURSE_BASE, COURSE_ID } from '@/lib/course'
+import { loadGaussBoard, playbackBase as regularMedia, type GaussBoard as Gauss } from '../gauss/load'
+import type { SceneFrame, Probe } from '../gauss/scene'
+
+// The regular website serves the synchronized recording from shm/live.
+// Keep the isolated review server and self-contained file on their own media.
+const studio = COURSE_ID === 'shm' && document.documentElement.hasAttribute('data-spring-preview')
+export const isSpringFile = studio && !!window.__WEBLEC__ && window.__WEBLEC_LESSON__?.id === 'shm'
+  && document.documentElement.hasAttribute('data-native-offline')
+export const isSpringPreview = isSpringFile ||
+  (studio && !window.__WEBLEC__ && new URLSearchParams(location.search).get('studio') === '1')
+export const hasSpringBoard = isSpringPreview || (COURSE_ID === 'shm' && !window.__WEBLEC__)
+export const playbackBase = hasSpringBoard
+  ? COURSE_BASE + (isSpringPreview ? 'studio/' : 'live/')
+  : regularMedia
+export type GaussBoard = Pick<Gauss,
+  'LectureHeader' | 'Sections' | 'sheetHeight' | 'stopsFor' | 'stepStart' | 'outlineTitle'> & {
+    studyPrompts?: StudyPrompt[][]
+    LiveBoard: (props: SceneFrame & { projecting?: boolean; adjust?: (p: Probe) => void }) => React.JSX.Element
+  }
+export type { Probe }
+
+export function promptIndex(page: WebPage, t: number) {
+  const items=page.studyPrompts
+  if (!items?.length) return 0
+  let i=items.length-1
+  while(i>0 && (items[i].start ?? 0)>t+.00001) i--
+  return i
+}
+
+export function passageHelp(page: WebPage | undefined, t: number) {
+  if (!page?.studyPrompts?.length) return
+  const n=promptIndex(page,t)
+  return page.studyPrompts.slice(0,n+1).reverse().map(p=>({q:p.question,a:p.answer}))
+}
+
+export function loadLectureBoard(source: Promise<WebLec>): Promise<GaussBoard> | undefined {
+  if (hasSpringBoard) return Promise.all([import('./index'), source])
+    .then(([module, data]) => module.harmonicBoard(data))
+  return loadGaussBoard()
+}

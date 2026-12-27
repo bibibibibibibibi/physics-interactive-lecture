@@ -7,6 +7,8 @@ import { ZoomIn, ZoomOut } from 'lucide-react'
 export function slideControlOwnsKey(e: KeyboardEvent) {
   const target = e.target
   if (!(target instanceof HTMLElement)) return false
+  if (target.matches('.ct-slide .gt-plot-controls input[type="range"]') &&
+      ['z', 'escape'].includes(e.key.toLowerCase())) return false
   if (target.matches(':is(.transport-track, .concept-experiment, .exploration) input[type="range"]')) {
     return e.code !== 'Space' && ![' ', 'b', 'f', 'z', 'escape'].includes(e.key.toLowerCase())
   }

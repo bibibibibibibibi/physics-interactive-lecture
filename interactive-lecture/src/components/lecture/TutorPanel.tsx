@@ -4,6 +4,8 @@ import type { Msg, QA } from '@/lib/lecture'
 
 interface Props {
   questionPaused?: boolean
+  localLesson?: boolean
+  typesetSuggestions?: boolean
   messages: Msg[]
   thinking: boolean
   input: string
@@ -17,7 +19,7 @@ interface Props {
 }
 
 /** AI 助教常驻聊天区：上下文标签 + 候选问题 + 对话记录 + 输入框 */
-export default function TutorPanel({ questionPaused, messages, thinking, input, onInputChange, onAsk, suggestions, contextLabel, onClearContext }: Props) {
+export default function TutorPanel({ typesetSuggestions, questionPaused, localLesson, messages, thinking, input, onInputChange, onAsk, suggestions, contextLabel, onClearContext }: Props) {
   const chatEndRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const last = chatEndRef.current
@@ -31,7 +33,7 @@ export default function TutorPanel({ questionPaused, messages, thinking, input, 
   return (
     <div data-lecture-chat className="flex flex-col min-h-0 flex-1">
       <div className="px-3 py-1 shrink-0 flex items-center gap-2 min-h-[44px]">
-        <span className="text-sm chrome-label shrink-0">AI 助教</span>
+        <span className="text-sm chrome-label shrink-0">{localLesson ? '本课答疑' : 'AI 助教'}</span>
         {contextLabel != null || questionPaused ? (
           <>
             <span className="flex-1 truncate text-xs" title={contextLabel ?? undefined}>{contextLabel ?? '已暂停'}</span>
@@ -53,7 +55,7 @@ export default function TutorPanel({ questionPaused, messages, thinking, input, 
             {suggestions.map((qa, i) => (
               <button key={i} onClick={() => onAsk(qa.q)}
                 className="rounded-full border border-[#47675b]/45 px-3 py-1 text-xs text-[#47675b] hover:bg-[#47675b] hover:text-[#faf8e9] transition">
-                {qa.q}
+                {typesetSuggestions ? <span dangerouslySetInnerHTML={{ __html: renderMath(qa.q) }} /> : qa.q}
               </button>
             ))}
           </div>
@@ -67,7 +69,7 @@ export default function TutorPanel({ questionPaused, messages, thinking, input, 
           </div>
         ))}
         {thinking && (
-          <div className="text-sm animate-pulse" style={{ color: 'var(--c-mute)' }}>AI 助教思考中…</div>
+          <div className="text-sm animate-pulse" style={{ color: 'var(--c-mute)' }}>{localLesson ? '正在查找本讲推导…' : 'AI 助教思考中…'}</div>
         )}
       </div>
       <div className="p-3 shrink-0" style={{ borderTop: '1px solid var(--c-rule)' }}>
@@ -87,7 +89,7 @@ export default function TutorPanel({ questionPaused, messages, thinking, input, 
             提问
           </button>
         </div>
-        <div className="mt-2 text-xs" style={{ color: 'var(--c-faint)' }}>支持知识点提问 · 优先使用本课预设问答</div>
+        <div className="mt-2 text-xs" style={{ color: 'var(--c-faint)' }}>{localLesson ? '只查本讲的讲解、推导和例题' : '支持知识点提问 · 优先使用本课预设问答'}</div>
       </div>
     </div>
   )

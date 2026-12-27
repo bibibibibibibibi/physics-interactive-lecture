@@ -1,0 +1,146 @@
+/* The experiment controls live with the figure, inside the presentation's
+   1920-unit design space. There is no extra dock, timeline or caption band. */
+.gt-moving-art {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  width: 100%;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gt-moving-art .gt-figure { pointer-events: none }
+.gt-moving-art:active { cursor: grabbing !important }
+.gt-plot-controls {
+  --knob: 23px;
+  --button: 56px;
+  flex: none;
+  width: min(100%, 795px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 6px 0;
+  color: var(--gt-blue);
+  cursor: default;
+  white-space: nowrap;
+  font: 550 32px/1.1 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.gt-plot-controls button {
+  width: var(--button);
+  height: var(--button);
+  display: grid;
+  place-items: center;
+  background: #eaf1fc;
+  border: 0;
+  border-radius: 50%;
+  color: var(--gt-blue);
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  touch-action: manipulation;
+}
+.gt-plot-controls svg { width: 52%; height: 52%; stroke-width: 2.2 }
+.gt-plot-controls [data-motion-reset] { color: #456185; background: transparent }
+.gt-plot-controls .gt-plot-switch {
+  width: 2.15em;
+  font: 600 1em/1 KaTeX_Main, 'Times New Roman', serif;
+  color: var(--gt-green);
+  background: #e1f4f0;
+  border-radius: .26em;
+}
+.gt-plot-controls button:is(:hover,:focus-visible), .gt-plot-controls [data-motion-toggle][aria-pressed=true] {
+  background: var(--gt-blue);
+  color: white;
+}
+.gt-plot-controls :is(button,input):focus-visible { outline: 4px solid #739ce1; outline-offset: 3px }
+.gt-plot-controls input {
+  flex: 1;
+  min-width: 0;
+  cursor: ew-resize;
+  height: var(--button);
+  appearance: none;
+  background: transparent;
+  accent-color: var(--gt-blue);
+  margin: 0;
+  touch-action: none;
+}
+.gt-plot-controls input::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #2358bf var(--fraction), #d8e3f2 var(--fraction));
+  height: 6px; border-radius: 4px;
+}
+.gt-plot-controls input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--gt-blue);
+  width: var(--knob);
+  height: var(--knob);
+  box-shadow: 0 0 0 4px white,0 0 0 6px #c5d7ee;
+  border-radius: 100%;
+  margin-top: calc(3px - var(--knob) / 2);
+}
+.gt-plot-controls input::-moz-range-thumb {
+  background: var(--gt-blue);
+  border: 4px solid white;
+  width: var(--knob); height: var(--knob); border-radius: 100%;
+}
+.gt-plot-controls input::-moz-range-track {
+  background: linear-gradient(to right, #2358bf var(--fraction), #d8e3f2 var(--fraction));
+  height: 6px; border-radius: 4px;
+}
+.gt-plot-value { color: var(--gt-ink); text-align: center; min-width: 5.1em }
+.gt-plot-reading { color: var(--gt-green); text-align: center; min-width: 5.8em }
+.gt-slide[data-page="3"] .gt-plot-reading { min-width: 6.55em }
+.gt-slide[data-page="7"] .gt-plot-reading { min-width: 6.25em }
+.gt-slide[data-tall=false][data-page="7"] .gt-plot-controls { gap: 12px }
+.gt-slide[data-page="5"] .gt-plot-value { min-width: 4.2em }
+.gt-slide[data-page="5"] .gt-plot-reading { min-width: 7.3em }
+.gt-slide[data-page="1"] .gt-plot-controls { margin-bottom: 18px }
+.gt-application .gt-plot-controls { margin-bottom: 12px }
+.gt-plot-controls + .gt-reveal { margin-top: 7px }
+.gt-application .gt-work > .gt-reveal:has(.gt-region) { position: relative }
+.gt-application:has(.gt-moving-art[data-zone=inner]) .gt-work > .gt-reveal:has(.gt-region):nth-child(2)::before,
+.gt-application:has(.gt-moving-art[data-zone=outer]) .gt-work > .gt-reveal:has(.gt-region):nth-child(3)::before {
+  position: absolute;
+  inset: 6px auto 7px -27px;
+  content: '';
+  border-left: 6px solid #198b7d;
+}
+.gt-slide[data-page="17"] .gt-work > .gt-reveal { position: relative }
+.gt-slide[data-page="17"]:has(.gt-moving-art[data-zone=outer]) .gt-reveal:nth-child(2)::before,
+.gt-slide[data-page="17"]:has(.gt-moving-art[data-zone=inner]) .gt-reveal:nth-child(3)::before {
+  position: absolute;
+  inset: 6px auto 7px -27px;
+  content: '';
+  border-left: 6px solid #198b7d;
+}
+.gt-cases figure { position: relative }
+.gt-slide[data-tall=false] .gt-law .gt-cases .gt-reveal { height: 97px; display: grid; place-items: center; flex: none }
+.gt-slide[data-tall=false] .gt-law .gt-cases figcaption { height: 63px; display: grid; place-items: center; flex: none }
+.gt-cases figcaption { font-variant-numeric: tabular-nums }
+.gt-cases .gt-moving-art ~ figcaption { white-space: nowrap }
+.gt-slide[data-page="15"] .gt-cases .gt-moving-art ~ figcaption { font-size: 0.87em }
+.gt-slide[data-page="15"] figcaption sub { font-size: .7em }
+.gt-slide[data-page="15"] .gt-strength { margin-left: 1em; color: var(--gt-green) }
+.gt-cases .gt-plot-controls { position: absolute; bottom: 0; width: min(100%,530px) }
+.gt-slide[data-tall=false] .gt-cases figure { padding-bottom: 80px }
+.gt-slide[data-tall=true] .gt-plot-controls {
+  --knob: 56px;
+  --button: 158px;
+  min-height: 180px;
+  font-size: 65px;
+  width: 100%;
+  padding: 11px 0;
+  gap: 28px;
+}
+.gt-slide[data-tall=true] .gt-plot-controls input::-webkit-slider-runnable-track { height: 13px }
+.gt-slide[data-tall=true] .gt-plot-controls input::-webkit-slider-thumb { margin-top: calc(6.5px - var(--knob) / 2) }
+.gt-slide[data-tall=true] .gt-cases .gt-moving-art { grid-row: 1/-1; height: 100% }
+.gt-slide[data-tall=true] .gt-cases .gt-plot-controls { width: 48%; right: 0; bottom: 0 }
+.gt-slide[data-tall=true] .gt-cases figure:has(.gt-moving-art) { grid-template-rows: 1fr 1fr 160px }
+.gt-slide[data-tall=true][data-page="5"] .gt-plot-controls { font-size: 59px; gap: 18px }
+.gt-slide[data-tall=true] .gt-application .gt-drawing { padding-bottom: 5px }
+@media print {
+  .gt-plot-controls { display: none }
+}

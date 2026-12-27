@@ -1,0 +1,128 @@
+<div id="board">
+ <div class="top">
+  <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#2355cc" stroke-width="2.4"><ellipse cx="24" cy="24" rx="21" ry="10" transform="rotate(-40 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="10" transform="rotate(40 24 24)"/><circle cx="24" cy="24" r="4" fill="#2355cc" stroke="none"/></svg>
+
+  <span class="brand">物含妙理</span>
+  <span class="meta">5-3　<span>电场强度通量与</span>高斯定理</span>
+  <span id="kind">AI 配音</span><span class="slide-number" id="counter">01 / 17</span>
+ </div>
+ <div class="frame" id="newFrame">
+  <section class="story">
+   <div id="copy">
+    <div class="tag" id="step"></div>
+    <h1 id="headline"></h1>
+    <p id="keypoint"></p>
+    <div id="equation"></div>
+   </div>
+  </section>
+  <svg id="viz" viewBox="-320 -300 640 600" role="img" aria-label="课程图示"><g></g></svg>
+ </div>
+ <div class="frame" id="original" hidden>
+  <div class="story">
+      <section class="scene" id="ask" style="visibility:visible;opacity:1">
+    <div class="tag">先想一想</div>
+    <h1>半径加倍，<br><span class="question">电通量会变吗？</span></h1>
+    <p>真空中只有一个点电荷 «q»。<br><span data-on="center">以它为球心，画一个球面。</span></p>
+   </section>
+   <section class="scene" id="sign">
+    <div class="tag">选取正方向</div>
+    <h2>沿半径向外为正</h2>
+    <p><span class="key">«\hat{\boldsymbol n}»</span> 是球面的<span class="key">外法线单位矢量</span>。</p>
+    <div id="signs">
+     <span class="positive" data-on="positive">«q>0»　向外</span>
+     <span class="negative" data-on="negative">«q<0»　向内</span>
+    </div>
+    <div class="math formula" data-on="projection">«\textcolor{#2355cc}{E_r}=\vec E\cdot\textcolor{#00786c}{\hat{\boldsymbol n}}»<span data-on="signed">«{}=\dfrac{q}{4\pi\varepsilon_0 r^2}»</span></div>
+   </section>
+   <section class="scene" id="local">
+    <div class="tag">从一个面元出发</div>
+    <h2>这一小块的电通量</h2>
+    <p>取面积为 <span class="key">«\mathrm dS»</span> 的面元。<br>
+     <span data-on="dot">只看电场沿外法线的分量 <span class="eq">«E_r»</span>。</span></p>
+    <div class="math formula" id="dphi" data-on="flux">«\mathrm d\Phi_E»<span id="projected" data-on="dot">«{}=\big(\vec E\cdot\hat{\boldsymbol n}\big)»</span><span data-on="dot" id="smallarea">«\,\mathrm dS»</span><span data-on="ds">«{}=\textcolor{#2355cc}{E_r}\,\textcolor{#00786c}{\mathrm dS}»</span></div>
+   </section>
+   <section class="scene" id="sum">
+    <div class="tag">从面元到整个球面</div>
+    <h2>把各面元的通量相加</h2>
+    <p>同一球面上，<span class="eq" data-on="radial">«E_r» 处处相同。</span></p>
+    <div class="math" id="moveLine" aria-label="将各处相同的径向分量移至积分号外">
+      <span>«\Phi_E=»</span><span id="loop">«\displaystyle\oint_S»</span><span id="constant" class="eq">«E_r»</span><span id="element">«\mathrm dS»</span>
+      <span id="factored" data-on="surf">«{}=\textcolor{#2355cc}{E_r}\cdot\textcolor{#00786c}{4\pi r^2}»</span>
+    </div>
+    <div class="math key" id="surfaceArea" data-on="area">«S=\displaystyle\oint_S\mathrm dS»<span data-on="surf">«{}=4\pi r^2»</span></div>
+   </section>
+   <section class="scene" id="reduce">
+    <div class="tag">代入与化简</div>
+    <h2>场强和面积怎样变化？</h2>
+    <p><span class="eq">场强大小 «\lvert E_r\rvert»<span data-on="inverse">«{}\propto 1/r^2»</span></span><span class="key" data-on="prop">　　球面积 «S=4\pi r^2»</span></p>
+    <div id="factor" data-on="product">
+     <div class="math" id="cut">«\Phi_E=\dfrac{q}{4\pi\varepsilon_0\,\textcolor{#2355cc}{\cancel{r^2}}}\cdot 4\pi\,\textcolor{#00786c}{\cancel{r^2}}»</div>
+    </div>
+    <div class="statement" data-on="reveal"><div class="math eq">«\Phi_E=\dfrac{q}{\varepsilon_0}»</div><p class="under" data-on="epsilon">«\varepsilon_0» 为真空介电常数</p></div>
+   </section>
+   <section class="scene" id="check">
+    <div class="tag">回到开头的问题</div>
+    <h2>保持电荷量不变<span data-on="again">，«r\to 2r»</span></h2>
+    <div class="doubles" data-on="small">
+     <div data-on="small"><strong>场强大小</strong><div class="math eq" data-on="quarter">«\lvert E_r\rvert\ \to\ \dfrac{1}{4}\lvert E_r\rvert»</div></div>
+     <div data-on="big"><strong>球面面积</strong><div class="math key" data-on="four">«S\ \to\ 4S»</div></div>
+    </div>
+    <div class="end" data-on="both"><div class="math">«\textcolor{#2355cc}{\dfrac{1}{4}}\times\textcolor{#00786c}{4}=1»</div><strong data-on="unchanged">总电通量不变</strong></div>
+   </section>
+
+  </div>
+    <svg id="art" viewBox="-320 -300 640 600" role="img" aria-label="点电荷位于高斯球面中心">
+   <defs>
+    <radialGradient id="shell" cx=".38" cy=".28" r=".75"><stop stop-color="#fff" stop-opacity=".86"/><stop offset=".5" stop-color="#e0edff" stop-opacity=".68"/><stop offset=".84" stop-color="#bad3fb" stop-opacity=".73"/><stop offset="1" stop-color="#90b5ee" stop-opacity=".65"/></radialGradient>
+    <radialGradient id="light" cx=".36" cy=".26" r=".73"><stop stop-color="#fff" stop-opacity=".56"/><stop offset=".74" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#10255b" stop-opacity=".25"/></radialGradient>
+    <linearGradient id="ocean" x2=".24" y2="1"><stop stop-color="#37b7a9" stop-opacity=".57"/><stop offset="1" stop-color="#128b82" stop-opacity=".36"/></linearGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.75" fill="#89a9d8"/></pattern>
+    <radialGradient id="fade"><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="cloud"><circle r="301" fill="url(#fade)"/></mask>
+    <clipPath id="sweep"><path id="washFront" d="M0 0Z"/></clipPath>
+   </defs>
+   <circle r="300" fill="url(#dots)" opacity=".56" mask="url(#cloud)"/>
+   <g transform="translate(0 -19) scale(.915)">
+    <g id="skin">
+     <circle r="210" fill="url(#shell)"/>
+     <g id="gridFar" fill="none" stroke="#769ad0" stroke-width="1.15" stroke-dasharray="5.5 6" opacity=".58"></g>
+     <circle id="wash" r="209.8" clip-path="url(#sweep)" fill="url(#ocean)"/>
+     <g id="gridNear" fill="none" stroke="#608acb" stroke-width="1.33" opacity=".76"></g>
+     <circle id="outline" r="210" fill="none" stroke="#4775c5" stroke-width="2.55"/>
+    </g>
+    <g id="ghost" fill="none" stroke="#456397" opacity="0" stroke-width="2.25">
+     <circle r="105" stroke-dasharray="6 7"/><ellipse rx="105" ry="28.35" stroke-dasharray="6 7" opacity=".60"/>
+    </g>
+    <g id="meter">
+     <g transform="rotate(-67.5)" stroke="#00786c" stroke-linecap="round" stroke-width="3.2">
+      <line x1="31" x2="210" y1="0" y2="0" stroke-dasharray="8 7" id="radius"/>
+      <path id="tick" d="M0 -8V8"/>
+     </g>
+     <text id="r" class="var" text-anchor="middle" fill="#006b61" font-size="40">r</text>
+    </g>
+    <g id="vectors" fill="#2056bf">
+     <g id="Elabel"><text id="ef" class="var" text-anchor="middle" font-size="39">E</text>
+     <path d="M-9 -34H11l-5 -5m5 5 -5 5" fill="none" stroke="#2056bf" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <g id="normal" fill="#00786c">
+     <g transform="rotate(-22.5)"><circle cx="209.5" r="4.8"/><path id="nVector" d="M210 -2.4H267V-9L283 0 267 9V2.4H210Z"/></g>
+     <g transform="translate(282,-73)"><text class="var" font-size="40" text-anchor="middle">n</text><path d="M-10 -23 0 -30 10 -23" fill="none" stroke="#00786c" stroke-width="2.5"/></g>
+    </g>
+    <g id="patch" opacity="0">
+     <path id="tile" fill="#079584" fill-opacity=".72" stroke="#006e60" stroke-width="2.65"/>
+     <path id="guide" d="M163 6L209 -64H258" fill="none" stroke="#00786c" stroke-width="2.4"/>
+     <text x="230" y="-77" class="halo" fill="#00675b" font-size="36" font-family="KaTeX_Main,serif" text-anchor="middle"><tspan font-family="KaTeX_Main,serif">d</tspan><tspan font-family="KaTeX_Math,serif" font-style="italic">S</tspan></text>
+    </g>
+    <g id="charge">
+     <circle r="39" fill="#fff" opacity=".85"/>
+     <circle id="ball" r="34" fill="#d64a33"/>
+     <circle r="34" fill="url(#light)"/>
+     <text id="q" y="9" fill="white" text-anchor="middle">q</text>
+    </g>
+   </g>
+   <text id="figtext" text-anchor="middle" y="277" fill="#334e73" font-weight="500">以点电荷为球心的高斯面</text>
+  </svg>
+
+ </div>
+ <button type="button" class="caption" title="点击本句提问"><span id="caption" aria-live="off"></span></button><div id="bar"></div>
+</div>

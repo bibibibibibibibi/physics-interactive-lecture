@@ -1,0 +1,51 @@
+/* Same 1920-unit paper, margins, contrast and optional caption track as the
+   Gauss student edition. The lecturer's projector has a different layout. */
+.lecture-paper .hs-studio {
+  --hs-ink:#122747; --hs-blue:#2355cc; --hs-dim:#415b7a; --hs-green:#00786c; --hs-rule:#d7e1ef;
+  position:absolute; inset:0; padding:0 96px; color:var(--hs-ink); -webkit-font-smoothing:antialiased;
+  font:400 36px/1.5 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  display:grid; grid-template-rows:121px minmax(0,1fr) 0;
+  background:radial-gradient(ellipse 37% 67% at 73% 48%,#e5efff9e,transparent),#fcfdff;
+}
+.lecture-paper .hs-studio[data-cc=true] { grid-template-rows:121px minmax(0,1fr) 164px }
+.hs-studio .hs-band { display:flex; align-items:center; border-bottom:2px solid var(--hs-rule); gap:26px; color:var(--hs-dim); white-space:nowrap }
+.hs-band svg { width:45px; height:45px; color:var(--hs-blue); stroke-width:1.65 }
+.hs-band strong { font-size:26.5px; font-weight:600; letter-spacing:.05em }
+.hs-band span { margin-left:auto; color:var(--hs-blue); background:#ecf2ff; font-weight:550; border-radius:100px; padding:6px 20px; font-size:24px }
+.hs-band b { letter-spacing:.06em; font:500 25px/1.3 ui-monospace,monospace }
+.hs-studio .hs-body { display:grid; gap:74px; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); align-items:center; min-height:0; grid-template-rows:minmax(0,1fr) }
+.hs-body .hs-lesson { min-width:0; line-break:strict }
+.hs-lesson .hs-kicker { display:flex; align-items:center; gap:18px; font-size:29px; letter-spacing:.09em; color:var(--hs-blue); font-weight:560; margin-bottom:.85em }
+.hs-kicker::before { content:''; width:46px; height:4px; border-radius:2px; background:currentColor }
+.hs-body .hs-lesson h2 { margin:0 0 .61em; color:var(--hs-ink); line-height:1.4; font-size:64px; font-weight:650; letter-spacing:-.025em; text-wrap:balance }
+.hs-studio[data-card="01-01"] .hs-lesson h2 { font-size:80px; margin-bottom:.47em }
+.hs-body .hs-lesson p { margin:0; line-height:1.83; font-size:37.44px; font-weight:400; color:var(--hs-dim); text-wrap:pretty }
+.hs-body .hs-eq { color:var(--hs-green); font-size:36px; margin-top:1.05em; font-weight:600; line-height:1.42 }
+.hs-body .hs-eq[data-formula=true] { color:var(--hs-blue); font-size:45.7px; font-weight:400; margin-top:.67em }
+.hs-body .katex { font-size:1.1em }
+.hs-body figure { display:flex; height:100%; width:100%; min-width:0; min-height:0; flex-direction:column; align-items:center; gap:12px; margin:0; padding:30px 0 39px }
+.hs-body figure svg { flex:1; min-height:0; width:100%; overflow:visible; user-select:none; font-variant-numeric:tabular-nums }
+.hs-studio[data-lab=true] svg[role=img] { cursor:ew-resize; touch-action:none }
+.hs-body figcaption { font-size:28px; font-weight:560; line-height:1.45; color:#4c6b96; text-align:center }
+.hs-caption { border-top:2px solid var(--hs-rule); display:grid; place-items:center }
+.hs-caption button { color:var(--hs-ink); font:400 40.1px/1.52 'PingFang SC','Microsoft YaHei',sans-serif; text-align:center; padding:6px 18px; cursor:pointer; border-radius:.3em }
+.hs-caption button:is(:hover,:focus-visible) { color:var(--hs-blue); background:#e9f2ff }
+@media(prefers-reduced-motion:no-preference) {
+  .hs-lesson { animation:hs-appear .24s ease-out }
+  @keyframes hs-appear { from { opacity:.38; transform:translateY(10px) } to { opacity:1; transform:translateY(0) } }
+}
+.paper-tall .hs-studio { padding-inline:85px; grid-template-rows:175px minmax(0,1fr) 0; background-position:center 68% }
+.paper-tall .hs-studio[data-cc=true] { grid-template-rows:175px minmax(0,1fr) 325px }
+.paper-tall .hs-band svg { width:68px; height:68px }
+.paper-tall .hs-band strong { font-size:56px }
+.paper-tall .hs-band span,.paper-tall .hs-band b { font-size:44px }
+.paper-tall .hs-body { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,.91fr) minmax(0,1.2fr); gap:25px }
+.paper-tall .hs-lesson .hs-kicker { font-size:54px; margin-bottom:.32em }
+.paper-tall .hs-body .hs-lesson h2 { font-size:92px; line-height:1.24; margin-bottom:.27em }
+.paper-tall .hs-studio[data-card="01-01"] .hs-lesson h2 { font-size:106px }
+.paper-tall .hs-lesson p { font-size:61px; line-height:1.52 }
+.paper-tall .hs-lesson .hs-eq { font-size:61px; margin-top:.5em }
+.paper-tall .hs-lesson .hs-eq[data-formula=true] { font-size:70px }
+.paper-tall .hs-body figure { padding:5px 0 35px }
+.paper-tall .hs-body figcaption { font-size:49px }
+.paper-tall .hs-caption button { font-size:68px; line-height:1.46; text-wrap:balance }

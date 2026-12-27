@@ -12,7 +12,7 @@
 
 ## 先看一节课怎样教
 
-下文的 `gauss/`、`harmonic/`、`teaching/` 相对于 [课堂组件目录](../interactive-lecture/src/components/lecture)，`public/` 相对于 `interactive-lecture/`。这些是样板制作机上的路径。若当前分支没有样板资源，可先按图文完整的 [制作方案](大学物理交互课堂制作方案.pdf) 准备教学设计，把实机对照留到样板可用时。
+下文的 `gauss/`、`harmonic/`、`teaching/` 相对于 [课堂组件目录](../interactive-lecture/src/components/lecture)，`public/` 相对于 `interactive-lecture/`。两讲的录音、动画与授课步骤均随源码提供。图文对照见 [制作方案](大学物理交互课堂制作方案.pdf)。
 
 | 对照位置 | 观察什么 | 在新课上复现什么 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 | [新版 9-1 学生课堂](http://127.0.0.1:8787/?course=shm)第 1、4、8、16 页 | 两张照片中小球在同一点。先判断它下一刻的去向，再比较速度，最后改变计时起点。 | 为新主题重新构思一个能贯穿全讲的问题。第二次遇到它时，学生能用证据解释第一次的判断。 |
 | [9-1 教师放映](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step)第 8 页 | 在同一时刻读位移、速度、加速度三条曲线。 | 共享坐标、初始条件、颜色和符号。学生可以回听一句，教师可以就一幅图讲几分钟。 |
 
-本机链接使用 8787 端口。若端口不同，从实际的“大学物理”目录进入。网站未启动且源文件可用时，先对照 5-3 源稿（`gauss`） 和 9-1 源稿（`harmonic`） 做内容工作，播放和放映留待实测。
+本机链接使用 8787 端口。若端口不同，从实际的“大学物理”目录进入。网站尚未启动时，先对照 [5-3 源稿](../interactive-lecture/src/components/lecture/gauss) 和 [9-1 源稿](../interactive-lecture/src/components/lecture/harmonic) 做内容工作，播放和放映留待实测。
 
 **怎样判断科学性达到标准。** 以 5-3 第 7 页为例，真空中球心放一点电荷，取外法线。场的径向分量为 $E_r=q/(4\pi\varepsilon_0r^2)$，球面通量为 $\Phi_E=E_r\,4\pi r^2=q/\varepsilon_0$。半径加倍，场强大小变为四分之一，面积变为四倍。换成负电荷，通量符号也变。再把电荷移到球内偏心位置，通量仍相同，学生应能说出为什么此时不能直接把 $E_r$ 提到积分号外。例如把正电荷移到距球心 $r/2$ 处，球面最近和最远两点的场强大小之比为 $9:1$。请学生用这两个值解释对称性在推导中起的作用。
 
@@ -62,7 +62,7 @@
 
 沿用 5-3 的浅底、深色主文、蓝色重点和有明确含义的对照色。桌面通常一侧提问和推导，另一侧稳定显示主图。每一步只增加解释当前变化所需的信息。用可编辑 LaTeX 排公式，图用清晰的矢量路径或真实可操作的场景。图中写量符号，长解释交给讲稿。手机重新排布，检查最终揭示状态、长公式与触控空间。
 
-**具体对照。** 打开 5-3 学生版布局（`gauss/layout.css`）、场景样式（`gauss/scene.css`） 和 9-1 对应实现（`harmonic/studio.css`）。优先复用原控件和样式。样板主图使用深蓝 `#122747`、重点蓝 `#2355cc`、对照绿 `#00786c`，必要时用 `#c94227` 区分反向或变化。颜色还要有方向、线型或文字配合。字幕有独立空间，开关字幕和答疑时不能盖住关键步骤。教师投影对照 5-3 放映样式（`gauss/teaching/teaching.css`） 和 通用授课版（`teaching/seminar.css`），按内容选择整图、图文对照或通栏推导。
+**具体对照。** 打开 [5-3 学生版布局](../interactive-lecture/src/components/lecture/gauss/layout.css)、[场景样式](../interactive-lecture/src/components/lecture/gauss/scene.css) 和 [9-1 对应实现](../interactive-lecture/src/components/lecture/harmonic/studio.css)。优先复用原控件和样式。样板主图使用深蓝 `#122747`、重点蓝 `#2355cc`、对照绿 `#00786c`，必要时用 `#c94227` 区分反向或变化。颜色还要有方向、线型或文字配合。字幕有独立空间，开关字幕和答疑时不能盖住关键步骤。教师投影对照 [5-3 放映样式](../interactive-lecture/src/components/lecture/gauss/teaching/teaching.css) 和 [通用授课版](../interactive-lecture/src/components/lecture/teaching/seminar.css)，按内容选择整图、图文对照或通栏推导。
 
 适合操作时，让学生能改变一个有物理意义的量、读数、对照并复位。图、箭头、公式和读数取自同一状态。检查正负、零点和极端值。需要测量的装置支持直接拖动或转动，并有等效的精确调节。保留观察时间。只涉及逻辑推演的步骤用分步板书即可。
 
@@ -103,7 +103,7 @@
 | 第 8 页，读三条曲线 | 将光标移到 $T/4$。比较归一化曲线，检查 $x=0$、$a=0$ 和 $v=-A\omega$。 | 让学生先从位移图切线判断速度符号，再显示速度曲线核对。 |
 | 第 16 页，重新计时 | 以第一次向左过原点为零时刻。按 $x=A\cos(\omega t+\varphi)$，$A,\omega>0$，由速度符号确定 $\varphi=\pi/2\pmod{2\pi}$。 | 换成向右经过，请学生用速度式排除错误相位，再回到开场照片。 |
 
-**一个可复核的同步例子。** 学生时间表（`public/weblec/shm/live/weblec.json`） 中 `01-02` 段从 9.350 s 到 18.763 s。“过了半秒钟，它第一次经过这个记号。”对应录音 12.259 至 16.389 s。图里的物理时间是 0.5 s，教师映射（`harmonic/links.ts`） 仍在第 1 页第 1 步。回拖要重建相应画面，教师可以一直停在那里。
+**一个可复核的同步例子。** [学生时间表](../interactive-lecture/public/weblec/shm/live/weblec.json) 中 `01-02` 段从 9.350 s 到 18.763 s。“过了半秒钟，它第一次经过这个记号。”对应录音 12.259 至 16.389 s。图里的物理时间是 0.5 s，[教师映射](../interactive-lecture/src/components/lecture/harmonic/links.ts) 仍在第 1 页第 1 步。回拖要重建相应画面，教师可以一直停在那里。
 
 **怎样进入教学周。** [第 9 周第 1 次课](../interactive-lecture/server/teaching-plans.json) 把 `shm` 和 `rotvec` 放在同一课时。讨论“同一位置，两次经过有何不同？”时先让学生比较斜率。按 [题库映射](../interactive-lecture/server/exercise-sections.json)，习题 9-2 归到简谐振动，习题 9-1 归到旋转矢量。如果学生仍把同一位置当成同一状态，下次改在 $x=A/2$ 比较两次经过，要求用图像和速度符号给出理由。
 

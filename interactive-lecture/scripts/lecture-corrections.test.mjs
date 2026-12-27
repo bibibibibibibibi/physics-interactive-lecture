@@ -70,6 +70,22 @@ test('audio corrections cover inaccurate recordings and stay inside their senten
   assert.equal(lectureCorrection('kin5-3', 268), undefined)
 })
 
+test('new narration does not inherit timed silences from an older recording', () => {
+  for (const [id, { subtitles }] of Object.entries(lectures)) {
+    for (const cue of subtitles) {
+      const t = (cue.start + cue.end) / 2
+      const old = lectureCorrection(id, t)
+      if (!old) continue
+      assert.equal(lectureCorrection(id, t, subtitles)?.text, old.text)
+      assert.equal(lectureCorrection(id, t, []), undefined)
+      assert.equal(lectureCorrection(id, t, [{ ...old, text: '新讲解' }]), undefined)
+      assert.equal(lectureCorrection(id, t, [{ ...old, start: old.start + 0.2 }]), undefined)
+      const explicit = { ...old, text: '本录音的文字勘误', textOnly: true }
+      assert.equal(lectureCorrection(id, t, [explicit]), explicit)
+    }
+  }
+})
+
 test('the course distinguishes cycle from expansion, radial field from magnitude and quantum limits from estimates', () => {
   const cycle = text('kin13-2', 10)
   assert.ok(cycle.includes(String.raw`W_{\text{净}}=Q_{\text{净}}`))

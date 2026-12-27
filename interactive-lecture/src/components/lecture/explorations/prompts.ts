@@ -19,6 +19,7 @@ const hints: Record<string, Record<string, string>> = {
 }
 
 export function questions(id: string, page: WebPage): Prompt[] {
+  if (page.studyPrompts?.length) return page.studyPrompts
   const authored = examples[id]?.[page.id]
   if (authored) return [authored]
   if (page.heading === '封面') return []

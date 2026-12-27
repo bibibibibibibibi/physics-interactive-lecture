@@ -1,0 +1,779 @@
+/* Loaded only while the 5-3 classroom is mounted. */
+html:has(.live-head) {
+  scrollbar-gutter: auto;
+}
+.chrome.studio-lesson[data-lecture='true'] {
+  --studio-paper: #f0f4fa;
+  --ink: #152c50;
+  --blue: #1e50bd;
+  --blue-bg: #dfeafa;
+  --muted: #526686;
+  --border: #d4e0ef;
+  --r: 20px;
+  --board-width: min(1460px, max(858px, calc((100svh - 243px) * 16 / 9)));
+  min-height: 100dvh;
+  background: var(--studio-paper);
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat] {
+  width: min(calc(100% - 64px), var(--board-width));
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 0 36px;
+  margin: auto;
+}
+.studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat='wide'] {
+  width: min(calc(100% - 60px), calc(var(--board-width) + 400px));
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat='wide'] > aside {
+  max-width: min(37vw, 560px);
+  height: min(850px, 100svh - 93px);
+  min-height: 478px;
+  position: sticky;
+  margin-top: 54px;
+  top: 12px;
+  box-shadow: 0 9px 28px -23px #153c6f66;
+  border: 1px solid #dbe4f0;
+}
+.studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat='narrow'] > aside {
+  position: fixed;
+  z-index: 65;
+  inset: auto 0 0 auto;
+  margin: 0;
+  height: min(730px, 90dvh);
+  width: min(100%, 455px);
+  max-width: 100%;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -5px 35px #112d5222;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.live-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 63;
+  background: #112a5147;
+  backdrop-filter: blur(2px);
+}
+[data-live-chat] > aside [data-lecture-chat] [role='log'] button {
+  color: #1852b2;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.6;
+  padding: 0.4em 0.68em;
+}
+[data-live-chat] > aside [data-lecture-chat] [role='log'] button:hover {
+  background: #ecf3ff;
+}
+[data-live-chat] [aria-label='关闭字幕与答疑'] {
+  font: 24px/1 system-ui;
+  border-radius: 9px;
+  color: var(--muted);
+}
+[data-live-chat] [aria-label='关闭字幕与答疑']:hover {
+  background: #edf3ff;
+}
+.live-head,
+.live-head-left,
+.live-head-right,
+.live-nav,
+.live-rail,
+.live-parameters,
+.live-charges,
+.live-presets {
+  display: flex;
+  align-items: center;
+}
+.live-head {
+  height: 54px;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.live-head-left {
+  min-width: 0;
+  gap: 15px;
+}
+.live-head-left > span {
+  font-size: 16px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 1px solid #c8d5e6;
+  padding-left: 16px;
+}
+.live-head-right {
+  flex: none;
+  gap: 5px;
+}
+.studio-lesson .live-head :is(button, a),
+.live-nav button,
+.live-parameters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 7px;
+  flex: none;
+  white-space: nowrap;
+  cursor: pointer;
+  font:
+    550 14px/1.3 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  border: 1px solid transparent;
+  color: #254367;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.studio-lesson .live-head-left .chrome-btn {
+  font-size: 15px;
+  margin-left: -9px;
+  color: var(--ink);
+}
+.studio-lesson .live-head .live-head-right a {
+  margin-right: -7px;
+}
+.live-head :is(button, a) svg,
+.live-nav button svg {
+  stroke-width: 1.85;
+}
+.studio-lesson .live-head :is(a, button):is(:hover, [aria-expanded='true'], [aria-pressed='true']),
+.live-nav button:hover,
+.live-parameters button:hover {
+  background: var(--blue-bg);
+  color: #144caf;
+}
+.studio-lesson .live-head .live-head-right .live-help {
+  color: #2153b0;
+}
+.studio-lesson .studio-lesson-outline:not([hidden]) {
+  max-height: min(52dvh, 350px);
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.studio-lesson .studio-lesson-outline > div {
+  grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr)) !important;
+}
+.studio-lesson .studio-lesson-outline button {
+  border-radius: 10px;
+  text-align: left;
+  padding: 5px 10px;
+}
+.studio-lesson .lesson-stage-viewport {
+  box-shadow: none !important;
+  border-radius: var(--r) var(--r) 0 0 !important;
+  outline: none !important;
+  isolation: isolate;
+}
+.studio-lesson .lecture-stage:not([data-projecting]) > .contents > .group {
+  filter: drop-shadow(0 7px 18px #2739570b);
+}
+.studio-lesson .lecture-stage:not([data-projecting]) .lecture-transport {
+  background: white;
+  padding: 6px 15px 12px;
+  border-top: 1px solid #dee6f3;
+  border-radius: 0 0 var(--r) var(--r);
+  box-shadow:
+    0 2px 2px #1428460c,
+    0 12px 25px -23px #233f6b30;
+  position: relative;
+}
+.studio-lesson .transport-play {
+  box-shadow: none;
+  background: #1e53c4;
+}
+.studio-lesson .lecture-transport .transport-buttons {
+  gap: 5px;
+}
+.studio-lesson .lecture-transport:not([hidden]) .transport-track span {
+  font:
+    500 13px ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.studio-lesson .lecture-transport .transport-name {
+  color: var(--muted);
+}
+.studio-lesson .lecture-stage[data-projecting] .transport-name {
+  color: #cedaf1;
+}
+.studio-lesson .lecture-stage[data-projecting] .lecture-projection-room[data-tall] {
+  max-height: 154.8cqw;
+}
+.studio-lesson .lecture-stage[data-projecting] .lecture-projection-room[data-tall] > div {
+  width: min(100%, calc(100cqh / 1.548));
+}
+@container (min-width:840px) {
+  .lecture-stage .lecture-transport {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 64px;
+    padding-block: 8px !important;
+  }
+  .lecture-stage .lecture-transport .transport-buttons {
+    display: contents;
+  }
+  .lecture-transport .transport-buttons > * {
+    order: 6;
+  }
+  .lecture-transport .transport-buttons > .transport-play {
+    order: 0;
+    width: 43px;
+    height: 43px;
+  }
+  .lecture-transport
+    .transport-buttons
+    > :is([aria-label='上一页'], .transport-number, [aria-label='下一页']) {
+    order: 1;
+  }
+  .lecture-stage .lecture-transport .transport-track {
+    order: 3;
+    flex: 1;
+    min-width: 180px;
+    gap: 16px;
+    padding: 0 13px 0 10px;
+  }
+  .lecture-transport .transport-name {
+    display: none;
+  }
+}
+.live-section {
+  margin: 10px 0 8px;
+}
+.live-nav {
+  gap: 12px;
+  min-height: 45px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.live-nav-label {
+  flex: none;
+  font-weight: 500;
+  padding: 0 4px 0 2px;
+}
+.live-rail {
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  padding: 3px 1px;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+.live-rail button {
+  color: #263c60;
+  padding: 6px 13px;
+}
+.live-rail button[aria-current='step'] {
+  background: white;
+  border: 1px solid #d0ddec;
+  color: #134cac;
+  box-shadow: 0 2px 4px #17365a09;
+  font-weight: 650;
+}
+.live-nav .live-lab {
+  color: #026e66;
+  background: #e3f3f1;
+  border: 1px solid #cce7e5;
+  gap: 8px;
+}
+.live-nav .live-lab:hover,
+.live-nav .live-lab[aria-expanded='true'] {
+  background: #cfede8;
+  color: #005c54;
+}
+.live-parameters {
+  justify-content: center;
+  padding: 10px 14px;
+  gap: 16px;
+  border: 1px solid #d3e2ee;
+  border-radius: 14px;
+  background: #fbfdff;
+  margin-top: 5px;
+}
+.live-parameters input {
+  accent-color: #087a72;
+  width: 32%;
+  max-width: 390px;
+  min-width: 72px;
+  flex: 1;
+  height: 30px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.live-parameters output {
+  color: #223f60;
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.live-parameters button[aria-pressed='true'] {
+  color: #00665e;
+  border-color: #cce3e1;
+  background: #deefee;
+}
+.live-presets,
+.live-charges {
+  gap: 4px;
+}
+.studio-lesson .lesson-reading,
+.studio-lesson .lesson-goal,
+.studio-lesson .lesson-physics,
+.studio-lesson .studio-lesson-shortcuts,
+.studio-lesson-main > .chrome-panel {
+  margin-inline: 4px !important;
+}
+.studio-lesson .lesson-reading {
+  margin-top: 18px;
+  border-top: 1px solid #d9e1ec;
+  padding-top: 6px;
+}
+
+@media (max-width: 1000px) {
+  .studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat] {
+    width: calc(100% - 32px);
+  }
+  .live-head {
+    height: 54px;
+  }
+  .live-head-right {
+    gap: 0;
+  }
+  .live-rail button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .live-nav {
+    gap: 5px;
+  }
+  .live-parameters {
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat] {
+    width: 100%;
+    --r: 0;
+  }
+  .live-head {
+    padding: 0 13px;
+    gap: 3px;
+    height: 50px;
+  }
+  .live-head-left > span,
+  .live-nav-label {
+    display: none;
+  }
+  .studio-lesson .live-head :is(a, button),
+  .studio-lesson .live-head-left .chrome-btn {
+    font-size: 13px;
+    gap: 4px;
+    padding: 4px 7px;
+  }
+  .studio-lesson .live-head-left .chrome-btn {
+    margin-left: -4px;
+  }
+  .studio-lesson .live-head-right a {
+    margin-right: -2px;
+  }
+  .live-head svg {
+    width: 16px;
+  }
+  .live-nav {
+    padding: 0 10px;
+  }
+  .live-section {
+    margin-top: 5px;
+  }
+  .live-nav button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .live-parameters {
+    padding: 6px 10px;
+    flex-wrap: wrap;
+    margin: 4px 8px;
+    gap: 6px 12px;
+  }
+  .live-parameters input {
+    min-width: 48%;
+    order: -2;
+  }
+  .live-parameters output {
+    order: -1;
+    font-size: 14px;
+  }
+  .live-parameters button {
+    padding: 4px 8px;
+    min-height: 35px;
+    font-size: 13px;
+  }
+  .studio-lesson .lesson-reading,
+  .studio-lesson .lesson-goal,
+  .studio-lesson .lesson-physics,
+  .studio-lesson .studio-lesson-shortcuts,
+  .studio-lesson-main > .chrome-panel {
+    margin-inline: 13px !important;
+  }
+}
+@container (max-width:640px) {
+  .studio-lesson .lecture-stage:not([data-projecting]) .lecture-transport {
+    padding: 2px 12px 9px;
+  }
+  .studio-lesson .lecture-transport .transport-buttons {
+    gap: 0;
+  }
+  .studio-lesson .lecture-transport:not([hidden]) .transport-track span {
+    font-size: 11px;
+    letter-spacing: -0.04em;
+  }
+}
+@media (max-width: 362px) {
+  .studio-lesson .live-head :is(a, button),
+  .studio-lesson .live-head-left .chrome-btn {
+    font-size: 12.5px;
+    padding: 3px 5px;
+  }
+  .live-head .live-head-right .live-help svg {
+    display: none;
+  }
+  .studio-lesson .live-head .live-head-right a {
+    margin-right: -2px;
+  }
+  .live-nav button {
+    padding: 6px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat] {
+    width: min(100% - 16px, max(520px, (100svh - 115px) * 16 / 9));
+  }
+  .live-head {
+    height: 42px;
+  }
+  .live-head-left > span {
+    display: none;
+  }
+  .studio-lesson .live-head :is(a, button) {
+    padding: 3px 5px;
+    font-size: 12.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+.live-jump {
+  display: none;
+}
+.live-nav[hidden] {
+  display: none !important;
+}
+.studio-lesson .lecture-stage:not([data-projecting]):has(.live-parameters) .lesson-stage-viewport {
+  border-bottom: 1px solid var(--border);
+}
+.live-section:has(.live-parameters) {
+  margin: 0;
+}
+.live-parameters {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 var(--r) var(--r);
+  padding: 13px 18px;
+  min-height: 78px;
+  gap: 13px;
+  background: white;
+  box-shadow: 0 5px 28px #143f680a;
+  scroll-margin-bottom: 8px;
+}
+.live-parameters .live-return {
+  margin-left: auto;
+  border-color: #ccdaee;
+  background: #edf3ff;
+  color: #194fab;
+}
+.live-parameters input:focus-visible {
+  outline: 2px solid #124ab5;
+  outline-offset: 3px;
+}
+.live-parameters button {
+  min-height: 38px;
+}
+@container (max-width:880px) {
+  .live-parameters {
+    padding: 13px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .live-parameters button {
+    padding: 5px 9px;
+  }
+  .live-nav .live-rail,
+  .live-nav .live-nav-label {
+    display: none;
+  }
+  .live-nav .live-jump {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    flex: 1;
+    height: 42px;
+    border-radius: 10px;
+    color: var(--ink);
+    background: #fcfdff;
+    border: 1px solid var(--border);
+    padding-inline: 10px;
+    font-size: 14px;
+    font-weight: 550;
+  }
+}
+@container (max-width:694px) {
+  .live-parameters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 4px;
+    padding: 8px 10px 12px;
+    min-height: 0;
+  }
+  .live-parameters input {
+    grid-row: 1;
+    grid-column: 1;
+    width: calc(100% - 14px);
+    min-width: 10px;
+    height: 36px;
+    margin-left: 5px;
+  }
+  .live-parameters output {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 14px;
+    text-align: center;
+  }
+  .live-parameters button {
+    font-size: 13px;
+    min-height: 39px;
+    padding-inline: 8px;
+  }
+  .live-parameters .live-return {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+  .live-presets,
+  .live-charges {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .live-presets button,
+  .live-charges button {
+    flex: 1;
+  }
+  .live-charges ~ .live-presets {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .live-parameters:has(.live-charges) .live-return {
+    grid-column: 2;
+    grid-row: 2/4;
+  }
+}
+@media (max-width: 650px) and (max-height: 760px) and (orientation: portrait) {
+  .live-head {
+    height: 44px;
+  }
+  .live-nav {
+    min-height: 40px;
+  }
+  .live-section {
+    margin-top: 0;
+  }
+  .studio-lesson .lecture-stage:not([data-projecting]) .lecture-transport {
+    padding-block: 0 3px;
+  }
+  .studio-lesson .lecture-stage .transport-track {
+    min-height: 38px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .studio-lesson[data-lecture='true'] .studio-lesson-layout[data-live-chat] {
+    width: min(calc(100% - 12px), max(420px, calc((100svh - 135px) * 16 / 9)));
+    --r: 10px;
+  }
+  .studio-lesson .lecture-stage .lecture-transport,
+  .studio-lesson .lecture-stage:not([data-projecting]) .lecture-transport {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    height: 46px;
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .lecture-stage .lecture-transport .transport-buttons {
+    display: contents;
+  }
+  .studio-lesson .lecture-transport .transport-buttons > * {
+    order: 6;
+    position: static;
+    min-width: 30px;
+    height: 37px;
+    padding-inline: 3px;
+  }
+  .lecture-transport .transport-buttons .transport-name,
+  .lecture-transport .transport-buttons > .transport-number,
+  .lecture-transport .transport-buttons > [aria-label='上一页'],
+  .lecture-transport .transport-buttons > [aria-label='下一页'] {
+    display: none;
+  }
+  .studio-lesson .lecture-transport .transport-buttons > .transport-play {
+    order: 0;
+    width: 35px;
+    height: 35px;
+  }
+  .lecture-stage .lecture-transport .transport-track {
+    order: 3;
+    flex: 1;
+    min-width: 96px;
+    gap: 8px;
+    padding: 1px 6px;
+  }
+  .studio-lesson .lecture-stage .lecture-transport .transport-track span {
+    display: none;
+  }
+  .studio-lesson .live-parameters {
+    display: flex;
+    padding: 3px 5px;
+    gap: 4px;
+  }
+  .studio-lesson .live-parameters .live-presets {
+    display: none;
+  }
+  .studio-lesson .live-parameters input {
+    min-width: 20px;
+    width: auto;
+  }
+  .studio-lesson .live-parameters button {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 350px) and (max-height: 610px) and (orientation: portrait) {
+  .live-head {
+    height: 40px;
+  }
+  .studio-lesson .lecture-stage .transport-track {
+    height: 26px;
+    min-height: 26px;
+    padding-block: 0;
+  }
+  .studio-lesson .lecture-stage .transport-track input {
+    height: 22px;
+  }
+  .studio-lesson .lecture-stage .transport-buttons > :is(button, select) {
+    height: 36px;
+  }
+  .studio-lesson .lecture-stage .transport-buttons > :is(select, [aria-label='同步字幕']) {
+    height: 26px;
+  }
+  .live-nav {
+    min-height: 36px;
+  }
+  .live-nav .live-jump,
+  .live-nav button {
+    min-height: 36px;
+    height: 36px;
+  }
+  .studio-lesson .lecture-stage:not([data-projecting]) .lecture-transport {
+    padding-bottom: 2px;
+  }
+}
+
+.studio-lesson:has(.live-head) .site-bar {
+  width: min(calc(100% - 64px), var(--board-width, 1280px));
+  min-height: 56px;
+}
+.studio-lesson:has(.live-head) .site-nav {
+  gap: 26px;
+}
+.studio-lesson:has(.live-head) .site-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2e4564;
+}
+.studio-lesson:has(.live-head) .site-nav a:hover {
+  color: #184ebd;
+}
+@media (max-width: 780px) {
+  .studio-lesson:has(.live-head) .site-bar {
+    width: calc(100% - 28px);
+    gap: 0 14px;
+    min-height: 48px;
+  }
+  .studio-lesson:has(.live-head) .site-nav {
+    gap: 15px;
+  }
+  .studio-lesson:has(.live-head) .site-nav a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  .studio-lesson:has(.live-head) .site-bar {
+    width: calc(100% - 20px);
+    min-height: 43px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 0;
+  }
+  .studio-lesson:has(.live-head) .site-brand-department {
+    display: none;
+  }
+  .studio-lesson:has(.live-head) .site-nav {
+    order: 0;
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    width: auto;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .studio-lesson:has(.live-head) .site-nav a {
+    min-width: 32px;
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .studio-lesson:has(.live-head) .site-account {
+    min-height: 34px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .studio-lesson:has(.live-head) .site-account-menu > summary {
+    min-height: 35px;
+    gap: 3px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .studio-lesson:has(.live-head) .site-bar {
+    min-height: 43px;
+  }
+}

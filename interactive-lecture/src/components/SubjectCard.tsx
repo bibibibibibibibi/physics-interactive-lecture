@@ -1,3 +1,4 @@
+import { presenterLabel } from '@/lib/teaching-series'
 import { useId, useState, type CSSProperties } from 'react'
 import {
   Atom, Axis3d, BookOpenText, ChevronDown, ChevronRight, ClipboardList, Clock3, Compass, FileText, FlaskConical, Magnet,
@@ -140,9 +141,10 @@ export default function SubjectCard({
             const prefix = `${chapterTitle} · `
             const description = chapterTitle && course.desc?.startsWith(prefix) ? course.desc.slice(prefix.length) : course.desc
             const code = groupMaterials ? course.title.match(/^\d+-\d+\s+/)?.[0] : undefined
+            const slidesLabel = presenterLabel(course.id)
             const slides = <a href={course.slidesUrl ?? `/slides.html?course=${encodeURIComponent(course.id)}`} className="course-slides"
-              aria-label={`${course.title} · 静态幻灯片`}>
-              <Presentation size={14} aria-hidden="true" />静态幻灯片
+              aria-label={`${course.title} · ${slidesLabel}`}>
+              <Presentation size={14} aria-hidden="true" />{slidesLabel}
             </a>
             const textbook = course.textbookUrl && (
               <a href={course.textbookUrl} className="course-textbook" aria-label={`${course.title} · 课本内容`}>

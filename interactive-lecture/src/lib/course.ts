@@ -7,6 +7,7 @@
  * export_slides.py 注入 __WEBLEC__，不经过这里。
  */
 const requestedCourse = new URLSearchParams(window.location.search).get('course')
+  ?? (window.__WEBLEC_LESSON__?.id === 'shm' && document.documentElement.hasAttribute('data-spring-preview') ? 'shm' : null)
 /** Historical review bookmarks now resolve to the maintained course and its media. */
 const courseAliases: Record<string, string> = {
   'sp1-correction-review': 'sp1',

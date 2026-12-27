@@ -126,6 +126,13 @@ export default function QaRunner({ mediaRef, weblec }: {
       /** 页面指示器（SlideStage 右下角按钮）是否已翻到目标页；
           分段课程（sections）按钮显示「NN · 段名」，按段名前缀核对 */
       const pageShown = (pageId: number) => {
+        // The current classroom shows the ordinal in a dedicated transport
+        // button. Legacy players keep the page ID and title in one control.
+        const counter = document.querySelector('.lecture-transport .transport-number')
+        if (counter) {
+          const index = weblec!.slides.findIndex(p => p.id === pageId)
+          return index >= 0 && counter.textContent?.trim() === (index + 1) + ' / ' + weblec!.slides.length
+        }
         let marker = `${pageId}/${weblec!.slides.length} `
         const secs = weblec!.sections
         if (secs?.length) {

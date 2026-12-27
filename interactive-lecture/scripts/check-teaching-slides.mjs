@@ -1,0 +1,214 @@
+// Validate each projector plan against the actual shared equation and diagram
+// bank. Run from interactive-lecture with node scripts/check-teaching-slides.mjs.
+// Supplying course IDs limits this check during authoring.
+import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import katex from 'katex'
+import { build } from 'vite'
+import { projectLecture } from './lecture-layouts.mjs'
+
+const root = fileURLToPath(new URL('../',import.meta.url))
+const src = path.join(root,'src/components/lecture')
+const material = id => JSON.parse(fs.readFileSync(path.join(root,'public/weblec',id,'weblec.json'),'utf8'))
+const cards=JSON.parse(fs.readFileSync(path.join(root,'public/learn/lesson-cards.json')))
+const all = Object.keys(JSON.parse(fs.readFileSync(path.join(root,'src/lib/textbook-map.json')))).filter(id=>id!=='kin5-3')
+const entry = path.join(root,'scripts/teaching-plan-check.entry.js')
+const [bundle] = await build({
+  configFile:false,publicDir:false,logLevel:'error',
+  resolve:{alias:{'@':root+'src'}},esbuild:{jsx:'automatic'},
+  define:{'process.env.NODE_ENV':'"production"'},
+  plugins:[{
+    name:'teaching-plan-check',
+    resolveId(id){ if (id===entry) return '\0'+entry },
+    load(id){if (id==='\0'+entry) return [
+      'export {topics as gauss, lecture as reference} from "' + src + '/gauss/teaching/lesson.ts"',
+      'export {motionFor} from "' + src + '/gauss/teaching/motion.ts"',
+      'export {prepare} from "' + src + '/teaching/plan.ts"',
+      'export {modelFor} from "' + src + '/teaching/figures/models.ts"',
+      'export {default as svg} from "' + src + '/diagrams.tsx"',
+      'export {ANIMATED_DIAGRAMS as animated} from "' + src + '/animatedDiagrams.ts"',
+    ].join('\n')},
+  }],
+  build:{write:false,minify:true,target:'esnext',lib:{entry,formats:['es']}},
+})
+const { prepare, modelFor, svg, animated, gauss, reference, motionFor } = await import('data:text/javascript;base64,'+
+  Buffer.from(bundle.output[0].code).toString('base64'))
+const dir = path.join(src,'teaching/lessons')
+const plans = new Map()
+for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.board'))){
+  for(const plan of fs.readFileSync(path.join(dir,file),'utf8').trim().split(/\n(?=# )/)){
+    const key=plan.split(/\s+/,2)[1]
+    assert(all.includes(key) && !plans.has(key),'Unknown or duplicate lecture '+key)
+    plans.set(key,plan)
+  }
+}
+const options=process.argv.slice(2)
+const focus=options.filter(a=>!a.startsWith('-'))
+const ids=focus.length ? focus.filter(id=>id!=='kin5-3' || !options.includes('--guide')) :
+  [...plans.keys()]
+assert.ok(plans.has('shm'), 'Missing 9-1 teaching plan')
+const summary=[], failures=[], books={}, guides={}
+const final=!options.includes('--draft')
+let current=''
+function math(s) {
+  katex.renderToString(s,{throwOnError:true,trust:false,strict:'ignore'})
+}
+function checkText(s){
+  assert(!(s.match(/\$/g)?.length%2),'Unpaired math delimiter '+s)
+  for(const match of s.matchAll(/\$([^$]+)\$/g)) math(match[1])
+  assert(!/\\[a-zA-Z]+/.test(s.replace(/\$[^$]*\$/g,'')), 'Unrendered math '+s)
+}
+for(const course of ids) {
+  try {
+    current=course
+    const book=plans.get(course)
+    assert(book,'Missing lecture '+course)
+    const lesson=prepare(course,book,projectLecture(course,material(course)),modelFor(course,'lab'),cards[course])
+    const content=books[course]=[]
+    const prompts=guides[course]=[]
+    const summaryRow={course,title:lesson.lecture.title,pages:lesson.topics.length,
+      route:lesson.shortOrder.map(x=>x+1),steps:0,figures:0,adjustable:0,quiz:0,equations:0,guide:0,moves:0,quizPages:[],routeChecks:0}
+    assert.equal(lesson.lecture.subtitles.length,0)
+    for(const [i,topic] of lesson.topics.entries()) {
+      current=course+' p.'+(i+1)
+      const page=lesson.lecture.slides[i]
+      assert(!page.narration && !page.elements.length)
+      assert(topic.title && topic.watch && topic.stages.length>=2,'Expected two or more stages, title and watch point')
+      summaryRow.steps+=topic.stages.length
+      if(page.interactions?.length){
+        summaryRow.quiz+=page.interactions.length
+        summaryRow.quizPages.push(i+1)
+        if(topic.period)summaryRow.routeChecks+=page.interactions.length
+      }
+      summaryRow.guide+=page.studyPrompts?.length || 0
+      summaryRow.moves+=Object.keys(topic.moves).length
+      const item={id:i+1,reason:topic.watch,title:topic.title,slot:topic.period,
+        text:topic.stages.map(s=>s.map(l=>l.rows?l.rows.map(r=>r.join(' ')).join(','):l.text).join(' ')),
+        questions:page.interactions, checks:page.studyPrompts, figure:topic.figure, swap:topic.replacement, moves:topic.moves}
+      content.push(item)
+      if (options.includes('--guide')) prompts.push(topic.builds.map(([,q])=>q))
+      if(final) {
+        assert(i===0||page.studyPrompts?.length,'Missing thinking question')
+        assert(!topic.moves[1])
+      }
+      for(const q of page.interactions ?? []) {
+        assert.equal(q.t,0)
+        assert(q.options?.length>1)
+        for (const idx of [q.answer].flat()) assert(q.options[idx])
+        assert(q.explain || q.feedbackPerOption?.length===q.options.length)
+        ;[q.q,...q.options,q.explain,...(q.feedbackPerOption ?? [])].filter(Boolean).forEach(checkText)
+      }
+      for(const q of page.studyPrompts ?? []) {
+        assert(q.question && q.hint && q.answer)
+        ;[q.question,q.hint,q.answer].forEach(checkText)
+      }
+      checkText(topic.watch)
+      if(final||page.studyPrompts?.length) {
+        for (const [,q,point] of topic.builds) {
+          assert(q && point)
+          checkText(q); checkText(point)
+        }
+      }
+      if(Object.keys(topic.moves).length)assert(topic.figure && !topic.replacement,'Moves require a single figure')
+      assert(!/[@$\\]/.test(topic.title),'Plain text heading expected')
+      for (const line of topic.stages.flat()) {
+        if(line.kind==='table') line.rows.flat().forEach(checkText)
+        else if(line.kind==='formula'){summaryRow.equations++;math(line.text)}
+        else {
+          assert(line.text && !/^:[qaim]$/.test(line.text),'Empty text')
+          checkText(line.text)
+        }
+      }
+      if (!topic.figure) continue
+      summaryRow.figures++
+      for (const fig of [topic.figure,topic.replacement].filter(Boolean)){
+        if (fig.startsWith('svg:')) {
+          assert(svg[fig.slice(4)],'Unregistered diagram '+fig)
+          if (animated.has(fig.slice(4))) {
+            item.axis=['时刻',0,12,0,.02,[]]
+            summaryRow.adjustable++
+          }
+          if (Object.keys(topic.moves).length) {
+            assert(item.axis)
+            for(const arr of Object.values(topic.moves)) {
+              assert(arr.length>=2 && arr.every(x=>x>=0 && x<=12 && Math.abs(x*50-Math.round(x*50))<1e-6))
+            }
+          }
+          continue
+        }
+        summaryRow.adjustable++
+        const d=modelFor(course,fig)
+        item.axis=[d.x,d.min,d.max,d.start,d.step,d.stops??d.marks??[],d.model,d.presets??[],d.atBuild??{}]
+        for (const [build,values] of Object.entries(topic.moves)) {
+          assert(+build>=Math.max(2,d.controlsFrom??0) && +build<=topic.builds.length)
+          assert(values.length>=2 && values.some(x=>x!==values[0]))
+        }
+        assert(d.draw || fig==='plot','Missing scene for '+fig)
+        const ticks=(d.max-d.min)/d.step
+        assert(d.start>=d.min && d.start<=d.max && ticks>0 && Math.abs(ticks-Math.round(ticks))<1e-6)
+        assert(d.x && d.model && (d.sceneOnly || d.y),'Missing label or axis')
+        for (const x of [...(d.stops||[]),d.start,d.min,d.max,...Object.values(topic.moves).flat(),
+          ...(d.pauseAt ?? []),...(d.presets ?? []).map(([v])=>v),...Object.values(d.atBuild ?? {})]) {
+          assert(x>=d.min && x<=d.max && Math.abs((x-d.min)/d.step-Math.round((x-d.min)/d.step))<1e-5,
+            'Inaccessible pause at '+x)
+          for(let s=1;s<=topic.stages.length;s++)if(d.draw) assert(d.draw(x,d,s),'Empty scene for '+fig)
+        }
+        if (d.reading) for(const n of [d.min,d.start,d.max]) for(let s=1;s<=topic.builds.length;s++)checkText(d.reading(n,s))
+        const points=d.discrete?ticks:Math.max(560,ticks)
+        for(let j=0;j<=points;j++) {
+          const x=+(d.min+(d.max-d.min)*j/points).toPrecision(12)
+          for(const f of [d.fn,d.compare].filter(Boolean)) assert(Number.isFinite(f(x)),'Invalid graph value at '+x)
+        }
+      }
+    }
+    assert(summaryRow.adjustable>0)
+    if(final){
+      assert(summaryRow.routeChecks>0,'No question on the short route')
+      assert(summaryRow.moves>0,'No stepped demonstration')
+    }
+    summary.push(summaryRow)
+  } catch(error){failures.push(current+': '+String(error).slice(0,390))}
+}
+for(const f of failures) console.error(f)
+if(failures.length) process.exitCode=1
+if(options.includes('--catalog')) {
+  // Index what is actually on the projector. Never insert the private
+  // speaking notes, the answer key or the student transcript into search.
+  const catalog=Object.fromEntries(summary.map(({course,title,route})=>[course,{
+    title,route,topics:books[course].map(p=>[p.title,p.text.join(' ')]),
+  }]))
+  catalog['kin5-3']={title:reference.title,route:gauss.flatMap((p,i)=>p.period?[i+1]:[]),
+    topics:gauss.map(p=>[p.title,''])}
+  console.log(JSON.stringify(catalog))
+}
+else if(options.includes('--guide')) {
+  // Instructor preparation index, separate from the student-facing directory.
+  // Include prompts, timings and figure stops, without answer keys.
+  const pageList=Object.fromEntries(summary.map(({course,title})=>[course,{
+    title,pages:books[course].map((p,i)=>({
+      title:p.title,slot:p.slot,cues:guides[course][i],moves:p.moves,axis:p.axis?.[0],
+      quiz:p.questions?.length || 0,figure:!!p.figure,
+    })),
+  }]))
+  if(!focus.length||focus.includes('kin5-3')) {
+    pageList['kin5-3']={title:reference.title,pages:gauss.map((p,i)=>{
+      const moves={}
+      for(const [k] of p.builds.entries()) {
+        const {enter}=motionFor(i+1,k+1)
+        if(enter) moves[k+1]=enter
+      }
+      return {title:p.title,slot:p.period,cues:p.builds.map(([,q])=>q),moves,
+        axis:motionFor(i+1,1).label,quiz:0,figure:true}
+    })}
+  }
+  console.log(JSON.stringify(pageList))
+}
+else if(options.includes('--book')) console.log(JSON.stringify(books))
+else if(options.includes('--json')) console.log(JSON.stringify(summary,null,2))
+else {
+  const total=k=>summary.reduce((s,d)=>s+d[k],0)
+  console.log(summary.length+' lectures checked · '+total('pages')+' pages · '+total('steps')+' steps · '+
+    total('figures')+' illustrated pages · '+total('adjustable')+' adjustable views · '+total('equations')+' display formulas · '+total('guide')+' guided prompts · '+total('moves')+' demonstrations · '+total('quiz')+' checks')
+}

@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 17px/1.7 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #182d48; background: #fff }
+button, select { color: #183e82; cursor: pointer; background: #f0f5fc; font: 560 15px/1.35 system-ui,sans-serif; padding: 10px 13px; border: 0; border-radius: 7px }
+button:hover, select:hover { background: #e0eafb }
+button:disabled { opacity: .42; cursor: default }
+header, footer, .where, .clock { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap }
+header, footer { position: sticky; z-index: 1; background: #fff; padding: 14px 5%; font-size: 16px }
+header { top: 0; border-bottom: 1px solid #d9e2ef }
+.clock output { margin-right: 5px; font: 630 22px/1.1 ui-monospace,monospace; font-variant-numeric: tabular-nums }
+section { margin: auto; padding: 26px 5% 40px; max-width: 810px; min-height: calc(100dvh - 147px) }
+h1 { font-size: clamp(24px,4.4vw,34px); line-height: 1.36; margin: 22px 0 12px }
+h2 { font-size: 16px; color: #08695f; margin: 27px 0 6px }
+p { margin: 0 }
+.now { font-size: 21px; font-weight: 600 }
+.where, footer { color: #4a6079; font-size: 15px }
+select { max-width: 72% }
+ol { border-left: 3px solid #b4cef3; padding: 4px 0 4px 15px; list-style: none }
+li { margin-bottom: 12px; display: flex; gap: 11px }
+li:last-child { margin-bottom: 0 }
+li span { font-weight: 660; color: #2452a9 }
+details { margin-top: 32px; border-top: 1px solid #d9e2ef; padding-top: 13px; font-size: 15px; color: #415c7a }
+details p { margin: 13px 0 }
+summary { cursor: pointer }
+footer { bottom: 0; border-top: 1px solid #d9e2ef }
+footer button { min-width: 92px; padding-block: 13px }
+footer button:last-child { background: #1d52c0; color: white }
+.remote {
+  padding: 12px 16px 10px;
+  border-radius: 12px;
+  background: #f2f7fc;
+  color: #193d76;
+  font-size: 16px;
+}
+.remote[inert] { opacity: .55 }
+.remote-title, .gt-plot-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.remote-title { justify-content: space-between; flex-wrap: wrap; gap: 0 8px }
+.remote-title span { font-variant-numeric: tabular-nums; white-space: nowrap }
+.remote-title b { margin-left: 12px; color: #006d60 }
+.gt-plot-controls { margin-top: 6px }
+.gt-plot-controls input { flex: 1; min-width: 0; height: 42px; cursor: ew-resize; accent-color: #1956bf; touch-action: none }
+.gt-plot-controls button {
+  display: grid; place-items: center; min-width: 42px; height: 42px; padding: 6px;
+  border-radius: 50%; background: #dde9fa;
+}
+.gt-plot-controls button:is(:hover,:focus-visible), .gt-plot-controls button[aria-pressed=true] { background: #2158bf; color: white }
+.gt-plot-controls .gt-plot-switch { border-radius: 8px; font: 600 20px Georgia,serif; background: #cfede8; color: #006d60 }
+.gt-plot-controls svg { width: 19px; height: 19px }
+.handout { display: none }
+@media(max-width:480px) { header strong { display:none } header,footer { padding: 10px 12px } .clock { width:100% } footer button { min-width: auto } footer span { font-size: 13px } }
+@media print {
+  header, section, footer { display: none }
+  .handout { display: block; font-size: 11pt; line-height: 1.6; color: #182641 }
+  article { break-inside: avoid }
+  article div { margin-block: 9pt }
+  h1 { font-size: 18pt }
+  h2 { font-size: 14pt; color: #204b9a; break-after: avoid }
+}

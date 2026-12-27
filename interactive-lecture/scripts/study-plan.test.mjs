@@ -64,13 +64,19 @@ test('128 classroom lessons and every reading page have a guide, exercise and so
     assert.ok(Number.isInteger(card.correct) && card.options[card.correct])
     complete(card.example,['problem','conclusion'])
     assert.ok(card.example.steps.length>=2 && card.example.steps.every(step=>step.trim()))
-    const lecture = json('weblec/'+id+'/weblec.json')
+    const edition = item.edition === 'live' ? 'live/' : ''
+    const lecture = json('weblec/'+id+'/'+edition+'weblec.json')
+    if (edition) {
+      assert.ok(existsSync(file('weblec/'+id+'/live/audio.mp3')),id)
+      assert.equal(item.seconds, Math.floor(lecture.duration))
+    }
     const cue = lecture.slides[card.page-1]
     assert.ok(cue?.duration>0.1,id)
     assert.equal(item.focusSeconds,Math.round(cue.duration),id)
     if (!lecture.slides.some(page=>page.interactions?.length)) added++
   }
-  assert.equal(added,80)
+  assert.deepEqual(Object.keys(plan.lessons).filter(id=>plan.lessons[id].edition==='live').sort(),['kin5-3','shm'])
+  assert.equal(added,79)
   assert.equal(bookPages.size,135)
   assert.deepEqual(bookPages,new Set(Object.values(reading).flatMap(ch=>ch.sections.map(s=>s.sec))))
 })

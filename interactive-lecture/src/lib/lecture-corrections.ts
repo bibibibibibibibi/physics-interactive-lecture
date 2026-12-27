@@ -44,5 +44,10 @@ export function lectureCorrection(courseId: string | null | undefined, t: number
   const replacement = subtitles?.find(s => s.textOnly && t >= s.start - 0.15 && t < s.end + 0.1)
   if (replacement) return replacement
   if (!courseId || !Object.prototype.hasOwnProperty.call(corrections, courseId)) return
-  return corrections[courseId].find(({ start, end }) => t >= start - 0.15 && t < end + 0.1)
+  const original = corrections[courseId].find(({ start, end }) => t >= start - 0.15 && t < end + 0.1)
+  // A re-recording may put an unrelated sentence inside an old mute interval.
+  // Keep the legacy fix only when its exact cue is in the active recording.
+  if (!original || !subtitles) return original
+  return subtitles.some(s => s.start === original.start && s.end === original.end && s.text === original.text)
+    ? original : undefined
 }

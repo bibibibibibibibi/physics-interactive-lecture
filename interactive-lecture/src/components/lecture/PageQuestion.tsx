@@ -9,10 +9,10 @@ import { Example } from './LecturePaper'
 import { ExplorationPlot } from './ExplorationPlot'
 import './page-question.css'
 
-interface Props { page: WebPage; courseId: string; onOpen?: () => void; onClose?: () => void }
+interface Props { page: WebPage; courseId: string; folio?: number; initial?: number; onOpen?: () => void; onClose?: () => void }
 
 /** A local, ungraded thinking break. Opening it never completes a timed quiz. */
-export function PageQuestion({ courseId, page, onOpen, onClose }: Props) {
+export function PageQuestion({ courseId, page, folio, initial, onOpen, onClose }: Props) {
   const title = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
@@ -20,29 +20,32 @@ export function PageQuestion({ courseId, page, onOpen, onClose }: Props) {
   const items = questions(courseId, page)
   const item = items[index] ?? items[0]
   const study = explorations[courseId]
-  const cover = page.heading === '封面'
-  const intro = !!study && !cover && page.id === 1
+  const opening = page.heading === '封面' && !!page.studyPrompts?.length
+  const cover = page.heading === '封面' && !opening
+  const intro = !!study && !cover && !page.studyPrompts?.length && page.id === 1
   // The three custom experiments use a different cover, but their worked
   // examples are provided by the same lesson cards.
-  const card = useLessonCard(cover ? courseId : '')
-  const [exploring, setExploring] = useState(intro)
+  const card = useLessonCard(cover || opening ? courseId : '')
+  const [mode, setMode] = useState<'question' | 'experiment' | 'example'>(intro ? 'experiment' : 'question')
   if (!item && !(cover && card)) return null
   function choose(i: number) { setIndex(i); setShow(0) }
   return <>
     <button className="paper-prompt-trigger" type="button" aria-label={cover ? '随堂例题' : intro ? '本节探究与思考' : '本页思考'} aria-haspopup="dialog"
-      onClick={() => { onOpen?.(); choose(0); setExploring(intro); ref.current?.showModal() }}>{cover ? '例题' : intro ? '探究' : '思考'}</button>
+      onClick={() => { onOpen?.(); choose(initial ?? 0); setMode(intro ? 'experiment' : 'question'); ref.current?.showModal() }}>{cover ? '例题' : intro ? '探究' : '思考'}</button>
     {createPortal(<dialog ref={ref} className="paper-prompt" aria-labelledby={title} onClose={onClose}
       onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
       <div className="prompt-top">
-        <span id={title}>第 {page.id} 页{'\u3000'}{cover ? '随堂例题' : page.heading}</span>
+        <span id={title}>第 {folio ?? page.id} 页{'\u3000'}{cover ? '随堂例题' : page.heading}</span>
         <button type="button" onClick={() => ref.current?.close()}>返回</button>
       </div>
       {cover && card ? <Example example={card.example} /> : <>
-        {study && <div className="prompt-modes">
-          <button type="button" aria-pressed={!exploring} onClick={()=>setExploring(false)}>本页思考</button>
-          <button type="button" aria-pressed={exploring} onClick={()=>setExploring(true)}>本节探究</button>
+        {(study || opening) && <div className="prompt-modes">
+          <button type="button" aria-pressed={mode==='question'} onClick={()=>setMode('question')}>本页思考</button>
+          {opening && card && <button type="button" aria-pressed={mode==='example'} onClick={()=>setMode('example')}>随堂例题</button>}
+          {study && <button type="button" aria-pressed={mode==='experiment'} onClick={()=>setMode('experiment')}>本节探究</button>}
         </div>}
-        {exploring && study ? <div className="prompt-lab">
+        {mode==='example' && card ? <Example example={card.example}/> :
+          mode==='experiment' && study ? <div className="prompt-lab">
           <div><h2>{study.question}</h2><p>{study.instruction}</p></div>
           <ExplorationPlot data={study}/>
         </div> : <>

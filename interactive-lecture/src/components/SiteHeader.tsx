@@ -18,6 +18,7 @@ interface SiteHeaderProps {
 }
 
 export default function SiteHeader({ nav, sticky = false, account, home = false, actions }: SiteHeaderProps) {
+  const standalone = document.documentElement.hasAttribute('data-native-offline')
   const brand = (
     <>
     {(home || sticky) && <svg className="site-orbit" aria-hidden="true" viewBox="0 0 44 44" fill="none">
@@ -33,7 +34,7 @@ export default function SiteHeader({ nav, sticky = false, account, home = false,
   )
   return (
     <>
-      <link rel="stylesheet" href="/assets/site-header.css" precedence="default" />
+      {!standalone && <link rel="stylesheet" href="/assets/site-header.css" precedence="default" />}
       <header className={sticky ? 'site-header site-header-sticky' : 'site-header'}>
         <div className="site-bar">
           {home ? <div className="site-brand">{brand}</div>
@@ -46,7 +47,7 @@ export default function SiteHeader({ nav, sticky = false, account, home = false,
             </nav>
           )}
           {actions}
-          <CourseAccount account={account} menu />
+          {!standalone && <CourseAccount account={account} menu />}
         </div>
       </header>
     </>

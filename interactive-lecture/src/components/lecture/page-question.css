@@ -37,7 +37,7 @@
 .prompt-content p { margin: 18px 0 0; font-size: clamp(17px, 1.8vw, 24px); }
 .prompt-content b { color: #08776d; }
 .studio-lesson .paper-prompt-trigger { font-size: 14px; padding: 6px 12px; }
-.prompt-modes { display: flex; gap: 8px; padding: 18px 0 8px; }
+.prompt-modes { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0 8px; }
 .prompt-modes button[aria-pressed=true] { color: #fff; background: #2359ca; }
 .paper-prompt:has(.prompt-lab) { width: min(calc(100% - 24px), 1100px); }
 .prompt-lab { margin-top: 16px; display: grid; align-items: center; gap: 4%; grid-template-columns: minmax(0,36fr) minmax(0,60fr); }
@@ -61,4 +61,12 @@
   .paper-prompt { --prompt-padding: 12px; max-height: calc(100dvh - 16px); }
   .paper-prompt .prompt-content { margin: 12px 0 16px; }
   .paper-prompt .prompt-modes { padding: 6px 0; }
+}
+
+@media (max-width: 540px) {
+  .paper-prompt .prompt-modes:has(button:nth-child(3)) button { padding-inline: 8px; }
+}
+@media (max-width: 380px) {
+  .paper-prompt .prompt-modes:has(button:nth-child(3)) { gap: 5px; }
+  .paper-prompt .prompt-modes:has(button:nth-child(3)) button { font-size: 14px; padding-inline: 6px; }
 }

@@ -1,4 +1,5 @@
 import { ArrowLeft, BookOpenText, ClipboardList, Clock3, Layers3, Presentation } from 'lucide-react'
+import { presenterLabel } from '@/lib/teaching-series'
 import SiteHeader, { type SiteNavItem } from '@/components/SiteHeader'
 import '@/chrome.css'
 import './lesson-studio.css'
@@ -10,19 +11,20 @@ interface PageChromeProps {
   back?: { href: string; label: string }
   textbookHref?: string
   slidesHref?: string
+  compact?: boolean
   nav?: SiteNavItem[]
   lessonId?: string | null
   context: { chapter: string; tone: LessonTone; minutes?: number; pages?: number }
   children: React.ReactNode
 }
 
-export default function PageChrome({ title, back, textbookHref, slidesHref, nav, lessonId, context, children }: PageChromeProps) {
+export default function PageChrome({ title, compact, back, textbookHref, slidesHref, nav, lessonId, context, children }: PageChromeProps) {
   const { chapter, tone, minutes, pages } = context
   return (
     <div className="chrome studio-lesson min-h-screen" data-lesson-tone={tone} data-lecture={!!(lessonId && textbookHref)}>
       <title>{`${title} · 物含妙理`}</title>
       <SiteHeader nav={nav} />
-      <header className="studio-lesson-masthead studio-lesson-wrap">
+      {compact ? <h1 className="sr-only">{title}</h1> : <header className="studio-lesson-masthead studio-lesson-wrap">
         <div className="studio-lesson-byline">
           <p className="studio-lesson-context">{chapter}</p>
           {(minutes != null || pages != null) && <ul className="studio-lesson-meta" aria-label="课时与页数">
@@ -34,10 +36,10 @@ export default function PageChrome({ title, back, textbookHref, slidesHref, nav,
         <nav className="studio-lesson-resources" aria-label="本节资源">
           {back && <a href={back.href}><ArrowLeft size={16} aria-hidden="true" />{back.label}</a>}
           {textbookHref && <a href={textbookHref}><BookOpenText size={16} aria-hidden="true" />课本内容</a>}
-          {slidesHref && <a href={slidesHref}><Presentation size={16} aria-hidden="true" />静态幻灯片</a>}
+          {slidesHref && <a href={slidesHref}><Presentation size={16} aria-hidden="true" />{presenterLabel(lessonId)}</a>}
           {lessonId && <a href={`/classroom/?lesson=${encodeURIComponent(lessonId)}`}><ClipboardList size={16} aria-hidden="true" />作业</a>}
         </nav>
-      </header>
+      </header>}
       {children}
     </div>
   )

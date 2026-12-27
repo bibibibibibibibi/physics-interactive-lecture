@@ -10,7 +10,7 @@
 
 按 [逐讲计划](interactive-lecture-upgrade.md) 核对学生课相应的物理状态和记号。投影由教师手动推进，图示按需可动，课件不含学生字幕或自动讲解。依次实看初始、每次揭示、图形极值和全部展开状态。现场投影和电脑预览分别记录。
 
-以下检查记录和本机链接对应 2026-12-27 的教师制作环境。不同版本的仓库可能缺少相应课件和验证脚本。检查实际入口前，先核对本机文件。
+以下全课程检查记录和本机链接对应 2026-12-27 的教师制作环境。本次仓库更新包含 [5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
 
 ## 上课前
 

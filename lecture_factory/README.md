@@ -6,13 +6,13 @@
 
 ### 先认清输入与成品
 
-`gauss/`、`harmonic/` 和 `teaching/` 均指制作机 [课堂组件目录](../interactive-lecture/src/components/lecture) 下的样板路径。`public/` 相对于 `interactive-lecture/`。若当前检出版本缺少样板源文件，先看 [图文版制作方案](../docs/大学物理交互课堂制作方案.pdf) 中的两讲示范。
+`gauss/`、`harmonic/` 和 `teaching/` 均指[课堂组件目录](../interactive-lecture/src/components/lecture)下的样板路径。`public/` 相对于 `interactive-lecture/`。两讲示范见[图文版制作方案](../docs/大学物理交互课堂制作方案.pdf)。
 
 | 要解决的问题 | 在哪里找 |
 | --- | --- |
 | 旧课说了什么，哪些资料还可用 | `courses_web/<id>/author.py`、`slides.json` 的 `pages`、原始图片、讲稿及 `page*.times.json`。和网页实际读取的 `weblec.json` 的 `slides`、音轨、补充问答及已有勘误并排核对。 |
-| 5-3 怎样逐步解释公式 | `gauss/` 中的 `Board.tsx`、`cards.txt`、`timeline.json`、`timing.ts` 与第 7 页专用 `scene.html`、`scene.js`。教师版在 `gauss/teaching/`。 |
-| 9-1 怎样改写成另一讲 | `harmonic/` 中的 `cards.txt`、`discussion.txt`、`art.tsx`、`scenes.tsx` 与 正式音轨及数据（`public/weblec/shm/live`）。`links.ts` 关联 教师课件（`teaching/lessons/09-oscillations.board`）。 |
+| 5-3 怎样逐步解释公式 | [gauss](../interactive-lecture/src/components/lecture/gauss) 中的 `Board.tsx`、`cards.txt`、`timeline.json`、`timing.ts` 与第 7 页专用 `scene.html`、`scene.js`。教师版在 [gauss/teaching](../interactive-lecture/src/components/lecture/gauss/teaching)。 |
+| 9-1 怎样改写成另一讲 | [harmonic](../interactive-lecture/src/components/lecture/harmonic) 中的 `cards.txt`、`discussion.txt`、`art.tsx`、`scenes.tsx` 与 [正式音轨及数据](../interactive-lecture/public/weblec/shm/live)。`links.ts` 关联 [教师课件](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。 |
 | 已有课件如何接到网页 | [网页课堂维护](../interactive-lecture/README.md#大学物理课件接入) 包含播放器分流、默认版本、进度、检查入口和回退方法。 |
 
 1. **建立内容对照。** 按概念列出出处、原推导、必要的图、课堂任务和已有更正。以 5-2 第 3 页为例，作者稿与旧播放稿对试探电荷极限的交代不同。按原理核实后再写新讲稿。教师课件、学生课堂和习题解析都应检查。已建课节不要重跑建课脚手架。

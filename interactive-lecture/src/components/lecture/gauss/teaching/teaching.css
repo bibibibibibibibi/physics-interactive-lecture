@@ -1,0 +1,304 @@
+/* All dimensions on the white sheet are 1920 x 1080 design units.
+   An equation occupies the same physical space before and after a reveal. */
+.gt-slide, .gt-experiment {
+  --gt-blue: #164ec1;
+  --gt-ink: #122946;
+  --gt-gray: #425b78;
+  --gt-green: #006e65;
+  --gt-rule: #c8d5e3;
+  background: white;
+  color: var(--gt-ink);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+.gt-slide {
+  position: absolute;
+  inset: 0;
+  padding: 0 100px 40px;
+  display: grid;
+  grid-template-rows: 164px minmax(0,1fr);
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  line-break: strict;
+}
+.gt-slide :where(h1,h2,p,figure,figcaption), .gt-experiment figure { margin: 0; padding: 0 }
+.gt-heading, .gt-chain, .gt-region, .gt-law-line {
+  display: flex;
+  align-items: center;
+}
+.gt-heading {
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 2px solid var(--gt-rule);
+}
+.gt-heading h1 {
+  font-weight: 720;
+  font-size: 67px;
+  letter-spacing: .01em;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+.gt-heading span {
+  font-size: 29px;
+  color: var(--gt-gray);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.gt-heading b { font-size: 34px; color: var(--gt-blue); font-variant-numeric: tabular-nums }
+.gt-slide h2 { color: var(--gt-green); font-size: 42px; line-height: 1.36; margin: 0 0 12px; font-weight: 670 }
+.gt-line { text-wrap: pretty }
+.gt-slide .gt-line + .gt-line { margin-top: 13px }
+.gt-line .katex { font-size: 1.09em }
+.gt-formula { font-size: 55px; color: var(--gt-ink); line-height: 1.2; min-width: 0 }
+.gt-formula[data-answer=true], .gt-emphasis { color: var(--gt-blue) }
+.gt-formula[data-small=true] { font-size: 49px }
+.gt-formula .katex { font-size: 1em }
+.gt-formula .katex-display { margin: 0; padding: 5px 0 }
+.gt-formula .katex-display > .katex { text-align: inherit; display: inline-block }
+.gt-work .gt-formula .katex-display { text-align: left }
+.gt-work > div > :is(.gt-line + .gt-formula,.gt-formula + .gt-line) { margin-top: 16px }
+.gt-reveal[aria-hidden=true] { visibility: hidden; pointer-events: none }
+.gt-slide .gt-content { position: relative; min-height: 0; min-width: 0 }
+.gt-spread, .gt-opening {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: 65px;
+  height: 100%;
+  align-items: center;
+  grid-template-rows: minmax(0,1fr);
+}
+.gt-left { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 86px }
+.gt-geometry { grid-template-columns: 1fr 1.04fr; gap: 62px }
+.gt-work {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  justify-content: center;
+  align-items: stretch;
+}
+.gt-work > * { flex: none }
+.gt-work .gt-chain { gap: 65px; margin-top: 13px }
+.gt-region { align-items: baseline; gap: 34px }
+.gt-region h2 { margin: 0 }
+.gt-region .gt-line { color: var(--gt-gray) }
+.gt-drawing {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  gap: 14px;
+  padding: 27px 0 31px;
+  align-items: center;
+  justify-content: center;
+}
+.gt-figure { width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: visible; display: block }
+.gt-drawing .gt-figure { flex: 1 1 0px }
+.gt-figure text {
+  paint-order: stroke fill;
+  stroke: white;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gt-figure .mv { font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic }
+.gt-figure .sv { font-weight: 550 }
+.gt-slide figcaption { text-align: center; font-size: 35px; color: var(--gt-gray); font-weight: 530; line-height: 1.38 }
+.gt-drawing :is(figcaption,.gt-reveal) { flex: none }
+.gt-positive { color: #ad3b20 }
+.gt-negative { color: var(--gt-blue) }
+
+.gt-slide[data-page="1"] {
+  grid-template-rows: minmax(0,1fr);
+  padding-bottom: 0;
+  background: linear-gradient(112deg,#fff 23%,#f5f9ff 94%);
+}
+.gt-opening { grid-template-columns: 1fr 1.04fr; gap: 15px }
+.gt-course { font-weight: 620; font-size: 38px; color: var(--gt-blue); letter-spacing: .07em }
+.gt-opening h1 { margin: 35px 0 60px; line-height: 1.2; font-size: 116px; letter-spacing: .015em; font-weight: 730 }
+.gt-opening .gt-line { font-size: 40px }
+.gt-opening .gt-drawing { padding: 110px 0 70px }
+.gt-opening figcaption { height: 85px; display: flex; align-items: center }
+.gt-geometry .gt-drawing { gap: 0; padding: 18px 0 12px }
+.gt-geometry .gt-drawing .gt-formula { font-size: 44px }
+.gt-general { gap: 6px; padding: 20px 0 35px }
+.gt-application { display: grid; height: 100%; grid-template-rows: auto minmax(0,1fr); padding-top: 36px }
+.gt-application > .gt-line, .gt-comparison > .gt-line { font-weight: 570 }
+.gt-application .gt-spread { grid-template-columns: minmax(0,1.48fr) minmax(0,1fr); gap: 48px }
+/* The two one-sided limits under the shell plot belong on one line. */
+.gt-slide[data-tall=false][data-page="10"] .gt-application .gt-spread {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+.gt-application .gt-work { gap: 45px }
+.gt-application .gt-work .gt-gauss-row { gap: 44px; margin-top: 0 }
+.gt-application .gt-gauss-row .gt-line + .gt-formula { margin: 0 }
+.gt-application .gt-drawing { gap: 0; padding: 26px 0 30px }
+.gt-comparison {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) 180px;
+  min-height: 0;
+  height: 100%;
+  padding-top: 27px;
+}
+.gt-cases { display: flex; min-height: 0; gap: 48px; align-items: stretch; justify-content: center }
+.gt-cases figure {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  min-width: 0;
+  min-height: 0;
+}
+.gt-cases figure .gt-figure { flex: 1 1 0px }
+.gt-cases figcaption { font-size: 39px }
+.gt-law-line { justify-content: center; gap: 64px; height: 100%; border-top: 1.8px solid var(--gt-rule) }
+.gt-law-line .gt-line { font-size: 37px }
+.gt-law-line .gt-formula { flex: none }
+.gt-symmetry .gt-cases { padding: 0 105px }
+.gt-slide[data-page="8"] .gt-work { gap: 53px }
+.gt-slide[data-page="14"] .gt-work { gap: 43px }
+.gt-slide[data-page="14"] h2 { font-size: 40px }
+.gt-slide[data-page="16"] .gt-chain { gap: 48px }
+.gt-slide[data-page="16"] .gt-heading h1 { font-size: 62px }
+.gt-slide[data-page="17"] .gt-work { gap: 39px }
+@media (prefers-reduced-motion: no-preference) {
+  .gt-reveal[aria-hidden=false] { animation: gt-write .17s ease-out }
+  @keyframes gt-write { from { opacity: 0 } to { opacity: 1 } }
+}
+
+/* In portrait the same proof and diagram stack. A marked-up projector sheet
+   retains its original aspect ratio so the ink always points to the same place. */
+.gt-slide[data-tall=true] {
+  grid-template-rows: 234px minmax(0,1fr);
+  padding-bottom: 46px;
+  font-size: 65px;
+  padding-inline: 84px;
+}
+.gt-slide[data-tall=true] .gt-heading h1 { font-size: 86px }
+.gt-slide[data-tall=true] .gt-heading span { font-size: 0 }
+.gt-slide[data-tall=true] .gt-heading b { font-size: 60px }
+.gt-slide[data-tall=true] h2 { font-size: 66px }
+.gt-slide[data-tall=true] :is(.gt-spread,.gt-opening) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0,1fr);
+  gap: 14px;
+  padding-top: 66px;
+}
+.gt-slide[data-tall=true] .gt-work { gap: 45px; grid-row: 1 }
+.gt-slide[data-tall=true] .gt-formula { font-size: 76px }
+.gt-slide[data-tall=true] .gt-formula[data-small=true] { font-size: 67px }
+.gt-slide[data-tall=true] .gt-opening h1 { font-size: 165px; line-height: 1.2 }
+.gt-slide[data-tall=true] :is(.gt-opening .gt-line,.gt-course) { font-size: 68px }
+.gt-slide[data-tall=true] .gt-application { padding-top: 49px }
+.gt-slide[data-tall=true] figcaption { font-size: 58px }
+.gt-slide[data-tall=true] .gt-comparison { grid-template-rows: auto minmax(0,1fr) 348px; gap: 40px; padding-top: 48px }
+.gt-slide[data-tall=true] .gt-cases { flex-direction: column; gap: 22px; padding: 0 }
+.gt-slide[data-tall=true] .gt-cases figure {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: end;
+  gap: 28px;
+  min-height: 0;
+  padding: 0;
+}
+.gt-slide[data-tall=true] .gt-cases .gt-figure { grid-row: 1/-1; min-height: 0 }
+.gt-slide[data-tall=true] .gt-cases .gt-reveal { align-self: start; text-align: center }
+.gt-slide[data-tall=true] .gt-law-line { flex-direction: column; gap: 18px }
+.gt-slide[data-tall=true] .gt-law-line .gt-line { font-size: 59px }
+.gt-slide[data-tall=true] .gt-geometry .gt-drawing { padding: 0 0 20px }
+.gt-slide[data-tall=true][data-page="1"] { grid-template-rows: minmax(0,1fr) }
+.gt-slide[data-tall=true][data-page="1"] .gt-opening { padding-top: 140px }
+.gt-slide[data-tall=true][data-page="16"] .gt-heading h1 { font-size: 77px }
+.gt-slide[data-tall=true][data-page="16"] .gt-formula[data-small=true] { font-size: 65px }
+
+/* An optional larger workspace for comparing the same diagram and its graph. */
+dialog.gt-experiment {
+  margin: auto;
+  width: min(1300px,96vw);
+  height: min(960px,95dvh);
+  padding: clamp(12px,2vw,34px) clamp(14px,3vw,55px);
+  border: 1px solid var(--gt-rule);
+  border-radius: 16px;
+  font-size: clamp(16px,2.25vmin,27px);
+  line-height: 1.4;
+  font-weight: 520;
+}
+dialog.gt-experiment[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .55em }
+dialog.gt-experiment::backdrop { background: #081832b0 }
+.gt-experiment header, .gt-lab-art, .gt-presets, .gt-lab-values, .gt-lab-controls label {
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  justify-content: space-between;
+}
+.gt-experiment h2 { font-weight: 670; font-size: 1.25em }
+.gt-experiment button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  color: var(--gt-blue);
+  min-height: 42px;
+  padding: .24em .75em;
+  background: #f0f4fc;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: .94em;
+  cursor: pointer;
+}
+.gt-experiment button:hover { background: #e2ecff }
+.gt-experiment button[aria-pressed=true], .gt-lab-values button { background: #164ec1; color: white }
+.gt-lab-values button:hover { background: #103780 }
+.gt-lab-art { min-height: 0; justify-content: center; touch-action: none; user-select: none; cursor: grab }
+.gt-lab-art:active { cursor: grabbing }
+.gt-lab-art .gt-figure { min-width: 0; max-width: 95% }
+.gt-lab-controls { display: grid; gap: .36em; margin: auto; width: min(100%,1040px) }
+.gt-lab-controls p { color: var(--gt-gray); font-size: .88em }
+.gt-lab-controls label { margin-top: .16em }
+.gt-lab-controls input { touch-action: none; flex: 1; min-width: 0; height: 38px; accent-color: var(--gt-blue); cursor: pointer }
+.gt-lab-controls output { min-width: 4.2em; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums }
+.gt-lab-values { color: var(--gt-green); font-variant-numeric: tabular-nums; border-top: 1px solid var(--gt-rule); padding-top: .42em }
+.gt-lab-values button { flex: none }
+.gt-presets { justify-content: center; flex-wrap: wrap; gap: .5em }
+.gt-presets span { margin-left: .55em }
+.presenter[data-teaching] .presenter-nav { gap: clamp(8px,1.7vw,40px) }
+.presenter[data-teaching] .gt-route { font-weight: 600; color: var(--blue) }
+.presenter[data-teaching] .gt-alert { position: fixed; top: 60px; right: 10px; background: white; color: var(--blue) }
+@media (max-width: 1050px) {
+  .presenter[data-teaching] .presenter-wide { display: none }
+  .presenter[data-teaching] .presenter-title { font-size: 0; padding: 0; border: none }
+}
+@media (max-width: 705px) {
+  .presenter[data-teaching] .presenter-head :is(.presenter-account,a[href*="/classroom/"]) { display: none }
+  .presenter[data-teaching] .presenter-head { gap: 2px; justify-content: space-between }
+  .presenter[data-teaching] .presenter-title { display: none }
+  .presenter[data-teaching] .presenter-nav, .presenter[data-teaching] .presenter-nav > div { gap: 4px }
+  .presenter[data-teaching] .presenter-nav :is(button,.presenter-jump) { padding-inline: 4px; gap: 2px }
+  .presenter[data-teaching] .presenter-head .presenter-back { font-size: 0; gap: 0 }
+  .presenter[data-teaching] .presenter-steps > span { min-width: 4.2em }
+}
+@media (max-width: 510px) {
+  .presenter[data-teaching] .presenter-nav { justify-content: space-evenly; width: 100% }
+  .presenter[data-teaching] .presenter-nav .gt-route { min-width: 5.2em }
+  .presenter[data-teaching] .presenter-head :is(button,a) { padding-inline: 4px; min-width: 32px }
+  .presenter[data-teaching] .presenter-steps .presenter-wide { display: inline }
+  .presenter[data-teaching] .presenter-steps { justify-content: center; gap: 12px }
+  dialog.gt-experiment { padding: 12px; width: 100%; height: 96dvh; font-size: 15px }
+  .gt-experiment button { padding-inline: .54em }
+  .gt-experiment header button { font-size: .9em }
+  .gt-experiment h2 { font-size: 1.1em }
+  .gt-presets { gap: .28em }
+  .gt-lab-art:has(svg + svg) { flex-direction: column }
+}
+@media (max-height: 510px) and (min-width: 511px) {
+  dialog.gt-experiment[open] { grid-template-columns: 1fr .93fr; grid-template-rows: auto 1fr; font-size: 15px; gap: .35em; padding: 10px 15px; width: 100% }
+  .gt-experiment header { grid-column: 1/-1 }
+  .gt-lab-art { height: 100% }
+  .gt-experiment button { min-height: 34px; padding: .2em .56em }
+}

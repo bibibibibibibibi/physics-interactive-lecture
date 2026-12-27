@@ -6,12 +6,14 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
-const origin = 'http://127.0.0.1:8787'
+const origin = process.env.LECTURE_ORIGIN || 'http://127.0.0.1:8787'
 const read = file => JSON.parse(readFileSync(new URL('../public/' + file, import.meta.url)))
-const deck = read('weblec/kin1-1/weblec.json')
+const { lessons } = read('learn/study-plan.json')
+const track = id => read('weblec/' + id + (lessons[id]?.edition === 'live' ? '/live' : '') + '/weblec.json')
+const deck = track('kin1-1')
 const index = deck.slides.findIndex(page => page.interactions?.some(q => q.q.includes('抛射角使射程最大')))
 const question = deck.slides[index].interactions.find(q => q.q.includes('抛射角使射程最大'))
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+const browser = await chromium.launch({ executablePath: process.env.LECTURE_BROWSER_EXECUTABLE || process.env.CHROMIUM_PATH || undefined })
 const errors = []
 
 // locator.click() scrolls controls into view, masking clipped quiz actions.
@@ -37,9 +39,9 @@ async function createPage(width, height, touch) {
     if (url.origin !== origin || !['GET', 'HEAD'].includes(route.request().method())) return route.abort()
     if (url.pathname.startsWith('/api/')) return route.fulfill({json: {user: null}})
     const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1)
-    if (process.env.LECTURE_BUILD && /^weblec\/[\w-]+\/weblec\.json$/.test(file))
+    if (process.env.LECTURE_BUILD && /^weblec\/[\w-]+\/(?:live\/)?weblec\.json$/.test(file))
       return route.fulfill({path: fileURLToPath(new URL('../public/' + file, import.meta.url))})
-    if (process.env.LECTURE_BUILD && /^(index\.html|assets\/(?:chrome|main)-[\w-]+\.(?:css|js))$/.test(file))
+    if (process.env.LECTURE_BUILD && /^(?:index\.html|slides\.html|assets\/[\w-]+-[\w-]{8}\.(?:css|js))$/.test(file))
       return route.fulfill({path: join(process.env.LECTURE_BUILD, file)})
     return route.continue()
   })
@@ -138,6 +140,49 @@ async function testSlowSeek() {
   }
 }
 
+// Enter a passage after an unanswered question, switch to the teacher view
+// and back, then rewind. The question must still be available when replayed.
+async function checkPassageReturn(id, touch) {
+  const page = await createPage(touch ? 390 : 1366, touch ? 844 : 768, touch)
+  const { slides } = track(id)
+  const card = read('learn/lesson-cards.json')[id]
+  const slide = slides[card.page - 1]
+  const cue = slide.interactions?.[0]?.t ?? slide.t_start + .1
+  const at = cue + 1
+  const panel = page.locator('.quiz-card')
+  const ready = () => page.waitForFunction(t => {
+    const a = document.querySelector('audio')
+    return a?.readyState >= 2 && !a.seeking && Math.abs(a.currentTime - t) < .1
+  }, at)
+  try {
+    await page.goto(origin + '/?course=' + id + '&derive=' + slide.id + '&at=' + at)
+    await ready()
+    assert.equal(await panel.count(), 0, id + ' passage is obscured by an earlier question')
+    const use = locator => touch ? locator.tap() : locator.click()
+    await use(page.locator('.live-head a[href*="slides.html"]'))
+    await page.locator('.gt-slide, .ct-slide').waitFor()
+    assert.equal(await page.locator('audio, .hs-caption, .live-subtitle').count(), 0)
+    await use(page.locator('a.presenter-back'))
+    await ready()
+    assert.equal(await panel.count(), 0, id + ' return from teaching view')
+    await page.locator('audio').evaluate((a, t) => { a.currentTime = t - .8 }, cue)
+    await page.waitForFunction(t => document.querySelector('audio').currentTime < t - .3, cue)
+    await page.locator('audio').evaluate(a => a.play())
+    await panel.waitFor()
+    assert.ok(await page.locator('audio').evaluate(a => a.paused))
+    await press(page, panel.locator('[data-quiz-option]').first(), touch)
+    await press(page, panel.locator('.quiz-next'), touch)
+    await panel.waitFor({state:'detached'})
+    await page.waitForFunction(t => {
+      const a = document.querySelector('audio')
+      return !a.paused && a.currentTime > t + .2
+    }, cue)
+    console.log(id, touch ? 'touch' : 'mouse', 'passage, teaching view, rewind and continue passed')
+  } finally {
+    await page.close()
+  }
+}
+
 // Exercise a paused seek, an intentionally wrong selection, and a real page
 // turn after every prompt. These checks also cover the second prompt on sp7/21.
 async function testAll() {
@@ -150,7 +195,7 @@ async function testAll() {
     const panel = page.locator('.quiz-card')
     const next = panel.locator('.quiz-next')
     for (const id of list) {
-      const {slides} = read('weblec/' + id + '/weblec.json')
+      const {slides} = track(id)
       const cues = slides.flatMap((s, i) => (s.interactions ?? []).map(q => ({...q, i})))
       const c = cards[id]
       if (!cues.length && c) cues.push({ i:c.page-1, t:slides[c.page-1].t_start + .1, options:c.options, answer:c.correct })
@@ -211,6 +256,10 @@ try {
   await test(1120, 620, 'keyboard', true)
   await test(1120, 620, 'skip')
   await testSlowSeek()
+  for (const id of ['kin5-3', 'shm']) {
+    await checkPassageReturn(id, false)
+    await checkPassageReturn(id, true)
+  }
   await testAll()
   assert.deepEqual(errors, [])
 } finally {

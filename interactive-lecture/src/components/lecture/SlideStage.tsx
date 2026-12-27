@@ -17,9 +17,12 @@ import type { PageTheme } from '@/lib/theme'
 import type { Bullet, LaserTarget, Pose, Slide } from '@/lib/lecture'
 import type { WebElement, WebLec, WebPage } from '@/lib/weblec'
 import { COURSE_BASE, COURSE_ID } from '@/lib/course'
+import { playbackBase, type GaussBoard, type Probe } from './harmonic/preview'
 import { lectureCorrection } from '@/lib/lecture-corrections'
 
 interface Props {
+  gauss?: GaussBoard
+  askCaption?: () => void
   mediaRef: RefObject<HTMLAudioElement | null>
   /** Quiz cards lock playback and navigation until the learner continues. */
   playbackLocked?: boolean
@@ -189,10 +192,13 @@ export const Element = memo(function SlideElement({ el, t, iframeRef, onIframeLo
       </div>
     )
   }
+  // A soft break is a line-width estimate for portable WebLec readers.
+  // Balance the whole paragraph once, using the actual projector font.
+  const paragraphs = el.softWrap && el.paras ? [el.paras.flat()] : el.paras
   const inner = el.tex != null
     ? <span className="paper-equation" data-tone={tones[el.color ?? ""]} style={{ fontSize: el.size, color: el.color }}
         dangerouslySetInnerHTML={{ __html: katex.renderToString(el.tex, { throwOnError: false, displayMode: true }) }} />
-    : (el.paras ?? []).map((p, pi) => (
+    : (paragraphs ?? []).map((p, pi) => (
         <div key={pi} style={{ textAlign: el.align === 'center' ? 'center' : 'left', width: '100%' }}>
           {p.map((r, ri) => (
             <span key={ri} className="paper-run" data-tone={tones[r.color ?? "#111"]} style={{
@@ -224,7 +230,7 @@ export const Element = memo(function SlideElement({ el, t, iframeRef, onIframeLo
 export default function SlideStage({
   mediaRef, weblec, curPage, t, onTimeUpdate, laserTarget, underlines, onOpenBullet, nextQuestion,
   rate, onRateChange, shownPose, character, characterName, charactersSwitchable, onSwitchCharacter,
-  onToggleNav, playbackLocked = false,
+  onToggleNav, playbackLocked = false, gauss, askCaption,
 }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
@@ -234,11 +240,35 @@ export default function SlideStage({
   const [audioFailed, setAudioFailed] = useState(false)
   const retryAt = useRef<number | null>(null)
   const [scale, setScale] = useState(0.5)
+  const mountBoard = useCallback((box: HTMLDivElement | null) => {
+    innerRef.current = box
+    if (box) setScale(box.getBoundingClientRect().width / VIDEO_W)
+  }, [])
   const [narrowCaption, setNarrowCaption] = useState(() => window.innerWidth < 900)
   const modern = isLectureCourse(COURSE_ID)
-  const cover = modern && curPage?.heading === '封面' && weblec?.slides[0] === curPage
+  const cover = !gauss && modern && curPage?.heading === '封面' && weblec?.slides[0] === curPage
   const [teacher, setTeacher] = useState(false)
-  const [caption, setCaption] = useState(false)
+  const [caption, setCaption] = useState(!!gauss)
+  const [probe, setProbe] = useState<Probe | null>(null)
+  const manual = probe && probe.index + 1 === curPage?.id && !playing ? probe : null
+  function changeProbe(next: Probe | null) {
+    if (playbackLocked) return
+    mediaRef.current?.pause()
+    setPlaying(false)
+    setProbe(next)
+  }
+
+  useEffect(() => {
+    if (!gauss) return
+    const audio = mediaRef.current
+    const restore = () => setProbe(null)
+    audio?.addEventListener('seeking', restore)
+    audio?.addEventListener('play', restore)
+    return () => {
+      audio?.removeEventListener('seeking', restore)
+      audio?.removeEventListener('play', restore)
+    }
+  }, [gauss, mediaRef])
   // A landscape phone can also have a narrow slide after allocating space
   // for captions. Only stack the opening experiment in portrait projection.
   const portraitPhone = useMemo(() => window.matchMedia('(max-width: 650px) and (orientation: portrait)'), [])
@@ -248,9 +278,21 @@ export default function SlideStage({
     portraitPhone.addEventListener('change', update)
     return () => portraitPhone.removeEventListener('change', update)
   }, [portraitPhone])
-  const tallCover = cover && (fs ? portrait : scale < .34)
+  const tallCover = gauss ? portrait : cover && (fs ? portrait : scale < .34)
+  const [screenHeight, setScreenHeight] = useState(() => window.innerHeight)
+  useEffect(() => {
+    if (!gauss) return
+    const sync = () => setScreenHeight(window.innerHeight)
+    window.addEventListener('resize', sync)
+    return () => window.removeEventListener('resize', sync)
+  }, [gauss])
+  // Reserve space for the two navigation rows, transport and step controls.
+  // Match the compact transport breakpoints in gauss/layout.css.
+  const toolbarHeight = screenHeight <= 610 && window.innerWidth <= 350 ? 194 : screenHeight <= 760 ? 218 : 262
+  const tallHeight = !gauss ? 2880 : fs ? gauss.sheetHeight :
+    Math.min(gauss.sheetHeight, Math.max(VIDEO_W * 1.165, (screenHeight - toolbarHeight) / scale))
   const correction = lectureCorrection(COURSE_ID, t, weblec?.subtitles)
-  const showProjectedSubtitles = fs && ((modern && caption) || !!weblec?.projectedSubtitles || !!correction)
+  const showProjectedSubtitles = !gauss && fs && ((modern && caption) || !!weblec?.projectedSubtitles || !!correction)
   // The older demo player uses a fixed footer. The course player allocates
   // its available space in CSS, including captions that wrap to extra lines.
   const fullscreenFooterHeight = 64 + (showProjectedSubtitles ? narrowCaption ? 112 : 76 : 0)
@@ -445,7 +487,7 @@ export default function SlideStage({
   }
 
   const th = resolveTheme(weblec?.theme)
-  const { proof, items } = useComposition(Element, curPage, modern, th)
+  const { proof, items } = useComposition(Element, curPage, modern && !gauss, th)
 
   /** 文本/公式实测内容宽度（设计坐标）：热区/红线/激光按真实内容画，
       忽略 author 里拍的宽盒子；box/图/表保持声明尺寸（边框本身就是视觉边界） */
@@ -492,6 +534,7 @@ export default function SlideStage({
     if (playbackLocked) return
     const a = mediaRef.current
     if (!a) return
+    if (gauss) setProbe(null)
     a.currentTime = time
     onTimeUpdate(time)
     if (autoplay && a.paused) void a.play().catch(() => {})
@@ -500,7 +543,8 @@ export default function SlideStage({
     const p = pages[pageIdx + d]
     if (p) seekTo(p.t_start + 0.01, playing)
   }
-  const stops = useMemo(() => modern && curPage ? stepStops(curPage, pageIdx) : [], [modern, curPage, pageIdx])
+  const stops = useMemo(() => gauss ? gauss.stopsFor(pageIdx)
+    : modern && curPage ? stepStops(curPage, pageIdx) : [], [gauss, modern, curPage, pageIdx])
   const previousStep = stops.filter(s => s <= t + .05).at(-2)
   const nextStep = nextLectureStop(stops, t, pages[pageIdx + 1]?.t_start, nextQuestion)
 
@@ -511,7 +555,7 @@ export default function SlideStage({
       if (playbackLocked) return
       mediaRef.current?.pause()
       const target = d > 0 ? nextStep
-        : previousStep ?? (pageIdx > 0 ? stepStops(pages[pageIdx - 1], pageIdx - 1).at(-1) : undefined)
+        : previousStep ?? (pageIdx > 0 ? (gauss?.stopsFor(pageIdx - 1) ?? stepStops(pages[pageIdx - 1], pageIdx - 1)).at(-1) : undefined)
       if (target != null) seekTo(target + .01)
       return
     }
@@ -542,6 +586,7 @@ export default function SlideStage({
     if (playbackLocked) return
     const a = mediaRef.current
     if (!a) return
+    if (gauss && a.ended) { seekTo(0, true); return }
     if (audioFailed) retryAudio()
     else if (a.paused) void a.play().catch(() => {})
     else a.pause()
@@ -650,7 +695,7 @@ export default function SlideStage({
       `}</style>
       {!fs && !modern && playerControls}
       <div className={modern && fs ? 'lecture-projection-room' : 'contents'} data-tall={tallCover || undefined}>
-      <div ref={innerRef} className="group relative"
+      <div ref={gauss ? mountBoard : innerRef} className="group relative" data-practice={manual ? true : undefined}
         onMouseMove={pokeFsBtn} onMouseEnter={pokeFsBtn} onTouchStart={pokeFsBtn}
         style={fs && !modern ? { width: fullscreenStageWidth } : undefined}>
         <div className={`relative w-full aspect-video overflow-hidden ${fs ? '' : 'lesson-stage-viewport rounded-xl shadow-2xl'}`}
@@ -661,8 +706,8 @@ export default function SlideStage({
               target.closest('.paper-feature button') && (e.key === ' ' || e.key === 'Enter'))
               mediaRef.current?.pause()
           } : undefined}
-          style={{ aspectRatio: tallCover ? '1920 / 2880' : undefined, background: th.background, transition: 'background .6s ease' }}>
-          <audio ref={mediaRef} src={`${COURSE_BASE}audio.mp3${weblec?.build_ts ? `?v=${weblec.build_ts}` : ''}`} preload="auto"
+          style={{ aspectRatio: tallCover ? '1920 / ' + tallHeight : undefined, background: th.background, transition: 'background .6s ease' }}>
+          <audio ref={mediaRef} src={window.__WEBLEC_MEDIA__?.['audio.mp3'] ?? `${playbackBase}audio.mp3${weblec?.build_ts ? `?v=${weblec.build_ts}` : ''}`} preload="auto"
             onError={() => {
               retryAt.current = null
               setPlaying(false)
@@ -684,10 +729,15 @@ export default function SlideStage({
             }} onPause={() => setPlaying(false)} />
           {/* 1920×1080 设计坐标舞台 */}
           <div className={modern ? (tallCover ? 'lecture-paper paper-tall' : 'lecture-paper') : undefined} style={{
-            position: 'absolute', width: VIDEO_W, height: tallCover ? 2880 : VIDEO_H,
+            position: 'absolute', width: VIDEO_W, height: tallCover ? tallHeight : VIDEO_H,
             transform: `scale(${scale})` + zoom.transform, transformOrigin: 'top left',
             color: '#111',
           }}>
+            {gauss ? <gauss.LiveBoard pageIndex={pageIdx} time={t} show={caption} manual={manual} projecting={fs}
+              adjust={fs || playbackLocked ? undefined : changeProbe} ask={() => {
+              leaveFallbackFullscreen()
+              askCaption?.()
+            }} /> : <>
             {modern && weblec
               ? <LecturePaper courseId={COURSE_ID ?? ''} lecture={weblec} index={pageIdx} />
               : <>
@@ -839,6 +889,7 @@ export default function SlideStage({
             })}
             </>}
             {proof}
+            </>}
           </div>
 
           {zoom.layer}
@@ -858,7 +909,8 @@ export default function SlideStage({
           title={fs ? '退出全屏（F）' : '全屏（F），含讲师与标注'}>
           {fs ? '⤡' : '⛶'}
         </button></>}
-        {(!modern || (teacher && !cover)) && weblec?.showTeacher !== false && <Teacher
+        {/* Reset the dragged teacher position when switching coordinate systems. */}
+        {(!modern || (teacher && !cover)) && weblec?.showTeacher !== false && <Teacher key={fs ? 'fullscreen' : 'inline'}
           character={character} characterName={characterName}
           switchable={charactersSwitchable} onSwitch={onSwitchCharacter}
           shownPose={shownPose} laserTarget={laserTarget} stageRef={innerRef} fs={fs}
@@ -878,7 +930,7 @@ export default function SlideStage({
         </div>
       )}
 
-      {(fs || modern) && playerControls}
+      {(fs || (modern && !manual)) && playerControls}
       {audioFailed && <div role="status" className="lecture-audio-error">
         <span>音频加载失败，仍可手动翻页。</span>
         <button type="button" disabled={playbackLocked} onClick={retryAudio}>重试音频</button>
@@ -887,8 +939,10 @@ export default function SlideStage({
         disabled={playbackLocked} onClick={expandExperiment}>放大实验</button>}
       {/* Keep the scrubber stationary when a text-only correction begins or ends. */}
       {!fs && correction && <p role="status" className="lesson-correction">本句以文字讲解 {correction.text}</p>}
-      {!fs && modern && caption && !correction && <p className="transport-caption">{projectedSubtitle?.text}</p>}
-      {modern && !fs && !cover && curPage && <SlideReading key={curPage.id} page={curPage} step={curStep} />}
+      {!gauss && !fs && modern && caption && !correction && <p className="transport-caption">{projectedSubtitle?.text}</p>}
+      {gauss && !fs && <gauss.Sections index={pageIdx} time={t} locked={playbackLocked}
+        manual={manual} change={changeProbe} seek={time => seekTo(time, playing)} />}
+      {!gauss && modern && !fs && !cover && curPage && <SlideReading key={curPage.id} page={curPage} step={curStep} />}
     </div>
   )
 }

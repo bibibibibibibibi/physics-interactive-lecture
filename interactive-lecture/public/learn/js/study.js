@@ -113,6 +113,9 @@ function lessonPage(ctx, plan, meetings, id, m, card, reasoning) {
   const nextId = nextLesson || next?.lessonIds.find(k=>Object.hasOwn(plan.lessons,k));
   document.title = lesson.title+' · 学习导引 · 物含妙理';
   const missed = params.has('meeting') && (!m || keyOf(m)!==params.get('week')+'-'+params.get('meeting'));
+  const length = lesson.edition === 'live'
+    ? Math.floor(lesson.seconds/60)+' 分 '+String(lesson.seconds%60).padStart(2,'0')+' 秒'
+    : Math.ceil(lesson.seconds/60)+' 分钟';
   const book = withStudy(lesson.book,ctx,id,m);
   const available = [...(ctx.data?.startableSections ?? []),...(ctx.data?.topics ?? [])].some(t=>t.section===lesson.sec);
   const graded = !id.startsWith('book-');
@@ -134,7 +137,7 @@ function lessonPage(ctx, plan, meetings, id, m, card, reasoning) {
         otherSlots.map(slot=>link(label(slot)+' · '+slot.title,studyURL(ctx,id,slot)))))),
     block('layout',
       e('aside',{id:'resources'},title('学习资料'),buttons(
-        card && solid('交互课堂 · '+Math.ceil(lesson.seconds/60)+' 分钟',withStudy('/?course='+encodeURIComponent(id)+'&resume=1',ctx,id,m)),
+        card && solid('交互课堂 · '+length,withStudy('/?course='+encodeURIComponent(id)+'&resume=1',ctx,id,m)),
         action('教材 §'+lesson.sec,book)),
         e('nav',{'aria-label':'本节内容'},anchors.map(([show,key,name])=>show ? link(name,'#'+key) : null)),
         ctx.user && link(ctx.teacher?'管理课表':'我的作业',classURL(ctx,{view:ctx.teacher?'semester':'assignments',...(m && ctx.teacher && {week:m.week})}))),

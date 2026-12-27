@@ -8,6 +8,8 @@ export interface WebElement {
   x: number; y: number; w: number; h?: number
   paperHeading?: boolean
   paras?: WebRun[][]
+  /** Lines split to fit the projector are one paragraph when reflowed. */
+  softWrap?: boolean
   align?: 'left' | 'center'
   valign?: 'top' | 'center'
   tex?: string
@@ -65,7 +67,15 @@ export interface WebQuiz {
   plannedSeconds?: number
 }
 
+export interface StudyPrompt {
+  question: string
+  hint?: string
+  answer: string
+  /** Passage start in seconds, or reveal number in an untimed teaching edition. */
+  start?: number
+}
 export interface WebPage extends Omit<Slide, 'bullets'> {
+  studyPrompts?: StudyPrompt[]
   elements: WebElement[]
   bullets: WebBullet[]
   /** 步进揭示的绝对时刻（秒），键为步号 */

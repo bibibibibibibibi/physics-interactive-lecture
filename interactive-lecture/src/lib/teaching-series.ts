@@ -89,6 +89,10 @@ export function seriesHref(id: string) {
   return '/?menu=' + encodeURIComponent(id)
 }
 
+export function presenterLabel(id?: string | null) {
+  return id === 'kin5-3' || id === 'shm' ? '授课幻灯片' : '静态幻灯片'
+}
+
 export function menuNav(current: string) {
   if (current === 'physics') return []
   return teachingSeries.map(series => ({

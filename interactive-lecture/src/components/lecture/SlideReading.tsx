@@ -14,8 +14,9 @@ function ReadingLine({ el }: { el: WebElement }) {
     )}</tbody></table>
   </div>
   if (el.tex) return <div className="reading-math" tabIndex={0}>{math('$' + el.tex + '$')}</div>
+  const paragraphs = el.softWrap && el.paras ? [el.paras.flat()] : el.paras
   return <div className={el.type === 'box' ? 'reading-point' : undefined}>
-    {el.paras?.map((runs, i) => <p key={i}>
+    {paragraphs?.map((runs, i) => <p key={i}>
       {runs.map((run, j) => <span key={j} style={{ fontWeight: run.b ? 650 : undefined }}>{math(run.t)}</span>)}
     </p>)}
   </div>
