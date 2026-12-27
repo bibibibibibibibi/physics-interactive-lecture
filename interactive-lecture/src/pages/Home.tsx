@@ -450,13 +450,22 @@ function Lecture() {
     mediaRef.current.pause()
   }, [prompt])
 
+  // WebKit may report the earlier seek target again just after pause.
+  // Freeze both the prompt and the underlying slide until the student leaves it.
+  const syncPlayback = useCallback((time: number) => {
+    if (!prompt) setT(time)
+  }, [prompt, setT])
+
   /** 作答完成：记为已答、关掉答题卡、恢复播放 */
   function finishQuiz() {
     if (!activeQuiz) return
     const completed = Object.fromEntries(due.map(q => [`${activeQuiz.pageId}:${q.t}`, true]))
     setAnsweredQuiz(prev => ({ ...prev, ...completed }))
-    // “继续课堂” explicitly starts the lecture even when a paused seek opened the question.
-    void mediaRef.current?.play().catch(() => {})
+    const audio = mediaRef.current
+    if (!audio) return
+    if (!audio.error && audio.currentTime < activeQuiz.quiz.t) audio.currentTime = t
+    // Keep play in the button's user gesture, including after a paused seek.
+    void audio.play().catch(() => {})
   }
 
   /** 提问上下文：要点或字幕句，都归一到当前页 */
@@ -725,7 +734,7 @@ function Lecture() {
             weblec={weblec}
             curPage={curPage}
             t={t}
-            onTimeUpdate={setT}
+            onTimeUpdate={syncPlayback}
             laserTarget={laserTarget}
             underlines={underlines}
             onOpenBullet={openBullet}

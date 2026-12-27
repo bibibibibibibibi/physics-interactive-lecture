@@ -10,10 +10,11 @@
 
 ### 找到当前实际加载的版本
 
-第一章、5-3 和 9-1 已从正常课程入口加载新版。`gauss/`、`harmonic/`、`teaching/` 均位于 [课堂组件目录](src/components/lecture)。5-3 与 9-1 的图示、推导和段落时刻见 [制作方案](../docs/大学物理交互课堂制作方案.pdf)。
+第一章、第二章、5-3 和 9-1 已从正常课程入口加载新版。`gauss/`、`harmonic/`、`teaching/` 均位于 [课堂组件目录](src/components/lecture)。5-3 与 9-1 的图示、推导和段落时刻见 [制作方案](../docs/大学物理交互课堂制作方案.pdf)。
 
 - [5-3 分流](src/components/lecture/gauss/load.ts) 与 [分段讲解的加载逻辑](src/components/lecture/harmonic/preview.ts) 决定普通网站用哪套音轨和画面。新版学生数据在 `public/weblec/<id>/live/`。上级目录的历史资料仍可能被教师课件和导出使用。只放入一个新目录不会让播放器自动切换。
-- [5-3 时间换算](src/components/lecture/gauss/timing.ts) 把页内偏移加上该页起点。第一章和 9-1 的 `studio[].blocks` 已经是整轨秒数。入口只转换一次，图中演示的物理时间另算。回拖和重播应由当前时刻重建画面，不可依赖上一次播放的残留状态。
+- [5-3 时间换算](src/components/lecture/gauss/timing.ts) 把页内偏移加上该页起点。第一章、第二章和 9-1 的 `studio[].blocks` 已经是整轨秒数。入口只转换一次，图中演示的物理时间另算。回拖和重播应由当前时刻重建画面，不可依赖上一次播放的残留状态。
+- [第一章](src/components/lecture/kinematics)与[第二章](src/components/lecture/dynamics)各有逐段讲解和可调图。两章共用[段落读取与时间插值](src/components/lecture/story.ts)。讲解段号对应音轨中的 `key` 和授课版中的揭示步骤。学生播放、暂停后操作和教师投影应分别验证，尤其要看临界条件、调参后的数值和重新播放能否回到同一个状态。
 - [学生入口](src/pages/Home.tsx)、[教师入口](src/pages/SlidesOnly.tsx) 和 [讲授步骤](src/components/lecture/teaching/plan.ts) 需要成对核查。一个教师步骤可对应多个讲解段。9-1 的 [映射表](src/components/lecture/harmonic/links.ts) 使第 1 页前三段都指向第 1 步。教师未换步时从 `fromBlock` 和 `at` 返回原位置，换步后返回新步骤对应的讲解。检查 `derive`、`resume=1`、课次参数及 [学习进度](src/lib/lecture-progress.ts)。
 - 新增课节时按稳定 ID 登记实际的画面、数据、教师步骤和加载方式。优先复用已有公共组件。核对 `public/weblec/courses*.json`、`public/learn/study-plan.json`、`public/learn/lesson-cards.json`、`src/lib/textbook-map.json` 的课名、版本、时长、重点页和返回路径。大纲、教案或作业映射变化时再核对 `server/` 的相应来源。
 
@@ -65,9 +66,9 @@ node scripts/verify-lecture-quiz.mjs
 
 ### 大学物理授课幻灯片
 
-从[大学物理目录](http://127.0.0.1:8787/?menu=physics)的「资料 → 授课幻灯片」进入。第一章、5-3 和 9-1 可以在完整课件和 45 分钟路线之间切换。[逐讲备课与检查记录](../docs/teaching-slides.md)列出每讲的页数、步骤、演示和随堂题入口。可先试 [9-1 弹簧振子的三条曲线](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step)，按 → 分步观察，再按 P 放大演示。
+从[大学物理目录](http://127.0.0.1:8787/?menu=physics)的「资料 → 授课幻灯片」进入。第一章、第二章、5-3 和 9-1 可以在完整课件和 45 分钟路线之间切换。[逐讲备课与检查记录](../docs/teaching-slides.md)列出每讲的页数、步骤、演示和随堂题入口。可先试 [9-1 弹簧振子的三条曲线](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step)，按 → 分步观察，再按 P 放大演示。
 
-教师制作机上的 `outputs/lecture-slides.html` 包含全部 128 讲。需要逐页查找讲授提示时，在同目录打开 `teaching-review.html`。运行 `npm run check:teaching` 检查当前检出版本中的 `.board` 课件，其中包括第一章和 9-1。完整离线文件可用时，用 `node scripts/verify-gauss-slides.mjs --collection` 检查全课程离线文件中的 5-3。
+教师制作机上的 `outputs/lecture-slides.html` 包含全部 128 讲。需要逐页查找讲授提示时，在同目录打开 `teaching-review.html`。运行 `npm run check:teaching` 检查当前检出版本中的 `.board` 课件，其中包括第一章、第二章和 9-1。完整离线文件可用时，用 `node scripts/verify-gauss-slides.mjs --collection` 检查全课程离线文件中的 5-3。
 
 ### 5-3 教师授课幻灯片
 

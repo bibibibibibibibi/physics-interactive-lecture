@@ -1,17 +1,9 @@
 import type { WebLec } from '@/lib/weblec'
 import { illustratedBoard } from '../illustrated'
-import { clamp } from '../teaching/figures/kit'
+import { positionAt } from '../story'
 import { kinematicsGuide } from './guide'
 import { models } from './models'
 import { slideAngle } from './motion'
-
-// z measures progress through the actual recorded phrases. Recompute the
-// physical state from z so pause, rate, seek and replay all give one picture.
-export function positionAt(values: number[], z: number) {
-  const j = Math.min(Math.floor(z),values.length-1)
-  const f = clamp(z-j,0,1)
-  return values[j]+((values[j+1]??values[j])-values[j])*f
-}
 
 export function kinematicsBoard(course:string, material:WebLec) {
   const story=kinematicsGuide[course], scenes=models[course]

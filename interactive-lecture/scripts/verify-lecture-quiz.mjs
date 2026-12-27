@@ -98,6 +98,49 @@ async function test(width, height, method, full = false) {
   console.log(width, height, method, full ? 'fullscreen' : 'window', 'OK')
 }
 
+// After a seek and pause WebKit can report the pre-question time again.
+// Reproduce that order independently of any particular browser's timing.
+async function testPausedTimeRollback() {
+  const page = await createPage(390, 844, true)
+  try {
+    await page.goto(origin + '/?course=kin1-1&derive=' + (index+1))
+    await page.waitForFunction(() => {
+      const a = document.querySelector('audio')
+      return a?.readyState >= 2 && !a.seeking
+    })
+    const audio = page.locator('audio')
+    const at = question.t + .1
+    await audio.evaluate((a,t) => { a.currentTime = t }, at)
+    const panel = page.getByRole('dialog', {name:question.q})
+    const answer = panel.locator('[data-quiz-option]').nth(question.answer)
+    await answer.waitFor()
+    await press(page, answer, true)
+    await panel.locator('[aria-pressed="true"]').waitFor()
+    await page.setViewportSize({width:844, height:390})
+    await audio.evaluate(async (a,t) => {
+      const seek = new Promise(resolve => a.addEventListener('seeked',resolve,{once:true}))
+      a.currentTime = t
+      await seek
+      a.dispatchEvent(new Event('timeupdate'))
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      a.addEventListener('play', () => { a.dataset.resumedAt = String(a.currentTime) }, {once:true})
+    }, question.t-.39)
+    assert.ok(await panel.isVisible(), 'A late pause update dismissed the open quiz')
+    assert.equal(await answer.getAttribute('aria-pressed'), 'true')
+    assert.ok(await audio.evaluate(a => a.paused))
+    await press(page, panel.locator('.quiz-next'), true)
+    await panel.waitFor({state:'detached'})
+    await page.waitForFunction(t => {
+      const a = document.querySelector('audio')
+      return !a.paused && a.currentTime > t + .3
+    }, at)
+    assert.ok(Number(await audio.getAttribute('data-resumed-at')) >= at-.02)
+    console.log('Paused time rollback preserved the selected answer and resume point')
+  } finally {
+    await page.close()
+  }
+}
+
 // Drag across earlier questions while the audio request is still waiting.
 // The start-page bookmark must not override a choice made in the meantime.
 async function testSlowSeek() {
@@ -251,6 +294,7 @@ async function testAll() {
 }
 
 try {
+  await testPausedTimeRollback()
   await test(1120, 620, 'mouse')
   await test(1024, 550, 'touch')
   await test(390, 764, 'touch')

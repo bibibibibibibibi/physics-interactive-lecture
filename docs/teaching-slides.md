@@ -1,6 +1,6 @@
 # 大学物理授课幻灯片与逐讲检查记录
 
-2026-12-27　物含妙理 · 暨南大学物理学系
+2026-12-28　物含妙理 · 暨南大学物理学系
 
 **128 讲，1,545 页，4,838 个讲授步骤。** 保留 5-3《电场强度通量与高斯定理》，其余 127 讲各有独立的授课顺序、演示、板书和讲者提示。投影不播放录音，也不显示字幕。每讲均可选择完整课件或 45 分钟路线。学生配音单独登记在[交互课堂配音清单](lecture-narration-task.md)。
 
@@ -10,7 +10,7 @@
 
 按 [逐讲计划](interactive-lecture-upgrade.md) 核对学生课相应的物理状态和记号。投影由教师手动推进，图示按需可动，课件不含学生字幕或自动讲解。依次实看初始、每次揭示、图形极值和全部展开状态。现场投影和电脑预览分别记录。
 
-全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、 [5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
+全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、[第二章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/02-dynamics.board)、[5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
 
 ## 上课前
 
@@ -38,8 +38,8 @@
 
 每行对应目录中的一讲。页数和步数按完整课件统计。「可调」记录可以独立调节的图示数，「演示」记录分步讲授时设定的动态变化次数。同一幅图可以在不同步骤反复演示，离散状态之间的切换也计一次。「随堂题」列可点进各题所在的完整课件页。5-3 沿用原有的提问、演示和课末检验，未额外加入选择题。
 
-- 127 讲新课件共 1,528 页、4,782 步，含 1,805 条独立陈列的公式、723 个可调图示、1,290 次分步演示、1,614 组思考提示和 180 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
-- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 628 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
+- 127 讲新课件共 1,528 页、4,782 步，含 1,863 条独立陈列的公式、781 个可调图示、1,416 次分步演示、1,806 组思考提示和 197 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
+- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 699 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
 - 全课程在 1,366 × 768 与 1,024 × 768 全屏下检查内容边界、公式、图形和工具栏。新课件还测了 844 × 390、390 × 844、360 × 640。浏览器版式及操作检查不等同于实体教室后排验看或同行试讲。
 - **一项待处理的学生材料勘误**　[10-3 第 3 页](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step)教师版已区分质元速率与速度梯度。对小振幅简谐行波，质元经过平衡位置时，速率和位移对位置的偏导数的绝对值同时最大，振动速度对位置的偏导数此时为零。旧学生版同题选项的正确结论成立，解析里的「速度梯度」需要改为「质元速率」。本次保留原学生课件与录音。
 
@@ -76,13 +76,21 @@
 
 ### 第二章　牛顿定律
 
+第二章共 85 页、265 步，含 172 次可控演示和 23 处随堂互动。先请学生报出预测和依据，再放演示。课堂时间有限时可按每讲的 45 分钟路线取舍。2-5 在默认学期安排中供学生自学，教师可选取其中的悬球实验串讲。
+
+- **2-1，第 14 页**　回到开场的冰面互推。先比较手之间的力，再比较加速度。问学生，推力降到零时，还能用三比二描述加速度吗？请他们分别圈出甲、乙和两人，用系统边界解释答案。
+- **2-2，第 11 页**　让学生在两种写法中选出所有可能的动力黏度单位。先写剪切应力，再写速度梯度，用相除得到的结果核对。改变上板速率，追问哪一个物理量保持不变。
+- **2-3，第 17 页**　墙上物块重 20 牛。把水平推力从 50 牛增至 80 牛，先收集关于摩擦力的判断。再降至 40 牛，让学生指出哪条线是上限，哪条线由竖直平衡决定。
+- **2-4，第 11 页**　让学生先算到顶需要克服的高度差，再讨论最高点的向心加速度。将 $v_0^2/(g\ell)$ 依次取 4、5、6，辨认提前松绳、临界通过与仍有张力三种情形。若取 2，小球在水平位置瞬时停下，沿原弧折返。完整课件另有圆锥摆等拓展，45 分钟路线保留过顶问题。
+- **2-5，第 13 页**　向左偏约 26.6° 时，列车一定向右开吗？先问偏角给出的是哪个量的方向。再让悬球摆过竖直位置，讨论为什么一张照片往往不够。第 15 页换成刹车，要求学生分别从地面和车厢说明偏向。
+
 | 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
 | --- | ---: | ---: | ---: | --- | --- |
-| [2-1 牛顿定律](http://127.0.0.1:8787/slides.html?course=kin2-1&page=1&mode=step) | 14 / 41 | [10 页](http://127.0.0.1:8787/slides.html?course=kin2-1&page=1&mode=step&route=45) | 4 / 5 | [14 · 互推力为 120 N，两人各怎样加速？](http://127.0.0.1:8787/slides.html?course=kin2-1&page=14&mode=step) | [9](http://127.0.0.1:8787/slides.html?course=kin2-1&page=9&mode=step) |
-| [2-2 物理量的单位和量纲](http://127.0.0.1:8787/slides.html?course=kin2-2&page=1&mode=step) | 12 / 39 | [9 页](http://127.0.0.1:8787/slides.html?course=kin2-2&page=1&mode=step&route=45) | 5 / 8 | [12 · 量纲能确定单摆周期的系数吗？](http://127.0.0.1:8787/slides.html?course=kin2-2&page=12&mode=step&step=2) | [11](http://127.0.0.1:8787/slides.html?course=kin2-2&page=11&mode=step) |
-| [2-3 几种常见的力](http://127.0.0.1:8787/slides.html?course=kin2-3&page=1&mode=step) | 19 / 59 | [13 页](http://127.0.0.1:8787/slides.html?course=kin2-3&page=1&mode=step&route=45) | 6 / 12 | [19 · 回到斜面，哪一刻静摩擦刚好不够？](http://127.0.0.1:8787/slides.html?course=kin2-3&page=19&mode=step) | [17](http://127.0.0.1:8787/slides.html?course=kin2-3&page=17&mode=step)、[18](http://127.0.0.1:8787/slides.html?course=kin2-3&page=18&mode=step) |
-| [2-4 牛顿定律的应用举例](http://127.0.0.1:8787/slides.html?course=kin2-4&page=1&mode=step) | 25 / 78 | [15 页](http://127.0.0.1:8787/slides.html?course=kin2-4&page=1&mode=step&route=45) | 7 / 13 | [11 · 何时能完成竖直圆周运动？](http://127.0.0.1:8787/slides.html?course=kin2-4&page=11&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin2-4&page=4&mode=step) |
-| [2-5 非惯性系与惯性力](http://127.0.0.1:8787/slides.html?course=kin2-5&page=1&mode=step) | 15 / 48 | [13 页](http://127.0.0.1:8787/slides.html?course=kin2-5&page=1&mode=step&route=45) | 5 / 8 | [13 · 用悬球做加速度计](http://127.0.0.1:8787/slides.html?course=kin2-5&page=13&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin2-5&page=6&mode=step) |
+| [2-1 牛顿定律](http://127.0.0.1:8787/slides.html?course=kin2-1&page=1&mode=step) | 14 / 41 | [10 页](http://127.0.0.1:8787/slides.html?course=kin2-1&page=1&mode=step&route=45) | 14 / 26 | [14 · 再投一次票](http://127.0.0.1:8787/slides.html?course=kin2-1&page=14&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin2-1&page=3&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin2-1&page=9&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin2-1&page=11&mode=step)、[14](http://127.0.0.1:8787/slides.html?course=kin2-1&page=14&mode=step) |
+| [2-2 物理量的单位和量纲](http://127.0.0.1:8787/slides.html?course=kin2-2&page=1&mode=step) | 12 / 39 | [9 页](http://127.0.0.1:8787/slides.html?course=kin2-2&page=1&mode=step&route=45) | 12 / 27 | [11 · 同一种黏度，两种写法](http://127.0.0.1:8787/slides.html?course=kin2-2&page=11&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin2-2&page=4&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin2-2&page=8&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin2-2&page=11&mode=step)、[12](http://127.0.0.1:8787/slides.html?course=kin2-2&page=12&mode=step) |
+| [2-3 几种常见的力](http://127.0.0.1:8787/slides.html?course=kin2-3&page=1&mode=step) | 19 / 59 | [13 页](http://127.0.0.1:8787/slides.html?course=kin2-3&page=1&mode=step&route=45) | 19 / 39 | [17 · 手越用力，摩擦越大吗？](http://127.0.0.1:8787/slides.html?course=kin2-3&page=17&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin2-3&page=3&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin2-3&page=7&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin2-3&page=9&mode=step)、[17](http://127.0.0.1:8787/slides.html?course=kin2-3&page=17&mode=step)、[18](http://127.0.0.1:8787/slides.html?course=kin2-3&page=18&mode=step) |
+| [2-4 牛顿定律的应用举例](http://127.0.0.1:8787/slides.html?course=kin2-4&page=1&mode=step) | 25 / 78 | [16 页](http://127.0.0.1:8787/slides.html?course=kin2-4&page=1&mode=step&route=45) | 25 / 50 | [11 · 最高点的绳刚好不松](http://127.0.0.1:8787/slides.html?course=kin2-4&page=11&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin2-4&page=5&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin2-4&page=11&mode=step)、[13](http://127.0.0.1:8787/slides.html?course=kin2-4&page=13&mode=step)、[18](http://127.0.0.1:8787/slides.html?course=kin2-4&page=18&mode=step)、[23](http://127.0.0.1:8787/slides.html?course=kin2-4&page=23&mode=step)、[25](http://127.0.0.1:8787/slides.html?course=kin2-4&page=25&mode=step) |
+| [2-5 非惯性系 惯性力](http://127.0.0.1:8787/slides.html?course=kin2-5&page=1&mode=step) | 15 / 48 | [12 页](http://127.0.0.1:8787/slides.html?course=kin2-5&page=1&mode=step&route=45) | 15 / 30 | [13 · 用悬线做加速度计](http://127.0.0.1:8787/slides.html?course=kin2-5&page=13&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin2-5&page=7&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin2-5&page=9&mode=step)、[13](http://127.0.0.1:8787/slides.html?course=kin2-5&page=13&mode=step)、[15](http://127.0.0.1:8787/slides.html?course=kin2-5&page=15&mode=step) |
 
 <a id="unit-3"></a>
 

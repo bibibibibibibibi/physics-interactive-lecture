@@ -9,10 +9,18 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入两讲样板。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入第一章和第二章共 8 讲，以及 5-3、9-1 两讲样板。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
+| 1-1 质点运动的描述 | [31 页 · 19 分 43 秒](http://127.0.0.1:8787/?course=kin1-1) | [93 步](http://127.0.0.1:8787/slides.html?course=kin1-1) | [kin1-1/live](interactive-lecture/public/weblec/kin1-1/live) |
+| 1-2 圆周运动 | [18 页 · 11 分 11 秒](http://127.0.0.1:8787/?course=kin1-2) | [55 步](http://127.0.0.1:8787/slides.html?course=kin1-2) | [kin1-2/live](interactive-lecture/public/weblec/kin1-2/live) |
+| 1-3 相对运动 | [12 页 · 8 分 07 秒](http://127.0.0.1:8787/?course=kin1-3) | [37 步](http://127.0.0.1:8787/slides.html?course=kin1-3) | [kin1-3/live](interactive-lecture/public/weblec/kin1-3/live) |
+| 2-1 牛顿定律 | [14 页 · 9 分 01 秒](http://127.0.0.1:8787/?course=kin2-1) | [41 步](http://127.0.0.1:8787/slides.html?course=kin2-1) | [kin2-1/live](interactive-lecture/public/weblec/kin2-1/live) |
+| 2-2 物理量的单位和量纲 | [12 页 · 8 分 00 秒](http://127.0.0.1:8787/?course=kin2-2) | [39 步](http://127.0.0.1:8787/slides.html?course=kin2-2) | [kin2-2/live](interactive-lecture/public/weblec/kin2-2/live) |
+| 2-3 几种常见的力 | [19 页 · 12 分 27 秒](http://127.0.0.1:8787/?course=kin2-3) | [59 步](http://127.0.0.1:8787/slides.html?course=kin2-3) | [kin2-3/live](interactive-lecture/public/weblec/kin2-3/live) |
+| 2-4 牛顿定律的应用举例 | [25 页 · 16 分 50 秒](http://127.0.0.1:8787/?course=kin2-4) | [78 步](http://127.0.0.1:8787/slides.html?course=kin2-4) | [kin2-4/live](interactive-lecture/public/weblec/kin2-4/live) |
+| 2-5 非惯性系 惯性力 | [15 页 · 10 分 30 秒](http://127.0.0.1:8787/?course=kin2-5) | [48 步](http://127.0.0.1:8787/slides.html?course=kin2-5) | [kin2-5/live](interactive-lecture/public/weblec/kin2-5/live) |
 | 5-3 电场强度通量与高斯定理 | [17 页 · 19 分 06 秒](http://127.0.0.1:8787/?course=kin5-3) | [56 步](http://127.0.0.1:8787/slides.html?course=kin5-3) | [kin5-3/live](interactive-lecture/public/weblec/kin5-3/live) |
 | 9-1 简谐振动 | [16 页 · 15 分 43 秒](http://127.0.0.1:8787/?course=shm) | [51 步](http://127.0.0.1:8787/slides.html?course=shm) | [shm/live](interactive-lecture/public/weblec/shm/live) |
 
@@ -86,7 +94,7 @@
 
 ## 快速开始
 
-查看新版第一章、5-3 与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版第一章、第二章、5-3 与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

@@ -53,7 +53,7 @@ const options=process.argv.slice(2)
 const focus=options.filter(a=>!a.startsWith('-'))
 const ids=focus.length ? focus.filter(id=>id!=='kin5-3' || !options.includes('--guide')) :
   [...plans.keys()]
-for(const id of ['kin1-1','kin1-2','kin1-3','shm']) assert.ok(plans.has(id), 'Missing teaching plan '+id)
+for(const id of ['kin1-1','kin1-2','kin1-3','kin2-1','kin2-2','kin2-3','kin2-4','kin2-5','shm']) assert.ok(plans.has(id), 'Missing teaching plan '+id)
 const summary=[], failures=[], books={}, guides={}
 const final=!options.includes('--draft')
 let current=''
