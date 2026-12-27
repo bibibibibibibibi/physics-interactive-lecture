@@ -1,3 +1,4 @@
+import { kinematicsGuide } from '../kinematics/guide'
 import type { StudyPrompt, WebElement, WebLec, WebPage, WebQuiz } from '@/lib/weblec'
 import type { LectureCard } from '@/lib/lecture-card'
 import type { Topic, Build } from '../gauss/teaching/lesson'
@@ -96,6 +97,7 @@ export function prepare(course: string, raw: string, material: WebLec, exp: Expl
   if (id !== course || !name || lines.length !== material.slides.length) {
     throw Error(course + ' teaching plan: ' + lines.length + ' pages for ' + material.slides.length)
   }
+  const guidePages = kinematicsGuide[course]
   const prediction=course!=='shm' && !material.slides.some(p=>p.interactions?.length) ? guide : undefined
   let last = 0
   const topics = lines.map((line, index): Page => {
@@ -116,7 +118,10 @@ export function prepare(course: string, raw: string, material: WebLec, exp: Expl
         last = period[1]
       }
       const stages = entries.map(e => readStage(e, p, exp))
-      const study: StudyPrompt[] = course==='shm' ? springPrompts[index].map((q,i)=>({...q,start:springReveals[index][i]})) : []
+      const passages = guidePages?.[index]
+      const reveals = course === 'shm' ? springReveals[index] : passages?.map(p => p.step)
+      const study: StudyPrompt[] = course === 'shm' ? springPrompts[index].map((q,i)=>({...q,start:springReveals[index][i]}))
+        : passages?.map(({ question, hint, answer, step }) => ({question, hint, answer, start:step})) ?? []
       const moves: Record<number,number[]> = {}
       const spring=course==='shm' && springChecks[index+1]
       const checks: WebQuiz[] = course==='shm' ? (spring ? [spring]:[]) :
@@ -139,9 +144,9 @@ export function prepare(course: string, raw: string, material: WebLec, exp: Expl
         const [cue, sweep] = notes[i+1].split(/\s+>>\s+/)
         const [question, point, hint, ...extra] = cue.split(/\s+~~\s+/)
         if (!question || !point || extra.length) throw Error('Expected a question and a teaching point at step '+(i+1))
-        if (hint) study.push({question, hint, answer:point, start:i+1})
+        if (hint && !passages) study.push({question, hint, answer:point, start:i+1})
         if (sweep) moves[i+1]=sweep.split(',').map(Number)
-        const blocks = course === 'shm' ? springReveals[index].flatMap((v,k) => v===i+1?[k+1]:[]) : [i+1]
+        const blocks = reveals ? reveals.flatMap((v,k) => v===i+1?[k+1]:[]) : [i+1]
         if (!blocks.length) throw Error('Unmapped teaching step')
         return [blocks, question, point]
       })

@@ -11,7 +11,12 @@ import { projectLecture } from './lecture-layouts.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 const src = path.join(root,'src/components/lecture')
-const material = id => JSON.parse(fs.readFileSync(path.join(root,'public/weblec',id,'weblec.json'),'utf8'))
+const study=JSON.parse(fs.readFileSync(path.join(root,'public/learn/study-plan.json'))).lessons
+function material(id) {
+  const live=study[id]?.edition==='live' && !['kin5-3','shm'].includes(id)
+  const data=JSON.parse(fs.readFileSync(path.join(root,'public/weblec',id,live?'live/':'','weblec.json'),'utf8'))
+  return live ? data : projectLecture(id,data)
+}
 const cards=JSON.parse(fs.readFileSync(path.join(root,'public/learn/lesson-cards.json')))
 const all = Object.keys(JSON.parse(fs.readFileSync(path.join(root,'src/lib/textbook-map.json')))).filter(id=>id!=='kin5-3')
 const entry = path.join(root,'scripts/teaching-plan-check.entry.js')
@@ -48,7 +53,7 @@ const options=process.argv.slice(2)
 const focus=options.filter(a=>!a.startsWith('-'))
 const ids=focus.length ? focus.filter(id=>id!=='kin5-3' || !options.includes('--guide')) :
   [...plans.keys()]
-assert.ok(plans.has('shm'), 'Missing 9-1 teaching plan')
+for(const id of ['kin1-1','kin1-2','kin1-3','shm']) assert.ok(plans.has(id), 'Missing teaching plan '+id)
 const summary=[], failures=[], books={}, guides={}
 const final=!options.includes('--draft')
 let current=''
@@ -65,7 +70,7 @@ for(const course of ids) {
     current=course
     const book=plans.get(course)
     assert(book,'Missing lecture '+course)
-    const lesson=prepare(course,book,projectLecture(course,material(course)),modelFor(course,'lab'),cards[course])
+    const lesson=prepare(course,book,material(course),modelFor(course,'lab'),cards[course])
     const content=books[course]=[]
     const prompts=guides[course]=[]
     const summaryRow={course,title:lesson.lecture.title,pages:lesson.topics.length,

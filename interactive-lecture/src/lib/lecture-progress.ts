@@ -1,3 +1,4 @@
+import { hasRecordedScenes } from '@/lib/illustrated-courses'
 const prefix = 'physics-lecture-position:'
 
 export interface LecturePosition {
@@ -28,7 +29,7 @@ export function bookmarkLecturePage(page: number) {
   const url = new URL(location.href)
   if (url.searchParams.get('derive') === String(page)) return
   const id = url.searchParams.get('course')
-  if (id === 'kin5-3' || id === 'shm' || url.searchParams.get('studio') === '1') {
+  if (id === 'kin5-3' || hasRecordedScenes(id) || url.searchParams.get('studio') === '1') {
     url.searchParams.delete('at')
     url.searchParams.delete('step')
   }

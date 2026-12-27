@@ -1,7 +1,8 @@
+import { hasRecordedScenes } from '@/lib/illustrated-courses'
 import { projectLecture } from '@/components/lecture/layouts'
 import type { PlotSelection } from '@/components/lecture/gauss/teaching/motion'
 import { hasGaussBoard } from '@/components/lecture/gauss/load'
-import { hasSpringBoard, isSpringFile, isSpringPreview } from '@/components/lecture/harmonic/preview'
+import { hasIllustratedBoard, isSpringFile, isSpringPreview } from '@/components/lecture/harmonic/preview'
 import { revealSteps } from '@/lib/lecture-steps'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Maximize, Minimize, Pause, PenLine, Play, RotateCcw, Undo2, X } from 'lucide-react'
@@ -43,7 +44,7 @@ const params = new URLSearchParams(location.search)
 const standalone = document.documentElement.hasAttribute('data-native-offline')
 const gaussFile = courseId === 'kin5-3' && document.documentElement.hasAttribute('data-gauss-classroom')
 const teachingGauss = hasGaussBoard || gaussFile || (courseId === 'kin5-3' && modern && !!window.__WEBLEC__)
-const universitySlides = modern && courseId === 'shm'
+const universitySlides = modern && hasRecordedScenes(courseId)
 const classroomSheet = teachingGauss || universitySlides
 const offline = modern && (!!window.__WEBLEC__ || gaussFile)
 const resume = offline ? new URLSearchParams(location.hash.slice(1)) : null
@@ -256,7 +257,10 @@ export default function SlidesOnly() {
       setWeblec(inlineMedia(deck))
     }
     if (universitySlides) {
-      const data = window.__WEBLEC__ ?? fetch(COURSE_BASE + 'weblec.json', { signal: controller.signal })
+      // Teacher pages are independently written. For recorded chapters, reuse
+      // only the page IDs and current questions, never the playback clock.
+      const fromStudio = hasRecordedScenes(courseId) && courseId !== 'shm'
+      const data = window.__WEBLEC__ ?? fetch(COURSE_BASE + (fromStudio ? 'live/' : '') + 'weblec.json', { signal: controller.signal })
         .then(r => {
           if (!r.ok) throw Error('Course data unavailable')
           return r.json() as Promise<WebLec>
@@ -264,7 +268,7 @@ export default function SlidesOnly() {
       Promise.all([data, import('@/components/lecture/teaching/projector')])
         .then(async ([source, { classroom }]) => {
           if (controller.signal.aborted) return
-          const deck = await classroom(courseId, projectLecture(courseId, source))
+          const deck = await classroom(courseId, fromStudio ? source : projectLecture(courseId, source))
           if (!controller.signal.aborted) ready(deck.lecture, deck)
         })
         .catch(error => {
@@ -297,7 +301,7 @@ export default function SlidesOnly() {
     return () => observer.disconnect()
   }, [weblec])
 
-  const atSource = (teachingGauss || hasSpringBoard) && gauss && pageIdx + 1 === requestedPage && Number.isFinite(requestedReturn) &&
+  const atSource = (teachingGauss || hasIllustratedBoard) && gauss && pageIdx + 1 === requestedPage && Number.isFinite(requestedReturn) &&
     gauss.fromRecording(pageIdx, sourceBlock) === stepIdx
   useEffect(() => {
     if (!weblec || (window.__WEBLEC__ && !modern)) return
@@ -642,7 +646,7 @@ export default function SlidesOnly() {
 
   const lectureUrl = (isSpringFile ? '' : '/') + `?course=${encodeURIComponent(courseId)}&derive=${pageIdx + 1}`
     + (isSpringPreview ? '&studio=1' : '')
-    + ((teachingGauss || hasSpringBoard) && gauss ? '&step=' + (atSource ? sourceBlock : gauss.topics[pageIdx].builds[stepIdx][0][0]) : '')
+    + ((teachingGauss || hasIllustratedBoard) && gauss ? '&step=' + (atSource ? sourceBlock : gauss.topics[pageIdx].builds[stepIdx][0][0]) : '')
     + (atSource ? '&at=' + requestedReturn : '')
   const bars = fullscreen && !annotate ? controls : 'both'
   const lastStep = stepIdx === steps.length - 1

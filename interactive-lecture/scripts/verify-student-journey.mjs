@@ -9,10 +9,11 @@ import ts from 'typescript'
 
 const app = fileURLToPath(new URL('../', import.meta.url))
 const output = join(app, '../work/lecture-layout')
-const origin = 'http://127.0.0.1:8787'
+const origin = process.env.LECTURE_ORIGIN || 'http://127.0.0.1:8787'
 const build = process.env.LECTURE_BUILD
 const read = file => JSON.parse(readFileSync(join(app, 'public', file)))
 const cards = read('learn/lesson-cards.json')
+const { lessons } = read('learn/study-plan.json')
 const requested = process.argv.slice(2)
 const ids = requested.length ? requested : Object.keys(cards)
 if (!ids.every(id => Object.hasOwn(cards, id))) throw Error('Unknown lesson')
@@ -23,12 +24,18 @@ const {revealSteps} = await import('data:text/javascript;charset=utf-8,' + encod
 // Build the expected sequence independently of the player's navigation.
 // Two groups revealed simultaneously by narration share one screen state.
 function expected(id) {
-  const deck = projectLecture(id, read('weblec/' + id + '/weblec.json'))
+  const live = lessons[id]?.edition === 'live'
+  const deck = live ? read('weblec/' + id + '/live/weblec.json') :
+    projectLecture(id, read('weblec/' + id + '/weblec.json'))
+  const gauss = live && id === 'kin5-3'
+  const pages = gauss ? JSON.parse(readFileSync(join(app,'src/components/lecture/gauss/timeline.json'))) : deck.studio
   const card = cards[id]
   const attached = deck.slides.some(p => p.interactions?.length)
   return deck.slides.flatMap((p, i) => {
-    const steps = revealSteps(p, i, true)
-    const times = steps.map((s, j) => j === 0 ? p.t_start : p.stepTimes[s])
+    const blocks = live ? pages[i].blocks : undefined
+    const steps = live ? blocks.map((_,j) => j+1) : revealSteps(p, i, true)
+    const times = live ? blocks.map(b=>b.start + (gauss ? pages[i].start : 0)) :
+      steps.map((s, j) => j === 0 ? p.t_start : p.stepTimes[s])
     const quizzes = attached ? p.interactions || [] : i === card.page - 1
       ? [{t:p.t_start + .1, answer:card.correct, options:card.options}] : []
     return [...new Set([...times, ...quizzes.map(q => q.t)])].sort((a,b) => a-b).map(time => {
@@ -38,7 +45,8 @@ function expected(id) {
         throw Error(id + ' page ' + (i+1) + ' has a lettered answer without selectable choices')
       return {
         page:i+1, time, reveals:times.filter(t => t === time).length,
-        elements:p.heading === '封面' ? [] : p.elements.flatMap((e,k) => e.step <= step ? [k] : []),
+        passage:blocks?.[step-1]?.key,
+        elements:live || p.heading === '封面' ? [] : p.elements.flatMap((e,k) => e.step <= step ? [k] : []),
         picks:quiz ? (quiz.options ? [quiz.answer].flat() : []) : null,
         options:quiz?.options?.length ?? 0,
       }
@@ -74,6 +82,9 @@ async function walk(cues) {
       await wait(() => number() === cue.page && Math.abs(audio.currentTime - cue.time) < .09,
         'Expected ' + cue.page + ' at ' + cue.time)
       if (cue.picks) await wait(() => q('.quiz-card') && audio.paused, 'Question missing')
+      if (cue.passage) await wait(() =>
+        (q('.hs-studio')?.dataset.card ?? q('.gauss-board')?.dataset.step) === cue.passage,
+        'Missing illustrated passage ' + cue.passage)
       const elements = [...document.querySelectorAll('.lecture-paper [data-elidx]')].map(el => +el.dataset.elidx)
       check(elements.length === cue.elements.length && cue.elements.every(k => elements.includes(k)), 'Wrong revealed elements')
       count.pages = cue.page
@@ -114,7 +125,7 @@ async function walk(cues) {
   } catch (e) { return {...count, error:e.message} }
 }
 
-const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined})
+const browser = await chromium.launch({executablePath: process.env.LECTURE_BROWSER_EXECUTABLE || process.env.CHROMIUM_PATH || undefined})
 const report = {}
 async function worker(list) {
   const page = await browser.newPage({viewport:{width:1366,height:768}, reducedMotion:'reduce'})
@@ -126,7 +137,9 @@ async function worker(list) {
     if (url.origin !== origin || !['GET','HEAD'].includes(route.request().method())) return route.abort()
     if (url.pathname.startsWith('/api/')) return route.fulfill({json:{user:null}})
     const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1)
-    if (build && /^(index\.html|assets\/(?:chrome|main)-[\w-]+\.(?:css|js))$/.test(file))
+    if (build && /^weblec\/[\w-]+\/(?:live\/)?weblec\.json$/.test(file))
+      return route.fulfill({path:join(app,'public',file)})
+    if (build && /^(index\.html|assets\/[\w-]+-[\w-]{8}\.(?:css|js))$/.test(file))
       return route.fulfill({path:join(build,file)})
     return route.continue()
   })

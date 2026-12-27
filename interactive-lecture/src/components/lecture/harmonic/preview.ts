@@ -1,17 +1,18 @@
 import type { StudyPrompt, WebLec, WebPage } from '@/lib/weblec'
+import { hasRecordedScenes } from '@/lib/illustrated-courses'
 import { COURSE_BASE, COURSE_ID } from '@/lib/course'
 import { loadGaussBoard, playbackBase as regularMedia, type GaussBoard as Gauss } from '../gauss/load'
 import type { SceneFrame, Probe } from '../gauss/scene'
 
-// The regular website serves the synchronized recording from shm/live.
+// The regular website serves the synchronized recording from the live folder.
 // Keep the isolated review server and self-contained file on their own media.
 const studio = COURSE_ID === 'shm' && document.documentElement.hasAttribute('data-spring-preview')
 export const isSpringFile = studio && !!window.__WEBLEC__ && window.__WEBLEC_LESSON__?.id === 'shm'
   && document.documentElement.hasAttribute('data-native-offline')
 export const isSpringPreview = isSpringFile ||
   (studio && !window.__WEBLEC__ && new URLSearchParams(location.search).get('studio') === '1')
-export const hasSpringBoard = isSpringPreview || (COURSE_ID === 'shm' && !window.__WEBLEC__)
-export const playbackBase = hasSpringBoard
+export const hasIllustratedBoard = isSpringPreview || (hasRecordedScenes(COURSE_ID) && !window.__WEBLEC__)
+export const playbackBase = hasIllustratedBoard
   ? COURSE_BASE + (isSpringPreview ? 'studio/' : 'live/')
   : regularMedia
 export type GaussBoard = Pick<Gauss,
@@ -36,7 +37,11 @@ export function passageHelp(page: WebPage | undefined, t: number) {
 }
 
 export function loadLectureBoard(source: Promise<WebLec>): Promise<GaussBoard> | undefined {
-  if (hasSpringBoard) return Promise.all([import('./index'), source])
+  if (hasIllustratedBoard && COURSE_ID?.startsWith('kin1-')) {
+    const id = COURSE_ID
+    return Promise.all([import('../kinematics'), source]).then(([module, data]) => module.kinematicsBoard(id, data))
+  }
+  if (hasIllustratedBoard) return Promise.all([import('./index'), source])
     .then(([module, data]) => module.harmonicBoard(data))
   return loadGaussBoard()
 }

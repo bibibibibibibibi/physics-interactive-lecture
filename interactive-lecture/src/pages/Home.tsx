@@ -15,7 +15,7 @@ import { renderMath, stripMath } from '@/lib/lecture'
 import type { Active, Bullet, Msg, Pose, Slide, Sub, Timeline } from '@/lib/lecture'
 import type { WebLec, WebPage } from '@/lib/weblec'
 import { COURSE_ID, CHAPTER_FILES } from '@/lib/course'
-import { hasSpringBoard, isSpringFile, isSpringPreview, loadLectureBoard, playbackBase, passageHelp, promptIndex, type GaussBoard } from '@/components/lecture/harmonic/preview'
+import { hasIllustratedBoard, isSpringFile, isSpringPreview, loadLectureBoard, playbackBase, passageHelp, promptIndex, type GaussBoard } from '@/components/lecture/harmonic/preview'
 import { bookmarkLecturePage, lectureHref, readLecturePosition, saveLecturePosition } from '@/lib/lecture-progress'
 import textbookMap from '@/lib/textbook-map.json'
 import CourseMenu from '@/pages/CourseMenu'
@@ -274,7 +274,7 @@ function Lecture() {
       .then(([source, prompt, board]) => {
         if (controller.signal.aborted) return
         setGauss(board)
-        const projected = hasSpringBoard ? { ...source, slides: source.slides.map((p, i) => ({
+        const projected = hasIllustratedBoard ? { ...source, slides: source.slides.map((p, i) => ({
           ...p, studyPrompts: board?.studyPrompts?.[i],
         })) } : projectLecture(COURSE_ID, source)
         // Resolve guide questions before restoring a recorded passage. In
@@ -582,7 +582,7 @@ function Lecture() {
     // Deliver each answer to the question that originated it.
     let reply: string
     try {
-      if (hasSpringBoard && localGauss) {
+      if (hasIllustratedBoard && localGauss) {
         // For a selected caption the context follows its original passage,
         // even if playback has since moved to another page.
         const rows = weblec.slides.flatMap(p => (p.studyPrompts ?? []).map(v => ({

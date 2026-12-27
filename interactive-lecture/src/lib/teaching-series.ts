@@ -1,3 +1,4 @@
+import { hasRecordedScenes } from '@/lib/illustrated-courses'
 export interface CourseChapter {
   title?: string
   src?: string
@@ -90,7 +91,7 @@ export function seriesHref(id: string) {
 }
 
 export function presenterLabel(id?: string | null) {
-  return id === 'kin5-3' || id === 'shm' ? '授课幻灯片' : '静态幻灯片'
+  return id === 'kin5-3' || hasRecordedScenes(id) ? '授课幻灯片' : '静态幻灯片'
 }
 
 export function menuNav(current: string) {

@@ -13,7 +13,7 @@ export type Model = Exploration & {
   stops?: number[]
   // In scene coordinates. A parameter such as an angle need not translate
   // horizontally with the pointer.
-  drag?: (p: Point, previous: number) => number
+  drag?: (p: Point, previous: number, build?: number) => number
   // Some vector constructions and phase animations have no scalar y axis.
   sceneOnly?: boolean
   forwardOnly?: boolean

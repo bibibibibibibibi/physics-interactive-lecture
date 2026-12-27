@@ -146,7 +146,8 @@ async function checkPassageReturn(id, touch) {
   const page = await createPage(touch ? 390 : 1366, touch ? 844 : 768, touch)
   const { slides } = track(id)
   const card = read('learn/lesson-cards.json')[id]
-  const slide = slides[card.page - 1]
+  const focus = slides[card.page - 1]
+  const slide = focus?.interactions?.length ? focus : slides.find(s => s.interactions?.length) ?? focus
   const cue = slide.interactions?.[0]?.t ?? slide.t_start + .1
   const at = cue + 1
   const panel = page.locator('.quiz-card')
@@ -171,6 +172,7 @@ async function checkPassageReturn(id, touch) {
     await panel.waitFor()
     assert.ok(await page.locator('audio').evaluate(a => a.paused))
     await press(page, panel.locator('[data-quiz-option]').first(), touch)
+    if (Array.isArray(slide.interactions?.[0]?.answer)) await press(page, panel.locator('.quiz-next'), touch)
     await press(page, panel.locator('.quiz-next'), touch)
     await panel.waitFor({state:'detached'})
     await page.waitForFunction(t => {
@@ -256,7 +258,7 @@ try {
   await test(1120, 620, 'keyboard', true)
   await test(1120, 620, 'skip')
   await testSlowSeek()
-  for (const id of ['kin5-3', 'shm']) {
+  for (const id of Object.keys(lessons).filter(id => lessons[id].edition === 'live')) {
     await checkPassageReturn(id, false)
     await checkPassageReturn(id, true)
   }

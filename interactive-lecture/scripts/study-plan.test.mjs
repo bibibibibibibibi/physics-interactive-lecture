@@ -75,7 +75,7 @@ test('128 classroom lessons and every reading page have a guide, exercise and so
     assert.equal(item.focusSeconds,Math.round(cue.duration),id)
     if (!lecture.slides.some(page=>page.interactions?.length)) added++
   }
-  assert.deepEqual(Object.keys(plan.lessons).filter(id=>plan.lessons[id].edition==='live').sort(),['kin5-3','shm'])
+  assert.deepEqual(Object.keys(plan.lessons).filter(id=>plan.lessons[id].edition==='live').sort(),['kin1-1','kin1-2','kin1-3','kin5-3','shm'])
   assert.equal(added,79)
   assert.equal(bookPages.size,135)
   assert.deepEqual(bookPages,new Set(Object.values(reading).flatMap(ch=>ch.sections.map(s=>s.sec))))

@@ -184,7 +184,7 @@ function Adjustable({d, name, build, remote, blocked, lens, open, initial, moves
     const r=el.getBoundingClientRect()
     const p=matrix && new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse())
     if (p && !timed && !showPlot && d.drag) {
-      change(d.drag([p.x,p.y],value))
+      change(d.drag([p.x,p.y],value,build))
       return
     }
     const z=timed || !p ? (e.clientX-r.left)/r.width : showPlot ? graphFraction(p.x) : (p.x-62)/596

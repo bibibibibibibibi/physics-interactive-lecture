@@ -10,10 +10,10 @@
 
 ### 找到当前实际加载的版本
 
-本仓库默认加载 5-3 与新版 9-1。`gauss/`、`harmonic/`、`teaching/` 均位于 [课堂组件目录](src/components/lecture)。两讲的图示、推导和段落时刻见 [制作方案](../docs/大学物理交互课堂制作方案.pdf)。
+第一章、5-3 和 9-1 已从正常课程入口加载新版。`gauss/`、`harmonic/`、`teaching/` 均位于 [课堂组件目录](src/components/lecture)。5-3 与 9-1 的图示、推导和段落时刻见 [制作方案](../docs/大学物理交互课堂制作方案.pdf)。
 
-- [5-3 分流](src/components/lecture/gauss/load.ts) 与 [9-1 分流](src/components/lecture/harmonic/preview.ts) 决定普通网站用哪套音轨和画面。新版学生数据在 `public/weblec/<id>/live/`。上级目录的历史资料仍可能被教师课件和导出使用。只放入一个新目录不会让播放器自动切换。
-- [5-3 时间换算](src/components/lecture/gauss/timing.ts) 把页内偏移加上该页起点。9-1 的 `studio[].blocks` 已经是整轨秒数。入口只转换一次，图中演示的物理时间另算。回拖和重播应由当前时刻重建画面，不可依赖上一次播放的残留状态。
+- [5-3 分流](src/components/lecture/gauss/load.ts) 与 [分段讲解的加载逻辑](src/components/lecture/harmonic/preview.ts) 决定普通网站用哪套音轨和画面。新版学生数据在 `public/weblec/<id>/live/`。上级目录的历史资料仍可能被教师课件和导出使用。只放入一个新目录不会让播放器自动切换。
+- [5-3 时间换算](src/components/lecture/gauss/timing.ts) 把页内偏移加上该页起点。第一章和 9-1 的 `studio[].blocks` 已经是整轨秒数。入口只转换一次，图中演示的物理时间另算。回拖和重播应由当前时刻重建画面，不可依赖上一次播放的残留状态。
 - [学生入口](src/pages/Home.tsx)、[教师入口](src/pages/SlidesOnly.tsx) 和 [讲授步骤](src/components/lecture/teaching/plan.ts) 需要成对核查。一个教师步骤可对应多个讲解段。9-1 的 [映射表](src/components/lecture/harmonic/links.ts) 使第 1 页前三段都指向第 1 步。教师未换步时从 `fromBlock` 和 `at` 返回原位置，换步后返回新步骤对应的讲解。检查 `derive`、`resume=1`、课次参数及 [学习进度](src/lib/lecture-progress.ts)。
 - 新增课节时按稳定 ID 登记实际的画面、数据、教师步骤和加载方式。优先复用已有公共组件。核对 `public/weblec/courses*.json`、`public/learn/study-plan.json`、`public/learn/lesson-cards.json`、`src/lib/textbook-map.json` 的课名、版本、时长、重点页和返回路径。大纲、教案或作业映射变化时再核对 `server/` 的相应来源。
 
@@ -23,8 +23,10 @@
 
 ```sh
 node --test scripts/gauss-lecture.test.mjs scripts/gauss-teaching.test.mjs scripts/harmonic-lecture.test.mjs scripts/study-plan.test.mjs scripts/semester-tools.test.mjs
+node --test scripts/illustrated-lecture.test.mjs
 node scripts/check-teaching-slides.mjs
-# 另开终端启动教学站后，检查两讲往返、回拖、错答和续播
+# 另开终端启动教学站，再检查逐段前进、错答、回拖与续播
+node scripts/verify-illustrated-lectures.mjs
 node scripts/verify-lecture-quiz.mjs
 ```
 
@@ -51,15 +53,21 @@ node scripts/verify-lecture-quiz.mjs
 
 带后台的网站使用 `npm run classroom` 启动。从大学物理目录打开「学习计划」或点小节标题进入导学。试用 [5-3 高斯定理](http://127.0.0.1:8787/learn/study.html?lesson=kin5-3&week=5&meeting=2) 和 [13-2 第一定律](http://127.0.0.1:8787/learn/study.html?lesson=kin13-2&week=14&meeting=1) 可查看预测、实验、推理示例与独立自测。教师登录后另有课堂安排和复测建议。初始化教师账号、配置 AI 和部署数据库的方式见[班级教学运行说明](../docs/classroom.md)。
 
+### 第一章 质点运动学
+
+从 [1-1 雷达测速](http://127.0.0.1:8787/?course=kin1-1&derive=14)、[1-2 刹车转弯](http://127.0.0.1:8787/?course=kin1-2&derive=8)、[1-3 加速车内抛球](http://127.0.0.1:8787/?course=kin1-3&derive=8) 试用。点击图上方的探究按钮可暂停讲解，直接拖动图或调节滑块。点「回到讲解」可继续。
+
+[运动学源稿](src/components/lecture/kinematics)将每段文字、追问、关键时刻的物理量与教师步号写在同一行。`motion`、`circular`、`relative` 分别对应三讲。`.tsx` 按物理量画图，[教师稿](src/components/lecture/teaching/lessons/01-kinematics.board)单独决定各步显示的板书、参数停点和讲者提示。改动音轨时一起更新 `live/weblec.json` 的字幕和分段索引，按页码与段号复核。真实演示时间与录音进度分开计算。
+
 ### 9-1 简谐振动
 
 从目录打开[交互课堂](http://127.0.0.1:8787/?course=shm)即可听到 15 分 43 秒的新版讲解。点「幻灯片」可切换到当前步骤的无字幕投影。网页播放器读取 `public/weblec/shm/live/` 的配套音频和时间表。上一级目录保留旧版资料，供旧导出文件与教师课件使用。更新配音时一并核对[接入记录](../docs/lecture-narration-task.md)，运行 `node --test scripts/harmonic-lecture.test.mjs scripts/study-plan.test.mjs`。
 
 ### 大学物理授课幻灯片
 
-从[大学物理目录](http://127.0.0.1:8787/?menu=physics)的「资料 → 授课幻灯片」进入。5-3 和 9-1 可以在完整课件和 45 分钟路线之间切换。[逐讲备课与检查记录](../docs/teaching-slides.md)列出每讲的页数、步骤、演示和随堂题入口。可先试 [9-1 弹簧振子的三条曲线](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step)，按 → 分步观察，再按 P 放大演示。
+从[大学物理目录](http://127.0.0.1:8787/?menu=physics)的「资料 → 授课幻灯片」进入。第一章、5-3 和 9-1 可以在完整课件和 45 分钟路线之间切换。[逐讲备课与检查记录](../docs/teaching-slides.md)列出每讲的页数、步骤、演示和随堂题入口。可先试 [9-1 弹簧振子的三条曲线](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step)，按 → 分步观察，再按 P 放大演示。
 
-教师制作机上的 `outputs/lecture-slides.html` 包含全部 128 讲。需要逐页查找讲授提示时，在同目录打开 `teaching-review.html`。运行 `npm run check:teaching` 检查当前检出版本中的 `.board` 课件，其中包括 9-1。完整离线文件可用时，用 `node scripts/verify-gauss-slides.mjs --collection` 检查全课程离线文件中的 5-3。
+教师制作机上的 `outputs/lecture-slides.html` 包含全部 128 讲。需要逐页查找讲授提示时，在同目录打开 `teaching-review.html`。运行 `npm run check:teaching` 检查当前检出版本中的 `.board` 课件，其中包括第一章和 9-1。完整离线文件可用时，用 `node scripts/verify-gauss-slides.mjs --collection` 检查全课程离线文件中的 5-3。
 
 ### 5-3 教师授课幻灯片
 

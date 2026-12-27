@@ -44,12 +44,32 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 
 
+def projector_source(course):
+    """Keep the questions synchronized with the classroom, including offline."""
+    folder = WEBLEC / course
+    live = folder / 'live' / 'weblec.json'
+    if live.is_file() and course not in ('shm', 'kin5-3'):
+        plan = APP / 'public' / 'learn' / 'study-plan.json'
+        record = json.loads(plan.read_text(encoding='utf-8'))['lessons'].get(course, {})
+        if record.get('edition') == 'live':
+            data = json.loads(live.read_text(encoding='utf-8'))
+            slides = []
+            for page in data['slides']:
+                questions = [dict(q, t=0) for q in page.get('interactions', [])]
+                slides.append(dict(id=page['id'], heading=page['heading'], kind='lecture',
+                                   narration='', elements=[], bullets=[], interactions=questions,
+                                   laser=[], stepTimes={}, t_start=0, t_end=0, duration=0))
+            return dict(title=data['title'], nav=data['nav'], footer=data['footer'],
+                        slides=slides, duration=0, subtitles=[])
+    return json.loads((folder / 'weblec.json').read_text(encoding='utf-8'))
+
+
 def payload(course, cards, collection=False):
     media_dir = WEBLEC / course
     if not (media_dir / 'weblec.json').is_file():
         raise FileNotFoundError(media_dir / 'weblec.json')
     # 3) 课件数据与媒体内联
-    weblec = json.loads((media_dir / 'weblec.json').read_text(encoding='utf-8'))
+    weblec = projector_source(course)
     media: dict[str, str] = {}
     used = {e.get('src') for p in weblec['slides'] for e in p['elements'] if e['type'] == 'img'}
     if course in cards:

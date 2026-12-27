@@ -10,7 +10,7 @@
 
 按 [逐讲计划](interactive-lecture-upgrade.md) 核对学生课相应的物理状态和记号。投影由教师手动推进，图示按需可动，课件不含学生字幕或自动讲解。依次实看初始、每次揭示、图形极值和全部展开状态。现场投影和电脑预览分别记录。
 
-以下全课程检查记录和本机链接对应 2026-12-27 的教师制作环境。本次仓库更新包含 [5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
+全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、 [5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
 
 ## 上课前
 
@@ -38,8 +38,8 @@
 
 每行对应目录中的一讲。页数和步数按完整课件统计。「可调」记录可以独立调节的图示数，「演示」记录分步讲授时设定的动态变化次数。同一幅图可以在不同步骤反复演示，离散状态之间的切换也计一次。「随堂题」列可点进各题所在的完整课件页。5-3 沿用原有的提问、演示和课末检验，未额外加入选择题。
 
-- 127 讲新课件共 1,528 页、4,782 步，含 1,806 条独立陈列的公式、697 个可调图示、1,212 次分步演示、1,472 组思考提示和 180 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
-- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 628 个选项，检查返回和继续。用正常浏览器时钟逐个记录 1,212 次演示的起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
+- 127 讲新课件共 1,528 页、4,782 步，含 1,805 条独立陈列的公式、723 个可调图示、1,290 次分步演示、1,614 组思考提示和 180 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
+- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 628 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
 - 全课程在 1,366 × 768 与 1,024 × 768 全屏下检查内容边界、公式、图形和工具栏。新课件还测了 844 × 390、390 × 844、360 × 640。浏览器版式及操作检查不等同于实体教室后排验看或同行试讲。
 - **一项待处理的学生材料勘误**　[10-3 第 3 页](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step)教师版已区分质元速率与速度梯度。对小振幅简谐行波，质元经过平衡位置时，速率和位移对位置的偏导数的绝对值同时最大，振动速度对位置的偏导数此时为零。旧学生版同题选项的正确结论成立，解析里的「速度梯度」需要改为「质元速率」。本次保留原学生课件与录音。
 
@@ -60,11 +60,17 @@
 
 ### 第一章　质点运动学
 
+第一章共 61 页、185 步，所有页面均配有可调图。授课时可按以下顺序试讲，演示前先收集预测。
+
+- **1-1，第 14 页**　在第 24 分钟把目标放在雷达正东。让学生只根据距离变化率判断速率，再把向北的速度从每秒 4 米调到零，最后反向。请学生解释为什么雷达读数不变，哪一次读数恰好等于速率。
+- **1-2，第 8 页**　在第 20 分钟请学生画出刹车转弯时的加速度。保持瞬时速率和半径，单独改变切向分量。用向后的分量是否消失来检验他们能否区分向心加速度和合加速度。
+- **1-3，第 8 页**　在第 23 分钟把车从匀速改为向前加速。请学生先在车厢里标出落点，再改为刹车。收束时让学生分别说出速度叠加和两系加速度相等的条件。
+
 | 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
 | --- | ---: | ---: | ---: | --- | --- |
-| [1-1 质点运动的描述](http://127.0.0.1:8787/slides.html?course=kin1-1&page=1&mode=step) | 31 / 93 | [18 页](http://127.0.0.1:8787/slides.html?course=kin1-1&page=1&mode=step&route=45) | 20 / 20 | [27 · 改变抛射角，射程如何变化？](http://127.0.0.1:8787/slides.html?course=kin1-1&page=27&mode=step&step=2) | [10](http://127.0.0.1:8787/slides.html?course=kin1-1&page=10&mode=step)、[14](http://127.0.0.1:8787/slides.html?course=kin1-1&page=14&mode=step)、[26](http://127.0.0.1:8787/slides.html?course=kin1-1&page=26&mode=step)、[30](http://127.0.0.1:8787/slides.html?course=kin1-1&page=30&mode=step) |
-| [1-2 圆周运动](http://127.0.0.1:8787/slides.html?course=kin1-2&page=1&mode=step) | 18 / 55 | [13 页](http://127.0.0.1:8787/slides.html?course=kin1-2&page=1&mode=step&route=45) | 10 / 13 | [4 · 求导时，基矢也在转动](http://127.0.0.1:8787/slides.html?course=kin1-2&page=4&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin1-2&page=3&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin1-2&page=8&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin1-2&page=10&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin1-2&page=11&mode=step) |
-| [1-3 相对运动](http://127.0.0.1:8787/slides.html?course=kin1-3&page=1&mode=step) | 12 / 37 | [11 页](http://127.0.0.1:8787/slides.html?course=kin1-3&page=1&mode=step&route=45) | 5 / 7 | [3 · 同一次抛球，两种轨迹](http://127.0.0.1:8787/slides.html?course=kin1-3&page=3&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin1-3&page=6&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin1-3&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin1-3&page=8&mode=step) |
+| [1-1 质点运动的描述](http://127.0.0.1:8787/slides.html?course=kin1-1&page=1&mode=step) | 31 / 93 | [19 页](http://127.0.0.1:8787/slides.html?course=kin1-1&page=1&mode=step&route=45) | 31 / 56 | [14 · 雷达读数等于速率吗？](http://127.0.0.1:8787/slides.html?course=kin1-1&page=14&mode=step) | [10](http://127.0.0.1:8787/slides.html?course=kin1-1&page=10&mode=step)、[14](http://127.0.0.1:8787/slides.html?course=kin1-1&page=14&mode=step)、[26](http://127.0.0.1:8787/slides.html?course=kin1-1&page=26&mode=step)、[30](http://127.0.0.1:8787/slides.html?course=kin1-1&page=30&mode=step) |
+| [1-2 圆周运动](http://127.0.0.1:8787/slides.html?course=kin1-2&page=1&mode=step) | 18 / 55 | [14 页](http://127.0.0.1:8787/slides.html?course=kin1-2&page=1&mode=step&route=45) | 18 / 37 | [8 · 减速转弯时，合加速度朝哪边？](http://127.0.0.1:8787/slides.html?course=kin1-2&page=8&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin1-2&page=3&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin1-2&page=8&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin1-2&page=10&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin1-2&page=11&mode=step) |
+| [1-3 相对运动](http://127.0.0.1:8787/slides.html?course=kin1-3&page=1&mode=step) | 12 / 37 | [12 页](http://127.0.0.1:8787/slides.html?course=kin1-3&page=1&mode=step&route=45) | 12 / 25 | [8 · 车在加速时，速度还能相加吗？](http://127.0.0.1:8787/slides.html?course=kin1-3&page=8&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin1-3&page=6&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin1-3&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin1-3&page=8&mode=step) |
 
 <a id="unit-2"></a>
 
