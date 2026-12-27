@@ -1,8 +1,36 @@
 # 大学物理网页课堂
 
-本目录是交互课堂与教师静态放映页共用的 React、TypeScript、Vite 应用。项目入口、环境准备和课程说明见[根目录 README](../README.md)；special 专题的制作、分工、交接与验收统一执行[专题课件制作规范](../lecture_factory/专题课件制作经验.md)。
+本目录是学生交互课堂与教师授课幻灯片共用的 React、TypeScript、Vite 应用。项目入口、环境准备和课程说明见[根目录 README](../README.md)；special 专题的制作、分工、交接与验收统一执行[专题课件制作规范](../lecture_factory/专题课件制作经验.md)。
 
 新增或改造三维演示时，见 [3D 交互实验制作交接](../docs/3d-experiment-production.md)。
+
+## 大学物理课件接入
+
+新建和升级以 **5-3** 为教学与视觉样板，按 [新版 9-1 的逐讲做法](../docs/interactive-lecture-upgrade.md) 制作。先确认哪些入口和材料受影响，再按 [课程质量标准](../docs/课程质量工程.md) 验收。应用的登录、导航和播放控件应保持一致，学生视图只给学生可使用的入口。
+
+### 找到当前实际加载的版本
+
+本节记录 5-3 和新版 9-1 在制作机上的接入方法。`gauss/`、`harmonic/`、`teaching/` 均位于 [课堂组件目录](src/components/lecture)。执行示例前检查脚本和样板文件是否存在。如果当前检出版本未包含这些资源，可以先查阅 [制作方案](../docs/大学物理交互课堂制作方案.pdf) 中的图示、推导和段落时刻。
+
+- 5-3 分流（`gauss/load.ts`） 与 9-1 分流（`harmonic/preview.ts`） 决定普通网站用哪套音轨和画面。新版学生数据在 `public/weblec/<id>/live/`。上级目录的历史资料仍可能被教师课件和导出使用。只放入一个新目录不会让播放器自动切换。
+- 5-3 时间换算（`gauss/timing.ts`） 把页内偏移加上该页起点。9-1 的 `studio[].blocks` 已经是整轨秒数。入口只转换一次，图中演示的物理时间另算。回拖和重播应由当前时刻重建画面，不可依赖上一次播放的残留状态。
+- [学生入口](src/pages/Home.tsx)、[教师入口](src/pages/SlidesOnly.tsx) 和 讲授步骤（`teaching/plan.ts`） 需要成对核查。一个教师步骤可对应多个讲解段。9-1 的 映射表（`harmonic/links.ts`） 使第 1 页前三段都指向第 1 步。教师未换步时从 `fromBlock` 和 `at` 返回原位置，换步后返回新步骤对应的讲解。检查 `derive`、`resume=1`、课次参数及 [学习进度](src/lib/lecture-progress.ts)。
+- 新增课节时按稳定 ID 登记实际的画面、数据、教师步骤和加载方式。优先复用已有公共组件。核对 `public/weblec/courses*.json`、`public/learn/study-plan.json`、`public/learn/lesson-cards.json`、`src/lib/textbook-map.json` 的课名、版本、时长、重点页和返回路径。大纲、教案或作业映射变化时再核对 `server/` 的相应来源。
+
+### 候选检查和实际入口复验
+
+在 `interactive-lecture/` 内按改动范围执行。以下检查覆盖两讲样板、导学与课次关联。新课另加本讲的物理数值、题卡、段号与进度检查。
+
+```sh
+node --test scripts/gauss-lecture.test.mjs scripts/gauss-teaching.test.mjs scripts/harmonic-lecture.test.mjs scripts/study-plan.test.mjs scripts/semester-tools.test.mjs
+node scripts/check-teaching-slides.mjs
+```
+
+[学习计划测试](scripts/study-plan.test.mjs) 对使用 `live` 的 ID 集合和需要运行时补题的数量有明确断言。迁移一讲时核实差异、更新相应预期，保留对缺题、漏讲、错误页码和时长的检测。测试通过后还需实际查看每个状态和完整听审。
+
+从目录、导学和旧书签打开生产候选。再次核对实际加载的音轨、时间表、动态导入脚本、公式字体、图片及音频范围请求。特别检查 5-3 第 7 页动画、9-1 第 4 页错答后继续和第 8 页切换放映后返回。测试移动端、全屏、回拖、切页、重载和最后一题。验收时使用无 `qa`、无预览参数的普通入口。
+
+只在本次任务包含替换时安装。核对启动器实际服务的目录，保留可恢复版本，确认安装文件与已验候选一致。清空测试实例的缓存或使用新的浏览器环境复测，再测保有旧进度的环境。入口异常即恢复原版。不得把本机替换、离线导出或 Git 提交记作线上部署。
 
 ## 使用已构建课堂
 
@@ -20,6 +48,26 @@
 在已备有 `work/classroom/demo.sqlite` 和 `work/classroom/lesson-site/` 的 Mac 上，双击 [open-classroom.command](scripts/open-classroom.command) 可用原有演示账号和数据打开[本机教学站](http://127.0.0.1:8787/)。保留启动服务的终端窗口即可持续访问，可以最小化。按 Control+C 停止服务。下次双击同一文件即可重开。
 
 带后台的网站使用 `npm run classroom` 启动。从大学物理目录打开「学习计划」或点小节标题进入导学。试用 [5-3 高斯定理](http://127.0.0.1:8787/learn/study.html?lesson=kin5-3&week=5&meeting=2) 和 [13-2 第一定律](http://127.0.0.1:8787/learn/study.html?lesson=kin13-2&week=14&meeting=1) 可查看预测、实验、推理示例与独立自测。教师登录后另有课堂安排和复测建议。初始化教师账号、配置 AI 和部署数据库的方式见[班级教学运行说明](../docs/classroom.md)。
+
+### 9-1 简谐振动
+
+从目录打开[交互课堂](http://127.0.0.1:8787/?course=shm)即可听到 15 分 43 秒的新版讲解。点「幻灯片」可切换到当前步骤的无字幕投影。网页播放器读取 `public/weblec/shm/live/` 的配套音频和时间表。上一级目录保留旧版资料，供旧导出文件与教师课件使用。更新配音时一并核对[接入记录](../docs/lecture-narration-task.md)，运行 `node --test scripts/harmonic-lecture.test.mjs scripts/study-plan.test.mjs`。
+
+### 大学物理授课幻灯片
+
+从[大学物理目录](http://127.0.0.1:8787/?menu=physics)的「资料 → 授课幻灯片」进入。各讲可以在完整课件和 45 分钟路线之间切换。[逐讲备课与检查记录](../docs/teaching-slides.md)列出每讲的页数、步骤、演示和随堂题入口。可先试 [9-1 弹簧振子的三条曲线](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step)，按 → 分步观察，再按 P 放大演示。
+
+本机 `outputs/lecture-slides.html` 包含全部 128 讲。需要逐页查找讲授提示时，在同目录打开 `teaching-review.html`。在本目录运行 `node scripts/check-teaching-slides.mjs` 可检查新编的 127 讲。用 `node scripts/verify-gauss-slides.mjs --collection` 检查全课程离线文件中的 5-3。
+
+### 5-3 教师授课幻灯片
+
+从大学物理目录的「5-3 → 资料 → 授课幻灯片」进入[完整 17 页](http://127.0.0.1:8787/slides.html?course=kin5-3)，或直接打开[45 分钟课堂](http://127.0.0.1:8787/slides.html?course=kin5-3&route=45)。底栏可在两种顺序间切换。投影只呈现题设、图示与推导。讲授提示、下一步内容和计时在「讲者视图」的独立窗口中。使用扩展显示，将课件窗口放到投影屏，讲者窗口留在电脑。镜像显示时请先打印提纲，关闭讲者窗口后再投影。
+
+- 方向键和翻页笔 Page Up / Page Down 逐步翻动，配合 Shift 和翻页键整页跳转。F 全屏，A 批注，Z 放大。在配有扩展演示的 11 页上按 P，可从当前参数开始放大操作。关闭后回到原来的读数和推导步骤。
+- 17 页均可直接拖图或使用图下的滑杆。讲者视图也能同步调参，两个窗口都可以按 M 播放或暂停，按 R 恢复本步的图。逐步展示时，部分推导会带动图形演变一次。整页浏览、回退、直接跳转和系统开启减少动态效果时由教师手动播放。第 5 页可切换距离，第 7 页可切换电荷正负。第 10、11、12、16 页的末步可沿曲线拖动读数点，同步观察高斯面和对应的场强表达式。
+- 本机离线文件 `outputs/gauss-teaching.html` 内嵌课程图、公式字体与课堂活动。复制这一个文件即可离线讲课。在本目录执行 `node scripts/export-gauss-slides.mjs` 可重新导出。
+- 教学顺序和教师提纲在 `src/components/lecture/gauss/teaching/lesson.ts`。每一步对应一个或多个学生录音段落的序号，用于网页间跳转。学生版沿用自己的配音、字幕与时间线。用 `node --test scripts/gauss-lecture.test.mjs scripts/gauss-teaching.test.mjs` 验证两套内容。
+- 本机网站启动后，在本目录运行 `node scripts/verify-gauss-slides.mjs`，即可按授课顺序检查 56 个步骤和 19 段动画。导出单文件后用 `node scripts/verify-gauss-slides.mjs --offline` 检查离线版。脚本使用 Playwright 的 Chromium，也可用 `LECTURE_BROWSER_EXECUTABLE` 指定可执行文件。
 
 ### 教学站和课程系列
 

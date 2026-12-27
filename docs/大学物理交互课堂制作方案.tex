@@ -1,296 +1,275 @@
-% !TeX program = tectonic
-\documentclass[11pt,fontset=fandol]{ctexart}
-
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{geometry}
-\usepackage{amsmath}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{enumitem}
-\usepackage{tikz}
-\usetikzlibrary{positioning, arrows.meta}
-\usepackage[most]{tcolorbox}
-\usepackage{fancyhdr}
-\usepackage{listings}
-
-\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.5cm}
-\setlist[itemize]{itemsep=0.2em, leftmargin=1.6em}
-\setlist[enumerate]{itemsep=0.2em, leftmargin=1.8em}
-
-\definecolor{mainblue}{HTML}{123A63}
-\definecolor{accent}{HTML}{FFB703}
-\definecolor{okgreen}{HTML}{2E7D32}
-
-\newtcolorbox{rulebox}[1]{colback=mainblue!5, colframe=mainblue,
-  title={#1}, fonttitle=\bfseries, boxrule=0.8pt, arc=2mm, left=6pt, right=6pt}
-\newtcolorbox{warnbox}{colback=accent!12, colframe=accent!80!black,
-  boxrule=0.8pt, arc=2mm, left=6pt, right=6pt}
-
-\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{gray!6},
-  frame=single, framerule=0.3pt, rulecolor=\color{gray!40}, breaklines=true}
-
+% !TeX program = xelatex
+% Build from the repository root. Keep intermediate files in work/.
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=16pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{122747}
+\definecolor{blue}{HTML}{2355CC}
+\definecolor{teal}{HTML}{00786C}
+\definecolor{vermilion}{HTML}{B54329}
+\definecolor{muted}{HTML}{455E79}
+\definecolor{rulec}{HTML}{CCD9EC}
+\definecolor{mist}{HTML}{F1F6FC}
+\definecolor{pale}{HTML}{E7F5F3}
+\hypersetup{linkcolor=blue,urlcolor=blue,pdftitle={大学物理交互课堂制作方案},pdfauthor={物含妙理},pdfsubject={以 5-3 和新版 9-1 为例的教学材料制作与验收}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.38}
+\setlength{\tabcolsep}{4pt}
+\linespread{1.21}
+\setlength{\emergencystretch}{1.8em}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small 大学物理交互课堂 · 制作方案}
-\fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-
-\usepackage[
-    colorlinks=true,
-    linkcolor=mainblue,
-    citecolor=darkgray,
-    urlcolor=mainblue,
-    bookmarks=true,
-    bookmarksnumbered=true,
-    unicode=true
-]{hyperref}
-\hypersetup{pdftitle={大学物理交互课堂制作方案}, pdfauthor={课程视频工厂}}
-
-\title{\bfseries 大学物理交互课堂制作方案\\[4pt]
-  \large —— 网页课件管线的架构、规范与脚手架}
-\author{课程视频工厂}
-\date{2026 年 9 月 27 日}
-
+\fancyhead[L]{\sffamily\small\color{ink}\bfseries 物含妙理\quad\textcolor{muted}{大学物理}}
+\fancyhead[R]{\sffamily\small\color{muted}课程制作\enspace /\enspace 2026-12-27}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}暨南大学物理学系\qquad 交互课堂与授课幻灯片}
+\fancyfoot[R]{\sffamily\small\color{blue}\bfseries\thepage\quad\textcolor{muted}{/ \pageref*{lastpage}}}
+\renewcommand{\headrule}{\color{rulec}\hrule width\headwidth height .55pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\lead}[3]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\color{blue}\small\bfseries #1\quad #3\par}\vspace{1mm}{\sffamily\bfseries\fontsize{23}{30}\selectfont\color{ink}#2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\fontsize{13.5}{18}\selectfont\color{blue}#1\par}\nobreak\vspace{.4mm}}
+\newcommand{\key}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+\newcommand{\code}[1]{{\leavevmode\color{ink}\small\ttfamily\detokenize{#1}}}
+\newcommand{\footnoteplain}[1]{{\small\color{muted}#1\par}}
+\newcommand{\note}[2]{\par\vspace{2mm}\begingroup\setlength{\fboxsep}{3.7mm}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small\key{#1}\enspace#2\end{minipage}}\par\endgroup}
+\newcommand{\rowtitle}[1]{\leavevmode\sffamily\bfseries\color{ink}#1}
+\newcommand{\entry}[3]{\par\vspace{1.9mm}\noindent\makebox[.055\textwidth][l]{\sffamily\bfseries\color{blue}#1}\begin{minipage}[t]{.94\textwidth}\leavevmode\textbf{#2}\enspace #3\end{minipage}\par}
+\newcommand{\hot}[2]{\href{http://127.0.0.1:8787/#1}{\sffamily\bfseries #2}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
-\maketitle
-\tableofcontents
-\vspace{1em}
+\color{ink}
+\raggedbottom
+\lead{01}{大学物理交互课堂制作方案}{教学样板\quad 5-3 电场强度通量与高斯定理}
+以 5-3 的教学深度和画面质量制作后续课程。学生可以独立做出判断、操作和检验。教师可以用同一物理模型，引导全班逐步得到结论。新版 9-1 展示这套方法在另一讲中的用法。
 
-\section{概述}
+\sub{半径加倍，电通量会变吗？}
+真空中，以点电荷 $q>0$ 为球心，画出半径为 $r$ 和 $2r$ 的两个球面。先只显示球面和电场箭头，请学生预测场强大小、球面积和净通量分别如何变化。
+\par\vspace{1.2mm}
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+  \fill[mist,rounded corners=2.4mm] (0,0) rectangle (16.35,4.85);
+  \foreach \pos/\rad/\sz/\txt in {2.00/0.85/1.60/{r},7.12/1.70/0.40/{2r}}{
+    \begin{scope}[shift={(\pos,2.55)}]
+      \fill[blue!5] (0,0) circle (\rad);
+      \draw[blue!62,line width=.8pt] (0,0) circle (\rad);
+      \draw[blue!42,densely dashed] (\rad,0) arc [start angle=0,end angle=180,x radius=\rad,y radius={.24*\rad}];
+      \draw[blue!55] (-\rad,0) arc [start angle=180,end angle=360,x radius=\rad,y radius={.24*\rad}];
+      \draw[teal,line width=.9pt,-{Stealth[length=1.7mm]}] (0,0) -- (121:\rad) node[midway,above right=-.8mm] {$\txt$};
+      \fill[vermilion] (0,0) circle (.127);
+      \draw[white,line width=.75pt] (-.073,0)--(.073,0) (0,-.073)--(0,.073);
+      \fill[blue] (\rad,0) circle (.045);
+      \draw[blue,line width=1.21pt,-{Stealth[length=1.9mm]}] (\rad,0)--++(\sz,0);
+    \end{scope}}
+  \node[blue] at (3.67,2.97) {$E(r)$};
+  \node[blue] at (9.45,3.08) {$E(2r)$};
+  \node at (2.00,.41) {$S=4\pi r^2$};
+  \node at (7.12,.41) {$S'=4S$};
+  \draw[rulec] (10.1,.51)--(10.1,4.34);
+  \node[anchor=west,teal,font=\sffamily\bfseries\small] at (10.66,3.8) {再比较两个因素};
+  \node[anchor=west] at (10.66,2.85) {场强大小\quad $\displaystyle\frac{E(2r)}{E(r)}=\frac14$};
+  \node[anchor=west] at (10.66,1.89) {球面面积\quad $\displaystyle\frac{S'}{S}=4$};
+  \node[anchor=west,blue] at (10.66,.91) {净通量\qquad $\Phi'_E=\Phi_E$};
+\end{tikzpicture}}\par
+\footnoteplain{图中蓝色箭头按场强大小同比例绘制。右侧的比较在学生作出预测之后揭示。}
 
-\subsection{背景与目标}
-本方案面向大学物理课程的数字化讲授：把传统 PPT 课件升级为\textbf{网页课件}，
-一次制作、两种产品——
-\begin{itemize}
-  \item \textbf{交互课堂}：带配音、卡通讲师、激光笔指点、知识点热点与 AI 答疑的网页课堂；
-  \item \textbf{静态幻灯片}：自包含单文件 HTML，双击即开，支持翻页笔逐步揭示、动画图示与课堂批注。
-\end{itemize}
-两者共用同一份课件数据与同一个渲染组件，保证版式、公式、步进顺序逐帧一致。
+\sub{从面元出发，逐步得到总量}
+\entry{1}{说清方向。}{选择外法线 $\hat{\boldsymbol n}$。一个面元贡献的通量为 $\mathrm d\Phi_E=(\vec E\cdot\hat{\boldsymbol n})\,\mathrm dS$。把点电荷换成负电荷，通量将改变符号。}
+\entry{2}{说明哪一步用了对称性。}{电荷在球心时，同一球面上的法向分量 $E_r$ 处处相同，所以可以把它移到积分号外。}
+\[
+  \Phi_E=\oint_S E_r\,\mathrm dS
+  =\textcolor{blue}{\frac{q}{4\pi\varepsilon_0 r^2}}\,
+   \textcolor{teal}{4\pi r^2}
+  =\frac{q}{\varepsilon_0}.
+\]
+\entry{3}{改变条件。}{把点电荷移到球内偏心位置。为什么总通量仍然不变，刚才把 $E_r$ 提出来的那一步却不能照用？请学生在球面上选两点说明。}
 
-\subsection{三条设计原则}
-\begin{rulebox}{方案的核心约定}
-\begin{enumerate}
-  \item \textbf{单一数据源}：\path{weblec.json} 是唯一事实来源。改内容只改它（或其上游 \path{author.py}），两个产品各自重新渲染，永远不会出现两边不一致。
-  \item \textbf{同源双渲染}：静态幻灯片不是「从交互课堂转换」出来的，而是与课堂页共用 \path{Element} 渲染组件与同一份数据，样式零漂移。
-  \item \textbf{脚手架零 token}：除内容创作外，构建、导出、批注定位等环节全部脚本化，不消耗 AI token（TTS 配音只产生 API 费用）。
-\end{enumerate}
-\end{rulebox}
+\sub{怎样验证学生的解释}
+令电荷偏离半径为 $r$ 的球面中心 $r/2$。最近和最远两点距电荷分别为 $r/2$、$3r/2$。这两处的电场均沿外法线，场强大小之比为 $9:1$。学生应能据此判断法向分量已随位置变化，再用高斯定理说明总通量为何不变。
 
-\section{总体架构}
+\note{样板入口}{\hot{?course=kin5-3&derive=7}{学生课堂第 7 页}\qquad
+\hot{slides.html?course=kin5-3&page=5&mode=step}{教师放映第 5 页}\quad 需要先启动本机课程网站。}
 
-\subsection{数据流}
-\begin{figure}[htbp]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-  font=\small,
-  box/.style={draw=mainblue, fill=mainblue!6, rounded corners=2mm,
-              minimum width=4.1cm, minimum height=0.95cm, align=center},
-  data/.style={draw=okgreen, fill=okgreen!8, rounded corners=2mm,
-               minimum width=4.1cm, minimum height=0.95cm, align=center},
-  arr/.style={-{Stealth[length=2.5mm]}, thick, mainblue},
-  lbl/.style={font=\scriptsize\ttfamily, midway, fill=white, inner sep=1pt}
-]
-\node[box] (author) {\path{author.py}\\[-2pt]{\scriptsize 页面元素 + 步序 + 讲稿}};
-\node[box, right=1.1cm of author] (build) {\path{build_web.py}\\[-2pt]{\scriptsize 逐句 TTS + 时间轴}};
-\node[data, right=1.1cm of build] (json) {\path{weblec.json} + \path{audio.mp3}\\[-2pt]{\scriptsize 唯一数据源}};
-\node[box, below right=0.55cm and -0.4cm of json] (slides) {静态幻灯片\\[-2pt]{\scriptsize \path{SlidesOnly.tsx}}};
-\node[box, above right=0.55cm and -0.4cm of json] (lecture) {交互课堂\\[-2pt]{\scriptsize \path{SlideStage.tsx}}};
-\node[data, right=1.1cm of slides] (single) {单文件 HTML\\[-2pt]{\scriptsize 双击即开}};
-\node[box, below=0.75cm of slides] (ann) {批注导出 JSON\\[-2pt]{\scriptsize 自动标注重叠元素}};
+\newpage
+\lead{02}{同一个位置，运动状态相同吗？}{迁移实例\quad 新版 9-1 简谐振动}
+旧课从机械振动的定义讲起。新版先给两张照片。小球从右端静止释放，取向右为正，周期为 $2\,\mathrm{s}$。半秒和一秒半时，球心都与原点重合。只凭照片，能判断下一刻小球往哪边走吗？
 
-\draw[arr] (author) -- (build);
-\draw[arr] (build) -- (json);
-\draw[arr] (json.east) -- (lecture.west);
-\draw[arr] (json.east) -- (slides.west);
-\draw[arr] (slides) -- node[lbl]{export\_slides.py} (single);
-\draw[arr, dashed, okgreen] (single.south) |- (ann.east);
-\draw[arr, dashed, okgreen] (ann.west) -| node[lbl, pos=0.25]{回改数据源} (author.south);
-\end{tikzpicture}}
-\caption{网页课件管线数据流：一份数据，两个产品，批注闭环}\label{fig:pipeline}
-\end{figure}
+\sub{让学生用曲线检验预测}
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+  \fill[mist,rounded corners=2.4mm] (0,0) rectangle (16.35,5.56);
+  \begin{scope}[shift={(1.60,2.80)}]
+    \foreach \xx in {2.35,4.70,7.05,9.40}{\draw[rulec] (\xx,-1.79)--(\xx,1.79);}
+    \foreach \yy in {-1.50,1.50}{\draw[rulec] (0,\yy)--(9.4,\yy);}
+    \draw[muted,->] (0,0)--(9.88,0) node[right=-.8mm] {$t$};
+    \draw[muted,->] (0,-1.85)--(0,1.98) node[above=.4mm] {$x/A$};
+    \foreach \yy/\txt in {-1.50/-1,0/0,1.50/1}{\node[anchor=east,muted] at (-.08,\yy) {$\txt$};}
+    \foreach \xx/\txt in {0/0,2.35/0.5,4.70/1,7.05/1.5,9.40/2}{
+      \node[muted,anchor=north] at (\xx,-1.86) {$\txt$};}
+    \draw[blue,line width=1.35pt,samples=151,domain=0:9.4,smooth] plot(\x,{1.5*cos(360*\x/9.4)});
+    \draw[vermilion,line width=1.12pt,densely dashed] (1.12,1.2333)--(3.58,-1.2333);
+    \draw[teal,line width=1.12pt,densely dashed] (5.82,-1.2333)--(8.28,1.2333);
+    \fill[vermilion] (2.35,0) circle (.082);
+    \fill[teal] (7.05,0) circle (.082);
+    \node[vermilion,anchor=west] at (2.48,.54) {$v<0$};
+    \node[teal,anchor=east] at (6.94,.54) {$v>0$};
+  \end{scope}
+  \draw[rulec] (12.14,.55)--(12.14,5.00);
+  \node[anchor=west,vermilion,font=\small\sffamily\bfseries] at (12.53,4.53) {第一次经过};
+  \node[anchor=west] at (12.53,3.84) {$t_1=0.5\,\mathrm{s}$};
+  \node[anchor=west] at (12.53,3.20) {斜率为负，向左};
+  \node[anchor=west,teal,font=\small\sffamily\bfseries] at (12.53,2.25) {第二次经过};
+  \node[anchor=west] at (12.53,1.56) {$t_2=1.5\,\mathrm{s}$};
+  \node[anchor=west] at (12.53,.92) {斜率为正，向右};
+\end{tikzpicture}}\par
+\footnoteplain{横轴为时间，单位为秒。纵轴为归一化位移。两条虚线是过零点的切线，斜率分别为 $v_1/A$ 和 $v_2/A$。}
 
-\subsection{目录结构}
-\begin{table}[htbp]
-\centering\small
-\caption{工作区目录职责}\label{tab:dirs}
-\begin{tabular}{@{}p{6.8cm}p{7.4cm}@{}}
+\sub{同一幅图怎样用于自学和授课}
+取 $x=A\cos(\omega t)$，其中 $A>0$，$\omega=2\pi/T$。由斜率读出 $v_1=-A\omega$，$v_2=+A\omega$。
+\par
+{\small
+\begin{tabularx}{\linewidth}{@{}Q{14mm}Y Y@{}}
 \toprule
-\textbf{路径} & \textbf{职责} \\
+\rowtitle{页码}&\rowtitle{学生交互课堂}&\rowtitle{教师授课幻灯片}\\
 \midrule
-\path{lecture_factory/} & 工厂脚本与创作库（见第~\ref{sec:scaffold}~节） \\
-\path{lecture_factory/courses_web/}〈课名〉\path{/} & 单课的 \path{author.py}、素材与配音缓存 \\
-\path{interactive-lecture/} & 网页应用（React + Vite），交互课堂与静态页共用 \\
-\path{interactive-lecture/public/weblec/}〈课名〉\path{/} & 课件产物：\path{weblec.json}、\path{audio.mp3}、\path{logo.png}、插图 \\
-\path{interactive-lecture/public/weblec/courses.json} & 课程清单（课程列表页数据源） \\
-\path{interactive-lecture/dist-slides/} & 单文件幻灯片导出产物 \\
-\path{export_ppt_win.ps1} / \path{parse_pptx.py} / \path{extract_geometry.py} & PPT 解析三件套：逐页导出图、动画步序 JSON、形状几何 JSON，做新课的视觉基准 \\
-\path{export_pdf_mac.py} & Mac PPT 流程：先在 PowerPoint 导出 PDF，再转逐页 PNG；动画步序仍解析原 PPTX \\
-待处理/ & 归档区：旧视频方案、调试中间产物、9-1\textasciitilde9-4 源 PPT 与分析产物（视觉基准翻归档） \\
+1 & 先看两张没有速度箭头的照片。作出判断后，再对照运动方向。 & 让学生说出还缺少哪一个量。保留两种不同解释，稍后回看。\\
+\addlinespace[1.2mm]
+4 & 在揭晓前暂停。第一次过原点时合力与加速度均为零，但 $v<0$。& 追问零合力限制的是速度，还是速度的变化率。\\
+\addlinespace[1.2mm]
+8 & 调到 $T/4$，先读位移的斜率，再核对 $v=-A\omega$ 和 $a=0$。 & 用同一光标逐条揭示曲线，停在学生容易混淆的时刻。\\
+\addlinespace[1.2mm]
+16 & 从向左过原点时重新计时。用余弦形式，取初相 $\pi/2$。& 换成向右经过，代回速度式验算。最后再问开头的两张照片。\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}}
+\sub{分清三种时间}
+第 1 页第 2 段讲到“过了半秒钟，它第一次经过这个记号”。这句话对应音轨的 12.259 至 16.389 秒，实验中经过了 0.5 秒。教师可以停在本页第 1 步，等学生回答。
 
-\section{课件数据规范}\label{sec:spec}
+\note{对照入口}{\hot{?course=shm}{学生课堂}\qquad
+\hot{slides.html?course=shm&page=8&mode=step}{教师放映第 8 页}\qquad
+用课堂里的“幻灯片”切换，再回到原讲解。}
 
-\subsection{\texttt{weblec.json} 顶层结构}
-\begin{table}[htbp]
-\centering\small
-\caption{课件数据顶层字段}\label{tab:weblec}
-\begin{tabular}{@{}p{3.4cm}p{10.8cm}@{}}
+\newpage
+\lead{03}{一讲从备课到复测}{制作顺序\quad 从问题开始}
+只有一幅图需要修改时，核查它和相邻的讲解、公式与题目。重做整讲时走完以下流程。领取任务后先确定交付范围，保留原版和已有的本地修改。
+
+\sub{先找出学生在哪一步容易出错}
+\entry{01}{定位。}{用稳定的课程 ID 找到当前入口、作者稿、教师放映、课本、教案、题目和进度。列出原课必须保留的内容，区分新旧资料。}
+\entry{02}{核实。}{检查每个物理量的定义、方向和单位，独立推导关键公式，复算例题。用一个边界情形检验结论。原稿、旧录音和勘误冲突时追查依据。}
+\entry{03}{写推理。}{从一个容易答错的情形出发，让学生先预测。给出能区分两种解释的观察。按因果顺序推导，再换条件出一道独立题。}
+
+\sub{分别设计两种课堂}
+\entry{04}{画面。}{一屏聚焦一个判断。沿用浅底、深色正文、蓝色重点和含义稳定的对照色。长公式拆成有物理含义的步骤。图、箭头、仪表和读数来自同一状态。}
+\entry{05}{交互与放映。}{学生能暂停、重播、调参、提问、答错后继续。教师用可控演示和渐进板书，能停下来等全班作答。投影无配音、无字幕，提示与答案只给讲者。}
+\entry{06}{声音。}{用教师授权的本机声音分段讲解，保留可换回本人原声的位置。听清每个术语，校准每句字幕、公式出现和动画停点。详见第 5 页。}
+
+\sub{让一节课进入一个学期}
+\entry{07}{接通。}{连接课前预测、课本具体段落、演示、讨论、选题与离堂题。新教师能看出如何开场、何处容易误解、怎样复测，以及设备故障时怎样替代。}
+\entry{08}{验收。}{在隔离候选中验证实际操作。通过后按任务要求切换默认入口，再从普通目录复查。无法加载、误播旧版或出现阻塞时恢复上一个可用版本。}
+\entry{09}{复盘。}{记下出错的推理和出现位置。用下一次的变式题观察学生是否改变了理由。把有效的演示方法和未解决的困难留给下次备课。}
+
+\note{下一讲怎样迁移}{在 0-1 中固定拉力为 10 N，转动方向。先预测，再比较 $60^\circ$、$90^\circ$、$120^\circ$ 时的水平分量。得到 $+5$、$0$、$-5$ N 后，只反转坐标轴正向。请学生解释为什么非零分量的符号改变，垂直时的分量仍然为零。}
+
+\newpage
+\lead{04}{一节网页课如何进入真实课堂}{备课实例\quad 第 9 周第 1 次课}
+大学物理参考进度为 16 周，每周 4 次，每次 45 分钟。一次课可以组合几节内容。第 9 周第 1 次课合用简谐振动和旋转矢量，检验学生能否用初始位置和速度确定振幅与初相。
+
+\sub{教师上课前需要准备什么}
+准备弹簧小车、直尺和一支可转动的纸箭头。以平衡位置为原点，约定向右为正。采用余弦形式，取 $A>0$、$\omega>0$。板书时把位移和速度放在一起。
+\[
+ x=A\cos(\omega t+\varphi),\qquad v=-A\omega\sin(\omega t+\varphi).
+\]
+若没有投影设备，每隔四分之一圈描一次箭头的水平投影，在黑板上连成位移曲线。请学生判断到达右端点的瞬间，速度与加速度哪一个为零。
+
+\sub{45 分钟如何分配}
+{\small
+\begin{tabularx}{\linewidth}{@{}Q{25mm}Q{57mm}Y@{}}
 \toprule
-\textbf{字段} & \textbf{说明} \\
+\rowtitle{时间}&\rowtitle{课堂活动}&\rowtitle{判断是否理解的依据}\\
 \midrule
-\path{title/nav/footer} & 课程标题、页眉导航、页脚（如「第九章 振动」） \\
-\path{character/characters} & 默认卡通讲师与可切换角色表 \\
-\path{duration} & 整课时长（秒），由合并音频实测得出 \\
-\path{slides[]} & 页面数组：\path{elements}（元素 + \path{step} 步序）、\path{bullets}（要点 + 热点/问答）、\path{stepTimes}（步进时刻表）、\path{t_start/t_end}、\path{laser}（激光指点时刻） \\
-\path{subtitles[]} & 句级字幕：起止时刻 + 文本，供右栏滚动与选句提问 \\
+0 至 5 分钟&停在右端点，先投票，再用手指出弹簧拉力方向。&学生能区分瞬时静止和加速度为零。\\
+\addlinespace[1.3mm]
+5 至 13 分钟&取平衡位置为原点，写出 $m\ddot x=-kx$，用二阶导数验算。&学生能说明 $\omega^2=k/m$，指出线性回复力的条件。\\
+\addlinespace[1.3mm]
+13 至 24 分钟&给 $\omega=2\,\mathrm{rad/s}$，$x_0=3\,\mathrm{cm}$，$v_0=-8\,\mathrm{cm/s}$。两人分别计算与画图。&余弦表示下 $A=5\,\mathrm{cm}$。由 $\cos\varphi=3/5$、$\sin\varphi=4/5$ 定位第一象限。\\
+\addlinespace[1.3mm]
+24 至 35 分钟&在 $x=A/2$ 处放传感器。比较一个周期内两次通过的相位。&学生能从 $\pi/3$ 和 $5\pi/3$ 算出相邻间隔交替为 $2T/3$ 与 $T/3$。\\
+\addlinespace[1.3mm]
+35 至 45 分钟&独立作答并标出曲线的初始斜率。初相错半圈时，要求代回速度式。&核对学生选择相位的理由，并记录还需要再讲的一步。\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}}
 
-\subsection{页面元素类型（1920$\times$1080 设计坐标）}
-\begin{table}[htbp]
-\centering\small
-\caption{元素类型与渲染方式}\label{tab:elements}
-\begin{tabular}{@{}p{2.2cm}p{12cm}@{}}
+\sub{把讨论和作业接在同一个难点上}
+\key{讨论}\enspace 同一位置两次经过有何不同？先问“图上哪一处能看出下一刻的去向”，再让学生自己归纳所需的状态量。记录学生独立形成的结论。
+
+\key{选题}\enspace 按解法归类。习题 9-2 由曲线判断振动方程，归入简谐振动。习题 9-1 需要判断旋转矢量的象限，归入旋转矢量。两题可以合成一次作业，由教师按班级定时发布。学生提交后查看对应解析。
+
+\note{下次复测}{设 $\omega=3\,\mathrm{rad/s}$，初始位移为 $2\,\mathrm{cm}$，初速度为 $6\sqrt{3}\,\mathrm{cm/s}$。第一次到达右端还需多久？教师核对时取 $A=4\,\mathrm{cm}$，$\varphi=5\pi/3$，还差 $\pi/3$，故需 $\pi/9\,\mathrm{s}$。记录答错的理由，区分未参与和未理解。}
+
+\newpage
+\lead{05}{讲稿、声音和画面怎样同步}{制作依据\quad 以最终听到的声音定时}
+一个讲解段对应一个可解释的变化。给段落稳定编号，让口语、屏幕短句、公式、图形状态、字幕、问答和教师步骤可以彼此定位。这样以后替换一句本人原声，不必重新制作整讲。
+
+\sub{录音前先核对两份稿}
+\entry{1}{对照来源。}{比对作者稿、学生当前听到的内容、课本和已有勘误。例如 5-2 第 3 页，讲试探电荷时要解释为什么要求它对原场的影响可以忽略。}
+\entry{2}{分开写法和读法。}{公式用可编辑的 \LaTeX{}。口播先讲量的含义和正方向，再读关系。另存合成所用的校音提示，字幕保留规范术语。}
+\entry{3}{逐句回听。}{在正常语速下听清“半径”“分量”、物理人名、数值、正负号、单位和上下标。纠正底噪、吞字、错音和突兀停顿。原声与授权合成片段分别标明来源。}
+
+\sub{按成品音轨校准每一步}
+先在成品中找到关键字，再放相应箭头、公式和高亮。要给学生留出读图和判断的时间。补录后重排受影响的字幕和下游时刻，重听前一句、后一句、跨页处和结尾。自动转写和加速播放用于排查，不能替代常速听审。
+
+\sub{怎样找到当前使用的文件}
+{\small
+\begin{tabularx}{\linewidth}{@{}Q{29mm}Y@{}}
 \toprule
-\textbf{类型} & \textbf{说明} \\
+\rowtitle{位置}&\rowtitle{核对内容}\\
 \midrule
-\path{text} & 富文本段落（行内公式用 \texttt{\$...\$}），带字号/颜色/加粗 \\
-\path{tex} & KaTeX 整行公式 \\
-\path{box} & 色块容器（填充色 + 边框 + 圆角），内嵌文本或公式 \\
-\path{table} & 网格表格 \\
-\path{diagram} & SVG 图示库组件（弹簧振子、三曲线图等），动画由时钟 \path{t} 推导相位 \\
-\path{img} & 图片（\path{logo.png}、\path{clock.gif} 等，按课分目录） \\
+原课件工厂 & \code{lecture_factory/courses_web/<id>/} 下的 \code{author.py}、\code{slides.json}、图片和旧时刻。保留原稿，检查实际版本。\\
+\addlinespace[1.2mm]
+学生播放 & \code{interactive-lecture/public/weblec/<id>/live/} 内成对的 \code{audio.mp3} 和 \code{weblec.json}。确认播放器确实选到目标版本。\\
+\addlinespace[1.2mm]
+时间与画面 & 在应用的 \code{src/components/lecture/} 中查 \code{gauss/} 和 \code{harmonic/}。5-3 的页内偏移需要加页起点。9-1 的讲解段已用整轨秒数。\\
+\addlinespace[1.2mm]
+授课步骤 & 5-3 见 \code{gauss/teaching/}。9-1 见 \code{teaching/lessons/} 和 \code{harmonic/links.ts}。检查同一步返回和换步后定位。\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}}
 
-\subsection{讲稿与步进标记}
-\begin{rulebox}{步进揭示规则（创作时最易踩的坑）}
-\begin{itemize}
-  \item 讲稿中用 \texttt{[[n]]} 标记第 $n$ 步揭示时机，标记放在被念到的关键词\textbf{紧前面}，引擎按句内字符比例插值时刻；
-  \item 同一句里的多个标记会共享同一配音时刻导致步进重合，\textbf{不同步骤必须拆到不同句子}；
-  \item 元素带 \path{step} 字段，放映时只显示 \path{step} $\leq$ 当前步的元素，与 PPT 点击动画一一对应。
-\end{itemize}
-\end{rulebox}
+\footnoteplain{接入时将原文件和候选分开。仅写入 \code{live/} 不会自动切换播放器。须从课程目录进入，检查浏览器实际加载的文件、讲解段与学习进度。}
+\note{声音的使用边界}{参考录音、声纹模型、密钥与试录素材留在本机。授权声音不可用或暂时不能听审时，先完成其他工作，保留原入口并标出待核片段。}
 
-\subsection{已固化的视觉/交互标准}
-\begin{table}[htbp]
-\centering\small
-\caption{打磨后固化的标准（做新课时不要回退）}\label{tab:standards}
-\begin{tabular}{@{}p{3.2cm}p{11cm}@{}}
+\newpage
+\lead{06}{什么情况下可以替换旧版}{验收与接续\quad 从学生和教师的入口各走一次}
+先保留可恢复版本，在独立候选里检查。用户要求替换、目标范围已核实、阻塞和必改问题已解决后，才切换默认入口。预览、安装、教师确认与学生实际使用分别记录。
+
+\sub{先看五处，再逐页复核}
+把开场、最难的推导、可操作图、易错处和迁移题与样板并排看。若学生在某一步只能记住结果，找出还缺少的观察或推理，再继续逐页验收。
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Q{28mm}Y@{}}
 \toprule
-\textbf{标准} & \textbf{规则} \\
+\rowtitle{检查角度}&\rowtitle{怎样实际验证}\\
 \midrule
-激光点 & 知识点元素底边往下 12px（正下方紧邻，文字/公式/图片同一规则） \\
-下划红线 & \path{important} 元素被指点时起 10 秒，每页最多 3 条 \\
-矢量符号 & 用 \path{diagrams.tsx} 的 \path{Vec} 组件（字母 + 手绘箭头）；禁止组合字符（缺字体显方框） \\
-曲线图 & 曲线关于横轴对称，$A$/$-A$ 虚线贴波峰波谷，周期标注落在一个周期正下方 \\
-图片元素 & 充满 $w \times h$ 框（contain），$w$/$h$ 直接按显示大小给；白底图先转透明 \\
-页脚/页码 & z-index 20 + 白底圆角衬，任何内容遮不住 \\
-文字颜色 & 舞台容器默认深色 \texttt{\#111}，不设色元素不会继承页面浅色字 \\
-logo & 每课 \path{logo.png}，左上角 270$\times$116 \\
+科学与图示 & 对照原图和题意，独立复算。检查正负、零点、端点和极限。箭头、表计、曲线、讲稿和解答应当一致。记录模型边界与近似。\\
+\addlinespace[1.3mm]
+版面与操作 & 看首帧、每次揭示、完整页和动态图的极端位置。手机上读长公式并点击选项。投影检查最小标注，确认图例不挡读数。\\
+\addlinespace[1.3mm]
+学生课堂 & 从头正常速度听看。逐个点选，故意答错，读反馈、继续、回拖、重试。测试跳页、倍速、重新打开、继续学习和最后一题。\\
+\addlinespace[1.3mm]
+教师放映 & 走完完整课件与选讲路线。控制演示、切到讲者视图再返回。投影不能出现字幕、口播或未揭晓的讲者答案。\\
+\addlinespace[1.3mm]
+实际网站 & 从目录、导学、旧书签和已保存进度进入。检查音轨、动态脚本、字体和图形。用测试班核对发布、提交、解析和班级权限。\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}}
 
-\section{生产线：五环流程}
+\sub{切换后仍需确认}
+从普通目录重新打开，检查加载的数据和音轨与已验版本一致。出错时恢复旧入口及配套资源。分别记录本机安装、线上发布和未验证事项。浏览器通过后，仍要等实际课堂证据才能判断学生是否理解。
 
-\begin{table}[htbp]
-\centering\small
-\caption{每做一课的完整流程与消耗}\label{tab:workflow}
-\begin{tabular}{@{}p{0.9cm}p{2.4cm}p{5.6cm}p{4.6cm}@{}}
-\toprule
- & \textbf{环节} & \textbf{做什么 / 命令} & \textbf{消耗} \\
-\midrule
-\textcircled{1} & 内容创作 & 写 \path{author.py}（页面布局 + 步序 + 讲稿）；\path{new_webcourse.py} 建骨架，\path{web_author.py} 提供元素函数/配色/约定 & AI 参与（唯一耗 token 环节） \\
-\textcircled{2} & 构建 & \path{python build_web.py courses_web/}〈课名〉：逐句 TTS（带缓存，改稿只重配改动页）+ 合并音频 + 输出 \path{weblec.json} & 0 token（TTS 计 API 费） \\
-\textcircled{3} & 双产品生效 & 交互课堂：产物落进 \path{public/weblec/}〈课名〉\path{/} 刷新即更新；静态页：\path{python export_slides.py --build} & 0 token \\
-\textcircled{4} & 课堂使用 & 交互课堂：配音 + 讲师 + 激光 + 答疑；静态页：翻页笔 + A 键批注 & 0 token \\
-\textcircled{5} & 课后迭代 & 导出批注 JSON → 按 \path{overlaps} 定位元素 → 回改数据源 → 回到 \textcircled{2} & 半自动（定位自动，决策在人） \\
-\bottomrule
-\end{tabular}
-\end{table}
+\sub{下一次制作从哪里继续}
+\footnoteplain{项目根目录的 \code{AGENTS.md} 给出常规任务指令。下列文件位于 \code{docs/}。}
+\entry{1}{执行顺序与可复制指令}{\code{interactive-lecture-upgrade.md}}
+\entry{2}{学生课堂进度与录音复查}{\code{lecture-narration-task.md}}
+\entry{3}{教师放映与逐讲备课}{\code{teaching-slides.md} 和 \code{lecture-guide.md}}
+\entry{4}{教学验收和学期复盘}{《课程质量工程》与 \code{classroom.md}}
 
-\begin{warnbox}
-\textbf{闭环要点}：批注闭环的关键不是「把画圈自动变成修改」，而是把\textbf{定位}自动化——
-导出 JSON 里每笔都标注了它圈住的页面元素（页码 + 元素编号 + 包围盒），
-修改决策（改什么、改成什么样）由教师或 AI 完成。
-\end{warnbox}
-
-\section{两个产品}
-
-\subsection{交互课堂（\texttt{/?course=}〈课名〉）}
-网页课堂：音频时钟驱动步进揭示；卡通讲师（可切换角色、可拖动位置、姿态随内容变化）；
-激光笔光点指点当前知识点；重要知识点下划红线（10 秒、每页至多 3 条）；
-知识点热点与右栏字幕都可点击提问，AI 助教在线答疑（离线时退回内置答疑库）；
-授课键盘控制：空格播放/暂停、方向键翻页/步进、B 黑屏、F 全屏，兼容翻页笔。
-
-\subsection{静态幻灯片（\texttt{/slides.html?course=}〈课名〉 或单文件）}
-\begin{itemize}
-  \item \textbf{逐步揭示}：与课堂完全相同的步序；方向键/空格/单击/右键/翻页笔控制，PgUp/PgDn 整页跳，Home/End 首尾页，F 全屏；
-  \item \textbf{动画保留}：弹簧振子等动画图示由自由时钟驱动（\path{setInterval} 20fps，投屏等 rAF 被节流的环境也稳定），放映时持续运动；
-  \item \textbf{课堂批注}：A 键进入画笔模式，三色笔、撤销、清除本页、每页文字备注；笔迹存浏览器本地；「导出批注」下载 JSON，每笔自动标注重叠元素；
-  \item \textbf{单文件导出}：JS/CSS/KaTeX 字体/logo/插图全部内联，约 2\,MB，\path{file://} 双击即开，可直接拷给学生。
-\end{itemize}
-
-\section{脚手架清单}\label{sec:scaffold}
-\begin{table}[htbp]
-\centering\small
-\caption{可复用脚手架（新课零改动或极少改动）}\label{tab:scaffold}
-\begin{tabular}{@{}p{5.4cm}p{8.8cm}@{}}
-\toprule
-\textbf{脚手架} & \textbf{作用} \\
-\midrule
-\path{new_webcourse.py} & 新课目录骨架 \\
-\path{web_author.py} & 创作共享库：元素辅助函数、配色常量、创作约定 \\
-\path{build_web.py} & TTS + 音频合并 + \path{weblec.json}（按课输出） \\
-\path{validate_weblec.py} & 规范校验：结构/步进/红线/热点/激光/字幕/媒体，构建后自动跑 \\
-\path{export_slides.py --build} & 一条命令：构建 + 打包单文件幻灯片（\path{--course} 换课） \\
-\path{SlideStage/Element/diagrams/Teacher} 等 & 双产品共用渲染组件 \\
-\path{SlidesOnly.tsx} & 静态页 + 批注系统 \\
-\path{vite.slides.config.ts} & 单文件构建配置（单 chunk + 字体内联） \\
-\path{course.ts} + \path{CourseMenu.tsx} & 课程参数化与课程列表页 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{多课并存与参数化}
-课件按 \path{public/weblec/}〈课名〉\path{/} 分目录存放；URL 带 \path{?course=}〈课名〉 加载对应课程
-（\path{/?course=shm} 交互课堂、\path{/slides.html?course=shm} 静态页）；
-根路径无参数时显示课程列表页，清单维护在 \path{public/weblec/courses.json}（新课手动加一行）。
-批注的浏览器本地存储按课程隔离。单文件导出不依赖 URL 参数（数据内联注入）。
-
-加一门新课的标准动作：\path{new_webcourse.py} 建骨架 → 写 \path{author.py} →
-\path{build_web.py} 构建（末尾自动跑 \path{validate_weblec.py} 规范校验，不合规即报错）→
-\path{courses.json} 加一行 → \path{export_slides.py --build} 出单文件。
-
-\section{可复制性评估与后续路线}
-
-\subsection{可复制性}
-\begin{table}[htbp]
-\centering\small
-\caption{复制一门新课的成本分布}\label{tab:replication}
-\begin{tabular}{@{}p{4.2cm}p{10cm}@{}}
-\toprule
-\textbf{类别} & \textbf{内容} \\
-\midrule
-强可复制（零改动） & 渲染引擎、批注系统、导出管线、TTS 构建、AI 答疑、课程参数化——第 \textcircled{2}\textcircled{3}\textcircled{4}\textcircled{5} 环全部 \\
-一次性投入后进库 & 新物理场景的 SVG 图示（每章约 2--4 个新图）、课程 logo 与插图 \\
-每课必须新做 & \path{author.py} 的页面布局与讲稿——教学内容本身，AI 可加速 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{后续路线}
-\begin{enumerate}
-  \item \textbf{可视化编辑器}：浏览器里直接改幻灯片（动文字、拖位置、调步序），保存写回 \path{weblec.json}，两个产品同时更新，彻底告别手改 JSON；
-  \item \textbf{批注自动落地}：读批注 JSON、生成改动建议清单、确认后自动写回数据源；
-  \item \textbf{新图示组件}：随章节推进扩充 \path{diagrams.tsx}（旋转矢量、机械波等）。
-\end{enumerate}
-
+\note{留给下一次备课的记录}{标明课节、版本、页段、验证方式、遇到的误解、已做的调整和下一道复测题。无法确认的项目列明原因，避免下次从头猜测。}
+\label{lastpage}
 \end{document}

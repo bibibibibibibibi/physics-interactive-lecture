@@ -1,0 +1,316 @@
+# 大学物理授课幻灯片与逐讲检查记录
+
+2026-12-27　物含妙理 · 暨南大学物理学系
+
+**128 讲，1,545 页，4,838 个讲授步骤。** 保留 5-3《电场强度通量与高斯定理》，其余 127 讲各有独立的授课顺序、演示、板书和讲者提示。投影不播放录音，也不显示字幕。每讲均可选择完整课件或 45 分钟路线。学生配音单独登记在[交互课堂配音清单](lecture-narration-task.md)。
+
+## 以后改一张授课幻灯片
+
+对照 [5-3 第 5 页](http://127.0.0.1:8787/slides.html?course=kin5-3&page=5&mode=step) 的可控演示和 [新版 9-1 第 8 页](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step) 的读图顺序。先确定全班要判断什么，停在哪里让学生说出理由，下一步显示哪条证据。用单独的讲者提示写清预期回答、常见错误和可用的追问。
+
+按 [逐讲计划](interactive-lecture-upgrade.md) 核对学生课相应的物理状态和记号。投影由教师手动推进，图示按需可动，课件不含学生字幕或自动讲解。依次实看初始、每次揭示、图形极值和全部展开状态。现场投影和电脑预览分别记录。
+
+以下检查记录和本机链接对应 2026-12-27 的教师制作环境。不同版本的仓库可能缺少相应课件和验证脚本。检查实际入口前，先核对本机文件。
+
+## 上课前
+
+1. 从[大学物理目录](http://127.0.0.1:8787/?menu=physics)找到课节，打开「资料 → 授课幻灯片」。下表课名直达完整课件，课时列打开 45 分钟路线。课时列中的页数是精选页数，讲授时长由教师掌握。
+2. 先看学生能观察到的量，再让他们作出预测。点击表中的演示链接，按一次右方向键看图示变化。学生解释后，再向前展示方程或判据。若系统开启了减少动态效果，图会直接定位到终点，可用 M 手动播放。
+3. 选择「讲者视图」，把新窗口放到自己的扩展屏，投影只显示幻灯片。可在讲者窗口调节图示、查看下一问、计时、核对答案和打印当前路线的讲课提纲。只有一块屏幕时，可在上课前先打印提纲。
+4. 不联网授课时，直接打开本机的 `outputs/lecture-slides.html`。需要按演示、随堂题或课时逐页备课，可把 `outputs/teaching-review.html` 放在同一文件夹。单独放映只需第一个文件。
+
+| 操作 | 键盘与鼠标 |
+| --- | --- |
+| 推进或退回一步 | → / ←、PgDn / PgUp，也可以单击或右击板书空白处 |
+| 整页前后跳转 | Shift + PgDn / PgUp。下方的「整页」直接展开各页所有步骤 |
+| 操作图示 | 在可调图上拖动，或使用滑块。M 播放或暂停，R 恢复该步的起始设置。光标停在滑块上时，方向键微调参数 |
+| 查看细节 | P 打开本页演示，Esc 返回。Z 放大整页，移动指针看局部，再按 Z 或 Esc 还原 |
+| 随堂题 | 在有互动题的页面按 Q，单选可改选，多选需要提交。返回原页后由教师决定何时翻页 |
+| 批注与全屏 | A 进入或退出批注，F 切换全屏。将指针移到屏幕上沿或下沿，可调出工具栏 |
+
+## 先试讲三个片段
+
+- [9-1，第 5 页](http://127.0.0.1:8787/slides.html?course=shm&page=5&mode=step)　先把小球移到原点两侧，问力的方向怎样变化。再从力与位移图的斜率读出劲度系数，用牛顿第二定律得到加速度。最后问仅有指向平衡位置的力是否足以判定简谐振动。
+- [5-3，第 5 页](http://127.0.0.1:8787/slides.html?course=kin5-3&page=5&mode=step)　让学生预言转动面元会怎样改变投影面积。把法线转到与径向垂直，对照沿径向观察的图，再谈有向立体角。
+- [13-2，第 2 页](http://127.0.0.1:8787/slides.html?course=kin13-2&page=2&mode=step)　让学生先看初末态，再切换路径。分别比较功、热量和内能的变化。把系统对外做功规定为正，检查沿途的符号。
+
+## 如何读这份记录
+
+每行对应目录中的一讲。页数和步数按完整课件统计。「可调」记录可以独立调节的图示数，「演示」记录分步讲授时设定的动态变化次数。同一幅图可以在不同步骤反复演示，离散状态之间的切换也计一次。「随堂题」列可点进各题所在的完整课件页。5-3 沿用原有的提问、演示和课末检验，未额外加入选择题。
+
+- 127 讲新课件共 1,528 页、4,782 步，含 1,806 条独立陈列的公式、697 个可调图示、1,212 次分步演示、1,472 组思考提示和 180 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
+- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 628 个选项，检查返回和继续。用正常浏览器时钟逐个记录 1,212 次演示的起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
+- 全课程在 1,366 × 768 与 1,024 × 768 全屏下检查内容边界、公式、图形和工具栏。新课件还测了 844 × 390、390 × 844、360 × 640。浏览器版式及操作检查不等同于实体教室后排验看或同行试讲。
+- **一项待处理的学生材料勘误**　[10-3 第 3 页](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step)教师版已区分质元速率与速度梯度。对小振幅简谐行波，质元经过平衡位置时，速率和位移对位置的偏导数的绝对值同时最大，振动速度对位置的偏导数此时为零。旧学生版同题选项的正确结论成立，解析里的「速度梯度」需要改为「质元速率」。本次保留原学生课件与录音。
+
+## 逐讲查找
+
+
+[预备](#unit-0)　·　[1 章](#unit-1)　·　[2 章](#unit-2)　·　[3 章](#unit-3)　·　[4 章](#unit-4)　·　[5 章](#unit-5)　·　[6 章](#unit-6)　·　[7 章](#unit-7)　·　[8 章](#unit-8)　·　[9 章](#unit-9)　·　[10 章](#unit-10)　·　[11 章](#unit-11)　·　[12 章](#unit-12)　·　[13 章](#unit-13)　·　[14 章](#unit-14)　·　[15 章](#unit-15)　·　[16 章](#unit-16)
+
+<a id="unit-0"></a>
+
+### 课前数学基础　矢量代数
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [0-1 矢量代数](http://127.0.0.1:8787/slides.html?course=pre_vector&page=1&mode=step) | 19 / 56 | [12 页](http://127.0.0.1:8787/slides.html?course=pre_vector&page=1&mode=step&route=45) | 13 / 13 | [15 · 模长恒定，导数会是零吗？](http://127.0.0.1:8787/slides.html?course=pre_vector&page=15&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=pre_vector&page=4&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=pre_vector&page=9&mode=step)、[13](http://127.0.0.1:8787/slides.html?course=pre_vector&page=13&mode=step)、[19](http://127.0.0.1:8787/slides.html?course=pre_vector&page=19&mode=step) |
+
+<a id="unit-1"></a>
+
+### 第一章　质点运动学
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [1-1 质点运动的描述](http://127.0.0.1:8787/slides.html?course=kin1-1&page=1&mode=step) | 31 / 93 | [18 页](http://127.0.0.1:8787/slides.html?course=kin1-1&page=1&mode=step&route=45) | 20 / 20 | [27 · 改变抛射角，射程如何变化？](http://127.0.0.1:8787/slides.html?course=kin1-1&page=27&mode=step&step=2) | [10](http://127.0.0.1:8787/slides.html?course=kin1-1&page=10&mode=step)、[14](http://127.0.0.1:8787/slides.html?course=kin1-1&page=14&mode=step)、[26](http://127.0.0.1:8787/slides.html?course=kin1-1&page=26&mode=step)、[30](http://127.0.0.1:8787/slides.html?course=kin1-1&page=30&mode=step) |
+| [1-2 圆周运动](http://127.0.0.1:8787/slides.html?course=kin1-2&page=1&mode=step) | 18 / 55 | [13 页](http://127.0.0.1:8787/slides.html?course=kin1-2&page=1&mode=step&route=45) | 10 / 13 | [4 · 求导时，基矢也在转动](http://127.0.0.1:8787/slides.html?course=kin1-2&page=4&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin1-2&page=3&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin1-2&page=8&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin1-2&page=10&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin1-2&page=11&mode=step) |
+| [1-3 相对运动](http://127.0.0.1:8787/slides.html?course=kin1-3&page=1&mode=step) | 12 / 37 | [11 页](http://127.0.0.1:8787/slides.html?course=kin1-3&page=1&mode=step&route=45) | 5 / 7 | [3 · 同一次抛球，两种轨迹](http://127.0.0.1:8787/slides.html?course=kin1-3&page=3&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin1-3&page=6&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin1-3&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin1-3&page=8&mode=step) |
+
+<a id="unit-2"></a>
+
+### 第二章　牛顿定律
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [2-1 牛顿定律](http://127.0.0.1:8787/slides.html?course=kin2-1&page=1&mode=step) | 14 / 41 | [10 页](http://127.0.0.1:8787/slides.html?course=kin2-1&page=1&mode=step&route=45) | 4 / 5 | [14 · 互推力为 120 N，两人各怎样加速？](http://127.0.0.1:8787/slides.html?course=kin2-1&page=14&mode=step) | [9](http://127.0.0.1:8787/slides.html?course=kin2-1&page=9&mode=step) |
+| [2-2 物理量的单位和量纲](http://127.0.0.1:8787/slides.html?course=kin2-2&page=1&mode=step) | 12 / 39 | [9 页](http://127.0.0.1:8787/slides.html?course=kin2-2&page=1&mode=step&route=45) | 5 / 8 | [12 · 量纲能确定单摆周期的系数吗？](http://127.0.0.1:8787/slides.html?course=kin2-2&page=12&mode=step&step=2) | [11](http://127.0.0.1:8787/slides.html?course=kin2-2&page=11&mode=step) |
+| [2-3 几种常见的力](http://127.0.0.1:8787/slides.html?course=kin2-3&page=1&mode=step) | 19 / 59 | [13 页](http://127.0.0.1:8787/slides.html?course=kin2-3&page=1&mode=step&route=45) | 6 / 12 | [19 · 回到斜面，哪一刻静摩擦刚好不够？](http://127.0.0.1:8787/slides.html?course=kin2-3&page=19&mode=step) | [17](http://127.0.0.1:8787/slides.html?course=kin2-3&page=17&mode=step)、[18](http://127.0.0.1:8787/slides.html?course=kin2-3&page=18&mode=step) |
+| [2-4 牛顿定律的应用举例](http://127.0.0.1:8787/slides.html?course=kin2-4&page=1&mode=step) | 25 / 78 | [15 页](http://127.0.0.1:8787/slides.html?course=kin2-4&page=1&mode=step&route=45) | 7 / 13 | [11 · 何时能完成竖直圆周运动？](http://127.0.0.1:8787/slides.html?course=kin2-4&page=11&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin2-4&page=4&mode=step) |
+| [2-5 非惯性系与惯性力](http://127.0.0.1:8787/slides.html?course=kin2-5&page=1&mode=step) | 15 / 48 | [13 页](http://127.0.0.1:8787/slides.html?course=kin2-5&page=1&mode=step&route=45) | 5 / 8 | [13 · 用悬球做加速度计](http://127.0.0.1:8787/slides.html?course=kin2-5&page=13&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin2-5&page=6&mode=step) |
+
+<a id="unit-3"></a>
+
+### 第三章　动量守恒定律和能量守恒定律
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [3-1 质点和质点系的动量定理](http://127.0.0.1:8787/slides.html?course=kin3-1&page=1&mode=step) | 17 / 51 | [12 页](http://127.0.0.1:8787/slides.html?course=kin3-1&page=1&mode=step&route=45) | 5 / 7 | [10 · 图上的有向面积表示什么？](http://127.0.0.1:8787/slides.html?course=kin3-1&page=10&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin3-1&page=3&mode=step) |
+| [3-2 动量守恒定律](http://127.0.0.1:8787/slides.html?course=kin3-2&page=1&mode=step) | 12 / 38 | [10 页](http://127.0.0.1:8787/slides.html?course=kin3-2&page=1&mode=step&route=45) | 5 / 7 | [7 · 闭合动量三角形](http://127.0.0.1:8787/slides.html?course=kin3-2&page=7&mode=step) | [11](http://127.0.0.1:8787/slides.html?course=kin3-2&page=11&mode=step) |
+| [3-4 动能定理](http://127.0.0.1:8787/slides.html?course=kin3-4&page=1&mode=step) | 14 / 42 | [10 页](http://127.0.0.1:8787/slides.html?course=kin3-4&page=1&mode=step&route=45) | 6 / 12 | [14 · 从力的零点找到动能极大值](http://127.0.0.1:8787/slides.html?course=kin3-4&page=14&mode=step) | [13](http://127.0.0.1:8787/slides.html?course=kin3-4&page=13&mode=step) |
+| [3-5 保守力与非保守力　势能](http://127.0.0.1:8787/slides.html?course=kin3-5&page=1&mode=step) | 12 / 36 | [10 页](http://127.0.0.1:8787/slides.html?course=kin3-5&page=1&mode=step&route=45) | 5 / 9 | [10 · 怎样从势能曲线读出力？](http://127.0.0.1:8787/slides.html?course=kin3-5&page=10&mode=step) | [8](http://127.0.0.1:8787/slides.html?course=kin3-5&page=8&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin3-5&page=11&mode=step) |
+| [3-6 功能原理与机械能守恒定律](http://127.0.0.1:8787/slides.html?course=kin3-6&page=1&mode=step) | 24 / 75 | [13 页](http://127.0.0.1:8787/slides.html?course=kin3-6&page=1&mode=step&route=45) | 9 / 16 | [24 · 摩擦增大，哪一个总量保持不变？](http://127.0.0.1:8787/slides.html?course=kin3-6&page=24&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin3-6&page=7&mode=step)、[14](http://127.0.0.1:8787/slides.html?course=kin3-6&page=14&mode=step)、[15](http://127.0.0.1:8787/slides.html?course=kin3-6&page=15&mode=step) |
+| [3-7 完全弹性碰撞与完全非弹性碰撞](http://127.0.0.1:8787/slides.html?course=kin3-7&page=1&mode=step) | 11 / 36 | [9 页](http://127.0.0.1:8787/slides.html?course=kin3-7&page=1&mode=step&route=45) | 5 / 9 | [9 · 改变靶球质量，来球怎样反弹？](http://127.0.0.1:8787/slides.html?course=kin3-7&page=9&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin3-7&page=3&mode=step) |
+| [3-9 质心与质心运动定理](http://127.0.0.1:8787/slides.html?course=kin3-9&page=1&mode=step) | 20 / 61 | [14 页](http://127.0.0.1:8787/slides.html?course=kin3-9&page=1&mode=step&route=45) | 9 / 14 | [14 · 炸裂后质心还沿原轨迹吗？](http://127.0.0.1:8787/slides.html?course=kin3-9&page=14&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin3-9&page=6&mode=step)、[13](http://127.0.0.1:8787/slides.html?course=kin3-9&page=13&mode=step) |
+| [3-10 对称性与守恒律](http://127.0.0.1:8787/slides.html?course=kin3-10&page=1&mode=step) | 12 / 37 | [11 页](http://127.0.0.1:8787/slides.html?course=kin3-10&page=1&mode=step&route=45) | 5 / 10 | [3 · 有六重对称就有连续转动对称吗？](http://127.0.0.1:8787/slides.html?course=kin3-10&page=3&mode=step) | [11](http://127.0.0.1:8787/slides.html?course=kin3-10&page=11&mode=step) |
+
+<a id="unit-4"></a>
+
+### 第四章　刚体转动和流体运动
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [4-1 刚体的定轴转动](http://127.0.0.1:8787/slides.html?course=kin4-1&page=1&mode=step) | 19 / 59 | [13 页](http://127.0.0.1:8787/slides.html?course=kin4-1&page=1&mode=step&route=45) | 7 / 9 | [13 · 电机启动时，转速怎样接近上限？](http://127.0.0.1:8787/slides.html?course=kin4-1&page=13&mode=step) | [10](http://127.0.0.1:8787/slides.html?course=kin4-1&page=10&mode=step)、[18](http://127.0.0.1:8787/slides.html?course=kin4-1&page=18&mode=step) |
+| [4-2 力矩、转动定律与转动惯量](http://127.0.0.1:8787/slides.html?course=kin4-2&page=1&mode=step) | 24 / 77 | [14 页](http://127.0.0.1:8787/slides.html?course=kin4-2&page=1&mode=step&route=45) | 10 / 17 | [10 · 转动惯量属于哪条轴？](http://127.0.0.1:8787/slides.html?course=kin4-2&page=10&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=kin4-2&page=2&mode=step)、[23](http://127.0.0.1:8787/slides.html?course=kin4-2&page=23&mode=step) |
+| [4-3 角动量与角动量守恒定律](http://127.0.0.1:8787/slides.html?course=kin4-3&page=1&mode=step) | 24 / 76 | [13 页](http://127.0.0.1:8787/slides.html?course=kin4-3&page=1&mode=step&route=45) | 8 / 15 | [23 · 收臂时增加的能量来自哪里？](http://127.0.0.1:8787/slides.html?course=kin4-3&page=23&mode=step) | [23](http://127.0.0.1:8787/slides.html?course=kin4-3&page=23&mode=step) |
+| [4-4 力矩做功与定轴转动的动能定理](http://127.0.0.1:8787/slides.html?course=kin4-4&page=1&mode=step) | 13 / 43 | [12 页](http://127.0.0.1:8787/slides.html?course=kin4-4&page=1&mode=step&route=45) | 4 / 7 | [4 · 负力矩一定做负功吗？](http://127.0.0.1:8787/slides.html?course=kin4-4&page=4&mode=step) | [12](http://127.0.0.1:8787/slides.html?course=kin4-4&page=12&mode=step) |
+| [4-5 刚体的平面平行运动](http://127.0.0.1:8787/slides.html?course=kin4-5&page=1&mode=step) | 14 / 47 | [12 页](http://127.0.0.1:8787/slides.html?course=kin4-5&page=1&mode=step&route=45) | 7 / 15 | [12 · 改变推力高度，摩擦力会反向吗？](http://127.0.0.1:8787/slides.html?course=kin4-5&page=12&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin4-5&page=5&mode=step) |
+| [4-6 刚体的进动](http://127.0.0.1:8787/slides.html?course=kin4-6&page=1&mode=step) | 12 / 36 | [10 页](http://127.0.0.1:8787/slides.html?course=kin4-6&page=1&mode=step&route=45) | 5 / 7 | [5 · 箭头末端画的圆有多大？](http://127.0.0.1:8787/slides.html?course=kin4-6&page=5&mode=step) | [11](http://127.0.0.1:8787/slides.html?course=kin4-6&page=11&mode=step) |
+| [4-7 流体与伯努利方程](http://127.0.0.1:8787/slides.html?course=kin4-7&page=1&mode=step) | 11 / 34 | [10 页](http://127.0.0.1:8787/slides.html?course=kin4-7&page=1&mode=step&route=45) | 6 / 11 | [8 · 水平管里，压强差去了哪里？](http://127.0.0.1:8787/slides.html?course=kin4-7&page=8&mode=step) | [8](http://127.0.0.1:8787/slides.html?course=kin4-7&page=8&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin4-7&page=10&mode=step) |
+| [4-8 万有引力的牛顿命题](http://127.0.0.1:8787/slides.html?course=kin4-8&page=1&mode=step) | 12 / 37 | [11 页](http://127.0.0.1:8787/slides.html?course=kin4-8&page=1&mode=step&route=45) | 6 / 12 | [11 · 改变偏心率，轨道在哪里打开？](http://127.0.0.1:8787/slides.html?course=kin4-8&page=11&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin4-8&page=7&mode=step) |
+| [4-9 经典力学的成就与局限性](http://127.0.0.1:8787/slides.html?course=kin4-9&page=1&mode=step) | 12 / 36 | [10 页](http://127.0.0.1:8787/slides.html?course=kin4-9&page=1&mode=step&route=45) | 5 / 10 | [9 · 方程确定，预测能维持多久？](http://127.0.0.1:8787/slides.html?course=kin4-9&page=9&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin4-9&page=5&mode=step) |
+
+<a id="unit-5"></a>
+
+### 第五章　静电场
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [5-1 电荷与库仑定律](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step) | 12 / 38 | [11 页](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step&route=45) | 3 / 5 | [12 · 从交点读出平衡位置](http://127.0.0.1:8787/slides.html?course=kin5-1&page=12&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin5-1&page=7&mode=step) |
+| [5-2 电场强度](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step) | 15 / 51 | [13 页](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step&route=45) | 5 / 11 | [15 · 圆环轴线上场最强的两个位置](http://127.0.0.1:8787/slides.html?course=kin5-2&page=15&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin5-2&page=4&mode=step) |
+| [5-3 电场强度通量与高斯定理](http://127.0.0.1:8787/slides.html?course=kin5-3&page=1&mode=step) | 17 / 56 | [9 页](http://127.0.0.1:8787/slides.html?course=kin5-3&page=1&mode=step&route=45) | 17 / 19 | [11 · 均匀带电实心球](http://127.0.0.1:8787/slides.html?course=kin5-3&page=11&mode=step&step=4) | [课末检验](http://127.0.0.1:8787/slides.html?course=kin5-3&page=17&mode=step) |
+| [5-4 密立根油滴实验](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step) | 9 / 28 | [8 页](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step&route=45) | 5 / 8 | [5 · 加电场，终速为什么可以为负？](http://127.0.0.1:8787/slides.html?course=kin5-4&page=5&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin5-4&page=5&mode=step) |
+| [5-5 环路定理与电势能](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step) | 10 / 29 | [10 页](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step&route=45) | 5 / 8 | [10 · 把功与势能变化放在同一张图上](http://127.0.0.1:8787/slides.html?course=kin5-5&page=10&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin5-5&page=3&mode=step) |
+| [5-6 电势](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step) | 11 / 37 | [10 页](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step&route=45) | 4 / 7 | [8 · 正电圆环的环心，场与势哪个为零？](http://127.0.0.1:8787/slides.html?course=kin5-6&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin5-6&page=5&mode=step) |
+| [5-7 场强与电势梯度](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step) | 10 / 32 | [9 页](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step&route=45) | 7 / 16 | [8 · 从抛物线形等势线读出方向](http://127.0.0.1:8787/slides.html?course=kin5-7&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin5-7&page=5&mode=step) |
+| [5-8 静电场中的电偶极子](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step) | 8 / 26 | [8 页](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step&route=45) | 5 / 10 | [5 · 轻轻偏转一点，力矩指向哪里？](http://127.0.0.1:8787/slides.html?course=kin5-8&page=5&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=kin5-8&page=2&mode=step) |
+
+<a id="unit-6"></a>
+
+### 第六章　静电场中的导体与电介质
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [6-1 静电场中的导体](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step) | 10 / 31 | [9 页](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step&route=45) | 4 / 6 | [9 · 若把同一球壳接地](http://127.0.0.1:8787/slides.html?course=kin6-1&page=9&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin6-1&page=5&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin6-1&page=9&mode=step) |
+| [6-2 静电场中的电介质](http://127.0.0.1:8787/slides.html?course=kin6-2&page=1&mode=step) | 10 / 31 | [10 页](http://127.0.0.1:8787/slides.html?course=kin6-2&page=1&mode=step&route=45) | 4 / 7 | [8 · 填满介质后，哪一个量保持不变？](http://127.0.0.1:8787/slides.html?course=kin6-2&page=8&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin6-2&page=6&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-2&page=8&mode=step) |
+| [6-3 电位移与有介质时的高斯定理](http://127.0.0.1:8787/slides.html?course=kin6-3&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin6-3&page=1&mode=step&route=45) | 4 / 8 | [8 · 两个分量各占一半时](http://127.0.0.1:8787/slides.html?course=kin6-3&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-3&page=4&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin6-3&page=7&mode=step) |
+| [6-4 电容与电容器](http://127.0.0.1:8787/slides.html?course=kin6-4&page=1&mode=step) | 10 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin6-4&page=1&mode=step&route=45) | 5 / 11 | [9 · 半面积填充，为什么像并联？](http://127.0.0.1:8787/slides.html?course=kin6-4&page=9&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin6-4&page=6&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-4&page=8&mode=step) |
+| [6-5 静电场的能量与能量密度](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step&route=45) | 5 / 10 | [4 · 让板距增为原来的两倍](http://127.0.0.1:8787/slides.html?course=kin6-5&page=4&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-5&page=4&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin6-5&page=5&mode=step) |
+| [6-6 电容器的充放电](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step) | 7 / 25 | [7 页](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step&route=45) | 5 / 11 | [7 · 半电压和半储能，哪个先到？](http://127.0.0.1:8787/slides.html?course=kin6-6&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-6&page=4&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin6-6&page=7&mode=step) |
+| [6-7 静电的应用](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step) | 6 / 21 | [6 页](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step&route=45) | 2 / 4 | [6 · 回到两颗尘粒的终速](http://127.0.0.1:8787/slides.html?course=kin6-7&page=6&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin6-7&page=3&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin6-7&page=5&mode=step) |
+
+<a id="unit-7"></a>
+
+### 第七章　恒定磁场
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [7-1 磁场与磁感应强度](http://127.0.0.1:8787/slides.html?course=kin7-1&page=1&mode=step) | 12 / 41 | [10 页](http://127.0.0.1:8787/slides.html?course=kin7-1&page=1&mode=step&route=45) | 6 / 11 | [8 · 从直线到螺旋线](http://127.0.0.1:8787/slides.html?course=kin7-1&page=8&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin7-1&page=6&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin7-1&page=7&mode=step) |
+| [7-2 毕奥–萨伐尔定律](http://127.0.0.1:8787/slides.html?course=kin7-2&page=1&mode=step) | 12 / 39 | [10 页](http://127.0.0.1:8787/slides.html?course=kin7-2&page=1&mode=step&route=45) | 4 / 8 | [11 · 两根平行导线的中点](http://127.0.0.1:8787/slides.html?course=kin7-2&page=11&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin7-2&page=5&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin7-2&page=11&mode=step) |
+| [7-3 磁通量与磁场的高斯定理](http://127.0.0.1:8787/slides.html?course=kin7-3&page=1&mode=step) | 10 / 32 | [8 页](http://127.0.0.1:8787/slides.html?course=kin7-3&page=1&mode=step&route=45) | 5 / 10 | [4 · 取向变了，通量怎样变号？](http://127.0.0.1:8787/slides.html?course=kin7-3&page=4&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin7-3&page=4&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin7-3&page=9&mode=step) |
+| [7-4 安培环路定理](http://127.0.0.1:8787/slides.html?course=kin7-4&page=1&mode=step) | 10 / 33 | [9 页](http://127.0.0.1:8787/slides.html?course=kin7-4&page=1&mode=step&route=45) | 4 / 10 | [9 · 圆柱以内，环路只包围部分电流](http://127.0.0.1:8787/slides.html?course=kin7-4&page=9&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin7-4&page=4&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin7-4&page=9&mode=step) |
+| [7-5 带电粒子在电磁场中的运动](http://127.0.0.1:8787/slides.html?course=kin7-5&page=1&mode=step) | 9 / 30 | [8 页](http://127.0.0.1:8787/slides.html?course=kin7-5&page=1&mode=step&route=45) | 4 / 7 | [8 · 霍尔电压为何含有电荷的符号？](http://127.0.0.1:8787/slides.html?course=kin7-5&page=8&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin7-5&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin7-5&page=8&mode=step) |
+| [7-6 磁场对载流导线的作用](http://127.0.0.1:8787/slides.html?course=kin7-6&page=1&mode=step) | 8 / 28 | [8 页](http://127.0.0.1:8787/slides.html?course=kin7-6&page=1&mode=step&route=45) | 3 / 5 | [7 · 半圆上的力为什么不按弧长计算？](http://127.0.0.1:8787/slides.html?course=kin7-6&page=7&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin7-6&page=5&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin7-6&page=6&mode=step) |
+| [7-7 磁场对载流线圈的作用](http://127.0.0.1:8787/slides.html?course=kin7-7&page=1&mode=step) | 8 / 26 | [8 页](http://127.0.0.1:8787/slides.html?course=kin7-7&page=1&mode=step&route=45) | 5 / 10 | [6 · 同向和反向都能稳定吗？](http://127.0.0.1:8787/slides.html?course=kin7-7&page=6&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin7-7&page=5&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin7-7&page=6&mode=step) |
+| [7-8 磁介质与磁场强度](http://127.0.0.1:8787/slides.html?course=kin7-8&page=1&mode=step) | 9 / 30 | [8 页](http://127.0.0.1:8787/slides.html?course=kin7-8&page=1&mode=step&route=45) | 3 / 6 | [9 · 什么时候能用平均半径代替实际半径？](http://127.0.0.1:8787/slides.html?course=kin7-8&page=9&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin7-8&page=5&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin7-8&page=7&mode=step) |
+| [7-9 铁磁质](http://127.0.0.1:8787/slides.html?course=kin7-9&page=1&mode=step) | 9 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin7-9&page=1&mode=step&route=45) | 4 / 6 | [5 · 读一圈磁滞回线](http://127.0.0.1:8787/slides.html?course=kin7-9&page=5&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin7-9&page=4&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin7-9&page=5&mode=step) |
+
+<a id="unit-8"></a>
+
+### 第八章　电磁感应
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [8-1 电磁感应定律](http://127.0.0.1:8787/slides.html?course=kin8-1&page=1&mode=step) | 9 / 31 | [8 页](http://127.0.0.1:8787/slides.html?course=kin8-1&page=1&mode=step&route=45) | 3 / 7 | [8 · 快抽与慢抽，流过截面的净电荷一样吗？](http://127.0.0.1:8787/slides.html?course=kin8-1&page=8&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin8-1&page=6&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin8-1&page=8&mode=step) |
+| [8-2 动生电动势与感生电动势](http://127.0.0.1:8787/slides.html?course=kin8-2&page=1&mode=step) | 10 / 34 | [9 页](http://127.0.0.1:8787/slides.html?course=kin8-2&page=1&mode=step&route=45) | 5 / 12 | [7 · 磁区外，磁场为零，感生电场呢？](http://127.0.0.1:8787/slides.html?course=kin8-2&page=7&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin8-2&page=5&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin8-2&page=7&mode=step) |
+| [8-3 自感与互感](http://127.0.0.1:8787/slides.html?course=kin8-3&page=1&mode=step) | 13 / 43 | [10 页](http://127.0.0.1:8787/slides.html?course=kin8-3&page=1&mode=step&route=45) | 4 / 9 | [7 · 电流与反电动势谁先达到较大值？](http://127.0.0.1:8787/slides.html?course=kin8-3&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin8-3&page=4&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin8-3&page=11&mode=step) |
+| [8-4 磁场的能量](http://127.0.0.1:8787/slides.html?course=kin8-4&page=1&mode=step) | 9 / 31 | [8 页](http://127.0.0.1:8787/slides.html?course=kin8-4&page=1&mode=step&route=45) | 3 / 5 | [9 · 怎样选半径，才能恰好平分磁能？](http://127.0.0.1:8787/slides.html?course=kin8-4&page=9&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin8-4&page=5&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin8-4&page=7&mode=step) |
+| [8-5 位移电流与麦克斯韦方程组](http://127.0.0.1:8787/slides.html?course=kin8-5&page=1&mode=step) | 10 / 34 | [9 页](http://127.0.0.1:8787/slides.html?course=kin8-5&page=1&mode=step&route=45) | 4 / 9 | [8 · 平面波中的电场和磁场怎样振动？](http://127.0.0.1:8787/slides.html?course=kin8-5&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin8-5&page=4&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin8-5&page=9&mode=step) |
+
+<a id="unit-9"></a>
+
+### 第九章　振动
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [9-1 简谐振动](http://127.0.0.1:8787/slides.html?course=shm&page=1&mode=step) | 16 / 51 | [12 页](http://127.0.0.1:8787/slides.html?course=shm&page=1&mode=step&route=45) | 16 / 23 | [8 · 同一时刻读三条曲线](http://127.0.0.1:8787/slides.html?course=shm&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=shm&page=4&mode=step)、[12](http://127.0.0.1:8787/slides.html?course=shm&page=12&mode=step)、[16](http://127.0.0.1:8787/slides.html?course=shm&page=16&mode=step) |
+| [9-2 旋转矢量](http://127.0.0.1:8787/slides.html?course=rotvec&page=1&mode=step) | 15 / 44 | [14 页](http://127.0.0.1:8787/slides.html?course=rotvec&page=1&mode=step&route=45) | 10 / 19 | [3 · 同一投影，两种运动方向](http://127.0.0.1:8787/slides.html?course=rotvec&page=3&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=rotvec&page=3&mode=step) |
+| [9-3 单摆和复摆](http://127.0.0.1:8787/slides.html?course=pendulum&page=1&mode=step) | 9 / 29 | [9 页](http://127.0.0.1:8787/slides.html?course=pendulum&page=1&mode=step&route=45) | 4 / 8 | [7 · 在最低点附近作小角近似](http://127.0.0.1:8787/slides.html?course=pendulum&page=7&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=pendulum&page=2&mode=step) |
+| [9-4 简谐振动的能量](http://127.0.0.1:8787/slides.html?course=energy&page=1&mode=step) | 9 / 31 | [9 页](http://127.0.0.1:8787/slides.html?course=energy&page=1&mode=step&route=45) | 4 / 8 | [9 · 动能与势能何处相等？](http://127.0.0.1:8787/slides.html?course=energy&page=9&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=energy&page=2&mode=step) |
+| [9-5 简谐振动的合成](http://127.0.0.1:8787/slides.html?course=compose&page=1&mode=step) | 16 / 49 | [11 页](http://127.0.0.1:8787/slides.html?course=compose&page=1&mode=step&route=45) | 7 / 13 | [13 · 频率只差一点，为什么时强时弱？](http://127.0.0.1:8787/slides.html?course=compose&page=13&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=compose&page=2&mode=step) |
+| [9-6 阻尼振动、受迫振动与共振](http://127.0.0.1:8787/slides.html?course=damping&page=1&mode=step) | 10 / 33 | [10 页](http://127.0.0.1:8787/slides.html?course=damping&page=1&mode=step&route=45) | 4 / 7 | [4 · 加大阻尼一定回得更快吗？](http://127.0.0.1:8787/slides.html?course=damping&page=4&mode=step) | [8](http://127.0.0.1:8787/slides.html?course=damping&page=8&mode=step) |
+| [9-7 电磁振荡](http://127.0.0.1:8787/slides.html?course=emosc&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=emosc&page=1&mode=step&route=45) | 4 / 8 | [4 · 一个周期内能量转移几次？](http://127.0.0.1:8787/slides.html?course=emosc&page=4&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=emosc&page=2&mode=step) |
+| [9-8 非线性系统初步](http://127.0.0.1:8787/slides.html?course=nonlinear&page=1&mode=step) | 11 / 36 | [10 页](http://127.0.0.1:8787/slides.html?course=nonlinear&page=1&mode=step&route=45) | 5 / 10 | [8 · 随能量改变，相轨道怎样打开？](http://127.0.0.1:8787/slides.html?course=nonlinear&page=8&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=nonlinear&page=3&mode=step) |
+
+<a id="unit-10"></a>
+
+### 第十章　波动
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [10-1 机械波的产生和传播](http://127.0.0.1:8787/slides.html?course=kin10-1&page=1&mode=step) | 12 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin10-1&page=1&mode=step&route=45) | 7 / 13 | [2 · 跟着红点看，还是跟着波峰看？](http://127.0.0.1:8787/slides.html?course=kin10-1&page=2&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin10-1&page=4&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin10-1&page=10&mode=step) |
+| [10-2 平面简谐波的波函数](http://127.0.0.1:8787/slides.html?course=kin10-2&page=1&mode=step) | 11 / 38 | [9 页](http://127.0.0.1:8787/slides.html?course=kin10-2&page=1&mode=step&route=45) | 5 / 11 | [7 · 怎样判断向左还是向右？](http://127.0.0.1:8787/slides.html?course=kin10-2&page=7&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin10-2&page=7&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin10-2&page=10&mode=step) |
+| [10-3 波的能量与能流密度](http://127.0.0.1:8787/slides.html?course=kin10-3&page=1&mode=step) | 11 / 36 | [9 页](http://127.0.0.1:8787/slides.html?course=kin10-3&page=1&mode=step&route=45) | 5 / 11 | [3 · 弦的两种能量为什么同增同减？](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin10-3&page=10&mode=step) |
+| [10-4 惠更斯原理、衍射与干涉](http://127.0.0.1:8787/slides.html?course=kin10-4&page=1&mode=step) | 12 / 40 | [10 页](http://127.0.0.1:8787/slides.html?course=kin10-4&page=1&mode=step&route=45) | 4 / 8 | [3 · 用子波包络面预测下一时刻](http://127.0.0.1:8787/slides.html?course=kin10-4&page=3&mode=step) | [8](http://127.0.0.1:8787/slides.html?course=kin10-4&page=8&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin10-4&page=11&mode=step) |
+| [10-5 驻波](http://127.0.0.1:8787/slides.html?course=kin10-5&page=1&mode=step) | 11 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin10-5&page=1&mode=step&route=45) | 7 / 13 | [6 · 经过平衡位置的那一刻，整根弦都静止吗？](http://127.0.0.1:8787/slides.html?course=kin10-5&page=6&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin10-5&page=5&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin10-5&page=10&mode=step) |
+| [10-6 多普勒效应](http://127.0.0.1:8787/slides.html?course=kin10-6&page=1&mode=step) | 11 / 37 | [10 页](http://127.0.0.1:8787/slides.html?course=kin10-6&page=1&mode=step&route=45) | 5 / 10 | [10 · 为什么反射测速常有因子 2？](http://127.0.0.1:8787/slides.html?course=kin10-6&page=10&mode=step&step=2) | [7](http://127.0.0.1:8787/slides.html?course=kin10-6&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin10-6&page=8&mode=step) |
+
+<a id="unit-11"></a>
+
+### 第十一章　光学
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [11-1 相干光](http://127.0.0.1:8787/slides.html?course=opt11-1&page=1&mode=step) | 14 / 45 | [11 页](http://127.0.0.1:8787/slides.html?course=opt11-1&page=1&mode=step&route=45) | 6 / 12 | [6 · 相干性与条纹可见度有何区别？](http://127.0.0.1:8787/slides.html?course=opt11-1&page=6&mode=step) | [10](http://127.0.0.1:8787/slides.html?course=opt11-1&page=10&mode=step)、[13](http://127.0.0.1:8787/slides.html?course=opt11-1&page=13&mode=step) |
+| [11-2 杨氏双缝干涉与劳埃德镜](http://127.0.0.1:8787/slides.html?course=opt11-2&page=1&mode=step) | 23 / 73 | [13 页](http://127.0.0.1:8787/slides.html?course=opt11-2&page=1&mode=step&route=45) | 8 / 11 | [18 · 跟踪原来的零级亮纹](http://127.0.0.1:8787/slides.html?course=opt11-2&page=18&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=opt11-2&page=7&mode=step)、[20](http://127.0.0.1:8787/slides.html?course=opt11-2&page=20&mode=step) |
+| [11-3 薄膜干涉](http://127.0.0.1:8787/slides.html?course=opt11-3&page=1&mode=step) | 16 / 51 | [12 页](http://127.0.0.1:8787/slides.html?course=opt11-3&page=1&mode=step&route=45) | 5 / 9 | [16 · 同样的四分之一波膜，为何反而增反？](http://127.0.0.1:8787/slides.html?course=opt11-3&page=16&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=opt11-3&page=3&mode=step) |
+| [11-4 劈尖、牛顿环与迈克耳孙干涉仪](http://127.0.0.1:8787/slides.html?course=opt11-4&page=1&mode=step) | 20 / 67 | [15 页](http://127.0.0.1:8787/slides.html?course=opt11-4&page=1&mode=step&route=45) | 7 / 15 | [10 · 从球面几何得到半径平方](http://127.0.0.1:8787/slides.html?course=opt11-4&page=10&mode=step) | [14](http://127.0.0.1:8787/slides.html?course=opt11-4&page=14&mode=step) |
+| [11-5 光的衍射](http://127.0.0.1:8787/slides.html?course=opt11-5&page=1&mode=step) | 9 / 29 | [9 页](http://127.0.0.1:8787/slides.html?course=opt11-5&page=1&mode=step&route=45) | 4 / 7 | [6 · 远场近似究竟忽略什么？](http://127.0.0.1:8787/slides.html?course=opt11-5&page=6&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=opt11-5&page=3&mode=step) |
+| [11-6 夫琅禾费单缝衍射](http://127.0.0.1:8787/slides.html?course=opt11-6&page=1&mode=step) | 16 / 48 | [11 页](http://127.0.0.1:8787/slides.html?course=opt11-6&page=1&mode=step&route=45) | 7 / 10 | [3 · 为什么边缘相差一个波长时反而全暗？](http://127.0.0.1:8787/slides.html?course=opt11-6&page=3&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=opt11-6&page=3&mode=step) |
+| [11-7 圆孔衍射与光学仪器的分辨率](http://127.0.0.1:8787/slides.html?course=opt11-7&page=1&mode=step) | 14 / 44 | [11 页](http://127.0.0.1:8787/slides.html?course=opt11-7&page=1&mode=step&route=45) | 4 / 7 | [5 · 主峰之间的凹陷从哪里来？](http://127.0.0.1:8787/slides.html?course=opt11-7&page=5&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=opt11-7&page=3&mode=step) |
+| [11-8 衍射光栅](http://127.0.0.1:8787/slides.html?course=opt11-8&page=1&mode=step) | 19 / 58 | [14 页](http://127.0.0.1:8787/slides.html?course=opt11-8&page=1&mode=step&route=45) | 8 / 13 | [7 · 谁把主极大消掉了？](http://127.0.0.1:8787/slides.html?course=opt11-8&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=opt11-8&page=4&mode=step) |
+| [11-9 光的偏振性与马吕斯定律](http://127.0.0.1:8787/slides.html?course=opt11-9&page=1&mode=step) | 13 / 42 | [12 页](http://127.0.0.1:8787/slides.html?course=opt11-9&page=1&mode=step&route=45) | 6 / 10 | [12 · 在正交片之间加入可旋转的第三片](http://127.0.0.1:8787/slides.html?course=opt11-9&page=12&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=opt11-9&page=6&mode=step) |
+| [11-10 反射光和折射光的偏振](http://127.0.0.1:8787/slides.html?course=opt11-10&page=1&mode=step) | 11 / 33 | [10 页](http://127.0.0.1:8787/slides.html?course=opt11-10&page=1&mode=step&route=45) | 5 / 7 | [3 · 找出反射率曲线的零点](http://127.0.0.1:8787/slides.html?course=opt11-10&page=3&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=opt11-10&page=3&mode=step) |
+| [11-11 双折射](http://127.0.0.1:8787/slides.html?course=opt11-11&page=1&mode=step) | 10 / 30 | [9 页](http://127.0.0.1:8787/slides.html?course=opt11-11&page=1&mode=step&route=45) | 4 / 6 | [3 · 波面法线与能量传播方向](http://127.0.0.1:8787/slides.html?course=opt11-11&page=3&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=opt11-11&page=5&mode=step) |
+| [11-12 偏振光的干涉](http://127.0.0.1:8787/slides.html?course=opt11-12&page=1&mode=step) | 11 / 36 | [10 页](http://127.0.0.1:8787/slides.html?course=opt11-12&page=1&mode=step&route=45) | 5 / 8 | [3 · 四分之一波片就一定产生圆偏振吗？](http://127.0.0.1:8787/slides.html?course=opt11-12&page=3&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=opt11-12&page=2&mode=step) |
+| [11-13 液晶与显示](http://127.0.0.1:8787/slides.html?course=opt11-13&page=1&mode=step) | 10 / 30 | [9 页](http://127.0.0.1:8787/slides.html?course=opt11-13&page=1&mode=step&route=45) | 5 / 7 | [5 · 扭曲向列液晶怎样“带着”偏振方向转动？](http://127.0.0.1:8787/slides.html?course=opt11-13&page=5&mode=step&step=2) | [5](http://127.0.0.1:8787/slides.html?course=opt11-13&page=5&mode=step) |
+| [11-14 几何光学](http://127.0.0.1:8787/slides.html?course=opt11-14&page=1&mode=step) | 13 / 42 | [10 页](http://127.0.0.1:8787/slides.html?course=opt11-14&page=1&mode=step&route=45) | 4 / 7 | [13 · 物体从远处移向焦点](http://127.0.0.1:8787/slides.html?course=opt11-14&page=13&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=opt11-14&page=3&mode=step) |
+
+<a id="unit-12"></a>
+
+### 第十二章　气体动理论
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [12-1 平衡态与理想气体物态方程](http://127.0.0.1:8787/slides.html?course=kin12-1&page=1&mode=step) | 11 / 35 | [9 页](http://127.0.0.1:8787/slides.html?course=kin12-1&page=1&mode=step&route=45) | 2 / 3 | [11 · 体积减半，压强变成原来的几倍？](http://127.0.0.1:8787/slides.html?course=kin12-1&page=11&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin12-1&page=5&mode=step) |
+| [12-2 物质的微观模型与统计规律](http://127.0.0.1:8787/slides.html?course=kin12-2&page=1&mode=step) | 11 / 31 | [10 页](http://127.0.0.1:8787/slides.html?course=kin12-2&page=1&mode=step&route=45) | 5 / 5 | [9 · 单次随机，频率如何稳定？](http://127.0.0.1:8787/slides.html?course=kin12-2&page=9&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin12-2&page=7&mode=step) |
+| [12-3 理想气体的压强公式](http://127.0.0.1:8787/slides.html?course=kin12-3&page=1&mode=step) | 9 / 29 | [9 页](http://127.0.0.1:8787/slides.html?course=kin12-3&page=1&mode=step&route=45) | 4 / 7 | [8 · 把压力传感器做得更小会看到什么？](http://127.0.0.1:8787/slides.html?course=kin12-3&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin12-3&page=4&mode=step) |
+| [12-4 平均平动动能与温度](http://127.0.0.1:8787/slides.html?course=kin12-4&page=1&mode=step) | 13 / 43 | [10 页](http://127.0.0.1:8787/slides.html?course=kin12-4&page=1&mode=step&route=45) | 3 / 5 | [7 · 车厢匀速运动会让空气变热吗？](http://127.0.0.1:8787/slides.html?course=kin12-4&page=7&mode=step) | [11](http://127.0.0.1:8787/slides.html?course=kin12-4&page=11&mode=step)、[12](http://127.0.0.1:8787/slides.html?course=kin12-4&page=12&mode=step) |
+| [12-5 能量均分定理与理想气体内能](http://127.0.0.1:8787/slides.html?course=kin12-5&page=1&mode=step) | 11 / 33 | [9 页](http://127.0.0.1:8787/slides.html?course=kin12-5&page=1&mode=step&route=45) | 3 / 5 | [11 · 读出斜率，辨认分子运动方式](http://127.0.0.1:8787/slides.html?course=kin12-5&page=11&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin12-5&page=4&mode=step) |
+| [12-6 麦克斯韦气体分子速率分布律](http://127.0.0.1:8787/slides.html?course=kin12-6&page=1&mode=step) | 11 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin12-6&page=1&mode=step&route=45) | 6 / 11 | [6 · 温度升至原来的四倍](http://127.0.0.1:8787/slides.html?course=kin12-6&page=6&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin12-6&page=4&mode=step) |
+| [12-7 玻耳兹曼分布与等温气压公式](http://127.0.0.1:8787/slides.html?course=kin12-7&page=1&mode=step) | 11 / 34 | [10 页](http://127.0.0.1:8787/slides.html?course=kin12-7&page=1&mode=step&route=45) | 6 / 10 | [6 · 重力场中的分子数密度](http://127.0.0.1:8787/slides.html?course=kin12-7&page=6&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin12-7&page=4&mode=step) |
+| [12-8 分子平均碰撞频率与平均自由程](http://127.0.0.1:8787/slides.html?course=kin12-8&page=1&mode=step) | 11 / 36 | [11 页](http://127.0.0.1:8787/slides.html?course=kin12-8&page=1&mode=step&route=45) | 5 / 7 | [4 · 碰撞截面为什么用直径作半径？](http://127.0.0.1:8787/slides.html?course=kin12-8&page=4&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin12-8&page=4&mode=step) |
+| [12-9 气体的迁移现象](http://127.0.0.1:8787/slides.html?course=kin12-9&page=1&mode=step) | 11 / 34 | [10 页](http://127.0.0.1:8787/slides.html?course=kin12-9&page=1&mode=step&route=45) | 5 / 8 | [4 · 黏性力与速度梯度](http://127.0.0.1:8787/slides.html?course=kin12-9&page=4&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin12-9&page=3&mode=step) |
+| [12-10 实际气体的范德瓦耳斯方程](http://127.0.0.1:8787/slides.html?course=kin12-10&page=1&mode=step) | 10 / 30 | [10 页](http://127.0.0.1:8787/slides.html?course=kin12-10&page=1&mode=step&route=45) | 4 / 6 | [8 · 亚临界等温压缩时会怎样？](http://127.0.0.1:8787/slides.html?course=kin12-10&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin12-10&page=4&mode=step) |
+
+<a id="unit-13"></a>
+
+### 第十三章　热力学基础
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [13-1 准静态过程、功与热量](http://127.0.0.1:8787/slides.html?course=kin13-1&page=1&mode=step) | 11 / 34 | [10 页](http://127.0.0.1:8787/slides.html?course=kin13-1&page=1&mode=step&route=45) | 7 / 11 | [7 · 累加每一条窄带](http://127.0.0.1:8787/slides.html?course=kin13-1&page=7&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin13-1&page=5&mode=step) |
+| [13-2 热力学第一定律与内能](http://127.0.0.1:8787/slides.html?course=kin13-2&page=1&mode=step) | 11 / 33 | [11 页](http://127.0.0.1:8787/slides.html?course=kin13-2&page=1&mode=step&route=45) | 9 / 13 | [2 · 换一条路径，什么不变？](http://127.0.0.1:8787/slides.html?course=kin13-2&page=2&mode=step&step=2) | [9](http://127.0.0.1:8787/slides.html?course=kin13-2&page=9&mode=step) |
+| [13-3 等容过程、等压过程与摩尔热容](http://127.0.0.1:8787/slides.html?course=kin13-3&page=1&mode=step) | 11 / 34 | [10 页](http://127.0.0.1:8787/slides.html?course=kin13-3&page=1&mode=step&route=45) | 5 / 8 | [8 · 吸收的热量去了哪里？](http://127.0.0.1:8787/slides.html?course=kin13-3&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin13-3&page=4&mode=step) |
+| [13-4 等温、绝热与多方过程](http://127.0.0.1:8787/slides.html?course=kin13-4&page=1&mode=step) | 14 / 45 | [11 页](http://127.0.0.1:8787/slides.html?course=kin13-4&page=1&mode=step&route=45) | 5 / 8 | [7 · 比较同一状态处的斜率](http://127.0.0.1:8787/slides.html?course=kin13-4&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin13-4&page=4&mode=step) |
+| [13-5 循环过程与卡诺循环](http://127.0.0.1:8787/slides.html?course=kin13-5&page=1&mode=step) | 14 / 46 | [12 页](http://127.0.0.1:8787/slides.html?course=kin13-5&page=1&mode=step&route=45) | 9 / 14 | [9 · 卡诺循环怎样闭合？](http://127.0.0.1:8787/slides.html?course=kin13-5&page=9&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin13-5&page=4&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin13-5&page=6&mode=step) |
+| [13-6 热力学第二定律与卡诺定理](http://127.0.0.1:8787/slides.html?course=kin13-6&page=1&mode=step) | 13 / 41 | [11 页](http://127.0.0.1:8787/slides.html?course=kin13-6&page=1&mode=step&route=45) | 6 / 10 | [8 · 把活塞推得很慢，就一定可逆吗？](http://127.0.0.1:8787/slides.html?course=kin13-6&page=8&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin13-6&page=3&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin13-6&page=8&mode=step) |
+| [13-7 熵与熵增加原理](http://127.0.0.1:8787/slides.html?course=kin13-7&page=1&mode=step) | 14 / 46 | [12 页](http://127.0.0.1:8787/slides.html?course=kin13-7&page=1&mode=step&route=45) | 5 / 10 | [12 · 回到自由膨胀](http://127.0.0.1:8787/slides.html?course=kin13-7&page=12&mode=step) | [8](http://127.0.0.1:8787/slides.html?course=kin13-7&page=8&mode=step) |
+| [13-8 第二定律的统计意义](http://127.0.0.1:8787/slides.html?course=kin13-8&page=1&mode=step) | 12 / 35 | [11 页](http://127.0.0.1:8787/slides.html?course=kin13-8&page=1&mode=step&route=45) | 6 / 11 | [6 · 粒子数增大，涨落如何变化？](http://127.0.0.1:8787/slides.html?course=kin13-8&page=6&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin13-8&page=5&mode=step) |
+| [13-9 信息熵简介](http://127.0.0.1:8787/slides.html?course=kin13-9&page=1&mode=step) | 10 / 31 | [10 页](http://127.0.0.1:8787/slides.html?course=kin13-9&page=1&mode=step&route=45) | 4 / 7 | [7 · 二元信息熵的峰在哪里？](http://127.0.0.1:8787/slides.html?course=kin13-9&page=7&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin13-9&page=5&mode=step) |
+
+<a id="unit-14"></a>
+
+### 第十四章　相对论
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [14-1 伽利略变换与绝对时空观](http://127.0.0.1:8787/slides.html?course=kin14-1&page=1&mode=step) | 11 / 32 | [10 页](http://127.0.0.1:8787/slides.html?course=kin14-1&page=1&mode=step&route=45) | 5 / 9 | [5 · 水滴能不能揭穿船的运动？](http://127.0.0.1:8787/slides.html?course=kin14-1&page=5&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin14-1&page=3&mode=step) |
+| [14-2 迈克耳孙–莫雷实验](http://127.0.0.1:8787/slides.html?course=kin14-2&page=1&mode=step) | 9 / 26 | [9 页](http://127.0.0.1:8787/slides.html?course=kin14-2&page=1&mode=step&route=45) | 5 / 9 | [7 · 转过直角后的条纹移动量](http://127.0.0.1:8787/slides.html?course=kin14-2&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin14-2&page=4&mode=step) |
+| [14-3 狭义相对论的基本原理与洛伦兹变换](http://127.0.0.1:8787/slides.html?course=kin14-3&page=1&mode=step) | 10 / 30 | [10 页](http://127.0.0.1:8787/slides.html?course=kin14-3&page=1&mode=step&route=45) | 6 / 12 | [6 · 时间坐标里为何出现位置？](http://127.0.0.1:8787/slides.html?course=kin14-3&page=6&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin14-3&page=5&mode=step) |
+| [14-4 狭义相对论的时空观](http://127.0.0.1:8787/slides.html?course=kin14-4&page=1&mode=step) | 12 / 35 | [11 页](http://127.0.0.1:8787/slides.html?course=kin14-4&page=1&mode=step&route=45) | 6 / 11 | [3 · 在列车上同时发生，地面也同时吗？](http://127.0.0.1:8787/slides.html?course=kin14-4&page=3&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin14-4&page=3&mode=step) |
+| [14-5 光的多普勒效应](http://127.0.0.1:8787/slides.html?course=kin14-5&page=1&mode=step) | 10 / 29 | [10 页](http://127.0.0.1:8787/slides.html?course=kin14-5&page=1&mode=step&route=45) | 5 / 9 | [8 · 横向运动也能改变频率吗？](http://127.0.0.1:8787/slides.html?course=kin14-5&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin14-5&page=4&mode=step) |
+| [14-6 相对论性动量和能量](http://127.0.0.1:8787/slides.html?course=kin14-6&page=1&mode=step) | 13 / 38 | [12 页](http://127.0.0.1:8787/slides.html?course=kin14-6&page=1&mode=step&route=45) | 6 / 11 | [4 · 力和加速度还成正比吗？](http://127.0.0.1:8787/slides.html?course=kin14-6&page=4&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin14-6&page=5&mode=step) |
+| [14-7 等离子体与受控核聚变](http://127.0.0.1:8787/slides.html?course=kin14-7&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin14-7&page=1&mode=step&route=45) | 5 / 9 | [6 · 怎样限制粒子沿磁场运动？](http://127.0.0.1:8787/slides.html?course=kin14-7&page=6&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin14-7&page=6&mode=step) |
+| [14-8 广义相对论简介](http://127.0.0.1:8787/slides.html?course=kin14-8&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin14-8&page=1&mode=step&route=45) | 5 / 9 | [7 · 怎样测量引力波经过？](http://127.0.0.1:8787/slides.html?course=kin14-8&page=7&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin14-8&page=3&mode=step) |
+
+<a id="unit-15"></a>
+
+### 第十五章　量子物理
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [15-1 黑体辐射与普朗克能量子假设](http://127.0.0.1:8787/slides.html?course=kin15-1&page=1&mode=step) | 11 / 33 | [10 页](http://127.0.0.1:8787/slides.html?course=kin15-1&page=1&mode=step&route=45) | 4 / 7 | [5 · 峰的位置和曲线的面积怎样变？](http://127.0.0.1:8787/slides.html?course=kin15-1&page=5&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin15-1&page=5&mode=step) |
+| [15-2 光电效应与光的波粒二象性](http://127.0.0.1:8787/slides.html?course=kin15-2&page=1&mode=step) | 11 / 33 | [10 页](http://127.0.0.1:8787/slides.html?course=kin15-2&page=1&mode=step&route=45) | 7 / 13 | [4 · 从伏安曲线读两个量](http://127.0.0.1:8787/slides.html?course=kin15-2&page=4&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin15-2&page=3&mode=step) |
+| [15-3 康普顿效应](http://127.0.0.1:8787/slides.html?course=kin15-3&page=1&mode=step) | 10 / 30 | [10 页](http://127.0.0.1:8787/slides.html?course=kin15-3&page=1&mode=step&route=45) | 6 / 11 | [7 · 为什么波长增量只剩散射角？](http://127.0.0.1:8787/slides.html?course=kin15-3&page=7&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin15-3&page=5&mode=step) |
+| [15-4 氢原子的玻尔理论](http://127.0.0.1:8787/slides.html?course=kin15-4&page=1&mode=step) | 10 / 29 | [9 页](http://127.0.0.1:8787/slides.html?course=kin15-4&page=1&mode=step&route=45) | 6 / 11 | [8 · 一条红线对应哪两个定态？](http://127.0.0.1:8787/slides.html?course=kin15-4&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin15-4&page=5&mode=step) |
+| [15-5 弗兰克–赫兹实验](http://127.0.0.1:8787/slides.html?course=kin15-5&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin15-5&page=1&mode=step&route=45) | 4 / 7 | [3 · 跟着一个电子走完全程](http://127.0.0.1:8787/slides.html?course=kin15-5&page=3&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin15-5&page=4&mode=step) |
+| [15-6 德布罗意波与实物粒子的二象性](http://127.0.0.1:8787/slides.html?course=kin15-6&page=1&mode=step) | 10 / 29 | [9 页](http://127.0.0.1:8787/slides.html?course=kin15-6&page=1&mode=step&route=45) | 5 / 9 | [9 · 一次一次到达，为什么能形成图样？](http://127.0.0.1:8787/slides.html?course=kin15-6&page=9&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin15-6&page=3&mode=step) |
+| [15-7 不确定关系](http://127.0.0.1:8787/slides.html?course=kin15-7&page=1&mode=step) | 9 / 26 | [9 页](http://127.0.0.1:8787/slides.html?course=kin15-7&page=1&mode=step&route=45) | 5 / 9 | [3 · 单缝变窄，中央亮带怎样变？](http://127.0.0.1:8787/slides.html?course=kin15-7&page=3&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin15-7&page=3&mode=step) |
+| [15-8 量子力学简介](http://127.0.0.1:8787/slides.html?course=kin15-8&page=1&mode=step) | 11 / 32 | [10 页](http://127.0.0.1:8787/slides.html?course=kin15-8&page=1&mode=step&route=45) | 6 / 11 | [10 · 把探针从中心移到四分之一处](http://127.0.0.1:8787/slides.html?course=kin15-8&page=10&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin15-8&page=4&mode=step) |
+| [15-9 氢原子的量子理论简介](http://127.0.0.1:8787/slides.html?course=kin15-9&page=1&mode=step) | 10 / 30 | [10 页](http://127.0.0.1:8787/slides.html?course=kin15-9&page=1&mode=step&route=45) | 4 / 8 | [9 · 两种密度的峰在哪里？](http://127.0.0.1:8787/slides.html?course=kin15-9&page=9&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin15-9&page=5&mode=step) |
+| [15-10 多电子原子中的电子分布](http://127.0.0.1:8787/slides.html?course=kin15-10&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin15-10&page=1&mode=step&route=45) | 6 / 11 | [7 · 碳的两个 2p 电子怎样放入三个格子？](http://127.0.0.1:8787/slides.html?course=kin15-10&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin15-10&page=4&mode=step) |
+| [15-11 激光](http://127.0.0.1:8787/slides.html?course=kin15-11&page=1&mode=step) | 9 / 26 | [9 页](http://127.0.0.1:8787/slides.html?course=kin15-11&page=1&mode=step&route=45) | 5 / 9 | [6 · 从单程放大到持续振荡](http://127.0.0.1:8787/slides.html?course=kin15-11&page=6&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin15-11&page=3&mode=step) |
+| [15-12 半导体](http://127.0.0.1:8787/slides.html?course=kin15-12&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin15-12&page=1&mode=step&route=45) | 5 / 9 | [7 · 接触处为何能阻碍继续扩散？](http://127.0.0.1:8787/slides.html?course=kin15-12&page=7&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin15-12&page=6&mode=step) |
+| [15-13 超导电性](http://127.0.0.1:8787/slides.html?course=kin15-13&page=1&mode=step) | 7 / 20 | [7 页](http://127.0.0.1:8787/slides.html?course=kin15-13&page=1&mode=step&route=45) | 4 / 7 | [4 · 哪条曲线划出了相界？](http://127.0.0.1:8787/slides.html?course=kin15-13&page=4&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin15-13&page=4&mode=step) |
+| [15-14 扫描隧穿显微镜](http://127.0.0.1:8787/slides.html?course=kin15-14&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin15-14&page=1&mode=step&route=45) | 4 / 7 | [6 · 让针尖扫过同一个台阶](http://127.0.0.1:8787/slides.html?course=kin15-14&page=6&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin15-14&page=5&mode=step) |
+| [15-15 纳米材料简介](http://127.0.0.1:8787/slides.html?course=kin15-15&page=1&mode=step) | 8 / 23 | [8 页](http://127.0.0.1:8787/slides.html?course=kin15-15&page=1&mode=step&route=45) | 5 / 9 | [5 · 缩小尺寸为什么还能改变能级？](http://127.0.0.1:8787/slides.html?course=kin15-15&page=5&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin15-15&page=3&mode=step) |
+
+<a id="unit-16"></a>
+
+### 第十六章　原子核与粒子物理
+
+| 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [16-1 原子核的基本性质和规律](http://127.0.0.1:8787/slides.html?course=kin16-1&page=1&mode=step) | 12 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin16-1&page=1&mode=step&route=45) | 4 / 7 | [12 · 模拟和期望值不一样，规律失效了吗？](http://127.0.0.1:8787/slides.html?course=kin16-1&page=12&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin16-1&page=6&mode=step) |
+| [16-2 粒子的相互作用与分类](http://127.0.0.1:8787/slides.html?course=kin16-2&page=1&mode=step) | 9 / 26 | [9 页](http://127.0.0.1:8787/slides.html?course=kin16-2&page=1&mode=step&route=45) | 4 / 7 | [8 · 没有带电径迹，怎样知道粒子来过？](http://127.0.0.1:8787/slides.html?course=kin16-2&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin16-2&page=5&mode=step) |
+| [16-3 守恒量、对称性与标准模型](http://127.0.0.1:8787/slides.html?course=kin16-3&page=1&mode=step) | 8 / 24 | [8 页](http://127.0.0.1:8787/slides.html?course=kin16-3&page=1&mode=step&route=45) | 4 / 8 | [5 · 空间反演时，哪个方向会翻转？](http://127.0.0.1:8787/slides.html?course=kin16-3&page=5&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin16-3&page=3&mode=step) |
+
+## 修改与复查
+
+新授课页的源码在 `interactive-lecture/src/components/lecture/teaching/`。按章节编辑 `lessons/*.board`，从同章的一个完整页面开始修改。每页的步骤、提问和时刻由作者指定。导入的公式或图按该页的原始元素编号引用。5-3 仍使用 `gauss/teaching/` 中的独立课件。
+
+- 首行给出课程 ID、课号和标题。每页开头的 `5/14` 表示完整课件第 5 页，并在 45 分钟路线中讲到第 14 分钟。省略斜杠和时间即可只在完整课件中出现。时间标记必须依次增加，包含开头和结尾。
+- 标题后的 `@` 选择图，`|` 分隔讲课步骤。每步可用分号分行，`=` 开始独立公式，`!` 标出本步结论。双冒号后留给教师记录学生可能的反应和追问方法。
+- 每一步对应一行 `?`，依次写出提问、讲授要点和可选提示，以 `~~` 分隔。用 `>>` 添加演示的参数停点。用 `+` 添加带逐项反馈的随堂题。图的变量、单位、取值和读数写在 `figures/` 中。修改后检查图的正负方向、量纲、极限和停点，尤其注意展示到一半时图和公式能否相互解释。
+- 下列命令在 `interactive-lecture/` 中执行。版式检查读取构建后的站点，要先确认构建与源码一致。传入课件 ID 可以只检查一讲。讲者视图、手机操作、批注和打印仍应在目标设备上试用。
+
+```sh
+node scripts/check-teaching-slides.mjs
+node scripts/check-teaching-slides.mjs --guide shm
+node scripts/verify-lecture-layout.mjs --fullscreen --motion --ink
+node scripts/verify-lecture-layout.mjs --fullscreen --motion --ink --projector
+node scripts/verify-gauss-slides.mjs
+node scripts/verify-gauss-slides.mjs --collection
+```
+
+每次更新后，先把新离线文件导出到工作区另一个路径，校验目录与课号，试开演示、打印、批注和随堂题，再替换交付文件。全课程导出使用 `lecture_factory/export_slides.py` 的 `--build --collection` 选项。教师课件不应包含配音素材。原版幻灯片的审阅历史保留在[旧版逐页记录](lecture-slide-review.md)。

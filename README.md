@@ -1,15 +1,26 @@
 # 大学物理交互课堂
 
-把传统 PPT 课件升级为**网页课件**：一次制作、两种产品——
+大学物理的学生课堂和教师放映可以按课节与页码相互定位。两种课堂各有自己的讲授节奏。
 
-- **交互课堂**：带配音、卡通讲师、激光笔指点、知识点热点与 AI 答疑的网页课堂；
-- **静态幻灯片**：HTML 放映页，支持翻页笔逐步揭示、动画图示与课堂批注；第九章单文件可双击，special 八课和含嵌入实验的基础课通过 HTTP 服务访问。
+- **交互课堂**随配音呈现讲解、动画、公式与字幕，学生可以暂停、回看、作答和提问。
+- **授课幻灯片**由教师决定何时推进推导、操作图示和打开随堂题。讲者提示和计时放在独立窗口，投影没有字幕。
 
-两个产品共用同一份课件数据（`weblec.json`）与同一个渲染组件，版式、公式、步进顺序逐帧一致。
-除内容创作外，构建、导出、校验等环节全部脚本化，**不消耗 AI token**（已有课程的在线 TTS 可能产生 API 费用；`pre_vector` 当前使用在线神经语音，也保留 Mac 系统语音离线配音脚本）。
+[逐讲备课与检查记录](docs/teaching-slides.md)收录本机大学物理 128 讲的完整课件、45 分钟路线、演示和随堂题入口。在本机目录选择「资料 → 授课幻灯片」即可放映。全课程离线文件为 `outputs/lecture-slides.html`，按课时和问题查找可搭配同目录的 `teaching-review.html`。其他课程系列沿用各自的播放方式。
 
-> 正式的《制作方案》见 `docs/大学物理交互课堂制作方案.pdf`（LaTeX 源文件同目录）；
-> 工厂脚本的细粒度约定见 `lecture_factory/README.md`。
+## 制作大学物理教学材料
+
+> **版本说明**　以下 5-3 和新版 9-1 示例、授课记录及 `127.0.0.1` 链接对应教师本机制作环境。本次同步的是制作规范与检查记录。使用其他版本时，先核对本地的课件、录音和测试脚本。
+
+**交互课堂与授课幻灯片以 5-3 为质量样板。** 新版 9-1 展示如何将同样的讲解深度、分步推导、可操作图示和配音质量用于另一个主题。课本、实验、习题与教案共同服务于学生能独立解决的新问题。
+
+| 要做的事 | 从这里开始 |
+| --- | --- |
+| 给 Codex 一个新任务或接续制作 | [项目指令](AGENTS.md) · [逐讲执行计划与可复制指令](docs/interactive-lecture-upgrade.md) |
+| 看一讲的教学结构和验收条件 | [制作方案 PDF](docs/大学物理交互课堂制作方案.pdf) · [可编辑源稿](docs/大学物理交互课堂制作方案.tex) · [验收标准](docs/课程质量工程.md) |
+| 找旧稿、重做声音与图示、接入默认入口 | [课程制作工厂](lecture_factory/README.md) · [学生课堂逐讲进度](docs/lecture-narration-task.md) · [网页课堂维护](interactive-lecture/README.md) |
+| 备课、布置作业、复盘下一次课 | [逐讲备课](docs/lecture-guide.md) · [课本与习题](docs/textbook-review.md) · [班级与学期](docs/classroom.md) · [3D 实验](docs/3d-experiment-production.md) |
+
+例如，在学生版 9-1 中，先问两张照片能否区分小球的运动状态。教师版可以停在同一位置，请全班判断速度方向，再放出位移曲线。两端的物理事实一致，讲授节奏分别设计。
 
 **版权与使用：** Copyright © 2026 操宣敏（GitHub：[bibibibibibibibi](https://github.com/bibibibibibibibi)）。保留依法享有的权利；授权联系：[caoxuanmin@qq.com](mailto:caoxuanmin@qq.com)。原创成果的使用范围见 [LICENSE](LICENSE) 和 [版权说明](docs/copyright.md)；第三方内容按各自适用许可或授权处理，见 [第三方说明](docs/third-party-notices.md)。
 
@@ -47,6 +58,7 @@
 
 ## 目录
 
+- [制作大学物理教学材料](#制作大学物理教学材料)
 - [在线 Demo](#在线-demo)
 - [产物说明](#产物说明源码与发布包)
 - [快速开始](#快速开始)
@@ -67,26 +79,13 @@
 
 ## 快速开始
 
-直接用课可打开[在线 Demo](http://8.134.180.157:8080/)。以下命令用于本机开发或导出课件，访问在线版无需执行。
+查看新版 5-3 与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
-```bash
-# 1. 启动网页应用（开发模式）
-cd interactive-lecture
-npm ci               # 首次，按锁文件安装当前系统所需的依赖
-npm run dev          # → http://localhost:3000（本机由 Kimi Work 托管时映射为 7100）
+- 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
+- 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。
+- 制作与验收从 [逐讲计划](docs/interactive-lecture-upgrade.md) 开始。新版放映、离线文件和检查命令见 [网页课堂说明](interactive-lecture/README.md#大学物理授课幻灯片)。
 
-# 2. 浏览器打开
-#    http://localhost:7100/                    课程列表
-#    http://localhost:7100/?course=shm        交互课堂（简谐振动）
-#    http://localhost:7100/slides.html?course=shm   静态幻灯片
-
-# 3. 导出单文件幻灯片（双击即开，可拷给学生）
-cd ..               # 回到仓库根目录；python 使用下文的虚拟环境
-python lecture_factory/export_slides.py --build --course shm
-#    → interactive-lecture/slides-export/大学物理-<标题>-幻灯片.html
-```
-
-现有课程：**shm**（9-1 简谐振动）、**rotvec**（9-2 旋转矢量）、**pendulum**（9-3 单摆和复摆）、
+第九章的课程标识包括 **shm**（9-1 简谐振动）、**rotvec**（9-2 旋转矢量）、**pendulum**（9-3 单摆和复摆）、
 **energy**（9-4 简谐振动的能量）、**compose**（9-5 简谐振动的合成）、
 **damping**（9-6 阻尼振动 受迫振动 共振）、**emosc**（9-7 电磁振荡）、
 **nonlinear**（9-8 简述非线性系统，11 页，约 6 分钟）。第九章完结。
@@ -111,7 +110,7 @@ sp2 修订版为 21 页、实测 21 分 03 秒，包含 4 道随堂选择题、�
 │   │   ├── pages/
 │   │   │   ├── Home.tsx          # 交互课堂主页（无 ?course= 时显示课程列表）
 │   │   │   ├── CourseMenu.tsx    # 课程列表页
-│   │   │   └── SlidesOnly.tsx    # 静态幻灯片页（含批注系统）
+│   │   │   └── SlidesOnly.tsx    # 授课幻灯片页（含批注系统）
 │   │   ├── components/lecture/   # 渲染组件库（两个产品共用）
 │   │   │   ├── SlideStage.tsx    # 舞台引擎 + Element 渲染器
 │   │   │   ├── diagrams.tsx      # SVG 图示库（弹簧振子、三曲线等）
@@ -121,7 +120,7 @@ sp2 修订版为 21 页、实测 21 分 03 秒，包含 4 道随堂选择题、�
 │   │       ├── course.ts         # 课程参数化（?course=<课名>）
 │   │       ├── weblec.ts         # 课件数据类型定义
 │   │       └── qa.ts             # 答疑（在线 AI + 离线预设库）
-│   ├── slides.html               # 静态幻灯片入口
+│   ├── slides.html               # 授课幻灯片入口
 │   ├── dist/                     # 本地部署产品，Release ZIP 分发，不入 Git
 │   ├── slides-export/            # 本地静态导出，不入 Git
 │   ├── scripts/copy-launchers.mjs # 两个平台共用的启动器复制脚本
@@ -138,7 +137,8 @@ sp2 修订版为 21 页、实测 21 分 03 秒，包含 4 道随堂选择题、�
 │   ├── courses_web/<课名>/       # 源稿、素材、时间/来源元数据；页 MP3 与原始提取材料本地保留
 │   └── README.md                 # 工厂细粒度约定
 │
-├── docs/                         # 制作方案.tex/.pdf、special系列证据复盘
+├── AGENTS.md                     # 课程制作与验收的项目级指令
+├── docs/                         # 逐讲执行计划、制作方案、验收标准和备课记录
 ├── .github/workflows/             # Windows/macOS自动验证配置
 ├── work/                         # 候选、构建缓存、QA证据、整理保留记录和服务PID（不入Git）
 ├── tools/                        # 可放本机 Tectonic：Windows .exe、Mac 无后缀
@@ -151,11 +151,23 @@ sp2 修订版为 21 页、实测 21 分 03 秒，包含 4 道随堂选择题、�
 
 ## 做一门新课的完整流程
 
-本节九环是常规课的既有接口说明。**special专题执行[11阶段制作、分工与验收规则](lecture_factory/专题课件制作经验.md)**：配音前独立冻结、私有候选隔离、中央串行集成及实际用户/人工核准；本节直接build/public登记、qa巡页、默认npm构建和入库命令不能代替专题晋级。`qa=1`只作诊断，不与普通课堂自然播放/手动验收并跑；`qa=0`也会开启当前自动巡页。
+新建与升级均执行 [逐讲计划](docs/interactive-lecture-upgrade.md) 的九步。先查现用版和资料，核实物理，组织学生的推理，设计画面，分别编排自学与授课，制作同步音频，接通学期任务，验收后按要求切换，最后用复测改进讲法。按 [验收标准](docs/课程质量工程.md) 判断是否达标。
 
-以「9-2 旋转矢量」为例，九环链路（◆=AI 教学判断环节，其余全脚本）：
+**以下保留以 9-2 旋转矢量为例的早期九环命令，供维护原 PPT 课件时查阅。** 这些工具能恢复原素材、步序和旧导出。新版 5-3 与 9-1 有独立的学生画面、配套音轨和教师步骤。直接运行旧构建命令可能写入正式目录，旧语音配置也可能调用外部服务。先检查目标和输入，隔离制作。涉及外发、提交或推送时遵守本次任务的授权范围。
 
-### 第 1 环：PPT 解析（0 token）
+专题系列的专用流程见 [专题规范](lecture_factory/专题课件制作经验.md)。`qa=1` 只用于诊断，正式播放测试不带 `qa` 参数。
+
+| 当前任务 | 沿用哪些原材料 | 怎样达到 5-3 的标准 |
+| --- | --- | --- |
+| 备课 | 教材、原图、讲稿、批注和历次勘误 | 先复算，再确立一个让学生动手或读图才能回答的问题。 |
+| 学生课堂 | 可编辑公式、网页图形、原交互和题目 | 同步讲解、动画与字幕，作答前停顿，错答有可继续的反馈。 |
+| 教师放映 | 学科模型、符号和授课记录 | 单独安排可调演示、板书和追问，投影无录音、无字幕。 |
+| 课后与下一学期 | 班级教案、选题、作业和复测 | 用学生的解释找出薄弱的一步，换条件复测并记录改进。 |
+
+<details>
+<summary>维护原版课件时展开九环命令与 9-2 示例</summary>
+
+### 第 1 环　PPT 解析
 
 ```powershell
 # Windows：原 PPT 逐页导出 PNG（调本机 PowerPoint）
@@ -180,16 +192,16 @@ python parse_pptx.py <PPT路径>        # 点击动画步序 → ppt_structure.j
 python extract_geometry.py <PPT路径>  # 形状坐标尺寸 → ppt_geometry.json
 ```
 
-目的：得到「视觉基准」——网页版 1:1 贴着原 PPT 复刻，包括点击出现顺序。
+保留原稿画面、媒体和出现顺序，逐项核查内容有无遗漏。新版按学生的推理需要重排。
 
-### 第 2 环：脚手架建课（0 token）
+### 第 2 环　脚手架建课
 
 ```bash
 python lecture_factory/new_webcourse.py 旋转矢量
 # → courses_web/旋转矢量/author.py（带示例页与约定注释）+ assets/
 ```
 
-### 第 3 环：内容创作（◆ 唯一大量耗 token 环节）
+### 第 3 环　原版内容创作
 
 编辑 `courses_web/旋转矢量/author.py`，每页写两块：
 
@@ -208,7 +220,7 @@ python lecture_factory/new_webcourse.py 旋转矢量
 python courses_web/旋转矢量/author.py   # 生成 slides.json
 ```
 
-### 第 4 环：构建（0 token，花 TTS API 费）
+### 第 4 环　原版构建与语音合成
 
 ```bash
 python lecture_factory/build_web.py courses_web/旋转矢量
@@ -218,7 +230,7 @@ python lecture_factory/build_web.py courses_web/旋转矢量
 → `[[n]]` 按句内字符比例换算成 `stepTimes` 绝对时刻 → ffmpeg 合并 `audio.mp3`
 → 输出 `weblec.json` 到 `public/weblec/旋转矢量/` → **末尾自动跑规范校验**。
 
-### 第 5 环：登记课程（0 token）
+### 第 5 环　登记课程
 
 `interactive-lecture/public/weblec/courses.json` 加一行：
 
@@ -226,7 +238,7 @@ python lecture_factory/build_web.py courses_web/旋转矢量
 { "id": "旋转矢量", "title": "9-2 旋转矢量", "desc": "第九章 振动 · 约 X 分钟" }
 ```
 
-### 第 6 环：双产品验收（◆）
+### 第 6 环　原版双入口检查
 
 1. **版式质检（0 token，必做）**：交互课堂地址栏加 `&qa=1` 自动巡检全部页面
    （重叠/出界/文字进图区/框体松紧），**修到 0 个问题才算过**；
@@ -237,14 +249,14 @@ python lecture_factory/build_web.py courses_web/旋转矢量
 4. 发现问题回 `author.py` 改 → 重跑第 4 环（TTS 缓存保证只重配改动页）→
    再跑 qa=1 确认清零。
 
-### 第 7 环：单文件导出（0 token）
+### 第 7 环　单文件导出
 
 ```bash
 python lecture_factory/export_slides.py --build --course 旋转矢量
 # → interactive-lecture/slides-export/大学物理-<标题>-幻灯片.html
 ```
 
-### 第 8 环：源码同步与产品打包（0 token）
+### 第 8 环　源码同步与产品打包
 
 每次课程定稿后，同步课程源稿、必要的正式 public 资源、应用代码及文档。
 部署目录和静态导出由源码重建，保持在本地或作为 Release 附件分发，不重复提交到 Git。不得以重建或提交代替课程教学验收：
@@ -267,26 +279,28 @@ git push origin main
   Mac 使用 `启动交互课堂-mac.command` + `serve-mac.py`。`npm run build` 后由 Node `postbuild` 脚本统一拷入 dist，
   无需 Windows 的 `xcopy`；发布时保留全部启动器文件。Vite设置 `emptyOutDir:false`，启动器复制保留旧名称，避免构建永久删除旧资源；这不等于整课多文件事务或统一发布锁，专题仍须隔离候选、串行集成和失败回滚。
 
-### 第 9 环：交付与课后闭环
+### 第 9 环　交付与课后闭环
 
 交付课堂链接 + 单文件。课上用静态页批注（A 键）→ 课后「导出批注」得到 JSON
 （每笔自动标注圈住了哪个元素）→ 回改数据源 → 重跑第 4、7 环。
 
+</details>
+
 ## 日常使用命令
 
-下表是常规接口速查；专题按唯一规范核对实际入口的授权守卫、暂存输出与保留策略，未审默认构建不用于专题发布。既有可用课堂维持到修订候选验收替换，不以改稿开始为下架条件。
+先确认制作目标和写入路径。表中的工厂命令维护旧课件，新版学生课堂请查 [接入与复验](interactive-lecture/README.md#大学物理课件接入)。制作候选期间保留可用的原入口。
 
 | 目的 | 命令 |
 | --- | --- |
 | 启动开发服务 | `cd interactive-lecture && npm run dev` |
-| 构建/重建某课 | `python lecture_factory/build_web.py courses_web/<课名>` |
-| 校验某课 | `python lecture_factory/validate_weblec.py <课名>` |
-| 导出单文件幻灯片 | `python lecture_factory/export_slides.py --build --course <课名>` |
+| 构建原版课件 | `python lecture_factory/build_web.py courses_web/<课名>` |
+| 校验原版课件 | `python lecture_factory/validate_weblec.py <课名>` |
+| 导出原版单文件幻灯片 | `python lecture_factory/export_slides.py --build --course <课名>` |
 | 类型检查 | `cd interactive-lecture && npx tsc --noEmit -p tsconfig.app.json` |
 | 生产构建（应用） | `cd interactive-lecture && npm run build` |
 | 编译方案文档 | `cd docs && ../tools/tectonic.exe -X compile 大学物理交互课堂制作方案.tex` |
 
-**改讲稿的正确姿势**：先保留当前候选及其版本绑定，再改 `author.py` 并生成 `slides.json`。
+**原版工厂改稿**　先保留当前候选及其版本绑定，再改 `author.py` 并生成 `slides.json`。
 逐句核对讲稿、声音参数、MP3 与 times 的签名；在本课暂存目录重配确有变化的句子，
 同步重建受影响页、整轨、字幕、步进和题卡时刻。缓存不成对、文字不符或实际留白不足时应拒绝复用，
 不能按旧页码或句下标强行套用，也不能以删除缓存代替版本检查。
@@ -297,11 +311,13 @@ git push origin main
 **讲稿写作的语义词约定**（小人姿态由讲稿文本驱动，见「课件数据规范」小人姿态行）：
 设问句结尾写「？」、结论句写「所以/得到/也就是说」、引导句写「想一想/不妨」、推演句写「推导/代入/写成」。
 校验器对四类语义词设下限（提问≥2、结论≥3、思考≥2、推演≥1，按整课字幕统计），
-不足即 WARN 提醒补写——新课过完校验器若出现语义词警告，回 author.py 补词后按上面的姿势重配。
+这些警告只提示旧版角色的动作触发情况。新讲稿按讲解需要措辞，不为达到词频指标补词。
 
 ## 课件数据规范
 
-`weblec.json` 是唯一数据源，顶层字段：
+下文列出旧课件的公共字段。使用新版学生课堂时，先查 [音轨、画面和教师步骤的对应关系](interactive-lecture/README.md#大学物理课件接入)。
+
+`weblec.json` 保存播放数据。新版还依赖讲解段、场景、教师课件及相互定位的映射。常见字段如下。
 
 | 字段 | 说明 |
 | --- | --- |
@@ -315,11 +331,11 @@ git push origin main
 页面为 1920×1080 设计坐标，元素类型：`text`（富文本，行内公式 `$...$`）、
 `tex`（KaTeX 整行公式）、`box`（色块容器）、`table`（网格表格）、
 `diagram`（SVG 图示组件，动画由时钟推导相位）、`img`（图片）。
-放映时只显示 `step ≤ 当前步` 的元素，与 PPT 点击动画一一对应。
+原版按元素的 `step` 揭示。新版放映独立编排教师步骤，与学生讲解段建立对应关系。
 
 ## 已固化的视觉/交互标准
 
-做新课**不要回退**（细节见 `lecture_factory/README.md`）：
+新版以 [5-3 与 9-1 的对照要求](docs/interactive-lecture-upgrade.md) 为准。下表说明旧版播放器的元素定位、角色、激光和计时规则。保留旧版功能时查阅 [工厂技术说明](lecture_factory/README.md)。
 
 | 标准 | 规则 |
 | --- | --- |
@@ -382,7 +398,7 @@ git push origin main
 ## 多课并存与课程参数化
 
 - 课件按 `public/weblec/<课名>/` 分目录；URL 带 `?course=<课名>` 加载对应课程；
-- 根路径无参数 → 课程列表页（数据源 `courses.json`，新课手动加一行）；
+- 主页进入大学物理目录。按所属学科核对 `public/weblec/courses*.json`、导学、课本和教师放映的关联。
 - 批注的浏览器本地存储按课程隔离（`slides-annotations-<课名>`）；
 - 单文件导出不依赖 URL 参数（数据内联注入）。
 
