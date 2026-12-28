@@ -20,6 +20,9 @@ const [bundle] = await build({
       'export {hasRecordedScenes} from "@/lib/illustrated-courses"',
       'export {kinematicsGuide as stories} from "'+dir+'kinematics/guide"',
       ...['models','guide','newton','dimensions','forces','applications','frames','solutions'].map(file=>'export * from "'+dir+'dynamics/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
+      ...['impulse','momentum','work','potential','energy','collisions','centroid','symmetry']
+        .map(file=>'export * as c3'+file+' from "'+dir+'conservation/'+file+'"'),
       ...['models','motion','circular','relative'].map(file=>'export * from "'+dir+'kinematics/'+file+'"'),
     ].join('\n')},
   }],
@@ -37,6 +40,14 @@ const expected = {
   'kin2-3': [19,61,183,5],
   'kin2-4': [25,80,240,6],
   'kin2-5': [15,49,147,4],
+  'kin3-1': [17,53,159,6],
+  'kin3-2': [12,41,123,5],
+  'kin3-4': [14,43,129,6],
+  'kin3-5': [12,37,111,6],
+  'kin3-6': [24,76,228,10],
+  'kin3-7': [11,39,117,7],
+  'kin3-9': [20,64,192,10],
+  'kin3-10': [12,37,111,6],
 }
 const close = (a,b,tol=1e-7) => assert.ok(Math.abs(a-b)<tol, a+' ≠ '+b)
 
@@ -44,8 +55,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -69,6 +80,10 @@ for(const [id,counts] of Object.entries(expected)) {
         assert.ok(Number.isInteger(card.revealAt) && card.revealAt>=0 && card.revealAt<block.count,label)
         assert.ok(card.motion.length===1 || card.motion.length===block.count+1,label)
         assert.ok(card.motion.every(v=>Number.isFinite(v)),label)
+        if (lib.conservationGuide[id]) {
+          assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
+          assert.equal(figure,lib.chapterThreeModels[id+'.'+page.id])
+        }
         if (lib.dynamicsGuide[id]) {
           // Two narrated investigations vary a different quantity than the lab.
           const bounds=id==='kin2-4' && page.id===11 ? [0,180] :
@@ -320,4 +335,151 @@ test('2-5 nonrotating frames and two independent force balances',()=>{
     close(N*Math.sin(alpha*deg),A)
   }
   assert.ok(lib.rampState(30,3).up<0 && lib.rampState(30,8).up>0)
+})
+
+const derivative = (f,x,h=.00001)=>(f(x+h)-f(x-h))/(2*h)
+test('3-1 varied contact times have the same signed area, chain momentum includes pickup',()=>{
+  const m=lib.c3impulse
+  for(const ms of [8,25,50,100]) for(const peak of [false,true]){
+    let J=0
+    for(let i=0;i<400;i++) J+=m.impact((i+.5)*ms/400,ms,peak)*ms/400000
+    close(J,-3)
+  }
+  for(const t of [5,22,43]) close(1000*derivative(x=>m.rebound(x).p,t),m.impact(t,50),.00001)
+  for(const y of [.23,.8,1.3]){
+    const v=m.chainSpeed(y)
+    close(v*derivative(s=>s*m.chainSpeed(s),y),10*y)
+  }
+  close(m.impulseDelta(180),4)
+  close(m.wallForce(90),0)
+})
+
+test('3-2 signed component sums, unforced separation and the relativistic limit',()=>{
+  const m=lib.c3momentum
+  for(const J of [0,12,60]){
+    const {west,east}=m.skaterSpeeds(J)
+    close(30*west+50*east,0)
+    const {first,second}=m.separation(J)
+    close(first-second,J)
+    close(100*first+200*second,300*2500)
+  }
+  for(const t of [.2,.7,1]){
+    const a=m.fragment(t,-1),b=m.fragment(t,1)
+    close(a[0]+b[0],24*t)
+    close(a[1]+b[1],-10*t*t)
+  }
+  for(const b of [.001,.5,.9,.99]){
+    const p=m.relativisticP(b)
+    close(p/Math.hypot(1,p),b)
+  }
+})
+
+test('3-4 work derivatives recover force and power in their respective variables',()=>{
+  const m=lib.c3work
+  for(const x of [.2,2,3,4.1,5.9]){
+    const z=m.variableWork(x)
+    close(derivative(s=>m.variableWork(s).w,x),z.force)
+    close(z.v*z.v/2,2+z.w)
+    const r=m.submerged(x)
+    close(derivative(s=>m.submerged(s).k,x),r.P)
+    close(derivative(s=>m.submerged(s).d,x),r.v)
+    const f=m.viewFrom(x)
+    close(f.KB-f.KA,f.w)
+  }
+  close(m.quarterTurn(90),-6)
+  close(m.swing(60).v,0,1e-6)
+})
+
+test('3-5 spring energy uses metres, gravitational work is radial, sliding dissipates on return',()=>{
+  const m=lib.c3potential
+  for(const x of [-12,-.5,0,4,8,15]){
+    close(m.springF(x),-100*derivative(cm=>m.elasticU(cm),x))
+    close(m.elasticWork(x,-x),0)
+  }
+  close(m.orbitalWork(m.orbitPoint(2).r),-.5)
+  close(m.orbitalWork(1,2)+m.orbitalWork(2,1),0)
+  close(m.roughTable(4).x,0)
+  close(m.roughTable(4).w,-12)
+})
+
+test('3-6 external work, relative sliding, Bernoulli head and orbital escape',()=>{
+  const m=lib.c3energy
+  for(const t of [0,.1,.5,.9,1.2]){
+    const a=m.pressed(t)
+    close(a.K+a.U,a.W)
+    close(derivative(s=>m.pressed(s).left,t)+derivative(s=>m.pressed(s).right,t),4*t)
+    const b=m.stack(t)
+    close(b.xA+b.xB+b.xC+b.xD,0)
+    const velocity=k=>derivative(s=>m.stack(s)[k],t)
+    const K=['xA','xB','xC','xD'].reduce((v,k)=>v+.5*velocity(k)**2,0)
+    close(K+2*(.8+b.xB-b.xD)**2+b.loss,2*.8**2)
+  }
+  close(m.through(1).relative,1)
+  close(m.sledge().stop,502.5062814,1e-6)
+  for(const d of [.5,1,1.25]){
+    const {v,pressure}=m.flow(d,.8)
+    close(d**2*v,1)
+    close(.5+pressure,.5*v*v+9.8*.8)
+  }
+  close(m.circularSpeed(0),7.91,.01)
+  close(m.escapeSpeed(400)**2/2,398600.4418/(6371+400))
+  close(m.sunFrame(0),Math.SQRT2*29.8)
+  close(m.groundSpeed(m.afterEarth),16.66,.04)
+})
+
+test('3-7 momentum, restitution and energy loss for unequal masses including both endpoints',()=>{
+  const m=lib.c3collisions
+  for(const q of [.1,1,3,6]) for(const e of [0,.25,.9,1]){
+    const {a,b,loss,K,minimum}=m.impact(q,e,3,-2)
+    close(a+q*b,3-2*q)
+    close(b-a,5*e)
+    close(loss,.5*q/(1+q)*(1-e*e)*25)
+    close(K-minimum,.5*q/(1+q)*25*e*e)
+  }
+  for(const t of [0,1,4]){
+    close(derivative(x=>m.collector(x).x,t),m.collector(t).v)
+    close(m.collector(t).mass*m.collector(t).v,4)
+  }
+  for(const angle of [0,15,55,90]){
+    const s=m.splitShot(angle)
+    close(s.ax+s.bx,1)
+    close(s.ay+s.by,0)
+    close(s.ax*s.bx+s.ay*s.by,0)
+  }
+})
+
+test('3-9 centre of mass follows the unbroken path and equal-height spherical zones have equal area',()=>{
+  const m=lib.c3centroid
+  for(const t of [0,.3,.5,.6,.95]){
+    const r=m.crossing(3*t,2,t)
+    close(2*r.hull+r.person,3*r.center)
+    const f=m.flight(t)
+    close((f.left+f.right)/2,t)
+    const fragments=Array.from({length:8},(_,i)=>m.burst(t,i))
+    close(fragments.reduce((v,a)=>v+a[0]/8,0),f.x)
+    close(fragments.reduce((v,a)=>v+a[1]/8,0),f.y)
+  }
+  close(m.midpointRod(1000),7/6,.000001)
+  let area=0
+  for(let i=0;i<10;i++){
+    const band=m.bandGeometry(i)
+    close(band.area,Math.PI/5)
+    area+=band.area
+  }
+  close(area,2*Math.PI)
+  const c=m.chain(.75,2)
+  close(c.force+c.support-2*9.8,2*c.ac)
+})
+
+test('3-10 a discrete angular match does not imply zero torque between matches',()=>{
+  const m=lib.c3symmetry
+  for(const angle of [0,27,45,73,90,102,135,180]){
+    const z=m.turning(angle)
+    close(z.U1,1)
+    close(z.T2,-derivative(a=>m.turning(a).U2,angle)*180/Math.PI)
+  }
+  close(m.turning(0).U2,m.turning(180).U2)
+  close(m.turning(45).T2,-1)
+  for(const dx of [-.4,0,.1,.2,.4]) close(m.springShift(dx).U1,m.springShift(dx).U2)
+  for(const k of [40,100,240]) close(m.held(k).energy-m.held(100).energy,m.held(k).added)
 })

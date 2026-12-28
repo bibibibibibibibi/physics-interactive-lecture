@@ -9,7 +9,7 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入第一章和第二章共 8 讲，以及 5-3、9-1 两讲样板。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入前三章共 16 讲，以及 5-3、9-1 两讲样板。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
@@ -21,6 +21,14 @@
 | 2-3 几种常见的力 | [19 页 · 12 分 27 秒](http://127.0.0.1:8787/?course=kin2-3) | [59 步](http://127.0.0.1:8787/slides.html?course=kin2-3) | [kin2-3/live](interactive-lecture/public/weblec/kin2-3/live) |
 | 2-4 牛顿定律的应用举例 | [25 页 · 16 分 50 秒](http://127.0.0.1:8787/?course=kin2-4) | [78 步](http://127.0.0.1:8787/slides.html?course=kin2-4) | [kin2-4/live](interactive-lecture/public/weblec/kin2-4/live) |
 | 2-5 非惯性系 惯性力 | [15 页 · 10 分 30 秒](http://127.0.0.1:8787/?course=kin2-5) | [48 步](http://127.0.0.1:8787/slides.html?course=kin2-5) | [kin2-5/live](interactive-lecture/public/weblec/kin2-5/live) |
+| 3-1 质点和质点系的动量定理 | [17 页 · 11 分 28 秒](http://127.0.0.1:8787/?course=kin3-1) | [51 步](http://127.0.0.1:8787/slides.html?course=kin3-1) | [kin3-1/live](interactive-lecture/public/weblec/kin3-1/live) |
+| 3-2 动量守恒定律 | [12 页 · 8 分 23 秒](http://127.0.0.1:8787/?course=kin3-2) | [38 步](http://127.0.0.1:8787/slides.html?course=kin3-2) | [kin3-2/live](interactive-lecture/public/weblec/kin3-2/live) |
+| 3-4 动能定理 | [14 页 · 8 分 50 秒](http://127.0.0.1:8787/?course=kin3-4) | [42 步](http://127.0.0.1:8787/slides.html?course=kin3-4) | [kin3-4/live](interactive-lecture/public/weblec/kin3-4/live) |
+| 3-5 保守力与非保守力 势能 | [12 页 · 7 分 48 秒](http://127.0.0.1:8787/?course=kin3-5) | [36 步](http://127.0.0.1:8787/slides.html?course=kin3-5) | [kin3-5/live](interactive-lecture/public/weblec/kin3-5/live) |
+| 3-6 功能原理 机械能守恒定律 | [24 页 · 16 分 11 秒](http://127.0.0.1:8787/?course=kin3-6) | [75 步](http://127.0.0.1:8787/slides.html?course=kin3-6) | [kin3-6/live](interactive-lecture/public/weblec/kin3-6/live) |
+| 3-7 完全弹性碰撞 完全非弹性碰撞 | [11 页 · 8 分 46 秒](http://127.0.0.1:8787/?course=kin3-7) | [36 步](http://127.0.0.1:8787/slides.html?course=kin3-7) | [kin3-7/live](interactive-lecture/public/weblec/kin3-7/live) |
+| 3-9 质心 质心运动定理 | [20 页 · 14 分 07 秒](http://127.0.0.1:8787/?course=kin3-9) | [61 步](http://127.0.0.1:8787/slides.html?course=kin3-9) | [kin3-9/live](interactive-lecture/public/weblec/kin3-9/live) |
+| 3-10 对称性与守恒律 | [12 页 · 8 分 22 秒](http://127.0.0.1:8787/?course=kin3-10) | [37 步](http://127.0.0.1:8787/slides.html?course=kin3-10) | [kin3-10/live](interactive-lecture/public/weblec/kin3-10/live) |
 | 5-3 电场强度通量与高斯定理 | [17 页 · 19 分 06 秒](http://127.0.0.1:8787/?course=kin5-3) | [56 步](http://127.0.0.1:8787/slides.html?course=kin5-3) | [kin5-3/live](interactive-lecture/public/weblec/kin5-3/live) |
 | 9-1 简谐振动 | [16 页 · 15 分 43 秒](http://127.0.0.1:8787/?course=shm) | [51 步](http://127.0.0.1:8787/slides.html?course=shm) | [shm/live](interactive-lecture/public/weblec/shm/live) |
 
@@ -94,7 +102,7 @@
 
 ## 快速开始
 
-查看新版第一章、第二章、5-3 与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版前三章、5-3 与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

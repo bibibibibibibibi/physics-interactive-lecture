@@ -45,6 +45,10 @@ export function loadLectureBoard(source: Promise<WebLec>): Promise<GaussBoard> |
     const id = COURSE_ID
     return Promise.all([import('../dynamics'), source]).then(([module, data]) => module.dynamicsBoard(id, data))
   }
+  if (hasIllustratedBoard && COURSE_ID?.startsWith('kin3-')) {
+    const id = COURSE_ID
+    return Promise.all([import('../conservation'), source]).then(([module, data]) => module.conservationBoard(id, data))
+  }
   if (hasIllustratedBoard) return Promise.all([import('./index'), source])
     .then(([module, data]) => module.harmonicBoard(data))
   return loadGaussBoard()

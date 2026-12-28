@@ -1,3 +1,4 @@
+import { conservationGuide } from '../conservation/guide'
 import { dynamicsGuide } from '../dynamics/guide'
 import { kinematicsGuide } from '../kinematics/guide'
 import type { StudyPrompt, WebElement, WebLec, WebPage, WebQuiz } from '@/lib/weblec'
@@ -98,7 +99,7 @@ export function prepare(course: string, raw: string, material: WebLec, exp: Expl
   if (id !== course || !name || lines.length !== material.slides.length) {
     throw Error(course + ' teaching plan: ' + lines.length + ' pages for ' + material.slides.length)
   }
-  const guidePages = kinematicsGuide[course] ?? dynamicsGuide[course]
+  const guidePages = kinematicsGuide[course] ?? dynamicsGuide[course] ?? conservationGuide[course]
   const prediction=course!=='shm' && !material.slides.some(p=>p.interactions?.length) ? guide : undefined
   let last = 0
   const topics = lines.map((line, index): Page => {
