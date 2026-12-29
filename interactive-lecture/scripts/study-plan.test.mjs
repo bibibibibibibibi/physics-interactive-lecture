@@ -75,8 +75,8 @@ test('128 classroom lessons and every reading page have a guide, exercise and so
     assert.equal(item.focusSeconds,Math.round(cue.duration),id)
     if (!lecture.slides.some(page=>page.interactions?.length)) added++
   }
-  assert.deepEqual(Object.keys(plan.lessons).filter(id=>plan.lessons[id].edition==='live').sort(),['compose','damping','emosc','energy','kin1-1','kin1-2','kin1-3','kin2-1','kin2-2','kin2-3','kin2-4','kin2-5','kin3-1','kin3-10','kin3-2','kin3-4','kin3-5','kin3-6','kin3-7','kin3-9','kin5-1','kin5-2','kin5-3','kin5-4','kin5-5','kin5-6','kin5-7','kin5-8','kin6-1','kin6-2','kin6-3','kin6-4','kin6-5','kin6-6','kin6-7','kin7-1','kin7-2','kin7-3','kin7-4','kin7-5','kin7-6','kin7-7','kin7-8','kin7-9','kin8-1','kin8-2','kin8-3','kin8-4','kin8-5','nonlinear','pendulum','rotvec','shm'])
-  assert.equal(added,60)
+  assert.deepEqual(Object.keys(plan.lessons).filter(id=>plan.lessons[id].edition==='live').sort(),['compose','damping','emosc','energy','kin1-1','kin1-2','kin1-3','kin10-1','kin10-2','kin10-3','kin10-4','kin10-5','kin10-6','kin12-1','kin12-10','kin12-2','kin12-3','kin12-4','kin12-5','kin12-6','kin12-7','kin12-8','kin12-9','kin2-1','kin2-2','kin2-3','kin2-4','kin2-5','kin3-1','kin3-10','kin3-2','kin3-4','kin3-5','kin3-6','kin3-7','kin3-9','kin5-1','kin5-2','kin5-3','kin5-4','kin5-5','kin5-6','kin5-7','kin5-8','kin6-1','kin6-2','kin6-3','kin6-4','kin6-5','kin6-6','kin6-7','kin7-1','kin7-2','kin7-3','kin7-4','kin7-5','kin7-6','kin7-7','kin7-8','kin7-9','kin8-1','kin8-2','kin8-3','kin8-4','kin8-5','nonlinear','opt11-1','opt11-10','opt11-11','opt11-12','opt11-13','opt11-14','opt11-2','opt11-3','opt11-4','opt11-5','opt11-6','opt11-7','opt11-8','opt11-9','pendulum','rotvec','shm'])
+  assert.equal(added,39)
   assert.equal(bookPages.size,135)
   assert.deepEqual(bookPages,new Set(Object.values(reading).flatMap(ch=>ch.sections.map(s=>s.sec))))
 })

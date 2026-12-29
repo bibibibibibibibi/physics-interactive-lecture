@@ -9,7 +9,7 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入第一至三章、第五至九章共 53 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入第一至三章、第五至十二章共 83 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
@@ -66,6 +66,36 @@
 | 9-6 阻尼振动、受迫振动与共振 | [10 页 · 6 分 13 秒](http://127.0.0.1:8787/?course=damping) | [33 步](http://127.0.0.1:8787/slides.html?course=damping) | [damping/live](interactive-lecture/public/weblec/damping/live) |
 | 9-7 电磁振荡 | [8 页 · 5 分 01 秒](http://127.0.0.1:8787/?course=emosc) | [27 步](http://127.0.0.1:8787/slides.html?course=emosc) | [emosc/live](interactive-lecture/public/weblec/emosc/live) |
 | 9-8 非线性系统初步 | [11 页 · 6 分 36 秒](http://127.0.0.1:8787/?course=nonlinear) | [36 步](http://127.0.0.1:8787/slides.html?course=nonlinear) | [nonlinear/live](interactive-lecture/public/weblec/nonlinear/live) |
+| 10-1 机械波的产生和传播 | [12 页 · 5 分 58 秒](http://127.0.0.1:8787/?course=kin10-1) | [35 步](http://127.0.0.1:8787/slides.html?course=kin10-1) | [kin10-1/live](interactive-lecture/public/weblec/kin10-1/live) |
+| 10-2 平面简谐波的波函数 | [11 页 · 6 分 33 秒](http://127.0.0.1:8787/?course=kin10-2) | [38 步](http://127.0.0.1:8787/slides.html?course=kin10-2) | [kin10-2/live](interactive-lecture/public/weblec/kin10-2/live) |
+| 10-3 波的能量与能流密度 | [11 页 · 6 分 56 秒](http://127.0.0.1:8787/?course=kin10-3) | [36 步](http://127.0.0.1:8787/slides.html?course=kin10-3) | [kin10-3/live](interactive-lecture/public/weblec/kin10-3/live) |
+| 10-4 惠更斯原理、衍射与干涉 | [12 页 · 7 分 21 秒](http://127.0.0.1:8787/?course=kin10-4) | [40 步](http://127.0.0.1:8787/slides.html?course=kin10-4) | [kin10-4/live](interactive-lecture/public/weblec/kin10-4/live) |
+| 10-5 驻波 | [11 页 · 6 分 03 秒](http://127.0.0.1:8787/?course=kin10-5) | [35 步](http://127.0.0.1:8787/slides.html?course=kin10-5) | [kin10-5/live](interactive-lecture/public/weblec/kin10-5/live) |
+| 10-6 多普勒效应 | [11 页 · 6 分 38 秒](http://127.0.0.1:8787/?course=kin10-6) | [37 步](http://127.0.0.1:8787/slides.html?course=kin10-6) | [kin10-6/live](interactive-lecture/public/weblec/kin10-6/live) |
+| 11-1 相干光 | [14 页 · 8 分 28 秒](http://127.0.0.1:8787/?course=opt11-1) | [45 步](http://127.0.0.1:8787/slides.html?course=opt11-1) | [opt11-1/live](interactive-lecture/public/weblec/opt11-1/live) |
+| 11-2 杨氏双缝干涉与劳埃德镜 | [23 页 · 12 分 56 秒](http://127.0.0.1:8787/?course=opt11-2) | [73 步](http://127.0.0.1:8787/slides.html?course=opt11-2) | [opt11-2/live](interactive-lecture/public/weblec/opt11-2/live) |
+| 11-3 薄膜干涉 | [16 页 · 9 分 20 秒](http://127.0.0.1:8787/?course=opt11-3) | [51 步](http://127.0.0.1:8787/slides.html?course=opt11-3) | [opt11-3/live](interactive-lecture/public/weblec/opt11-3/live) |
+| 11-4 劈尖、牛顿环与迈克耳孙干涉仪 | [20 页 · 12 分 04 秒](http://127.0.0.1:8787/?course=opt11-4) | [67 步](http://127.0.0.1:8787/slides.html?course=opt11-4) | [opt11-4/live](interactive-lecture/public/weblec/opt11-4/live) |
+| 11-5 光的衍射 | [9 页 · 5 分 33 秒](http://127.0.0.1:8787/?course=opt11-5) | [29 步](http://127.0.0.1:8787/slides.html?course=opt11-5) | [opt11-5/live](interactive-lecture/public/weblec/opt11-5/live) |
+| 11-6 夫琅禾费单缝衍射 | [16 页 · 9 分 02 秒](http://127.0.0.1:8787/?course=opt11-6) | [48 步](http://127.0.0.1:8787/slides.html?course=opt11-6) | [opt11-6/live](interactive-lecture/public/weblec/opt11-6/live) |
+| 11-7 圆孔衍射与光学仪器的分辨率 | [14 页 · 7 分 58 秒](http://127.0.0.1:8787/?course=opt11-7) | [44 步](http://127.0.0.1:8787/slides.html?course=opt11-7) | [opt11-7/live](interactive-lecture/public/weblec/opt11-7/live) |
+| 11-8 衍射光栅 | [19 页 · 8 分 33 秒](http://127.0.0.1:8787/?course=opt11-8) | [58 步](http://127.0.0.1:8787/slides.html?course=opt11-8) | [opt11-8/live](interactive-lecture/public/weblec/opt11-8/live) |
+| 11-9 光的偏振性与马吕斯定律 | [13 页 · 6 分 44 秒](http://127.0.0.1:8787/?course=opt11-9) | [42 步](http://127.0.0.1:8787/slides.html?course=opt11-9) | [opt11-9/live](interactive-lecture/public/weblec/opt11-9/live) |
+| 11-10 反射光和折射光的偏振 | [11 页 · 5 分 20 秒](http://127.0.0.1:8787/?course=opt11-10) | [33 步](http://127.0.0.1:8787/slides.html?course=opt11-10) | [opt11-10/live](interactive-lecture/public/weblec/opt11-10/live) |
+| 11-11 双折射 | [10 页 · 5 分 05 秒](http://127.0.0.1:8787/?course=opt11-11) | [30 步](http://127.0.0.1:8787/slides.html?course=opt11-11) | [opt11-11/live](interactive-lecture/public/weblec/opt11-11/live) |
+| 11-12 偏振光的干涉 | [11 页 · 5 分 46 秒](http://127.0.0.1:8787/?course=opt11-12) | [36 步](http://127.0.0.1:8787/slides.html?course=opt11-12) | [opt11-12/live](interactive-lecture/public/weblec/opt11-12/live) |
+| 11-13 液晶与显示 | [10 页 · 5 分 18 秒](http://127.0.0.1:8787/?course=opt11-13) | [30 步](http://127.0.0.1:8787/slides.html?course=opt11-13) | [opt11-13/live](interactive-lecture/public/weblec/opt11-13/live) |
+| 11-14 几何光学 | [13 页 · 6 分 51 秒](http://127.0.0.1:8787/?course=opt11-14) | [42 步](http://127.0.0.1:8787/slides.html?course=opt11-14) | [opt11-14/live](interactive-lecture/public/weblec/opt11-14/live) |
+| 12-1 平衡态与理想气体物态方程 | [11 页 · 5 分 45 秒](http://127.0.0.1:8787/?course=kin12-1) | [35 步](http://127.0.0.1:8787/slides.html?course=kin12-1) | [kin12-1/live](interactive-lecture/public/weblec/kin12-1/live) |
+| 12-2 物质的微观模型与统计规律 | [11 页 · 5 分 28 秒](http://127.0.0.1:8787/?course=kin12-2) | [31 步](http://127.0.0.1:8787/slides.html?course=kin12-2) | [kin12-2/live](interactive-lecture/public/weblec/kin12-2/live) |
+| 12-3 理想气体的压强公式 | [9 页 · 4 分 56 秒](http://127.0.0.1:8787/?course=kin12-3) | [29 步](http://127.0.0.1:8787/slides.html?course=kin12-3) | [kin12-3/live](interactive-lecture/public/weblec/kin12-3/live) |
+| 12-4 平均平动动能与温度 | [13 页 · 7 分 06 秒](http://127.0.0.1:8787/?course=kin12-4) | [43 步](http://127.0.0.1:8787/slides.html?course=kin12-4) | [kin12-4/live](interactive-lecture/public/weblec/kin12-4/live) |
+| 12-5 能量均分定理与理想气体内能 | [11 页 · 5 分 33 秒](http://127.0.0.1:8787/?course=kin12-5) | [33 步](http://127.0.0.1:8787/slides.html?course=kin12-5) | [kin12-5/live](interactive-lecture/public/weblec/kin12-5/live) |
+| 12-6 麦克斯韦气体分子速率分布律 | [11 页 · 5 分 41 秒](http://127.0.0.1:8787/?course=kin12-6) | [35 步](http://127.0.0.1:8787/slides.html?course=kin12-6) | [kin12-6/live](interactive-lecture/public/weblec/kin12-6/live) |
+| 12-7 玻耳兹曼分布与等温气压公式 | [11 页 · 5 分 38 秒](http://127.0.0.1:8787/?course=kin12-7) | [34 步](http://127.0.0.1:8787/slides.html?course=kin12-7) | [kin12-7/live](interactive-lecture/public/weblec/kin12-7/live) |
+| 12-8 分子平均碰撞频率与平均自由程 | [11 页 · 6 分 06 秒](http://127.0.0.1:8787/?course=kin12-8) | [36 步](http://127.0.0.1:8787/slides.html?course=kin12-8) | [kin12-8/live](interactive-lecture/public/weblec/kin12-8/live) |
+| 12-9 气体的迁移现象 | [11 页 · 5 分 49 秒](http://127.0.0.1:8787/?course=kin12-9) | [34 步](http://127.0.0.1:8787/slides.html?course=kin12-9) | [kin12-9/live](interactive-lecture/public/weblec/kin12-9/live) |
+| 12-10 实际气体的范德瓦耳斯方程 | [10 页 · 5 分 29 秒](http://127.0.0.1:8787/?course=kin12-10) | [30 步](http://127.0.0.1:8787/slides.html?course=kin12-10) | [kin12-10/live](interactive-lecture/public/weblec/kin12-10/live) |
 
 其余课节沿用仓库已有的入口。上文的全课程放映记录和离线文件对应教师制作环境。
 
@@ -137,7 +167,7 @@
 
 ## 快速开始
 
-查看新版第一至三章、第五至九章，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版第一至三章、第五至十二章，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

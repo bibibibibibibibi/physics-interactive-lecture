@@ -24,6 +24,7 @@ const [bundle] = await build({
       ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'electric/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'matter/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'waveoptics/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'fieldwaves/'+file+'"'),
       ...['metal','polarization','displacement','capacitor','energy','transient','applications']
         .map(file=>'export * as c6'+file+' from "'+dir+'matter/'+file+'"'),
@@ -40,6 +41,36 @@ const lib = await import('data:text/javascript;base64,'+Buffer.from(bundle.outpu
 const contents = file => readFileSync(new URL('../public/'+file,import.meta.url))
 const read = file => JSON.parse(contents(file))
 const expected = {
+  'kin10-1': [12, 35, 79, 3],
+  'kin10-2': [11, 38, 84, 3],
+  'kin10-3': [11, 36, 87, 3],
+  'kin10-4': [12, 40, 95, 3],
+  'kin10-5': [11, 35, 82, 3],
+  'kin10-6': [11, 37, 84, 3],
+  'opt11-1': [14, 45, 103, 3],
+  'opt11-2': [23, 73, 161, 3],
+  'opt11-3': [16, 51, 118, 2],
+  'opt11-4': [20, 67, 156, 2],
+  'opt11-5': [9, 29, 68, 2],
+  'opt11-6': [16, 48, 114, 2],
+  'opt11-7': [14, 44, 99, 2],
+  'opt11-8': [19, 58, 126, 2],
+  'opt11-9': [13, 42, 95, 2],
+  'opt11-10': [11, 33, 76, 2],
+  'opt11-11': [10, 30, 68, 2],
+  'opt11-12': [11, 36, 86, 2],
+  'opt11-13': [10, 30, 70, 2],
+  'opt11-14': [13, 42, 97, 2],
+  'kin12-1': [11, 35, 81, 2],
+  'kin12-2': [11, 31, 74, 2],
+  'kin12-3': [9, 29, 70, 2],
+  'kin12-4': [13, 43, 96, 3],
+  'kin12-5': [11, 33, 79, 2],
+  'kin12-6': [11, 35, 80, 2],
+  'kin12-7': [11, 34, 78, 2],
+  'kin12-8': [11, 36, 80, 2],
+  'kin12-9': [11, 34, 76, 2],
+  'kin12-10': [10, 30, 73, 2],
   'kin7-1': [12, 41, 99, 3],
   'kin7-2': [12, 39, 89, 3],
   'kin7-3': [10, 32, 76, 3],
@@ -98,8 +129,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.fieldwavesGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.fieldwavesModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.waveopticsGuide[id] ?? lib.fieldwavesGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.waveopticsModels[id] ?? lib.fieldwavesModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -126,6 +157,10 @@ for(const [id,counts] of Object.entries(expected)) {
         if (lib.fieldwavesGuide[id]) {
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
           assert.equal(figure,lib.classroomExperiments[id+'.'+page.id])
+        }
+        if (lib.waveopticsGuide[id]) {
+          assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
+          assert.equal(figure,lib.waveExperiments[id+'.'+page.id])
         }
         if (lib.electricGuide[id] || lib.matterGuide[id]) {
           assert.notEqual(card.heading,block.title,label+' repeats its heading')
@@ -758,4 +793,87 @@ test('oscillations: projection, inertia, energy, resonance and finite amplitude'
   close(emosc[0].compare(.25),50)
   close(nonlinear[0].fn(180),0)
   close(nonlinear[0].compare(180),-Math.PI)
+})
+
+test('waves: travelling-wave energy, destructive interference and moving sound source',()=>{
+  const e=lib.waveopticsModels['kin10-3'][0]
+  close(e.fn(0),1)
+  close(e.compare(0),0)
+  close(e.fn(90),0)
+  close(e.compare(90),1)
+  const sum=lib.waveopticsModels['kin10-4'][7]
+  close(sum.fn(.5),0)
+  close(sum.fn(1),4)
+  const siren=lib.waveopticsModels['kin10-6']
+  close(siren[3].fn(100),440*440/340)
+  close(siren[4].fn(100),440*340/240)
+})
+test('optics: colour, inclined film, projection and refraction',()=>{
+  const panel=lib.waveopticsModels
+  const slit=panel['opt11-2'][0]
+  close(slit.fn(1.3),1)
+  close(slit.compare(.9),1)
+  const film=panel['opt11-3'][2]
+  close(film.fn(0),600)
+  close(film.fn(30),600*Math.sqrt(8/9))
+  const lens=panel['opt11-14']
+  close(lens[1].fn(30),Math.asin(1/3)*180/Math.PI)
+  close(lens[4].fn(0),.75)
+  close(lens[5].fn(20),20)
+})
+test('kinetic theory: independent molecules, kinetic pressure, critical point',()=>{
+  const gas=lib.waveopticsModels
+  const p=gas['kin12-3'][0]
+  close(p.fn(400)/p.fn(200),4)
+  const h=gas['kin12-7'][0]
+  assert.ok(h.fn(5)<h.compare(5))
+  const state=gas['kin12-10'][0]
+  close(state.fn(1),1)
+  close((state.fn(1.0001)-state.fn(.9999))/.0002,0)
+  const density=gas['kin12-1'][7]
+  close(density.fn(80)/density.fn(10),.5)
+})
+
+test('a playback frame between two collision counts renders a whole flight',()=>{
+  const walks=lib.waveopticsModels['kin12-8']
+  for(const d of [walks[1],walks[2]]){
+    assert.equal(d.discrete,true)
+    for(const x of [1,1.2,2.6,6.9,8])assert.doesNotThrow(()=>d.paint(x,2))
+  }
+})
+
+test('all wave, optics and gas figures can render fractional playback frames and stop on their presets',()=>{
+  const check=element=>{
+    if(Array.isArray(element))return element.forEach(check)
+    if(typeof element==='string')assert.doesNotMatch(element,/NaN|Infinity|undefined/)
+    else if(typeof element==='number')assert.ok(Number.isFinite(element))
+    else if(element?.props){
+      for(const [k,v] of Object.entries(element.props)){
+        if(k==='children'||typeof v!=='object')check(v)
+      }
+    }
+  }
+  for(const pages of Object.values(lib.waveopticsModels))for(const d of pages){
+    for(const [v] of d.presets)close(lib.onGrid(d,v),v)
+    for(const fraction of [.017,.23,.574,.93]){
+      const v=d.min+(d.max-d.min)*fraction
+      check(d.paint(v,2))
+      const position=d.discrete?lib.onGrid(d,v):v
+      check(d.caption(position))
+      check(d.reading(position,2))
+    }
+  }
+})
+
+test('worked examples use the apparatus described in the calculation',()=>{
+  const optics=lib.waveopticsModels
+  const sub=optics['opt11-10'][8]
+  close(sub.fn(11.82),Math.atan(1.517/1.333)*180/Math.PI,.005)
+  const spectrum=optics['opt11-8'][11]
+  close(spectrum.fn(2),30)
+  close(spectrum.fn(4),90)
+  close(optics['opt11-4'][18].fn(2.927),107.2,.02)
+  close(optics['opt11-14'][8].fn(1.5),0)
+  close(optics['kin12-4'][9].fn(.24),.51,.002)
+  close(optics['kin12-7'][8].fn(8848),.33,.002)
 })

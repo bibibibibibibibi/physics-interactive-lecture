@@ -1,4 +1,5 @@
 import { classroomExperiments } from '../../fieldwaves/models'
+import { waveExperiments } from '../../waveoptics/models'
 import { chapterSixModels } from '../../matter/models'
 import { chapterFiveModels } from '../../electric/models'
 import { chapterThreeModels } from '../../conservation/models'
@@ -15,6 +16,7 @@ const sources: Record<string, Partial<Model>> = {
   ...chapterThreeModels,
   ...chapterFiveModels,
   ...chapterSixModels,
+  ...waveExperiments,
   ...classroomExperiments,
 }
 const instruments = new Map<string,Model>()

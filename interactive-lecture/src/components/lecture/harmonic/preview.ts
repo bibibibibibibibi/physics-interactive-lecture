@@ -61,6 +61,10 @@ export function loadLectureBoard(source: Promise<WebLec>): Promise<GaussBoard> |
     const id = COURSE_ID
     return Promise.all([import('../fieldwaves'), source]).then(([module, data]) => module.fieldwavesBoard(id, data))
   }
+  if (hasIllustratedBoard && COURSE_ID && ['kin10-1', 'kin10-2', 'kin10-3', 'kin10-4', 'kin10-5', 'kin10-6', 'opt11-1', 'opt11-2', 'opt11-3', 'opt11-4', 'opt11-5', 'opt11-6', 'opt11-7', 'opt11-8', 'opt11-9', 'opt11-10', 'opt11-11', 'opt11-12', 'opt11-13', 'opt11-14', 'kin12-1', 'kin12-2', 'kin12-3', 'kin12-4', 'kin12-5', 'kin12-6', 'kin12-7', 'kin12-8', 'kin12-9', 'kin12-10'].includes(COURSE_ID)) {
+    const id = COURSE_ID
+    return Promise.all([import('../waveoptics'), source]).then(([module, data]) => module.waveopticsBoard(id, data))
+  }
   if (hasIllustratedBoard) return Promise.all([import('./index'), source])
     .then(([module, data]) => module.harmonicBoard(data))
   return loadGaussBoard()
