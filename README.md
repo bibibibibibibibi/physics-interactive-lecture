@@ -9,7 +9,7 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入第一至三章、第五至十二章共 83 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入第一至三章、第五至十五章共 115 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
@@ -96,6 +96,38 @@
 | 12-8 分子平均碰撞频率与平均自由程 | [11 页 · 6 分 06 秒](http://127.0.0.1:8787/?course=kin12-8) | [36 步](http://127.0.0.1:8787/slides.html?course=kin12-8) | [kin12-8/live](interactive-lecture/public/weblec/kin12-8/live) |
 | 12-9 气体的迁移现象 | [11 页 · 5 分 49 秒](http://127.0.0.1:8787/?course=kin12-9) | [34 步](http://127.0.0.1:8787/slides.html?course=kin12-9) | [kin12-9/live](interactive-lecture/public/weblec/kin12-9/live) |
 | 12-10 实际气体的范德瓦耳斯方程 | [10 页 · 5 分 29 秒](http://127.0.0.1:8787/?course=kin12-10) | [30 步](http://127.0.0.1:8787/slides.html?course=kin12-10) | [kin12-10/live](interactive-lecture/public/weblec/kin12-10/live) |
+| 13-1 准静态过程、功与热量 | [11 页 · 6 分 13 秒](http://127.0.0.1:8787/?course=kin13-1) | [34 步](http://127.0.0.1:8787/slides.html?course=kin13-1) | [kin13-1/live](interactive-lecture/public/weblec/kin13-1/live) |
+| 13-2 热力学第一定律与内能 | [11 页 · 6 分 22 秒](http://127.0.0.1:8787/?course=kin13-2) | [33 步](http://127.0.0.1:8787/slides.html?course=kin13-2) | [kin13-2/live](interactive-lecture/public/weblec/kin13-2/live) |
+| 13-3 等容过程、等压过程与摩尔热容 | [11 页 · 5 分 36 秒](http://127.0.0.1:8787/?course=kin13-3) | [34 步](http://127.0.0.1:8787/slides.html?course=kin13-3) | [kin13-3/live](interactive-lecture/public/weblec/kin13-3/live) |
+| 13-4 等温、绝热与多方过程 | [14 页 · 7 分 58 秒](http://127.0.0.1:8787/?course=kin13-4) | [45 步](http://127.0.0.1:8787/slides.html?course=kin13-4) | [kin13-4/live](interactive-lecture/public/weblec/kin13-4/live) |
+| 13-5 循环过程与卡诺循环 | [14 页 · 7 分 59 秒](http://127.0.0.1:8787/?course=kin13-5) | [46 步](http://127.0.0.1:8787/slides.html?course=kin13-5) | [kin13-5/live](interactive-lecture/public/weblec/kin13-5/live) |
+| 13-6 热力学第二定律与卡诺定理 | [13 页 · 7 分 02 秒](http://127.0.0.1:8787/?course=kin13-6) | [41 步](http://127.0.0.1:8787/slides.html?course=kin13-6) | [kin13-6/live](interactive-lecture/public/weblec/kin13-6/live) |
+| 13-7 熵与熵增加原理 | [14 页 · 8 分 27 秒](http://127.0.0.1:8787/?course=kin13-7) | [46 步](http://127.0.0.1:8787/slides.html?course=kin13-7) | [kin13-7/live](interactive-lecture/public/weblec/kin13-7/live) |
+| 13-8 第二定律的统计意义 | [12 页 · 6 分 22 秒](http://127.0.0.1:8787/?course=kin13-8) | [35 步](http://127.0.0.1:8787/slides.html?course=kin13-8) | [kin13-8/live](interactive-lecture/public/weblec/kin13-8/live) |
+| 13-9 信息熵简介 | [10 页 · 5 分 24 秒](http://127.0.0.1:8787/?course=kin13-9) | [31 步](http://127.0.0.1:8787/slides.html?course=kin13-9) | [kin13-9/live](interactive-lecture/public/weblec/kin13-9/live) |
+| 14-1 伽利略变换与绝对时空观 | [11 页 · 5 分 49 秒](http://127.0.0.1:8787/?course=kin14-1) | [32 步](http://127.0.0.1:8787/slides.html?course=kin14-1) | [kin14-1/live](interactive-lecture/public/weblec/kin14-1/live) |
+| 14-2 迈克耳孙–莫雷实验 | [9 页 · 4 分 46 秒](http://127.0.0.1:8787/?course=kin14-2) | [26 步](http://127.0.0.1:8787/slides.html?course=kin14-2) | [kin14-2/live](interactive-lecture/public/weblec/kin14-2/live) |
+| 14-3 狭义相对论的基本原理与洛伦兹变换 | [10 页 · 5 分 17 秒](http://127.0.0.1:8787/?course=kin14-3) | [30 步](http://127.0.0.1:8787/slides.html?course=kin14-3) | [kin14-3/live](interactive-lecture/public/weblec/kin14-3/live) |
+| 14-4 狭义相对论的时空观 | [12 页 · 6 分 09 秒](http://127.0.0.1:8787/?course=kin14-4) | [35 步](http://127.0.0.1:8787/slides.html?course=kin14-4) | [kin14-4/live](interactive-lecture/public/weblec/kin14-4/live) |
+| 14-5 光的多普勒效应 | [10 页 · 5 分 15 秒](http://127.0.0.1:8787/?course=kin14-5) | [29 步](http://127.0.0.1:8787/slides.html?course=kin14-5) | [kin14-5/live](interactive-lecture/public/weblec/kin14-5/live) |
+| 14-6 相对论性动量和能量 | [13 页 · 6 分 58 秒](http://127.0.0.1:8787/?course=kin14-6) | [38 步](http://127.0.0.1:8787/slides.html?course=kin14-6) | [kin14-6/live](interactive-lecture/public/weblec/kin14-6/live) |
+| 14-7 等离子体与受控核聚变 | [8 页 · 4 分 21 秒](http://127.0.0.1:8787/?course=kin14-7) | [23 步](http://127.0.0.1:8787/slides.html?course=kin14-7) | [kin14-7/live](interactive-lecture/public/weblec/kin14-7/live) |
+| 14-8 广义相对论简介 | [8 页 · 4 分 13 秒](http://127.0.0.1:8787/?course=kin14-8) | [23 步](http://127.0.0.1:8787/slides.html?course=kin14-8) | [kin14-8/live](interactive-lecture/public/weblec/kin14-8/live) |
+| 15-1 黑体辐射与普朗克能量子假设 | [11 页 · 5 分 50 秒](http://127.0.0.1:8787/?course=kin15-1) | [33 步](http://127.0.0.1:8787/slides.html?course=kin15-1) | [kin15-1/live](interactive-lecture/public/weblec/kin15-1/live) |
+| 15-2 光电效应与光的波粒二象性 | [11 页 · 6 分 14 秒](http://127.0.0.1:8787/?course=kin15-2) | [33 步](http://127.0.0.1:8787/slides.html?course=kin15-2) | [kin15-2/live](interactive-lecture/public/weblec/kin15-2/live) |
+| 15-3 康普顿效应 | [10 页 · 5 分 54 秒](http://127.0.0.1:8787/?course=kin15-3) | [30 步](http://127.0.0.1:8787/slides.html?course=kin15-3) | [kin15-3/live](interactive-lecture/public/weblec/kin15-3/live) |
+| 15-4 氢原子的玻尔理论 | [10 页 · 5 分 09 秒](http://127.0.0.1:8787/?course=kin15-4) | [29 步](http://127.0.0.1:8787/slides.html?course=kin15-4) | [kin15-4/live](interactive-lecture/public/weblec/kin15-4/live) |
+| 15-5 弗兰克–赫兹实验 | [8 页 · 4 分 18 秒](http://127.0.0.1:8787/?course=kin15-5) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-5) | [kin15-5/live](interactive-lecture/public/weblec/kin15-5/live) |
+| 15-6 德布罗意波与实物粒子的二象性 | [10 页 · 5 分 17 秒](http://127.0.0.1:8787/?course=kin15-6) | [29 步](http://127.0.0.1:8787/slides.html?course=kin15-6) | [kin15-6/live](interactive-lecture/public/weblec/kin15-6/live) |
+| 15-7 不确定关系 | [9 页 · 4 分 32 秒](http://127.0.0.1:8787/?course=kin15-7) | [26 步](http://127.0.0.1:8787/slides.html?course=kin15-7) | [kin15-7/live](interactive-lecture/public/weblec/kin15-7/live) |
+| 15-8 量子力学简介 | [11 页 · 5 分 59 秒](http://127.0.0.1:8787/?course=kin15-8) | [32 步](http://127.0.0.1:8787/slides.html?course=kin15-8) | [kin15-8/live](interactive-lecture/public/weblec/kin15-8/live) |
+| 15-9 氢原子的量子理论简介 | [10 页 · 5 分 18 秒](http://127.0.0.1:8787/?course=kin15-9) | [30 步](http://127.0.0.1:8787/slides.html?course=kin15-9) | [kin15-9/live](interactive-lecture/public/weblec/kin15-9/live) |
+| 15-10 多电子原子中的电子分布 | [8 页 · 4 分 06 秒](http://127.0.0.1:8787/?course=kin15-10) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-10) | [kin15-10/live](interactive-lecture/public/weblec/kin15-10/live) |
+| 15-11 激光 | [9 页 · 4 分 54 秒](http://127.0.0.1:8787/?course=kin15-11) | [26 步](http://127.0.0.1:8787/slides.html?course=kin15-11) | [kin15-11/live](interactive-lecture/public/weblec/kin15-11/live) |
+| 15-12 半导体 | [8 页 · 4 分 22 秒](http://127.0.0.1:8787/?course=kin15-12) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-12) | [kin15-12/live](interactive-lecture/public/weblec/kin15-12/live) |
+| 15-13 超导电性 | [7 页 · 3 分 51 秒](http://127.0.0.1:8787/?course=kin15-13) | [20 步](http://127.0.0.1:8787/slides.html?course=kin15-13) | [kin15-13/live](interactive-lecture/public/weblec/kin15-13/live) |
+| 15-14 扫描隧穿显微镜 | [8 页 · 4 分 03 秒](http://127.0.0.1:8787/?course=kin15-14) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-14) | [kin15-14/live](interactive-lecture/public/weblec/kin15-14/live) |
+| 15-15 纳米材料简介 | [8 页 · 4 分 21 秒](http://127.0.0.1:8787/?course=kin15-15) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-15) | [kin15-15/live](interactive-lecture/public/weblec/kin15-15/live) |
 
 其余课节沿用仓库已有的入口。上文的全课程放映记录和离线文件对应教师制作环境。
 
@@ -167,7 +199,7 @@
 
 ## 快速开始
 
-查看新版第一至三章、第五至十二章，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版第一至三章、第五至十五章，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

@@ -24,6 +24,7 @@ const [bundle] = await build({
       ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'electric/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'matter/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'heatmodern/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'waveoptics/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'fieldwaves/'+file+'"'),
       ...['metal','polarization','displacement','capacitor','energy','transient','applications']
@@ -41,6 +42,38 @@ const lib = await import('data:text/javascript;base64,'+Buffer.from(bundle.outpu
 const contents = file => readFileSync(new URL('../public/'+file,import.meta.url))
 const read = file => JSON.parse(contents(file))
 const expected = {
+  'kin13-1': [11, 34, 84, 2],
+  'kin13-2': [11, 33, 87, 2],
+  'kin13-3': [11, 34, 78, 2],
+  'kin13-4': [14, 45, 106, 2],
+  'kin13-5': [14, 46, 107, 3],
+  'kin13-6': [13, 41, 93, 3],
+  'kin13-7': [14, 46, 116, 2],
+  'kin13-8': [12, 35, 87, 2],
+  'kin13-9': [10, 31, 73, 2],
+  'kin14-1': [11, 32, 79, 2],
+  'kin14-2': [9, 26, 65, 2],
+  'kin14-3': [10, 30, 72, 2],
+  'kin14-4': [12, 35, 85, 2],
+  'kin14-5': [10, 29, 66, 2],
+  'kin14-6': [13, 38, 93, 2],
+  'kin14-7': [8, 23, 57, 2],
+  'kin14-8': [8, 23, 55, 2],
+  'kin15-1': [11, 33, 78, 2],
+  'kin15-2': [11, 33, 80, 2],
+  'kin15-3': [10, 30, 77, 2],
+  'kin15-4': [10, 29, 65, 2],
+  'kin15-5': [8, 23, 52, 2],
+  'kin15-6': [10, 29, 68, 2],
+  'kin15-7': [9, 26, 64, 2],
+  'kin15-8': [11, 32, 82, 2],
+  'kin15-9': [10, 30, 71, 2],
+  'kin15-10': [8, 23, 51, 2],
+  'kin15-11': [9, 26, 64, 2],
+  'kin15-12': [8, 23, 57, 2],
+  'kin15-13': [7, 20, 47, 2],
+  'kin15-14': [8, 23, 51, 2],
+  'kin15-15': [8, 23, 53, 2],
   'kin10-1': [12, 35, 79, 3],
   'kin10-2': [11, 38, 84, 3],
   'kin10-3': [11, 36, 87, 3],
@@ -129,8 +162,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.waveopticsGuide[id] ?? lib.fieldwavesGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.waveopticsModels[id] ?? lib.fieldwavesModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.heatmodernGuide[id] ?? lib.waveopticsGuide[id] ?? lib.fieldwavesGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.heatmodernModels[id] ?? lib.waveopticsModels[id] ?? lib.fieldwavesModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -161,6 +194,10 @@ for(const [id,counts] of Object.entries(expected)) {
         if (lib.waveopticsGuide[id]) {
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
           assert.equal(figure,lib.waveExperiments[id+'.'+page.id])
+        }
+        if (lib.heatmodernGuide[id]) {
+          assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
+          assert.equal(figure,lib.modernExperiments[id+'.'+page.id])
         }
         if (lib.electricGuide[id] || lib.matterGuide[id]) {
           assert.notEqual(card.heading,block.title,label+' repeats its heading')
@@ -876,4 +913,75 @@ test('worked examples use the apparatus described in the calculation',()=>{
   close(optics['opt11-14'][8].fn(1.5),0)
   close(optics['kin12-4'][9].fn(.24),.51,.002)
   close(optics['kin12-7'][8].fn(8848),.33,.002)
+})
+test('all thermal, relativity and quantum figures can render fractional playback frames and stop on their presets',()=>{
+  const check=element=>{
+    if(Array.isArray(element))return element.forEach(check)
+    if(typeof element==='string')assert.doesNotMatch(element,/NaN|Infinity|undefined/)
+    else if(typeof element==='number')assert.ok(Number.isFinite(element))
+    else if(element?.props){
+      for(const [k,v] of Object.entries(element.props)){
+        if(k==='children'||typeof v!=='object')check(v)
+      }
+    }
+  }
+  for(const pages of Object.values(lib.heatmodernModels))for(const d of pages){
+    for(const [v] of d.presets)close(lib.onGrid(d,v),v)
+    for(const fraction of [.017,.23,.574,.93]){
+      const v=d.min+(d.max-d.min)*fraction
+      check(d.paint(v,2))
+      const position=d.discrete?lib.onGrid(d,v):v
+      check(d.caption(position))
+      check(d.reading(position,2))
+    }
+  }
+})
+
+test('chapter 13: boundary work, heat capacities, entropy and the reversible limit',()=>{
+  const a=lib.heatmodernModels
+  const gas=a['kin13-1'][0]
+  close(gas.fn(3),200)
+  close(gas.compare(3),100*Math.log(3))
+  close(a['kin13-2'][0].fn(120),-30)
+  const heat=a['kin13-3'][0]
+  close(heat.compare(300)/heat.fn(300),.6)
+  for(const [i,d] of [3,5,6].entries())close(a['kin13-3'][8].fn(i+1),1+2/d)
+  close(a['kin13-4'][8].fn(1),300*(1/50)**(2/7))
+  close(a['kin13-5'][0].fn(600),50)
+  close(a['kin13-6'][0].fn(300),50)
+  close(a['kin13-7'][0].fn(2),5.763,.003)
+  close(a['kin13-8'][0].fn(10),Math.log(184756))
+  close(a['kin13-9'][0].fn(.5),1)
+})
+
+test('chapter 14: clocks, wavelengths, energy and field strength',()=>{
+  const f=i=>lib.heatmodernModels['kin14-'+i][0].fn
+  close(f(1)(8),0)
+  close(f(2)(30),.4,.001)
+  close(f(3)(.8),1.6/1.64)
+  close(f(3)(-.8),0)
+  close(f(4)(.6),1.25)
+  close(f(5)(.6)*f(5)(-.6),1)
+  close(f(6)(.8),2/3)
+  close(f(7)(2)/f(7)(4),2)
+  close(f(8)(2),Math.SQRT1_2)
+})
+
+test('chapter 15: check a measured quantity or limiting case in every lecture',()=>{
+  const f=i=>lib.heatmodernModels['kin15-'+i][0].fn
+  close(f(1)(6000),483)
+  close(f(2)(500),0)
+  close(f(3)(180),4.853,.002)
+  close(f(4)(1),10.2)
+  close(f(5)(3)-f(5)(2),4.9)
+  close(f(6)(400)/f(6)(100),.5)
+  close(f(7)(.5)/f(7)(1),2)
+  close(f(8)(.5),2)
+  close(f(9)(0),1)
+  close(f(10)(3),9)
+  close(f(11)(.5),0)
+  close(f(12)(330),8.267,.001)
+  close(f(13)(Math.SQRT1_2),.5)
+  close(f(14)(.1),Math.exp(-2))
+  close(f(15)(2)/f(15)(10),5)
 })
