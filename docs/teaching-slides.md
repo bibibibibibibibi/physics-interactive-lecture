@@ -10,7 +10,7 @@
 
 按 [逐讲计划](interactive-lecture-upgrade.md) 核对学生课相应的物理状态和记号。投影由教师手动推进，图示按需可动，课件不含学生字幕或自动讲解。依次实看初始、每次揭示、图形极值和全部展开状态。现场投影和电脑预览分别记录。
 
-全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、[第二章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/02-dynamics.board)、[第三章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/03-momentum.board)、[第五章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/05-electrostatics.board)、[5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
+全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、[第二章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/02-dynamics.board)、[第三章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/03-momentum.board)、[第五章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/05-electrostatics.board)、[第六章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/06-dielectrics.board)、[5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
 
 ## 上课前
 
@@ -38,8 +38,8 @@
 
 每行对应目录中的一讲。页数和步数按完整课件统计。「可调」记录可以独立调节的图示数，「演示」记录分步讲授时设定的动态变化次数。同一幅图可以在不同步骤反复演示，离散状态之间的切换也计一次。「随堂题」列可点进各题所在的完整课件页。5-3 沿用原有的提问、演示和课末检验，未额外加入选择题。
 
-- 127 讲新课件共 1,528 页、4,782 步，含 1,942 条独立陈列的公式、895 个可调图示、1,683 次分步演示、2,256 组思考提示和 269 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
-- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 994 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
+- 127 讲新课件共 1,528 页、4,782 步，含 1,940 条独立陈列的公式、925 个可调图示、1,764 次分步演示、2,401 组思考提示和 278 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
+- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 1030 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
 - 全课程在 1,366 × 768 与 1,024 × 768 全屏下检查内容边界、公式、图形和工具栏。新课件还测了 844 × 390、390 × 844、360 × 640。浏览器版式及操作检查不等同于实体教室后排验看或同行试讲。
 - **一项待处理的学生材料勘误**　[10-3 第 3 页](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step)教师版已区分质元速率与速度梯度。对小振幅简谐行波，质元经过平衡位置时，速率和位移对位置的偏导数的绝对值同时最大，振动速度对位置的偏导数此时为零。旧学生版同题选项的正确结论成立，解析里的「速度梯度」需要改为「质元速率」。本次保留原学生课件与录音。
 
@@ -164,15 +164,39 @@
 
 ### 第六章　静电场中的导体与电介质
 
+全章 7 讲，共 59 页、197 步。每次改变装置前，请学生先说清哪一个量由外界固定，把预测写在黑板上，再调节图示。若预测与读数不符，先回到边界条件，再查代数。
+
+**按现有课表串讲**　以下组合共用一课时，表中的各讲完整路线留作选讲。沿用[教学日历](../interactive-lecture/public/learn/study-plan.json)的课堂检测，先收学生的独立判断，再开投影验证。
+
+| 课时 | 连贯的讲授顺序 | 本次课要听到的理由 |
+| --- | --- | --- |
+| 第 5 周第 4 次 | 用 5-7 的等势线引入 6-1 第 3、4 页，再比较第 8、9 页 | 金属内场为零只能说明等势，电势值还取决于参考点和接地条件。 |
+| 第 6 周第 1 次 | 先看 6-2 第 6 页的正负端，接 6-3 第 2、7 页，回到 6-2 第 10 页判别接线 | 板面自由电荷固定时，电位移不变。介质表面出现的束缚电荷改变电场。 |
+| 第 6 周第 2 次 | 6-4 第 4 页确定电容，6-5 第 3、4 页选不变量，最后改做插入介质 | 拉开极板和插入介质对电容的影响相反。每次重画电源与极板之间的电荷通路。 |
+| 第 6 周第 3 次 | 用 6-6 第 2、3 页推导，第 5 页验放电，第 7 页比半值 | 放电一个时间常数后，6 V 还剩约 2.21 V。若答 3 V，请学生从曲线读出真正的半衰时间。 |
+| 第 6 周第 4 次 | 接续 5-3、5-6，从球对称场求势，回到 6-5 第 6 页用球层积分验算 | 单点的能量密度和整层的能量有不同的半径依赖。 |
+
+6-7 沿用自主学习安排。让学生提交一句能区分“偏向极板”和“到达极板”的判据。复测时把板长减半，观察学生是否会重新计算停留时间。6-6 可用[导学](http://127.0.0.1:8787/learn/study.html?lesson=kin6-6&week=6&meeting=3)里的非零初压问题复测，注意减半的是与终值的差额。
+
+**逐讲演示**
+
+- **6-1，第 8 页**　先让学生在金属层内画一个高斯面。球心由正二变到负二纳库仑，分别报出两壁的电量。进入第 9 页接地，请学生划去原推导中失效的那条守恒关系。
+- **6-2，第 8 页**　同一块介质填满两只电容器。要求两组同学分别扮演断开和接通电源的实验者，读出电压比和电荷量比。第 10 页根据读数反推接法。
+- **6-3，第 6 页**　把高斯球的半径从半米增加到一米，再增至一点五米。分别记录通量与法向电位移。追问在旁边加一块不同材料后，还能否用同一个数代表整个球面。
+- **6-4，第 8 页**　先问中间导体能不能与外界交换电荷。把总电压调到十二伏，学生各算一支的电压，互相检查两者之和。再对照前后两页的填充方向，识别等电荷和等电压条件。
+- **6-5，第 4 页**　请学生分别画两个系统的能量流向。板距加倍后，恒压组的电源收到一份初始场能。用第 8 页的曲线核对其中两部分各由谁提供。
+- **6-6，第 7 页**　先遮住储能曲线，停在 0.693 个时间常数，让学生给出绿色读数。再调到 1.228，追问电压到了几成。用第 5 页放电图解释为什么先后次序颠倒。
+- **6-7，第 2 页**　先算出尘粒横移四厘米需要多久，再求一米通道允许的最大气流速率。试每秒一点五米和两米，要求学生指出前者恰好到达出口处的收尘极，后者还差一厘米。
+
 | 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
 | --- | ---: | ---: | ---: | --- | --- |
-| [6-1 静电场中的导体](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step) | 10 / 31 | [9 页](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step&route=45) | 4 / 6 | [9 · 若把同一球壳接地](http://127.0.0.1:8787/slides.html?course=kin6-1&page=9&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin6-1&page=5&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin6-1&page=9&mode=step) |
-| [6-2 静电场中的电介质](http://127.0.0.1:8787/slides.html?course=kin6-2&page=1&mode=step) | 10 / 31 | [10 页](http://127.0.0.1:8787/slides.html?course=kin6-2&page=1&mode=step&route=45) | 4 / 7 | [8 · 填满介质后，哪一个量保持不变？](http://127.0.0.1:8787/slides.html?course=kin6-2&page=8&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin6-2&page=6&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-2&page=8&mode=step) |
-| [6-3 电位移与有介质时的高斯定理](http://127.0.0.1:8787/slides.html?course=kin6-3&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin6-3&page=1&mode=step&route=45) | 4 / 8 | [8 · 两个分量各占一半时](http://127.0.0.1:8787/slides.html?course=kin6-3&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-3&page=4&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin6-3&page=7&mode=step) |
-| [6-4 电容与电容器](http://127.0.0.1:8787/slides.html?course=kin6-4&page=1&mode=step) | 10 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin6-4&page=1&mode=step&route=45) | 5 / 11 | [9 · 半面积填充，为什么像并联？](http://127.0.0.1:8787/slides.html?course=kin6-4&page=9&mode=step) | [6](http://127.0.0.1:8787/slides.html?course=kin6-4&page=6&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-4&page=8&mode=step) |
-| [6-5 静电场的能量与能量密度](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step&route=45) | 5 / 10 | [4 · 让板距增为原来的两倍](http://127.0.0.1:8787/slides.html?course=kin6-5&page=4&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-5&page=4&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin6-5&page=5&mode=step) |
-| [6-6 电容器的充放电](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step) | 7 / 25 | [7 页](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step&route=45) | 5 / 11 | [7 · 半电压和半储能，哪个先到？](http://127.0.0.1:8787/slides.html?course=kin6-6&page=7&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-6&page=4&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin6-6&page=7&mode=step) |
-| [6-7 静电的应用](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step) | 6 / 21 | [6 页](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step&route=45) | 2 / 4 | [6 · 回到两颗尘粒的终速](http://127.0.0.1:8787/slides.html?course=kin6-7&page=6&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin6-7&page=3&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin6-7&page=5&mode=step) |
+| [6-1 静电场中的导体](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step) | 10 / 31 | [9 页](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step&route=45) | 10 / 21 | [8 · 腔内放入电荷后，分两步记账](http://127.0.0.1:8787/slides.html?course=kin6-1&page=8&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin6-1&page=1&mode=step)、[4](http://127.0.0.1:8787/slides.html?course=kin6-1&page=4&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin6-1&page=5&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-1&page=8&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin6-1&page=9&mode=step) |
+| [6-2 静电场中的电介质](http://127.0.0.1:8787/slides.html?course=kin6-2&page=1&mode=step) | 10 / 31 | [10 页](http://127.0.0.1:8787/slides.html?course=kin6-2&page=1&mode=step&route=45) | 10 / 21 | [8 · 填满介质后，哪一个量保持不变？](http://127.0.0.1:8787/slides.html?course=kin6-2&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin6-2&page=5&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin6-2&page=6&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-2&page=8&mode=step) |
+| [6-3 电位移 有介质时的高斯定理](http://127.0.0.1:8787/slides.html?course=kin6-3&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin6-3&page=1&mode=step&route=45) | 8 / 19 | [6 · 均匀介质中的自由点电荷](http://127.0.0.1:8787/slides.html?course=kin6-3&page=6&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=kin6-3&page=2&mode=step)、[4](http://127.0.0.1:8787/slides.html?course=kin6-3&page=4&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin6-3&page=7&mode=step) |
+| [6-4 电容 电容器](http://127.0.0.1:8787/slides.html?course=kin6-4&page=1&mode=step) | 10 / 35 | [10 页](http://127.0.0.1:8787/slides.html?course=kin6-4&page=1&mode=step&route=45) | 10 / 25 | [8 · 串联中的等电荷条件](http://127.0.0.1:8787/slides.html?course=kin6-4&page=8&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin6-4&page=4&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin6-4&page=8&mode=step) |
+| [6-5 静电场的能量 能量密度](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step) | 8 / 27 | [8 页](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step&route=45) | 8 / 19 | [4 · 让板距增为原来的两倍](http://127.0.0.1:8787/slides.html?course=kin6-5&page=4&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin6-5&page=1&mode=step)、[3](http://127.0.0.1:8787/slides.html?course=kin6-5&page=3&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin6-5&page=6&mode=step) |
+| [6-6 电容器的充放电](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step) | 7 / 25 | [7 页](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step&route=45) | 7 / 18 | [7 · 半电压和半储能，哪个先到？](http://127.0.0.1:8787/slides.html?course=kin6-6&page=7&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin6-6&page=1&mode=step)、[4](http://127.0.0.1:8787/slides.html?course=kin6-6&page=4&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin6-6&page=5&mode=step) |
+| [6-7 静电的应用](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step) | 6 / 21 | [6 页](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step&route=45) | 6 / 15 | [2 · 电除尘，颗粒能否到达收尘极？](http://127.0.0.1:8787/slides.html?course=kin6-7&page=2&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin6-7&page=1&mode=step)、[2](http://127.0.0.1:8787/slides.html?course=kin6-7&page=2&mode=step)、[4](http://127.0.0.1:8787/slides.html?course=kin6-7&page=4&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin6-7&page=6&mode=step) |
 
 <a id="unit-7"></a>
 

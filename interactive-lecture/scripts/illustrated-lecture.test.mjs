@@ -23,6 +23,9 @@ const [bundle] = await build({
       ...['models','guide','newton','dimensions','forces','applications','frames','solutions'].map(file=>'export * from "'+dir+'dynamics/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'electric/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'matter/'+file+'"'),
+      ...['metal','polarization','displacement','capacitor','energy','transient','applications']
+        .map(file=>'export * as c6'+file+' from "'+dir+'matter/'+file+'"'),
       ...['charge','field','drop','circulation','potential','gradient','dipole']
         .map(file=>'export * as c5'+file+' from "'+dir+'electric/'+file+'"'),
       ...['impulse','momentum','work','potential','energy','collisions','centroid','symmetry']
@@ -59,6 +62,13 @@ const expected = {
   'kin5-6': [11,37,111,5],
   'kin5-7': [10,32,96,5],
   'kin5-8': [8,26,78,4],
+  'kin6-1': [10,31,93,5],
+  'kin6-2': [10,31,63,3],
+  'kin6-3': [8,27,54,3],
+  'kin6-4': [10,35,70,2],
+  'kin6-5': [8,27,54,3],
+  'kin6-6': [7,25,50,3],
+  'kin6-7': [6,21,42,4],
 }
 const close = (a,b,tol=1e-7) => assert.ok(Math.abs(a-b)<tol, a+' ≠ '+b)
 
@@ -66,8 +76,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -91,10 +101,10 @@ for(const [id,counts] of Object.entries(expected)) {
         assert.ok(Number.isInteger(card.revealAt) && card.revealAt>=0 && card.revealAt<block.count,label)
         assert.ok(card.motion.length===1 || card.motion.length===block.count+1,label)
         assert.ok(card.motion.every(v=>Number.isFinite(v)),label)
-        if (lib.electricGuide[id]) {
+        if (lib.electricGuide[id] || lib.matterGuide[id]) {
           assert.notEqual(card.heading,block.title,label+' repeats its heading')
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
-          assert.equal(figure,lib.chapterFiveModels[id+'.'+page.id])
+          assert.equal(figure,(lib.matterGuide[id]?lib.chapterSixModels:lib.chapterFiveModels)[id+'.'+page.id])
         }
         if (lib.conservationGuide[id]) {
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
@@ -586,4 +596,52 @@ test('dragging past a plot edge respects the physical domain, including positive
   const x = lib.onGrid(d,d.drag([90,231],d.start,1))
   assert.equal(x,1.2)
   assert.ok(Number.isFinite(lib.c5charge.forces(x).total))
+})
+
+test('6-1 and 6-2 shell charge accounting and symmetric dipole samples',()=>{
+  for(const q of [-3,-.5,0,2]) for(const grounded of [true,false]){
+    const {inner,outer,total}=lib.c6metal.shellCharge(q,grounded)
+    close(inner+q,0)
+    close(inner+outer,total)
+    close(grounded?outer:total,0)
+  }
+  close(lib.c6polarization.average(0),1)
+  close(lib.c6polarization.average(180),0)
+})
+test('6-3 displacement flux and 6-4 equal dielectric volumes and series voltages',()=>{
+  for(const r of [.5,.8,1,1.5]) close(4*Math.PI*r*r*lib.c6displacement.radialD(r),4*Math.PI)
+  const {layers,strips,seriesPair,cylindrical,spherical}=lib.c6capacitor
+  for(const k of [1,2,4,8]){
+    const {electric,polar}=lib.c6displacement.fractions(k)
+    close(electric+polar,1)
+    close(strips(k)-layers(k),(k-1)**2/(2*(k+1)))
+  }
+  assert.deepEqual(seriesPair(12),{q:24,first:8,second:4})
+  close(cylindrical(Math.E),1)
+  close(spherical(2),2)
+})
+test('6-5 and 6-6 conservation including the voltage source and heat in the resistor',()=>{
+  const {state}=lib.c6transient
+  for(const x of [1,1.25,2,3]){
+    const {work,connected,returned}=lib.c6energy.pulling(x)
+    close(connected-1+returned,work)
+    for(const d of [true,false]){
+      const {source,heat,field,u,i}=state(x,d)
+      close(u+2*i,d?0:10)
+      close(source+(d?.5:0),heat+field)
+      assert.ok(heat>=0)
+    }
+  }
+  close(state(Math.log(2)).field,.125)
+  close(state(-Math.log(1-Math.SQRT1_2)).field,.25)
+  close(state(Math.log(2)/2,true).field,.25)
+})
+test('6-7 dust drift, collection threshold, and wall interception',()=>{
+  const {collector,drift}=lib.c6applications
+  close(drift(40,5),2.36,.005)
+  close(drift(40,10),1.18,.005)
+  assert.ok(collector(1.5).hit)
+  assert.ok(!collector(2).hit)
+  close(collector(1).end,2/3)
+  close(collector(2).offset,.03)
 })

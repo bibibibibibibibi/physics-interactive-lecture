@@ -9,7 +9,7 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入前三章和第五章共 24 讲，以及 9-1《简谐振动》。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入前三章、第五章和第六章共 31 讲，以及 9-1《简谐振动》。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
@@ -37,6 +37,13 @@
 | 5-6 电势 | [11 页 · 7 分 53 秒](http://127.0.0.1:8787/?course=kin5-6) | [37 步](http://127.0.0.1:8787/slides.html?course=kin5-6) | [kin5-6/live](interactive-lecture/public/weblec/kin5-6/live) |
 | 5-7 场强与电势梯度 | [10 页 · 6 分 48 秒](http://127.0.0.1:8787/?course=kin5-7) | [32 步](http://127.0.0.1:8787/slides.html?course=kin5-7) | [kin5-7/live](interactive-lecture/public/weblec/kin5-7/live) |
 | 5-8 静电场中的电偶极子 | [8 页 · 5 分 49 秒](http://127.0.0.1:8787/?course=kin5-8) | [26 步](http://127.0.0.1:8787/slides.html?course=kin5-8) | [kin5-8/live](interactive-lecture/public/weblec/kin5-8/live) |
+| 6-1 静电场中的导体 | [10 页 · 7 分 07 秒](http://127.0.0.1:8787/?course=kin6-1) | [31 步](http://127.0.0.1:8787/slides.html?course=kin6-1) | [kin6-1/live](interactive-lecture/public/weblec/kin6-1/live) |
+| 6-2 静电场中的电介质 | [10 页 · 5 分 07 秒](http://127.0.0.1:8787/?course=kin6-2) | [31 步](http://127.0.0.1:8787/slides.html?course=kin6-2) | [kin6-2/live](interactive-lecture/public/weblec/kin6-2/live) |
+| 6-3 电位移 有介质时的高斯定理 | [8 页 · 4 分 26 秒](http://127.0.0.1:8787/?course=kin6-3) | [27 步](http://127.0.0.1:8787/slides.html?course=kin6-3) | [kin6-3/live](interactive-lecture/public/weblec/kin6-3/live) |
+| 6-4 电容 电容器 | [10 页 · 5 分 44 秒](http://127.0.0.1:8787/?course=kin6-4) | [35 步](http://127.0.0.1:8787/slides.html?course=kin6-4) | [kin6-4/live](interactive-lecture/public/weblec/kin6-4/live) |
+| 6-5 静电场的能量 能量密度 | [8 页 · 4 分 27 秒](http://127.0.0.1:8787/?course=kin6-5) | [27 步](http://127.0.0.1:8787/slides.html?course=kin6-5) | [kin6-5/live](interactive-lecture/public/weblec/kin6-5/live) |
+| 6-6 电容器的充放电 | [7 页 · 3 分 53 秒](http://127.0.0.1:8787/?course=kin6-6) | [25 步](http://127.0.0.1:8787/slides.html?course=kin6-6) | [kin6-6/live](interactive-lecture/public/weblec/kin6-6/live) |
+| 6-7 静电的应用 | [6 页 · 3 分 20 秒](http://127.0.0.1:8787/?course=kin6-7) | [21 步](http://127.0.0.1:8787/slides.html?course=kin6-7) | [kin6-7/live](interactive-lecture/public/weblec/kin6-7/live) |
 | 9-1 简谐振动 | [16 页 · 15 分 43 秒](http://127.0.0.1:8787/?course=shm) | [51 步](http://127.0.0.1:8787/slides.html?course=shm) | [shm/live](interactive-lecture/public/weblec/shm/live) |
 
 其余课节沿用仓库已有的入口。上文的全课程放映记录和离线文件对应教师制作环境。
@@ -109,7 +116,7 @@
 
 ## 快速开始
 
-查看新版前三章、第五章与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版前三章、第五章、第六章与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。
