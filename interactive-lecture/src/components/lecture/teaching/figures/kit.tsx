@@ -34,6 +34,22 @@ export const ice = '#e6effe', mint = '#d9f3ee', rule = '#bccfe4', gold = '#ac5e1
 export const { PI, sin, cos, abs, sqrt, exp, atan2, hypot, log, tan, asin, atan } = Math
 export const deg = PI / 180
 export const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
+export function onGrid(d: Model, x: number) {
+  // A pointer captured outside the drawing can cross zero even on a positive-only axis.
+  if (!Number.isFinite(x)) return d.start
+  if (x <= d.min) return d.min
+  if (x >= d.max) return d.max
+  const tick = (v: number) => Math.round((v-d.min)/d.step)
+  const i = tick(x)
+  // A node at L/3 and the decimal value returned by the range input
+  // can differ by a few ulps. Keep the physical landmark on that tick.
+  const anchor = [d.min,d.max,d.start,...(d.stops ?? []),...(d.marks ?? []),...(d.presets?.map(([v]) => v) ?? [])]
+    .find(v => tick(v) === i && Math.abs(d.min + i*d.step - v) < d.step*1e-6)
+  if (anchor !== undefined) return anchor
+  const v = d.min + i*d.step
+  return clamp(Math.abs(v) < d.step*1e-9 ? 0 : +v.toPrecision(12),d.min,d.max)
+}
+
 export function num(v: number, digits = 4) {
   if (Math.abs(v) < 1e-11) return '0'
   return String(+v.toPrecision(digits)).replace(/-/g, '−')

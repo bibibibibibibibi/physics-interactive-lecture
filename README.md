@@ -9,7 +9,7 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入前三章共 16 讲，以及 5-3、9-1 两讲样板。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入前三章和第五章共 24 讲，以及 9-1《简谐振动》。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
@@ -29,7 +29,14 @@
 | 3-7 完全弹性碰撞 完全非弹性碰撞 | [11 页 · 8 分 46 秒](http://127.0.0.1:8787/?course=kin3-7) | [36 步](http://127.0.0.1:8787/slides.html?course=kin3-7) | [kin3-7/live](interactive-lecture/public/weblec/kin3-7/live) |
 | 3-9 质心 质心运动定理 | [20 页 · 14 分 07 秒](http://127.0.0.1:8787/?course=kin3-9) | [61 步](http://127.0.0.1:8787/slides.html?course=kin3-9) | [kin3-9/live](interactive-lecture/public/weblec/kin3-9/live) |
 | 3-10 对称性与守恒律 | [12 页 · 8 分 22 秒](http://127.0.0.1:8787/?course=kin3-10) | [37 步](http://127.0.0.1:8787/slides.html?course=kin3-10) | [kin3-10/live](interactive-lecture/public/weblec/kin3-10/live) |
+| 5-1 电荷 库仑定律 | [12 页 · 8 分 29 秒](http://127.0.0.1:8787/?course=kin5-1) | [38 步](http://127.0.0.1:8787/slides.html?course=kin5-1) | [kin5-1/live](interactive-lecture/public/weblec/kin5-1/live) |
+| 5-2 电场强度 | [15 页 · 11 分 00 秒](http://127.0.0.1:8787/?course=kin5-2) | [51 步](http://127.0.0.1:8787/slides.html?course=kin5-2) | [kin5-2/live](interactive-lecture/public/weblec/kin5-2/live) |
 | 5-3 电场强度通量与高斯定理 | [17 页 · 19 分 06 秒](http://127.0.0.1:8787/?course=kin5-3) | [56 步](http://127.0.0.1:8787/slides.html?course=kin5-3) | [kin5-3/live](interactive-lecture/public/weblec/kin5-3/live) |
+| 5-4 密立根油滴实验 | [9 页 · 6 分 15 秒](http://127.0.0.1:8787/?course=kin5-4) | [28 步](http://127.0.0.1:8787/slides.html?course=kin5-4) | [kin5-4/live](interactive-lecture/public/weblec/kin5-4/live) |
+| 5-5 环路定理 电势能 | [10 页 · 6 分 26 秒](http://127.0.0.1:8787/?course=kin5-5) | [29 步](http://127.0.0.1:8787/slides.html?course=kin5-5) | [kin5-5/live](interactive-lecture/public/weblec/kin5-5/live) |
+| 5-6 电势 | [11 页 · 7 分 53 秒](http://127.0.0.1:8787/?course=kin5-6) | [37 步](http://127.0.0.1:8787/slides.html?course=kin5-6) | [kin5-6/live](interactive-lecture/public/weblec/kin5-6/live) |
+| 5-7 场强与电势梯度 | [10 页 · 6 分 48 秒](http://127.0.0.1:8787/?course=kin5-7) | [32 步](http://127.0.0.1:8787/slides.html?course=kin5-7) | [kin5-7/live](interactive-lecture/public/weblec/kin5-7/live) |
+| 5-8 静电场中的电偶极子 | [8 页 · 5 分 49 秒](http://127.0.0.1:8787/?course=kin5-8) | [26 步](http://127.0.0.1:8787/slides.html?course=kin5-8) | [kin5-8/live](interactive-lecture/public/weblec/kin5-8/live) |
 | 9-1 简谐振动 | [16 页 · 15 分 43 秒](http://127.0.0.1:8787/?course=shm) | [51 步](http://127.0.0.1:8787/slides.html?course=shm) | [shm/live](interactive-lecture/public/weblec/shm/live) |
 
 其余课节沿用仓库已有的入口。上文的全课程放映记录和离线文件对应教师制作环境。
@@ -102,7 +109,7 @@
 
 ## 快速开始
 
-查看新版前三章、5-3 与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版前三章、第五章与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

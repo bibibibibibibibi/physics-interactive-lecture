@@ -1,6 +1,6 @@
 # 大学物理授课幻灯片与逐讲检查记录
 
-2026-12-28　物含妙理 · 暨南大学物理学系
+2026-12-29　物含妙理 · 暨南大学物理学系
 
 **128 讲，1,545 页，4,838 个讲授步骤。** 保留 5-3《电场强度通量与高斯定理》，其余 127 讲各有独立的授课顺序、演示、板书和讲者提示。投影不播放录音，也不显示字幕。每讲均可选择完整课件或 45 分钟路线。学生配音单独登记在[交互课堂配音清单](lecture-narration-task.md)。
 
@@ -10,7 +10,7 @@
 
 按 [逐讲计划](interactive-lecture-upgrade.md) 核对学生课相应的物理状态和记号。投影由教师手动推进，图示按需可动，课件不含学生字幕或自动讲解。依次实看初始、每次揭示、图形极值和全部展开状态。现场投影和电脑预览分别记录。
 
-全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、[第二章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/02-dynamics.board)、[第三章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/03-momentum.board)、[5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
+全课程统计对应教师制作机。仓库中已接入[第一章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/01-kinematics.board)、[第二章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/02-dynamics.board)、[第三章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/03-momentum.board)、[第五章授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/05-electrostatics.board)、[5-3 授课步骤](../interactive-lecture/src/components/lecture/gauss/teaching/lesson.ts) 和 [9-1 授课步骤](../interactive-lecture/src/components/lecture/teaching/lessons/09-oscillations.board)。其余课节仍按当前检出版本放映。
 
 ## 上课前
 
@@ -38,8 +38,8 @@
 
 每行对应目录中的一讲。页数和步数按完整课件统计。「可调」记录可以独立调节的图示数，「演示」记录分步讲授时设定的动态变化次数。同一幅图可以在不同步骤反复演示，离散状态之间的切换也计一次。「随堂题」列可点进各题所在的完整课件页。5-3 沿用原有的提问、演示和课末检验，未额外加入选择题。
 
-- 127 讲新课件共 1,528 页、4,782 步，含 1,940 条独立陈列的公式、854 个可调图示、1,584 次分步演示、2,082 组思考提示和 241 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
-- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 875 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
+- 127 讲新课件共 1,528 页、4,782 步，含 1,942 条独立陈列的公式、895 个可调图示、1,683 次分步演示、2,256 组思考提示和 269 道随堂题。逐讲核对课号、时间安排、讲者提问、图示范围、停点和数学排版。
+- 在网站和离线文件中分别走完新课件的讲授步骤。打开讲者视图，核对提示与投影，逐题试过 994 次作答（含多选组合），检查返回和继续。原有课件与本轮修订分别校验演示起点、途经点、终点和停止状态。另复测 5-3 的 17 页、56 步和 19 次动画。
 - 全课程在 1,366 × 768 与 1,024 × 768 全屏下检查内容边界、公式、图形和工具栏。新课件还测了 844 × 390、390 × 844、360 × 640。浏览器版式及操作检查不等同于实体教室后排验看或同行试讲。
 - **一项待处理的学生材料勘误**　[10-3 第 3 页](http://127.0.0.1:8787/slides.html?course=kin10-3&page=3&mode=step)教师版已区分质元速率与速度梯度。对小振幅简谐行波，质元经过平衡位置时，速率和位移对位置的偏导数的绝对值同时最大，振动速度对位置的偏导数此时为零。旧学生版同题选项的正确结论成立，解析里的「速度梯度」需要改为「质元速率」。本次保留原学生课件与录音。
 
@@ -138,16 +138,27 @@
 
 ### 第五章　静电场
 
+全章 8 讲共 92 页、297 步。把“某点的场强为零”“电势为零”“穿过闭合面的净通量为零”写在黑板上。每次有学生把其中两项等同，请他选一个图作反例，并说清参考零点或闭合面。以下演示均可在表中的链接直接打开。
+
+- **5-1，第 12 页**　把试探电荷停在距左端 2 厘米处。两条曲线相交，先画力的方向，再把右端电荷换号。追问交点没动，为什么平衡位置却移到了右侧？请学生用两段距离之比核对新位置。
+- **5-2，第 15 页**　让一组同学找轴向分量的最大值，另一组找场强大小的最大值。把两组标记叠在一起，追问负半轴上的极小值为什么也要选。用圆心和远处的极限复核。
+- **5-3，第 11 页**　把高斯球从均匀带电实心球内部拖到外部。要求学生先写包围的电荷量，再写通量。若有人认为球内处处场强为零，请他指出哪一步用了导体条件。
+- **5-4，第 5 页**　规定竖直向下为正。把电压从悬停值的一半逐渐调到两倍。先让学生画阻力，再揭示终速的正负。区分速度恰好为零与持续悬停。
+- **5-5，第 10 页**　起点固定在 1 米。把终点分别移至 0.5 米和 2 米，请学生写出两次静电力功与势能变化。追问两次功的绝对值为何不同，核对用的是距离还是距离的倒数。
+- **5-6，第 8 页**　从圆环正轴移动到环心，依次读曲线的高度和切线斜率。请学生分别用标量叠加和矢量叠加复述结果，再移到负轴检验对称性。取无穷远为零势。
+- **5-7，第 8 页**　在等势线上先画切线，再在两条法向中选一条。若只说“垂直”，请学生比较两侧的电势。最后回到原点，检查切线水平能否推出场为零。
+- **5-8，第 8 页**　从直角位置静止释放固定中心的偶极子。先投票预测角速度最大的位置，推进到四分之一周期和半周期，分别比较力矩、角速度和动能。若有人认为到达平衡位置就会停下，请他指出机械能去了哪里。
+
 | 课节 | 页 / 步 | 45 分钟 | 可调 / 演示 | 试讲片段 | 随堂题所在页 |
 | --- | ---: | ---: | ---: | --- | --- |
-| [5-1 电荷与库仑定律](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step) | 12 / 38 | [11 页](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step&route=45) | 3 / 5 | [12 · 从交点读出平衡位置](http://127.0.0.1:8787/slides.html?course=kin5-1&page=12&mode=step) | [7](http://127.0.0.1:8787/slides.html?course=kin5-1&page=7&mode=step) |
-| [5-2 电场强度](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step) | 15 / 51 | [13 页](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step&route=45) | 5 / 11 | [15 · 圆环轴线上场最强的两个位置](http://127.0.0.1:8787/slides.html?course=kin5-2&page=15&mode=step) | [4](http://127.0.0.1:8787/slides.html?course=kin5-2&page=4&mode=step) |
+| [5-1 电荷 库仑定律](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step) | 12 / 38 | [11 页](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step&route=45) | 12 / 26 | [12 · 从交点出发，换掉右端电荷](http://127.0.0.1:8787/slides.html?course=kin5-1&page=12&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-1&page=1&mode=step)、[3](http://127.0.0.1:8787/slides.html?course=kin5-1&page=3&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin5-1&page=7&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin5-1&page=9&mode=step)、[12](http://127.0.0.1:8787/slides.html?course=kin5-1&page=12&mode=step) |
+| [5-2 电场强度](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step) | 15 / 51 | [13 页](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step&route=45) | 15 / 35 | [15 · 圆环轴线上场最强的两个位置](http://127.0.0.1:8787/slides.html?course=kin5-2&page=15&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-2&page=1&mode=step)、[3](http://127.0.0.1:8787/slides.html?course=kin5-2&page=3&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin5-2&page=7&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin5-2&page=9&mode=step)、[13](http://127.0.0.1:8787/slides.html?course=kin5-2&page=13&mode=step)、[15](http://127.0.0.1:8787/slides.html?course=kin5-2&page=15&mode=step) |
 | [5-3 电场强度通量与高斯定理](http://127.0.0.1:8787/slides.html?course=kin5-3&page=1&mode=step) | 17 / 56 | [9 页](http://127.0.0.1:8787/slides.html?course=kin5-3&page=1&mode=step&route=45) | 17 / 19 | [11 · 均匀带电实心球](http://127.0.0.1:8787/slides.html?course=kin5-3&page=11&mode=step&step=4) | [课末检验](http://127.0.0.1:8787/slides.html?course=kin5-3&page=17&mode=step) |
-| [5-4 密立根油滴实验](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step) | 9 / 28 | [8 页](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step&route=45) | 5 / 8 | [5 · 加电场，终速为什么可以为负？](http://127.0.0.1:8787/slides.html?course=kin5-4&page=5&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin5-4&page=5&mode=step) |
-| [5-5 环路定理与电势能](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step) | 10 / 29 | [10 页](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step&route=45) | 5 / 8 | [10 · 把功与势能变化放在同一张图上](http://127.0.0.1:8787/slides.html?course=kin5-5&page=10&mode=step) | [3](http://127.0.0.1:8787/slides.html?course=kin5-5&page=3&mode=step) |
-| [5-6 电势](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step) | 11 / 37 | [10 页](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step&route=45) | 4 / 7 | [8 · 正电圆环的环心，场与势哪个为零？](http://127.0.0.1:8787/slides.html?course=kin5-6&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin5-6&page=5&mode=step) |
-| [5-7 场强与电势梯度](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step) | 10 / 32 | [9 页](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step&route=45) | 7 / 16 | [8 · 从抛物线形等势线读出方向](http://127.0.0.1:8787/slides.html?course=kin5-7&page=8&mode=step) | [5](http://127.0.0.1:8787/slides.html?course=kin5-7&page=5&mode=step) |
-| [5-8 静电场中的电偶极子](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step) | 8 / 26 | [8 页](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step&route=45) | 5 / 10 | [5 · 轻轻偏转一点，力矩指向哪里？](http://127.0.0.1:8787/slides.html?course=kin5-8&page=5&mode=step) | [2](http://127.0.0.1:8787/slides.html?course=kin5-8&page=2&mode=step) |
+| [5-4 密立根油滴实验](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step) | 9 / 28 | [8 页](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step&route=45) | 9 / 19 | [5 · 加电场，终速为什么可以为负？](http://127.0.0.1:8787/slides.html?course=kin5-4&page=5&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-4&page=1&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin5-4&page=5&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin5-4&page=6&mode=step)、[9](http://127.0.0.1:8787/slides.html?course=kin5-4&page=9&mode=step) |
+| [5-5 环路定理 电势能](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step) | 10 / 29 | [10 页](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step&route=45) | 10 / 19 | [10 · 把功与势能变化放在同一张图上](http://127.0.0.1:8787/slides.html?course=kin5-5&page=10&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-5&page=1&mode=step)、[2](http://127.0.0.1:8787/slides.html?course=kin5-5&page=2&mode=step)、[6](http://127.0.0.1:8787/slides.html?course=kin5-5&page=6&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin5-5&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin5-5&page=8&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin5-5&page=10&mode=step) |
+| [5-6 电势](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step) | 11 / 37 | [10 页](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step&route=45) | 11 / 26 | [8 · 正电圆环的环心，场与势哪个为零？](http://127.0.0.1:8787/slides.html?course=kin5-6&page=8&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-6&page=1&mode=step)、[2](http://127.0.0.1:8787/slides.html?course=kin5-6&page=2&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin5-6&page=7&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin5-6&page=8&mode=step)、[11](http://127.0.0.1:8787/slides.html?course=kin5-6&page=11&mode=step) |
+| [5-7 场强与电势梯度](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step) | 10 / 32 | [9 页](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step&route=45) | 10 / 21 | [8 · 从抛物线形等势线读出方向](http://127.0.0.1:8787/slides.html?course=kin5-7&page=8&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-7&page=1&mode=step)、[4](http://127.0.0.1:8787/slides.html?course=kin5-7&page=4&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin5-7&page=5&mode=step)、[7](http://127.0.0.1:8787/slides.html?course=kin5-7&page=7&mode=step)、[10](http://127.0.0.1:8787/slides.html?course=kin5-7&page=10&mode=step) |
+| [5-8 静电场中的电偶极子](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step) | 8 / 26 | [8 页](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step&route=45) | 8 / 18 | [8 · 从静止释放，在哪里转得最快？](http://127.0.0.1:8787/slides.html?course=kin5-8&page=8&mode=step) | [1](http://127.0.0.1:8787/slides.html?course=kin5-8&page=1&mode=step)、[3](http://127.0.0.1:8787/slides.html?course=kin5-8&page=3&mode=step)、[5](http://127.0.0.1:8787/slides.html?course=kin5-8&page=5&mode=step)、[8](http://127.0.0.1:8787/slides.html?course=kin5-8&page=8&mode=step) |
 
 <a id="unit-6"></a>
 

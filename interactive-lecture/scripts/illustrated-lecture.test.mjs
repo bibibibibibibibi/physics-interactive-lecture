@@ -17,10 +17,14 @@ const [bundle] = await build({
   plugins:[{
     name:'classroom-models-for-tests', resolveId(id){if(id===entry) return '\0'+entry},
     load(id){if(id==='\0'+entry) return [
+      'export {onGrid} from "'+dir+'teaching/figures/kit"',
       'export {hasRecordedScenes} from "@/lib/illustrated-courses"',
       'export {kinematicsGuide as stories} from "'+dir+'kinematics/guide"',
       ...['models','guide','newton','dimensions','forces','applications','frames','solutions'].map(file=>'export * from "'+dir+'dynamics/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'electric/'+file+'"'),
+      ...['charge','field','drop','circulation','potential','gradient','dipole']
+        .map(file=>'export * as c5'+file+' from "'+dir+'electric/'+file+'"'),
       ...['impulse','momentum','work','potential','energy','collisions','centroid','symmetry']
         .map(file=>'export * as c3'+file+' from "'+dir+'conservation/'+file+'"'),
       ...['models','motion','circular','relative'].map(file=>'export * from "'+dir+'kinematics/'+file+'"'),
@@ -48,6 +52,13 @@ const expected = {
   'kin3-7': [11,39,117,7],
   'kin3-9': [20,64,192,10],
   'kin3-10': [12,37,111,6],
+  'kin5-1': [12,39,117,5],
+  'kin5-2': [15,51,153,6],
+  'kin5-4': [9,28,84,4],
+  'kin5-5': [10,29,87,6],
+  'kin5-6': [11,37,111,5],
+  'kin5-7': [10,32,96,5],
+  'kin5-8': [8,26,78,4],
 }
 const close = (a,b,tol=1e-7) => assert.ok(Math.abs(a-b)<tol, a+' ≠ '+b)
 
@@ -55,8 +66,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -80,6 +91,11 @@ for(const [id,counts] of Object.entries(expected)) {
         assert.ok(Number.isInteger(card.revealAt) && card.revealAt>=0 && card.revealAt<block.count,label)
         assert.ok(card.motion.length===1 || card.motion.length===block.count+1,label)
         assert.ok(card.motion.every(v=>Number.isFinite(v)),label)
+        if (lib.electricGuide[id]) {
+          assert.notEqual(card.heading,block.title,label+' repeats its heading')
+          assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
+          assert.equal(figure,lib.chapterFiveModels[id+'.'+page.id])
+        }
         if (lib.conservationGuide[id]) {
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
           assert.equal(figure,lib.chapterThreeModels[id+'.'+page.id])
@@ -482,4 +498,92 @@ test('3-10 a discrete angular match does not imply zero torque between matches',
   close(m.turning(45).T2,-1)
   for(const dx of [-.4,0,.1,.2,.4]) close(m.springShift(dx).U1,m.springShift(dx).U2)
   for(const k of [40,100,240]) close(m.held(k).energy-m.held(100).energy,m.held(k).added)
+})
+
+test('5-1 separately checks equilibrium, initial acceleration and work in nJ',()=>{
+  const {forces}=lib.c5charge
+  close(forces(1.5).total,120)
+  close(forces(2).total,0)
+  close(forces(2).work,300)
+  close(forces(6).left,forces(6).right)
+})
+
+test('5-2 compares projections, extrema and finite-size limits',()=>{
+  const {ringField,axialRatio,fractionOfLine,diskFraction}=lib.c5field
+  close(ringField(0),0)
+  close(ringField(-Math.SQRT1_2),-2/(3*Math.sqrt(3)))
+  close(axialRatio(1e5),2)
+  close(fractionOfLine(1),Math.SQRT1_2)
+  close(diskFraction(1),1-Math.SQRT1_2)
+})
+
+test('5-4 terminal velocity reverses, radius scaling and data residuals',()=>{
+  const {terminal,settling,residuals}=lib.c5drop
+  close(terminal(1),0)
+  close(terminal(1.5),-.5)
+  close(settling(1.6)/settling(.8),4)
+  close(Math.max(...residuals(1.602).map(Math.abs)),.016)
+  assert.ok(Math.abs(residuals(1.59)[4])>.02)
+})
+
+test('5-5 integrate work independently around both legs of a loop',()=>{
+  const {route,radialWork}=lib.c5circulation
+  for(const bend of [true,false]){
+    let sum=0
+    for(let i=0;i<5000;i++){
+      const [x,y]=route((i+.5)/5000,bend)
+      const [u,v]=route(i/5000,bend),[a,b]=route((i+1)/5000,bend)
+      sum+=(x*(a-u)+y*(b-v))/Math.hypot(x,y)**3
+    }
+    close(sum+radialWork(2,1),0)
+  }
+})
+
+test('5-6 compare numerical potential slopes and source superposition',()=>{
+  const {midpoint,ringV,diskV}=lib.c5potential
+  close(midpoint(0).V,0)
+  close(midpoint(0).E,1797.52)
+  for(const x of [-3,0,2]){
+    const h=1e-4
+    close((midpoint(x-h).V-midpoint(x+h).V)*100/(2*h),midpoint(x).E,2e-6)
+  }
+  close(ringV(.4),36)
+  close(diskV(1e6)*2e6,1)
+})
+
+test('5-7 field is perpendicular to equipotentials, including at x = 0',()=>{
+  for(const x of [-1,0,1]){
+    const [a,b]=lib.c5gradient.localField(x)
+    close(a-b*4*x/3,0)
+    close(Math.hypot(a,b),x===0?3:5)
+  }
+})
+
+test('5-8 nonlinear release preserves mechanical energy and passes through equilibrium',()=>{
+  const {energy,torque,releaseAt}=lib.c5dipole
+  for(let i=0;i<=100;i++){
+    const {angle,omega}=releaseAt(i/100)
+    close(.5*omega**2+energy(angle),0)
+    const h=.001
+    close(torque(angle),(energy(angle-h)-energy(angle+h))*90/(Math.PI*h))
+  }
+  close(releaseAt(.25).omega,-Math.SQRT2)
+  close(releaseAt(.25).angle,0)
+  close(releaseAt(.50).angle,-90)
+  close(releaseAt(1).angle,90)
+})
+
+test('dragging past a plot edge respects the physical domain, including positive distances',()=>{
+  for(const figures of Object.values(lib.electricModels)) for(const d of figures) {
+    for (const x of [d.min-100, d.min-d.step, 0, d.start, d.max, d.max+100]) {
+      const value = lib.onGrid(d,x)
+      assert.ok(Number.isFinite(value) && value>=d.min && value<=d.max, d.question)
+      if (x<=d.min) assert.equal(value,d.min)
+      if (x>=d.max) assert.equal(value,d.max)
+    }
+  }
+  const d = lib.electricModels['kin5-1'][0]
+  const x = lib.onGrid(d,d.drag([90,231],d.start,1))
+  assert.equal(x,1.2)
+  assert.ok(Number.isFinite(lib.c5charge.forces(x).total))
 })

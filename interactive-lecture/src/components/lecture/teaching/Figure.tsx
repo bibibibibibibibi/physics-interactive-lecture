@@ -8,7 +8,7 @@ import DIAGRAMS from '../diagrams'
 import { ANIMATED_DIAGRAMS } from '../animatedDiagrams'
 import type { Seminar } from './plan'
 import { Graph } from './Graph'
-import { type Model, clamp, num, fraction, graphFraction } from './figures/kit'
+import { type Model, clamp, onGrid, num, fraction, graphFraction } from './figures/kit'
 import { modelFor } from './figures/models'
 
 export type Lens = RefObject<(() => void) | null>
@@ -28,18 +28,6 @@ export function Experiment({ page, buttonRef, seminar, lens }: ComponentProps<ty
   if (!seminar.topics[page-1].figure) return null
   return <button ref={buttonRef} type="button" title="放大图示与对照读数（P）" aria-haspopup="dialog"
     onClick={() => lens.current?.()} aria-label="物理演示"><SlidersHorizontal /><span className="presenter-wide">演示</span></button>
-}
-
-function onGrid(d: Model, x: number) {
-  const tick = (v: number) => Math.round((v-d.min)/d.step)
-  const i = tick(x)
-  // A node at L/3 and the decimal value returned by the range input
-  // can differ by a few ulps. Keep the physical landmark on that tick.
-  const anchor = [d.min,d.max,d.start,...(d.stops ?? []),...(d.marks ?? []),...(d.presets?.map(([v]) => v) ?? [])]
-    .find(v => tick(v) === i && Math.abs(d.min + i*d.step - v) < d.step*1e-6)
-  if (anchor !== undefined) return anchor
-  const v = d.min + i*d.step
-  return Math.abs(v) < d.step*1e-9 ? 0 : clamp(+v.toPrecision(12),d.min,d.max)
 }
 
 function SvgDiagram({source, t = 0}: {source: string; t?: number}) {
