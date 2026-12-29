@@ -9,10 +9,11 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入第一至三章、第五至十五章共 115 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入课前矢量代数和第一至十六章共 128 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
+| 0-1 矢量代数 | [19 页 · 11 分 24 秒](http://127.0.0.1:8787/?course=pre_vector) | [56 步](http://127.0.0.1:8787/slides.html?course=pre_vector) | [pre_vector/live](interactive-lecture/public/weblec/pre_vector/live) |
 | 1-1 质点运动的描述 | [31 页 · 19 分 43 秒](http://127.0.0.1:8787/?course=kin1-1) | [93 步](http://127.0.0.1:8787/slides.html?course=kin1-1) | [kin1-1/live](interactive-lecture/public/weblec/kin1-1/live) |
 | 1-2 圆周运动 | [18 页 · 11 分 11 秒](http://127.0.0.1:8787/?course=kin1-2) | [55 步](http://127.0.0.1:8787/slides.html?course=kin1-2) | [kin1-2/live](interactive-lecture/public/weblec/kin1-2/live) |
 | 1-3 相对运动 | [12 页 · 8 分 07 秒](http://127.0.0.1:8787/?course=kin1-3) | [37 步](http://127.0.0.1:8787/slides.html?course=kin1-3) | [kin1-3/live](interactive-lecture/public/weblec/kin1-3/live) |
@@ -29,6 +30,15 @@
 | 3-7 完全弹性碰撞 完全非弹性碰撞 | [11 页 · 8 分 46 秒](http://127.0.0.1:8787/?course=kin3-7) | [36 步](http://127.0.0.1:8787/slides.html?course=kin3-7) | [kin3-7/live](interactive-lecture/public/weblec/kin3-7/live) |
 | 3-9 质心 质心运动定理 | [20 页 · 14 分 07 秒](http://127.0.0.1:8787/?course=kin3-9) | [61 步](http://127.0.0.1:8787/slides.html?course=kin3-9) | [kin3-9/live](interactive-lecture/public/weblec/kin3-9/live) |
 | 3-10 对称性与守恒律 | [12 页 · 8 分 22 秒](http://127.0.0.1:8787/?course=kin3-10) | [37 步](http://127.0.0.1:8787/slides.html?course=kin3-10) | [kin3-10/live](interactive-lecture/public/weblec/kin3-10/live) |
+| 4-1 刚体的定轴转动 | [19 页 · 11 分 30 秒](http://127.0.0.1:8787/?course=kin4-1) | [59 步](http://127.0.0.1:8787/slides.html?course=kin4-1) | [kin4-1/live](interactive-lecture/public/weblec/kin4-1/live) |
+| 4-2 力矩、转动定律与转动惯量 | [24 页 · 14 分 38 秒](http://127.0.0.1:8787/?course=kin4-2) | [77 步](http://127.0.0.1:8787/slides.html?course=kin4-2) | [kin4-2/live](interactive-lecture/public/weblec/kin4-2/live) |
+| 4-3 角动量与角动量守恒定律 | [24 页 · 11 分 10 秒](http://127.0.0.1:8787/?course=kin4-3) | [76 步](http://127.0.0.1:8787/slides.html?course=kin4-3) | [kin4-3/live](interactive-lecture/public/weblec/kin4-3/live) |
+| 4-4 力矩做功与定轴转动的动能定理 | [13 页 · 6 分 36 秒](http://127.0.0.1:8787/?course=kin4-4) | [43 步](http://127.0.0.1:8787/slides.html?course=kin4-4) | [kin4-4/live](interactive-lecture/public/weblec/kin4-4/live) |
+| 4-5 刚体的平面平行运动 | [14 页 · 7 分 42 秒](http://127.0.0.1:8787/?course=kin4-5) | [47 步](http://127.0.0.1:8787/slides.html?course=kin4-5) | [kin4-5/live](interactive-lecture/public/weblec/kin4-5/live) |
+| 4-6 刚体的进动 | [12 页 · 5 分 57 秒](http://127.0.0.1:8787/?course=kin4-6) | [36 步](http://127.0.0.1:8787/slides.html?course=kin4-6) | [kin4-6/live](interactive-lecture/public/weblec/kin4-6/live) |
+| 4-7 流体与伯努利方程 | [11 页 · 5 分 37 秒](http://127.0.0.1:8787/?course=kin4-7) | [34 步](http://127.0.0.1:8787/slides.html?course=kin4-7) | [kin4-7/live](interactive-lecture/public/weblec/kin4-7/live) |
+| 4-8 万有引力的牛顿命题 | [12 页 · 5 分 55 秒](http://127.0.0.1:8787/?course=kin4-8) | [37 步](http://127.0.0.1:8787/slides.html?course=kin4-8) | [kin4-8/live](interactive-lecture/public/weblec/kin4-8/live) |
+| 4-9 经典力学的成就与局限性 | [12 页 · 6 分 06 秒](http://127.0.0.1:8787/?course=kin4-9) | [36 步](http://127.0.0.1:8787/slides.html?course=kin4-9) | [kin4-9/live](interactive-lecture/public/weblec/kin4-9/live) |
 | 5-1 电荷 库仑定律 | [12 页 · 8 分 29 秒](http://127.0.0.1:8787/?course=kin5-1) | [38 步](http://127.0.0.1:8787/slides.html?course=kin5-1) | [kin5-1/live](interactive-lecture/public/weblec/kin5-1/live) |
 | 5-2 电场强度 | [15 页 · 11 分 00 秒](http://127.0.0.1:8787/?course=kin5-2) | [51 步](http://127.0.0.1:8787/slides.html?course=kin5-2) | [kin5-2/live](interactive-lecture/public/weblec/kin5-2/live) |
 | 5-3 电场强度通量与高斯定理 | [17 页 · 19 分 06 秒](http://127.0.0.1:8787/?course=kin5-3) | [56 步](http://127.0.0.1:8787/slides.html?course=kin5-3) | [kin5-3/live](interactive-lecture/public/weblec/kin5-3/live) |
@@ -128,6 +138,9 @@
 | 15-13 超导电性 | [7 页 · 3 分 51 秒](http://127.0.0.1:8787/?course=kin15-13) | [20 步](http://127.0.0.1:8787/slides.html?course=kin15-13) | [kin15-13/live](interactive-lecture/public/weblec/kin15-13/live) |
 | 15-14 扫描隧穿显微镜 | [8 页 · 4 分 03 秒](http://127.0.0.1:8787/?course=kin15-14) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-14) | [kin15-14/live](interactive-lecture/public/weblec/kin15-14/live) |
 | 15-15 纳米材料简介 | [8 页 · 4 分 21 秒](http://127.0.0.1:8787/?course=kin15-15) | [23 步](http://127.0.0.1:8787/slides.html?course=kin15-15) | [kin15-15/live](interactive-lecture/public/weblec/kin15-15/live) |
+| 16-1 原子核的基本性质和规律 | [12 页 · 6 分 29 秒](http://127.0.0.1:8787/?course=kin16-1) | [35 步](http://127.0.0.1:8787/slides.html?course=kin16-1) | [kin16-1/live](interactive-lecture/public/weblec/kin16-1/live) |
+| 16-2 粒子的相互作用与分类 | [9 页 · 5 分 05 秒](http://127.0.0.1:8787/?course=kin16-2) | [26 步](http://127.0.0.1:8787/slides.html?course=kin16-2) | [kin16-2/live](interactive-lecture/public/weblec/kin16-2/live) |
+| 16-3 守恒量、对称性与标准模型 | [8 页 · 4 分 47 秒](http://127.0.0.1:8787/?course=kin16-3) | [24 步](http://127.0.0.1:8787/slides.html?course=kin16-3) | [kin16-3/live](interactive-lecture/public/weblec/kin16-3/live) |
 
 其余课节沿用仓库已有的入口。上文的全课程放映记录和离线文件对应教师制作环境。
 
@@ -199,7 +212,7 @@
 
 ## 快速开始
 
-查看新版第一至三章、第五至十五章，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看全部 128 讲，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

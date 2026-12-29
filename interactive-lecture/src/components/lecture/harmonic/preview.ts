@@ -69,6 +69,10 @@ export function loadLectureBoard(source: Promise<WebLec>): Promise<GaussBoard> |
     const id = COURSE_ID
     return Promise.all([import('../heatmodern'), source]).then(([module, data]) => module.heatmodernBoard(id, data))
   }
+  if (hasIllustratedBoard && COURSE_ID && ['pre_vector', 'kin4-1', 'kin4-2', 'kin4-3', 'kin4-4', 'kin4-5', 'kin4-6', 'kin4-7', 'kin4-8', 'kin4-9', 'kin16-1', 'kin16-2', 'kin16-3'].includes(COURSE_ID)) {
+    const id = COURSE_ID
+    return Promise.all([import('../foundations'), source]).then(([module, data]) => module.foundationsBoard(id, data))
+  }
   if (hasIllustratedBoard) return Promise.all([import('./index'), source])
     .then(([module, data]) => module.harmonicBoard(data))
   return loadGaussBoard()

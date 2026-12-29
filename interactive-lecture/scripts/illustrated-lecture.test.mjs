@@ -24,6 +24,7 @@ const [bundle] = await build({
       ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'electric/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'matter/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'foundations/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'heatmodern/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'waveoptics/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'fieldwaves/'+file+'"'),
@@ -42,6 +43,19 @@ const lib = await import('data:text/javascript;base64,'+Buffer.from(bundle.outpu
 const contents = file => readFileSync(new URL('../public/'+file,import.meta.url))
 const read = file => JSON.parse(contents(file))
 const expected = {
+  'pre_vector': [19, 56, 156, 5],
+  'kin4-1': [19, 59, 146, 4],
+  'kin4-2': [24, 77, 190, 4],
+  'kin4-3': [24, 76, 167, 3],
+  'kin4-4': [13, 43, 96, 3],
+  'kin4-5': [14, 47, 103, 2],
+  'kin4-6': [12, 36, 81, 3],
+  'kin4-7': [11, 34, 75, 4],
+  'kin4-8': [12, 37, 81, 2],
+  'kin4-9': [12, 36, 84, 2],
+  'kin16-1': [12, 35, 87, 2],
+  'kin16-2': [9, 26, 65, 2],
+  'kin16-3': [8, 24, 59, 2],
   'kin13-1': [11, 34, 84, 2],
   'kin13-2': [11, 33, 87, 2],
   'kin13-3': [11, 34, 78, 2],
@@ -162,8 +176,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.heatmodernGuide[id] ?? lib.waveopticsGuide[id] ?? lib.fieldwavesGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.heatmodernModels[id] ?? lib.waveopticsModels[id] ?? lib.fieldwavesModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.foundationsGuide[id] ?? lib.heatmodernGuide[id] ?? lib.waveopticsGuide[id] ?? lib.fieldwavesGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.foundationsModels[id] ?? lib.heatmodernModels[id] ?? lib.waveopticsModels[id] ?? lib.fieldwavesModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -198,6 +212,10 @@ for(const [id,counts] of Object.entries(expected)) {
         if (lib.heatmodernGuide[id]) {
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
           assert.equal(figure,lib.modernExperiments[id+'.'+page.id])
+        }
+        if (lib.foundationsGuide[id]) {
+          assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
+          assert.equal(figure,lib.foundationExperiments[id+'.'+page.id])
         }
         if (lib.electricGuide[id] || lib.matterGuide[id]) {
           assert.notEqual(card.heading,block.title,label+' repeats its heading')
@@ -984,4 +1002,86 @@ test('chapter 15: check a measured quantity or limiting case in every lecture',(
   close(f(13)(Math.SQRT1_2),.5)
   close(f(14)(.1),Math.exp(-2))
   close(f(15)(2)/f(15)(10),5)
+})
+test('all vector, rotation and particle figures can render fractional playback frames and stop on their presets',()=>{
+  const check=element=>{
+    if(Array.isArray(element))return element.forEach(check)
+    if(typeof element==='string')assert.doesNotMatch(element,/NaN|Infinity|undefined/)
+    else if(typeof element==='number')assert.ok(Number.isFinite(element))
+    else if(element?.props){
+      for(const [k,v] of Object.entries(element.props)){
+        if(k==='children'||typeof v!=='object')check(v)
+      }
+    }
+  }
+  for(const pages of Object.values(lib.foundationsModels))for(const d of pages){
+    for(const [v] of d.presets)close(lib.onGrid(d,v),v)
+    for(const fraction of [.017,.23,.574,.93]){
+      const v=d.min+(d.max-d.min)*fraction
+      check(d.paint(v,2))
+      const position=d.discrete?lib.onGrid(d,v):v
+      check(d.caption(position))
+      check(d.reading(position,2))
+    }
+  }
+})
+
+test('signed projections, moment of inertia, angular momentum, rolling and precession',()=>{
+  const a=lib.foundationsModels
+  for(const [angle,value] of [[60,5],[90,0],[120,-5]])close(a.pre_vector[0].fn(angle),value)
+  close(a.pre_vector[7].fn(1),Math.sqrt(41))
+  const wheel=a['kin4-1'][0]
+  close(wheel.fn(4),2*wheel.compare(4))
+  const masses=a['kin4-2'][0]
+  close(masses.fn(.5)/masses.fn(1),4)
+  close(a['kin4-2'][12].fn(32),(1-1/1024)/12)
+  const spin=a['kin4-3']
+  close(spin[0].fn(2)/spin[0].fn(6),3)
+  close(spin[18].fn(.25),12/7)
+  close(spin[21].fn(0),.25)
+  close(a['kin4-4'][0].fn(12),0)
+  const roll=a['kin4-5'][0]
+  close(roll.fn(0),0)
+  close(roll.fn(90),3*Math.SQRT2)
+  close(roll.fn(180),6)
+  close(a['kin4-6'][0].fn(1.2),.025)
+})
+test('pressure drop, shell potential, momentum error and particle measurements',()=>{
+  const a=lib.foundationsModels
+  close(a['kin4-7'][0].fn(.5),6)
+  close(a['kin4-7'][9].fn(1),1.5)
+  const shell=a['kin4-8'][0]
+  close(shell.fn(0),shell.fn(1))
+  close(shell.fn(2),-.5)
+  const rel=a['kin4-9'][0]
+  assert.ok(rel.fn(.1)<1&&rel.fn(.2)>2)
+  const nuclei=a['kin16-1']
+  close(nuclei[0].fn(2),25)
+  close(nuclei[11].fn(2),27/64)
+  close(nuclei[10].fn(70),45.506,0.01)
+  const exchange=a['kin16-2'][0]
+  close(exchange.fn(140),2*exchange.fn(280))
+  const parity=a['kin16-3'][0]
+  close(parity.fn(60),parity.fn(120))
+  close(parity.compare(60),.7)
+  close(parity.compare(120),1.3)
+  close(parity.fn(90),parity.compare(90))
+})
+
+test('direction and endpoints correspond to each worked example',()=>{
+  const a=lib.foundationsModels
+  const angular=a['kin4-3'][3]
+  close(angular.fn(-90),-6)
+  close(angular.fn(90),6)
+  close(angular.fn(0),0)
+  const projected=lib.foundationsGuide
+  const end=(id,i,j)=>projected[id][i-1][j-1].motion.at(-1)
+  close(a['kin4-1'][6].fn(end('kin4-1',7,2)),4*Math.PI)
+  close(a['kin4-3'][16].fn(end('kin4-3',17,2)),4)
+  close(a['kin4-3'][18].fn(end('kin4-3',19,2)),12/7)
+  close(a['kin4-7'][9].fn(end('kin4-7',10,2)),1.5)
+  const limit=a['kin4-9'][11]
+  const stop=lib.onGrid(limit,end('kin4-9',12,3))
+  assert.ok(limit.fn(stop)<.1 && limit.fn(stop+limit.step)>.1)
+  close(a['kin16-1'][10].fn(end('kin16-1',11,2)),45.506,.01)
 })
