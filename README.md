@@ -9,7 +9,7 @@
 
 ## 制作大学物理教学材料
 
-本仓库已接入前三章、第五章和第六章共 31 讲，以及 9-1《简谐振动》。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
+本仓库已接入第一至三章、第五至九章共 53 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
 
 | 课节 | 学生交互课堂 | 教师放映 | 录音与时间表 |
 | --- | --- | --- | --- |
@@ -44,7 +44,28 @@
 | 6-5 静电场的能量 能量密度 | [8 页 · 4 分 27 秒](http://127.0.0.1:8787/?course=kin6-5) | [27 步](http://127.0.0.1:8787/slides.html?course=kin6-5) | [kin6-5/live](interactive-lecture/public/weblec/kin6-5/live) |
 | 6-6 电容器的充放电 | [7 页 · 3 分 53 秒](http://127.0.0.1:8787/?course=kin6-6) | [25 步](http://127.0.0.1:8787/slides.html?course=kin6-6) | [kin6-6/live](interactive-lecture/public/weblec/kin6-6/live) |
 | 6-7 静电的应用 | [6 页 · 3 分 20 秒](http://127.0.0.1:8787/?course=kin6-7) | [21 步](http://127.0.0.1:8787/slides.html?course=kin6-7) | [kin6-7/live](interactive-lecture/public/weblec/kin6-7/live) |
+| 7-1 磁场与磁感应强度 | [12 页 · 7 分 16 秒](http://127.0.0.1:8787/?course=kin7-1) | [41 步](http://127.0.0.1:8787/slides.html?course=kin7-1) | [kin7-1/live](interactive-lecture/public/weblec/kin7-1/live) |
+| 7-2 毕奥–萨伐尔定律 | [12 页 · 7 分 03 秒](http://127.0.0.1:8787/?course=kin7-2) | [39 步](http://127.0.0.1:8787/slides.html?course=kin7-2) | [kin7-2/live](interactive-lecture/public/weblec/kin7-2/live) |
+| 7-3 磁通量与磁场的高斯定理 | [10 页 · 5 分 29 秒](http://127.0.0.1:8787/?course=kin7-3) | [32 步](http://127.0.0.1:8787/slides.html?course=kin7-3) | [kin7-3/live](interactive-lecture/public/weblec/kin7-3/live) |
+| 7-4 安培环路定理 | [10 页 · 5 分 41 秒](http://127.0.0.1:8787/?course=kin7-4) | [33 步](http://127.0.0.1:8787/slides.html?course=kin7-4) | [kin7-4/live](interactive-lecture/public/weblec/kin7-4/live) |
+| 7-5 带电粒子在电磁场中的运动 | [9 页 · 5 分 17 秒](http://127.0.0.1:8787/?course=kin7-5) | [30 步](http://127.0.0.1:8787/slides.html?course=kin7-5) | [kin7-5/live](interactive-lecture/public/weblec/kin7-5/live) |
+| 7-6 磁场对载流导线的作用 | [8 页 · 4 分 29 秒](http://127.0.0.1:8787/?course=kin7-6) | [28 步](http://127.0.0.1:8787/slides.html?course=kin7-6) | [kin7-6/live](interactive-lecture/public/weblec/kin7-6/live) |
+| 7-7 磁场对载流线圈的作用 | [8 页 · 4 分 36 秒](http://127.0.0.1:8787/?course=kin7-7) | [26 步](http://127.0.0.1:8787/slides.html?course=kin7-7) | [kin7-7/live](interactive-lecture/public/weblec/kin7-7/live) |
+| 7-8 磁介质与磁场强度 | [9 页 · 4 分 56 秒](http://127.0.0.1:8787/?course=kin7-8) | [30 步](http://127.0.0.1:8787/slides.html?course=kin7-8) | [kin7-8/live](interactive-lecture/public/weblec/kin7-8/live) |
+| 7-9 铁磁质 | [9 页 · 4 分 58 秒](http://127.0.0.1:8787/?course=kin7-9) | [27 步](http://127.0.0.1:8787/slides.html?course=kin7-9) | [kin7-9/live](interactive-lecture/public/weblec/kin7-9/live) |
+| 8-1 电磁感应定律 | [9 页 · 5 分 41 秒](http://127.0.0.1:8787/?course=kin8-1) | [31 步](http://127.0.0.1:8787/slides.html?course=kin8-1) | [kin8-1/live](interactive-lecture/public/weblec/kin8-1/live) |
+| 8-2 动生电动势与感生电动势 | [10 页 · 6 分 06 秒](http://127.0.0.1:8787/?course=kin8-2) | [34 步](http://127.0.0.1:8787/slides.html?course=kin8-2) | [kin8-2/live](interactive-lecture/public/weblec/kin8-2/live) |
+| 8-3 自感与互感 | [13 页 · 7 分 16 秒](http://127.0.0.1:8787/?course=kin8-3) | [43 步](http://127.0.0.1:8787/slides.html?course=kin8-3) | [kin8-3/live](interactive-lecture/public/weblec/kin8-3/live) |
+| 8-4 磁场的能量 | [9 页 · 5 分 26 秒](http://127.0.0.1:8787/?course=kin8-4) | [31 步](http://127.0.0.1:8787/slides.html?course=kin8-4) | [kin8-4/live](interactive-lecture/public/weblec/kin8-4/live) |
+| 8-5 位移电流与麦克斯韦方程组 | [10 页 · 6 分 18 秒](http://127.0.0.1:8787/?course=kin8-5) | [34 步](http://127.0.0.1:8787/slides.html?course=kin8-5) | [kin8-5/live](interactive-lecture/public/weblec/kin8-5/live) |
 | 9-1 简谐振动 | [16 页 · 15 分 43 秒](http://127.0.0.1:8787/?course=shm) | [51 步](http://127.0.0.1:8787/slides.html?course=shm) | [shm/live](interactive-lecture/public/weblec/shm/live) |
+| 9-2 旋转矢量 | [15 页 · 7 分 32 秒](http://127.0.0.1:8787/?course=rotvec) | [44 步](http://127.0.0.1:8787/slides.html?course=rotvec) | [rotvec/live](interactive-lecture/public/weblec/rotvec/live) |
+| 9-3 单摆和复摆 | [9 页 · 5 分 12 秒](http://127.0.0.1:8787/?course=pendulum) | [29 步](http://127.0.0.1:8787/slides.html?course=pendulum) | [pendulum/live](interactive-lecture/public/weblec/pendulum/live) |
+| 9-4 简谐振动的能量 | [9 页 · 5 分 41 秒](http://127.0.0.1:8787/?course=energy) | [31 步](http://127.0.0.1:8787/slides.html?course=energy) | [energy/live](interactive-lecture/public/weblec/energy/live) |
+| 9-5 简谐振动的合成 | [16 页 · 8 分 54 秒](http://127.0.0.1:8787/?course=compose) | [49 步](http://127.0.0.1:8787/slides.html?course=compose) | [compose/live](interactive-lecture/public/weblec/compose/live) |
+| 9-6 阻尼振动、受迫振动与共振 | [10 页 · 6 分 13 秒](http://127.0.0.1:8787/?course=damping) | [33 步](http://127.0.0.1:8787/slides.html?course=damping) | [damping/live](interactive-lecture/public/weblec/damping/live) |
+| 9-7 电磁振荡 | [8 页 · 5 分 01 秒](http://127.0.0.1:8787/?course=emosc) | [27 步](http://127.0.0.1:8787/slides.html?course=emosc) | [emosc/live](interactive-lecture/public/weblec/emosc/live) |
+| 9-8 非线性系统初步 | [11 页 · 6 分 36 秒](http://127.0.0.1:8787/?course=nonlinear) | [36 步](http://127.0.0.1:8787/slides.html?course=nonlinear) | [nonlinear/live](interactive-lecture/public/weblec/nonlinear/live) |
 
 其余课节沿用仓库已有的入口。上文的全课程放映记录和离线文件对应教师制作环境。
 
@@ -116,7 +137,7 @@
 
 ## 快速开始
 
-查看新版前三章、第五章、第六章与 9-1，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
+查看新版第一至三章、第五至九章，请从本机 [大学物理目录](http://127.0.0.1:8787/?menu=physics) 进入。教师通过“资料 → 授课幻灯片”放映。学生选择“交互课堂”。线上 Demo 与本机安装的内容可能不同。
 
 - 已有本机课堂时，按 [启动说明](docs/classroom.md#启动带后台的网站) 使用已有数据库和网站目录。班级、作业与讨论需要课程服务。
 - 仅开发网页时，在 `interactive-lecture/` 执行 `npm run dev`，以终端输出的地址为准。新环境先按锁文件安装依赖。开发站、教师放映单文件和带班级后台的默认站需分别检查。

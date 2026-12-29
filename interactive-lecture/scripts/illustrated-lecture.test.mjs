@@ -24,6 +24,7 @@ const [bundle] = await build({
       ...['models','guide'].map(file=>'export * from "'+dir+'conservation/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'electric/'+file+'"'),
       ...['models','guide'].map(file=>'export * from "'+dir+'matter/'+file+'"'),
+      ...['models','guide'].map(file=>'export * from "'+dir+'fieldwaves/'+file+'"'),
       ...['metal','polarization','displacement','capacitor','energy','transient','applications']
         .map(file=>'export * as c6'+file+' from "'+dir+'matter/'+file+'"'),
       ...['charge','field','drop','circulation','potential','gradient','dipole']
@@ -39,6 +40,27 @@ const lib = await import('data:text/javascript;base64,'+Buffer.from(bundle.outpu
 const contents = file => readFileSync(new URL('../public/'+file,import.meta.url))
 const read = file => JSON.parse(contents(file))
 const expected = {
+  'kin7-1': [12, 41, 99, 3],
+  'kin7-2': [12, 39, 89, 3],
+  'kin7-3': [10, 32, 76, 3],
+  'kin7-4': [10, 33, 78, 3],
+  'kin7-5': [9, 30, 72, 3],
+  'kin7-6': [8, 28, 64, 3],
+  'kin7-7': [8, 26, 61, 3],
+  'kin7-8': [9, 30, 67, 3],
+  'kin7-9': [9, 27, 66, 3],
+  'kin8-1': [9, 31, 73, 3],
+  'kin8-2': [10, 34, 81, 3],
+  'kin8-3': [13, 43, 96, 3],
+  'kin8-4': [9, 31, 68, 3],
+  'kin8-5': [10, 34, 76, 3],
+  'rotvec': [15, 44, 100, 2],
+  'pendulum': [9, 29, 68, 2],
+  'energy': [9, 31, 71, 2],
+  'compose': [16, 49, 112, 2],
+  'damping': [10, 33, 81, 2],
+  'emosc': [8, 27, 66, 2],
+  'nonlinear': [11, 36, 85, 2],
   'kin1-1': [31,104,314,4],
   'kin1-2': [18,56,168,4],
   'kin1-3': [12,40,120,3],
@@ -76,8 +98,8 @@ for(const [id,counts] of Object.entries(expected)) {
   test(id+' links its spoken track to each explanation, diagram, projection step and quiz',()=>{
     const base = 'weblec/'+id+'/live/'
     const {studio,slides,subtitles,duration,narrationTrack} = read(base+'weblec.json')
-    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id]
-    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id]
+    const cards = lib.stories[id] ?? lib.dynamicsGuide[id] ?? lib.conservationGuide[id] ?? lib.electricGuide[id] ?? lib.matterGuide[id] ?? lib.fieldwavesGuide[id]
+    const figures = lib.models[id] ?? lib.dynamicsModels[id] ?? lib.conservationModels[id] ?? lib.electricModels[id] ?? lib.matterModels[id] ?? lib.fieldwavesModels[id]
     const questions = slides.flatMap(s=>s.interactions??[])
     assert.equal(read('learn/study-plan.json').lessons[id].edition,'live')
     assert.ok(lib.hasRecordedScenes(id))
@@ -101,6 +123,10 @@ for(const [id,counts] of Object.entries(expected)) {
         assert.ok(Number.isInteger(card.revealAt) && card.revealAt>=0 && card.revealAt<block.count,label)
         assert.ok(card.motion.length===1 || card.motion.length===block.count+1,label)
         assert.ok(card.motion.every(v=>Number.isFinite(v)),label)
+        if (lib.fieldwavesGuide[id]) {
+          assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
+          assert.equal(figure,lib.classroomExperiments[id+'.'+page.id])
+        }
         if (lib.electricGuide[id] || lib.matterGuide[id]) {
           assert.notEqual(card.heading,block.title,label+' repeats its heading')
           assert.ok(card.motion.every(v=>v>=figure.min&&v<=figure.max),label)
@@ -644,4 +670,92 @@ test('6-7 dust drift, collection threshold, and wall interception',()=>{
   assert.ok(!collector(2).hit)
   close(collector(1).end,2/3)
   close(collector(2).offset,.03)
+})
+
+test('magnetism: orientation, symmetry, particle identification and history',()=>{
+  const m=lib.fieldwavesModels
+  const [probe]=m['kin7-1']
+  close(probe.fn(0),0)
+  close(probe.fn(180),0)
+  close(probe.fn(90),1.602176634e-19*1e6*.1*1e15)
+  const [pair,,element]=m['kin7-2']
+  close(pair.compare(0),1)
+  assert.ok(pair.compare(.5)>pair.fn(.5))
+  close(element.fn(45),-element.fn(-45))
+  const [box]=m['kin7-3']
+  for(const a of [0,60,90,120,180]) close(box.fn(a)+box.compare(a),0)
+  const [wire]=m['kin7-4']
+  close(wire.fn(.5),wire.fn(2))
+  close(wire.compare(.5),.25)
+  const [beam,,,,helix,acceleration,selector]=m['kin7-5']
+  close(beam.fn(20),beam.compare(40))
+  close(helix.fn(35)**2+helix.compare(35)**2,1)
+  close(acceleration.fn(4),2)
+  close(selector.fn(1),0)
+  const [arc]=m['kin7-6']
+  close(arc.fn(360),0)
+  close(arc.compare(360),Math.PI*.2)
+  const [motor]=m['kin7-7']
+  close(motor.fn(270),-1)
+  close(motor.compare(270),1)
+  const [core]=m['kin7-8']
+  close(2*Math.PI*.08*core.fn(8),100)
+  const [iron]=m['kin7-9']
+  close(iron.fn(0),-iron.compare(0))
+  close(iron.fn(-1),0)
+  const virgin=m['kin7-9'][3]
+  close(virgin.fn(0),0)
+  close(virgin.compare(4)-virgin.fn(4),.6)
+  assert.ok(virgin.fn(4)<1 && virgin.fn(4)>.99)
+})
+
+test('induction: phase, sign, motional emf, stored energy, displacement current',()=>{
+  const m=lib.fieldwavesModels
+  const overlap=m['kin8-3'][9]
+  close(overlap.fn(.5),overlap.fn(1)/2)
+  const [generator,,magnet]=m['kin8-1']
+  const h=.001
+  const emf=-(generator.fn(45+h)-generator.fn(45-h))/(2*h*Math.PI/180)
+  close(emf,generator.compare(45))
+  close(magnet.fn(1),-magnet.fn(4))
+  close(magnet.fn(2.5),0)
+  const [rod,,slider]=m['kin8-2']
+  close(rod.fn(.5),.4*5*.5**2/2)
+  close(slider.fn(-1),-slider.fn(1))
+  const [coils]=m['kin8-3']
+  close(coils.fn(.5),coils.compare(.5))
+  const [cable,,,storage]=m['kin8-4']
+  close(cable.fn(2),50)
+  close(storage.fn(-2),storage.fn(2))
+  close(storage.fn(2),4*storage.fn(1))
+  const [charge]=m['kin8-5']
+  close(charge.fn(.5),.5)
+  close(charge.fn(1.5),2)
+})
+
+test('oscillations: projection, inertia, energy, resonance and finite amplitude',()=>{
+  const {rotvec,pendulum,energy,compose,damping,emosc,nonlinear}=lib.fieldwavesModels
+  const peaks=damping[2]
+  assert.ok(peaks.min>0 && peaks.max<1)
+  close(Math.log(peaks.fn(.08))*Math.sqrt(1-.08**2)/(2*Math.PI),.08)
+  const phase=rotvec[3]
+  close(phase.fn(90),phase.fn(270))
+  close(phase.compare(90),-1)
+  close(phase.compare(270),1)
+  close(pendulum[0].fn(2),2*pendulum[0].fn(.5))
+  const pivot=pendulum[2]
+  close(pivot.fn(.5),2*Math.PI*Math.sqrt((2/3)/9.81))
+  close(energy[0].fn(5),.25)
+  close(energy[4].fn(0),32)
+  close(energy[4].fn(2),0)
+  close(compose[0].fn(180),0)
+  close(compose[0].compare(180),1)
+  for(const [f,z] of [[damping[0].fn,.1],[damping[0].compare,.3]]){
+    const peak=Math.sqrt(1-2*z*z)
+    assert.ok(f(peak)>f(peak+.001)&&f(peak)>f(peak-.001))
+  }
+  for(const t of [0,.125,.25,.5,.75,1])close(emosc[0].fn(t)+emosc[0].compare(t),50)
+  close(emosc[0].compare(.25),50)
+  close(nonlinear[0].fn(180),0)
+  close(nonlinear[0].compare(180),-Math.PI)
 })
