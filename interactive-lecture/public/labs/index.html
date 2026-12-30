@@ -87,8 +87,8 @@
     list.replaceChildren();
     const back = document.querySelector('.lab-return-link');
     back.href = '/?menu=' + encodeURIComponent(menu) + suffix;
-    back.textContent = '热力学课程目录';
-    document.title = '交互实验 · 热力学';
+    back.textContent = '热学课程目录';
+    document.title = '交互实验 · 热学';
     document.querySelector('.lab-directory-heading p').textContent = '在实验台上调节参数，记录读数和画面，回到导学比较两次观察。';
   }
   for (const experiment of course.length ? course : labExperiments) {
@@ -105,7 +105,7 @@
     copy.className = 'lab-card-copy';
     const subject = document.createElement('span');
     subject.className = 'lab-subject';
-    const label = course.length ? '热力学' : buttons.find(button => button.dataset.subject === experiment.subject).textContent;
+    const label = course.length ? '热学' : buttons.find(button => button.dataset.subject === experiment.subject).textContent;
     subject.textContent = label + ' · §' + experiment.section;
     const title = document.createElement('h2');
     title.textContent = experiment.title;

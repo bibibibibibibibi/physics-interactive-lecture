@@ -67,6 +67,6 @@ if (!args.includes('--build') && !args.includes('--code')) {
     throw Error('请指定 1 至 65535 之间的本机端口。')
   process.env.CLASSROOM_DB = ':memory:'
   const origin = 'http://127.0.0.1:'+process.env.CLASSROOM_PORT
-  console.log('热力学　'+origin+'/?menu=thermodynamics&chapter=1\n教学节段专题　'+origin+'/?menu=special')
+  console.log('热学　'+origin+'/?menu=thermodynamics&chapter=1\n教学节段专题　'+origin+'/?menu=special')
   await import('../server/main.mjs')
 }

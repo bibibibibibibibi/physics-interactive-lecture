@@ -45,7 +45,7 @@ const mathCss = read(resolve(katex, 'katex.min.css')).replace(/url\(fonts\/([^)]
 if (/url\(fonts\//.test(mathCss) || /url\(["']?\.\//.test(css)) throw Error('External font')
 
 const html = `<!DOCTYPE html><html lang="zh-CN" data-native-offline><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>热力学 · 物含妙理</title></head>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>热学 · 物含妙理</title></head>
 <body><div id="root"></div>
 ${script(`
 const params = new URLSearchParams(location.search)

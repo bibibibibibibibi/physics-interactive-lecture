@@ -155,7 +155,7 @@
 
 例如，在学生版 9-1 中，先问两张照片能否区分小球的运动状态。教师版可以停在同一位置，请全班判断速度方向，再放出位移曲线。两端的物理事实一致，讲授节奏分别设计。
 
-**热力学本机课堂**　[启动与授课说明](interactive-lecture/README.md#热力学本机课堂)包含六章入口、第三章分组自学、逐步推导、3D 实验、按周备课、手动放映、学生讲义和教师手册。[第六章物态及其相变](interactive-lecture/README.md#第六章--物态及其相变)按教学日历第 15、16 周授课。[全课核对记录](docs/thermodynamics-review.md)列出原日历与课件的对应关系、各章可复算的实验和本机检查方法。
+**热学本机课堂**　[启动与授课说明](interactive-lecture/README.md#热学本机课堂)包含六章入口、第三章分组自学、逐步推导、3D 实验、按周备课、手动放映、学生讲义和教师手册。[第六章物态及其相变](interactive-lecture/README.md#第六章--物态及其相变)按教学日历第 15、16 周授课。[全课核对记录](docs/thermodynamics-review.md)列出原日历与课件的对应关系、各章可复算的实验和本机检查方法。
 
 **版权与使用：** Copyright © 2026 操宣敏（GitHub：[bibibibibibibibi](https://github.com/bibibibibibibibi)）。保留依法享有的权利；授权联系：[caoxuanmin@qq.com](mailto:caoxuanmin@qq.com)。原创成果的使用范围见 [LICENSE](LICENSE) 和 [版权说明](docs/copyright.md)；第三方内容按各自适用许可或授权处理，见 [第三方说明](docs/third-party-notices.md)。
 
@@ -163,13 +163,13 @@
 
 ## 在线 Demo
 
-**2026-12-30 公开课网站**　大学物理 128 讲、分析力学 1 讲，另有热力学 39 讲和教学节段专题 8 讲供预览。
+**2026-12-30 公开课网站**　大学物理 128 讲、分析力学 1 讲，另有热学 39 讲和教学节段专题 8 讲供预览。
 
 | 入口 | 在线地址 |
 | --- | --- |
 | 全部课程 | [打开课程列表](http://8.134.180.157:8080/) |
 | 大学物理 | [128 讲交互课堂与授课幻灯片](http://8.134.180.157:8080/?menu=physics) |
-| 热力学预览 | [六章 39 讲](http://8.134.180.157:8080/?menu=thermodynamics&chapter=1) · [按周学习计划](http://8.134.180.157:8080/thermodynamics/index.html?mode=plan) |
+| 热学预览 | [六章 39 讲](http://8.134.180.157:8080/?menu=thermodynamics&chapter=1) · [按周学习计划](http://8.134.180.157:8080/thermodynamics/index.html?mode=plan) |
 | 教学节段专题预览 | [8 讲专题目录](http://8.134.180.157:8080/?menu=special) |
 | 分析力学课程目录 | [第二章 拉格朗日方程](http://8.134.180.157:8080/?menu=analytical) |
 | 分析力学交互课堂 | [有声课堂与互动活动](http://8.134.180.157:8080/?course=analytical-mechanics) |

@@ -59,7 +59,7 @@ test('only the specified 39 sections and 8 specials have inquiry material',()=>{
   assert.ok(Object.values(plans).every(p=>/^[0-4]+$/.test(p)))
 })
 
-test('热力学每个旧提问均按原步骤配对，保留答案，讲者提前一步得到下一问',()=>{
+test('热学每个旧提问均按原步骤配对，保留答案，讲者提前一步得到下一问',()=>{
   const replaced=[]
   let count=0
   for(const id of ids.filter(id=>id.startsWith('td-'))){

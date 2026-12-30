@@ -210,11 +210,11 @@ function render(scroll=true){
   $('#after').innerHTML=''
   const p=pages[page],show=mode==='slides'||mode==='lesson'
   document.body.classList.toggle('presenting',mode==='slides')
-  document.title=`${show?p.title:modes[mode][0]} · 第 6 周 · 热力学`
+  document.title=`${show?p.title:modes[mode][0]} · 第 6 周 · 热学`
   $('#modes').innerHTML=Object.entries(modes).map(([k,[name,ic]])=>`<button data-mode="${k}" aria-pressed="${k===mode}">${icon(ic)} ${name}</button>`).join('')
   $('#present').innerHTML=mode==='slides'?`${icon('close')} 退出放映`:`${icon('slides')} 教师放映`
   $('#present').dataset.mode=mode==='slides'?'lesson':'slides'
-  $('#crumb').innerHTML=`${local?'<button data-page="0">热力学</button>':`<a href="${menuUrl}">热力学</a>`}${icon('right')} <button ${local?'data-page="0"':'data-mode="lesson"'}>第四章　热力学第一定律</button>${page&&show||!show?`${icon('right')}<span>第一定律对气体的应用</span>`:''}`
+  $('#crumb').innerHTML=`${local?'<button data-page="0">热学</button>':`<a href="${menuUrl}">热学</a>`}${icon('right')} <button ${local?'data-page="0"':'data-mode="lesson"'}>第四章　热力学第一定律</button>${page&&show||!show?`${icon('right')}<span>第一定律对气体的应用</span>`:''}`
   $('#context').innerHTML=`<b>第 6 周</b><span>2024 年 4 月 3 日</span>第 7–9 节`
   const board=$('#board')
   if(mode==='guide')studyGuide(board)

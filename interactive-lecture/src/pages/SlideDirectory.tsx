@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChevronRight, Search } from 'lucide-react'
 import { projectLecture } from '@/components/lecture/layouts'
+import { thermalCourseTitle } from '@/lib/teaching-series'
 import type { WebLec } from '@/lib/weblec'
 import './slide-directory.css'
 
@@ -107,7 +108,7 @@ export function SlideDirectory({ entries }: { entries: Entry[] }) {
           <div className="sd-mark">
             物含妙理 <span>离线放映</span>
           </div>
-          <h1>{labs ? '热力学' : '大学物理'}</h1>
+          <h1>{labs ? thermalCourseTitle : '大学物理'}</h1>
           <p>
             {entries.length} 讲 · {total.toLocaleString('zh-CN')} 页&#x3000;
             <span>← → 分步讲解&#x3000;{!labs && 'Shift + '}PgUp / PgDn 翻页&#x3000;F 全屏</span>

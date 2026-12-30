@@ -33,7 +33,7 @@ export function worksheet(week,p,l,inline,study=false) {
   const caption=page?l.pages[page-2][0]:'沿直线路径移动活塞'
   const body='<tr><td></td><td></td><td></td></tr>'
   return `<article class="work-sheet">
-    <div class="sheet-top"><b>物含妙理　/　热力学</b><span>${study?'第三章　·　自学第 '+p.group.number+' 组':'第 '+week+' 周　·　第 '+p.number+' 节'}</span><span>姓名　________________</span></div>
+    <div class="sheet-top"><b>物含妙理　/　热学</b><span>${study?'第三章　·　自学第 '+p.group.number+' 组':'第 '+week+' 周　·　第 '+p.number+' 节'}</span><span>姓名　________________</span></div>
     <h2>${inline(p.focus)}</h2>
     <div class="sheet-source">${inline(l.title)}　 /　 ${study?'实验第 '+p.illustration+' 页　/　原课件 '+l.range+' 页':'课件第 '+p.first+'–'+p.last+' 页'}${p.recap?'　/　§2.7 第 '+p.recap.first+'–'+p.recap.last+' 页':''}</div>
     <div class="sheet-case"><div><h3>观察与讨论</h3><p>${inline(p.activity)}</p></div><img alt="${inline(caption)}" src="${src}"></div>
@@ -53,7 +53,7 @@ export function proofSheet(l,d,index,total,{inline,link,slides,reading,anchor}) 
   const heading=l.pages[page-2][0]
   const image=l.figures[page-2]
   return `<article id="${anchor??('work-'+l.u+'-'+page)}" class="work-sheet proof-sheet">
-    <div class="sheet-top"><b>热力学　/　第${'一二三四五六'[l.c-1]}章　逐步推导</b><span>${inline(l.title)}　·　第 ${page} 页</span><span>${index+1} / ${total}</span></div>
+    <div class="sheet-top"><b>热学　/　第${'一二三四五六'[l.c-1]}章　逐步推导</b><span>${inline(l.title)}　·　第 ${page} 页</span><span>${index+1} / ${total}</span></div>
     <h2>${inline(problem)}</h2>
     <div class="sheet-source">${inline(heading)}　/　原课件 ${l.range} 页</div>
     <div class="${image?'sheet-case':'proof-context'}">

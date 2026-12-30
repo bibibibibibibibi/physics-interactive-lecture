@@ -36,7 +36,7 @@ const gas = series(36).map(i => {
 })
 
 // Scalable illustrations for both the small course covers and chapter headers.
-const CoursePlate = memo(function CoursePlate({ subject }: { subject: string }) {
+const CoursePlate = memo(function CoursePlate({ subject, warm = false }: { subject: string; warm?: boolean }) {
   const id = useId()
   const teal = 'url(#' + id + 'teal)'
   const blue = 'url(#' + id + 'blue)'
@@ -89,11 +89,10 @@ const CoursePlate = memo(function CoursePlate({ subject }: { subject: string }) 
             return x+','+(Math.sin(i*.071+j*.093)*63*a + (j-19)*.63)
           }).join(' ')} opacity={.35+.64*Math.sin(j*Math.PI/39)} stroke={j<20?'currentColor':'#8acbff'} strokeWidth=".8"/>)}
         </g>
-      case '热力学':
       case '热学':
         return <g transform="translate(160 94)">
           <path d="M-106 -45 l138 -40 74 33 v100 l-138 38 -74 -34Z M-106 -45 l74 33 138 -40 M-32 -12 V86" fill={glass} stroke="currentColor"/>
-          {gas.map(({ x,y,r },i) => <circle key={i} cx={x} cy={y} r={r} fill={i%3 ? (subject === '热力学' ? 'url(#'+id+'warm)' : teal) : blue}/>)}
+          {gas.map(({ x,y,r },i) => <circle key={i} cx={x} cy={y} r={r} fill={i%3 ? (warm ? 'url(#'+id+'warm)' : teal) : blue}/>)}
         </g>
       case '相对论':
         return <g transform="translate(160 68) rotate(-9)">
@@ -132,7 +131,7 @@ const CoursePlate = memo(function CoursePlate({ subject }: { subject: string }) 
   }
   return <svg className="course-plate" data-subject={subject} viewBox="0 0 320 180" fill="none" aria-hidden="true">
     <defs>
-      {subject === '热力学' && <radialGradient id={id+'warm'} fx=".23" fy=".19">
+      {warm && <radialGradient id={id+'warm'} fx=".23" fy=".19">
         <stop stopColor="#fff8d4"/><stop offset=".48" stopColor="#ff9933"/><stop offset="1" stopColor="#bf4012"/>
       </radialGradient>}
       <linearGradient id={id+'orbit'}>

@@ -75,7 +75,7 @@ function prepare(week,t) {
   const heading=l.pages[t.board.page-2][0]
   const report=t.pace.talk?calendar[week-1].report:null
   return `<section class="teacher-period" id="lesson-${week}-${t.number}">
-    <header><a href="#week-${week}">本周总览 ↑</a>热力学　/　第 ${week} 周　第 ${t.number} 节　/　${escape(l.title)}</header>
+    <header><a href="#week-${week}">本周总览 ↑</a>热学　/　第 ${week} 周　第 ${t.number} 节　/　${escape(l.title)}</header>
     <h2>${escape(t.focus)}</h2>
     <small>第 ${t.first}–${t.last} 页　·　讲解音轨 ${Math.floor(t.seconds/60)} 分 ${t.seconds%60} 秒　·　${escape(heading)}</small>
     ${tools(l,t.first,t.board,week,t.number)}
@@ -163,8 +163,8 @@ nav{align-content:start}
 </style>`
 const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; base-uri 'none'">
-<title>热力学 · 教师手册 | 物含妙理</title>${handbookStyles}${style}</head><body><main>
-<div class="cover"><header>物含妙理　/　备课用书　/　本地试讲稿</header><h1>热力学<br>教师手册</h1>
+<title>热学 · 教师手册 | 物含妙理</title>${handbookStyles}${style}</head><body><main>
+<div class="cover"><header>物含妙理　/　备课用书　/　本地试讲稿</header><h1>热学<br>教师手册</h1>
 <p>按 2024 年春季参考周历组织 15 次课、45 节课堂活动。每周先列预习与复测，再分别给出三节课的时间建议、板演过程和独立练习解答。第三章单列自学。</p>
 <aside><b>第一讲</b><p>把两支温度计放在两根棒的中点。读数都为 40 ℃，其中一根棒却在持续传热。先收学生的判断，再画边界，最后对照两根棒的温度剖面。</p></aside>
 <p>每节暂按 45 分钟安排，音轨时长单独标明。参考日历没有说明标称 60 学时中的其余学时如何分配。课时、学期日期与考核由任课教师确认。</p>

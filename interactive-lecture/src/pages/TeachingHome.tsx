@@ -86,7 +86,7 @@ export default function TeachingHome() {
           <h2 id="portal-courses">课程目录</h2>
           <nav className="teaching-hero-links" aria-label="选择课程">
             {teachingSeries.map(course => <a key={course.id} data-series={course.id} href={seriesHref(course.id)} aria-label={course.title}>
-              <CoursePlate subject={course.id === 'special' ? '光学' : course.title} />
+              <CoursePlate subject={course.id === 'special' ? '光学' : course.title} warm={course.id === 'thermodynamics'} />
               <span className="teaching-course-copy">
                 <small lang="en">{course.englishTitle}</small>
                 <strong>{course.title}<ArrowUpRight size={18} aria-hidden="true" /></strong>

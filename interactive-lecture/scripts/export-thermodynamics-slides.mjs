@@ -139,7 +139,7 @@ window.__WEBLEC_LABS__={items,units:${safe(units)},weeks:${safe(weeks)},open(id,
 `
 const html = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>热力学 · 离线放映</title>
+<link rel="icon" href="data:,"><title>热学 · 离线放映</title>
 <style>${css}
 .td-offline-lab{margin:0;padding:0;max-width:none;max-height:none;border:none;width:100%;height:100%;background:white}
 .td-offline-lab iframe{display:block;border:0;width:100%;height:100%}

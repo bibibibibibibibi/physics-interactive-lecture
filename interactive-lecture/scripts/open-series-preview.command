@@ -27,7 +27,7 @@ series_ready() {
   curl -fs --noproxy '*' --max-time 3 "$base/api/classroom/session" -o /dev/null
 }
 series_open() {
-  echo "热力学　$thermal"
+  echo "热学　$thermal"
   echo "专题　$special"
   echo '本机预览使用临时班级数据库。继续学习请使用相同的浏览器与地址。'
   if [[ "${INQUIRY_NO_OPEN:-0}" != 1 ]]; then

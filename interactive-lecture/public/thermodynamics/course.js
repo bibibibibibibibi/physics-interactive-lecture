@@ -181,8 +181,8 @@ function meeting(data,n){
   }
   const other=[...data.calendar.keys()].map(i=>i+1).filter(i=>data.calendar[i-1].periods.length)
   const pos=other.indexOf(n),prev=other[pos-1],next=other[pos+1]
-  document.title='第 '+n+' 周课堂讲义 · 热力学'
-  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热力学　/　参考周历　/　周三第 7–9 节</div>
+  document.title='第 '+n+' 周课堂讲义 · 热学'
+  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热学　/　参考周历　/　周三第 7–9 节</div>
     <h1>第 ${n} 周课堂讲义</h1><div>${escape(w.topic)}</div><p>${inline(w.task)}</p></header>
     <div class="actions handout-nav">${link('?mode=plan#week-'+n,'← 学习计划')}${w.periods.map(p=>link('#period-'+p.number,'第 '+p.number+' 节')).join('')}<button id="print-work">打印讲义</button><button id="export-work">导出笔记</button></div>
     <p class="info handout-note">每节按 45 分钟示例分配，可按课堂情况调整。讲解时长另列音轨实长。笔记只保存在本机浏览器，换设备前请导出。</p>
@@ -233,7 +233,7 @@ function meeting(data,n){
   })
   document.getElementById('print-work').onclick=printSheets
   document.getElementById('export-work').onclick=()=>{
-    const content=['热力学　第 '+n+' 周课堂笔记',w.task,...w.periods.flatMap((p,i)=>[
+    const content=['热学　第 '+n+' 周课堂笔记',w.task,...w.periods.flatMap((p,i)=>[
       '第 '+p.number+' 节　'+p.focus,p.activity,...(predictionFor(p)?['第 9 周猜想',predictionFor(p)]:[]),'板书推演　'+p.board.problem,'独立练习　'+p.question,fields[i].value||'（未填写）',notes[i]?.done?'已核对':'待核对'])].join('\n\n')
     download('thermodynamics-week-'+String(n).padStart(2,'0')+'.txt',content)
   }
@@ -298,7 +298,7 @@ function proofHandout(data) {
   })))
   const chapters=data.chapters.map((title,i)=>`<option value="${i+1}">${chapterName(i+1)}　${escape(title)}</option>`)
   const options=all.map(l=>`<option value="${l.u}">${escape(l.title)}　·　${l.derivations.length} 张</option>`)
-  document.title='热力学 · '+(unit?unit.title:name)+' · 推导讲义'
+  document.title='热学 · '+(unit?unit.title:name)+' · 推导讲义'
   main.classList.add('has-sheets','show-sheets')
   main.innerHTML=`<div class="actions">
       ${!chapter?link('?mode=plan','← 学习计划'):unit && chapter===3?link(studyLink(unit.u),'← 分组自学'):link('/?menu=thermodynamics&chapter='+chapter,'← '+name+'目录')}
@@ -400,9 +400,9 @@ function study({lessons},number) {
       </div>
     </section>`
   }
-  document.title='第三章 · '+group.title+' · 热力学'
+  document.title='第三章 · '+group.title+' · 热学'
   main.classList.add('has-sheets','transport-study')
-  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热力学　/　第三章分组自学　/　第 ${group.number} 组</div>
+  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热学　/　第三章分组自学　/　第 ${group.number} 组</div>
     <h1>${group.title}</h1><div>${group.goal}</div></header>
     <nav class="actions handout-nav" aria-label="自学分组">${transportGroups.map(g=>link('?mode=study&group='+g.number,g.number+'　'+g.title,g===group?'primary':'')).join('')}</nav>
     <div class="progress-row"><span id="study-total"></span><progress max="7" aria-label="第三章自学进度"></progress>${link('/?menu=thermodynamics&chapter=3','第三章目录') }${link('?mode=plan#elective','学习计划')}</div>
@@ -468,7 +468,7 @@ function plan({calendar,lessons}) {
   const total=progress.reduce((n,finished)=>n+finished,0)
   const next=calendar.findIndex((w,i)=>w.periods.length>progress[i])
   const todo=calendar[next]?.periods.find(p=>!read(periodKey(next+1,p.number))?.done)
-  document.title='学习计划 · 热力学'
+  document.title='学习计划 · 热学'
   const offline=document.documentElement.hasAttribute('data-thermal-slides')
     ? '<a href="./thermodynamics-slides.html" download="thermodynamics-slides.html" title="单文件，含全课幻灯片和 3D 实验，无需启动服务">下载离线放映</a>' : ''
   function row(l,week,review) {
@@ -489,7 +489,7 @@ function plan({calendar,lessons}) {
     if(!report||periods.some(p=>p.reportFirst)!==start)return ''
     return `<details class="preview-card"><summary>${start?'开场汇报':'小组汇报'}　${escape(report[0])}</summary><div class="pc-body">${escape(report[1])}<div class="actions">${link(reportTool.href,reportTool.label)}</div></div></details>`
   }
-  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热力学　/　按周上课</div><h1>学习计划</h1>
+  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热学　/　按周上课</div><h1>学习计划</h1>
     <div>2024 年春季参考周历　·　16 周，15 次课　·　日期仅供备课参考</div></header>
     <div class="progress-row"><span>已核对 ${total} / 45 节</span><progress max="45" value="${total}" aria-label="已核对的课节"></progress>
       ${todo?link(weekLink(next+1,todo.number),'第 '+(next+1)+' 周 · '+todo.focus+' →'):link(weekLink(1),'从第 1 周回顾')}</div>
@@ -660,7 +660,7 @@ function lesson({lessons,chapters,calendar},l) {
   const isGuide=!isQuiz && ['#guide','#lab-study'].includes(location.hash)
   main.classList.toggle('with-jump',!isQuiz&&!isGuide)
   const title=isQuiz?'随堂自测':isGuide?'导学':'课本内容'
-  document.title=l.title+' · '+title+' · 热力学'
+  document.title=l.title+' · '+title+' · 热学'
   const order=route?calendar.flatMap(w=>w.ids.map(id=>({id,slots:w.periods.filter(t=>t.id===id)}))
     .concat(w.periods.filter(t=>t.recap).map(t=>({id:t.recap.id,slots:[t.recap]})))):lessons.map(s=>({id:s.id,slots:[]}))
   function position(p){
@@ -683,7 +683,7 @@ function lesson({lessons,chapters,calendar},l) {
   const inRecap=p=>followUp&&p>=followUp.recap.first&&p<=followUp.recap.last
   const planAt=p=>'?mode=plan#'+(l.week?'week-'+(inRecap(p)?later:l.week):'elective')
   const start=route?(inRecap(page)?followUp.recap.first:periods.find(t=>t.first<=page&&page<=t.last)?.first??1):1
-  const head=`<header class="unit-banner"><div class="ub-kicker">热力学　/　第 ${l.c} 章　${escape(chapters[l.c-1])}　·　${l.week?'第 '+l.week+(later?'、'+later:'')+' 周':'按章自学'}</div>
+  const head=`<header class="unit-banner"><div class="ub-kicker">热学　/　第 ${l.c} 章　${escape(chapters[l.c-1])}　·　${l.week?'第 '+l.week+(later?'、'+later:'')+' 周':'按章自学'}</div>
     <h1>${escape(l.title)}</h1><div>${inline(l.goal)}</div></header>
     <nav class="unit-rail" aria-label="本节资料">${unitLinks(page).map(([href,name])=>link(href,name,name===title?'on':'')).join('')}</nav>`
   const stepList=(start,end)=>`<ol class="steps" start="${start}">${l.pages.slice(start-2,end-1).map(([h],i)=>'<li>'+link(reading(l.id,i+start)+route+'#page-'+(i+start),h)+'</li>').join('')}</ol>`
@@ -765,7 +765,7 @@ async function start(){
     const requested=Number(params.get('chapter'))
     const chapter=chapters.includes(requested)?requested:0
     const options=chapters.map(c=>'<option value="'+c+'">第 '+c+' 章　'+escape(data.chapters[c-1])+(c===3?'（自学）':'')+'</option>')
-    document.title='热力学 · '+(chapter?data.chapters[chapter-1]:'全学期')+(chapter===3?'自学讲义':'课堂讲义')
+    document.title='热学 · '+(chapter?data.chapters[chapter-1]:'全学期')+(chapter===3?'自学讲义':'课堂讲义')
     main.classList.add('has-sheets','show-sheets')
     main.innerHTML=`<div class="actions">${chapter?link('/?menu=thermodynamics&chapter='+chapter,'← 本章目录'):link('?mode=plan','← 学习计划')}
       <select id="sheet-chapter" aria-label="讲义范围"><option value="0">全学期</option>${options.join('')}</select>
@@ -800,8 +800,8 @@ async function start(){
     const source=data.calendar[week-1]
     const report=source?.reportTool?.id===l.id&&source.periods.some(q=>q.number===period&&q.pace.talk)
     const returnUrl=params.get('from')==='meeting' ? weekLink(report?week:l.week,period) : reading(l.id,p)+route+back
-    document.title=title+' · 热力学'
-    main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热力学　/　跨章实验</div><h1>${title}</h1></header>
+    document.title=title+' · 热学'
+    main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热学　/　跨章实验</div><h1>${title}</h1></header>
       <div class="actions">${link(returnUrl,params.get('from')==='meeting'?'← 返回课堂讲义':'← '+l.title)}${resume(l,p)}</div><div id="activity"></div>`
     const module=await import('./'+name+'.js')
     module.mount(document.getElementById('activity'))
@@ -819,5 +819,5 @@ async function start(){
 }
 start().catch(error=>{
   console.error(error)
-  main.innerHTML='<p>课程资料暂时无法读取，请刷新页面。</p><a href="/?menu=thermodynamics">返回热力学目录</a>'
+  main.innerHTML='<p>课程资料暂时无法读取，请刷新页面。</p><a href="/?menu=thermodynamics">返回热学目录</a>'
 })

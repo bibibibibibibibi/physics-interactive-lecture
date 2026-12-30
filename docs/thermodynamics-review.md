@@ -1,8 +1,8 @@
-# 热力学六章核对记录
+# 热学六章核对记录
 
 2026-12-27 · 本机版
 
-打开[课程目录](http://127.0.0.1:8788/?menu=thermodynamics)可按章学习。备课从[学习计划](http://127.0.0.1:8788/thermodynamics/index.html?mode=plan)进入，选周次和节次。课堂、分步放映和实验沿用大学物理的界面。在放映中打开实验，再选「返回放映」，可以继续当前页的推演。若本机站点未运行，先双击[热力学启动器](../interactive-lecture/scripts/open-thermodynamics.command)。
+打开[课程目录](http://127.0.0.1:8788/?menu=thermodynamics)可按章学习。备课从[学习计划](http://127.0.0.1:8788/thermodynamics/index.html?mode=plan)进入，选周次和节次。课堂、分步放映和实验沿用大学物理的界面。在放映中打开实验，再选「返回放映」，可以继续当前页的推演。若本机站点未运行，先双击[热学启动器](../interactive-lecture/scripts/open-thermodynamics.command)。
 
 ## 一、日历怎样落到课件
 
@@ -39,7 +39,7 @@
 
 | 所用记号 | 功的读数 | 内能变化 |
 | --- | ---: | --- |
-| 热力学 · 外界对气体做功 | −225 J | ΔU = Q + W = 400 + (−225) = 175 J |
+| 热学 · 外界对气体做功 | −225 J | ΔU = Q + W = 400 + (−225) = 175 J |
 | 大学物理 · 气体对外做功 | +225 J | ΔE = Q − W = 400 − 225 = 175 J |
 
 | 入口 | 控制条件与可核对的量 |
@@ -66,7 +66,7 @@ npm run check:thermodynamics
 
 - [原文件核对](../interactive-lecture/scripts/check-thermodynamics-sources.py)读取 DOCX 的日期、主题、报告顺序和节次，按 PPTX 的放映顺序检查各讲的原页范围。279 页包含 15 张原隐藏页。页码核对覆盖完整原稿索引，网站按课堂需要重组内容。
 - [公式与装置核对](../interactive-lecture/scripts/thermodynamics-coherence.test.mjs)检查推导、课本与讲义的对应关系，对 68 项操作的默认值、预设、离散选项与边界共检查 2098 组输入。另用角积分、速率积分、自由程单位换算、热量积分、熵收支、毛细平衡和麦克斯韦等面积条件复算代表结果。
-- [浏览器核对](../interactive-lecture/scripts/quality-check-thermodynamics.mjs)检查教学日历、课堂停顿、逐步放映、实验往返、记录、自测、无 WebGL 读图和离线放映。另在 1366、390、320 像素宽度检查课程入口、课本与讲义。逐页查投影布局，检验 39 讲的 5166 处讲解时间标记。实验操作在桌面与窄屏浏览器中覆盖 282 个预设。交替打开大学物理第十三章和热力学第一、四章，检查菜单、课堂、放映和实验台的主要控件样式与分课进度。
+- [浏览器核对](../interactive-lecture/scripts/quality-check-thermodynamics.mjs)检查教学日历、课堂停顿、逐步放映、实验往返、记录、自测、无 WebGL 读图和离线放映。另在 1366、390、320 像素宽度检查课程入口、课本与讲义。逐页查投影布局，检验 39 讲的 5166 处讲解时间标记。实验操作在桌面与窄屏浏览器中覆盖 282 个预设。交替打开大学物理第十三章和热学第一、四章，检查菜单、课堂、放映和实验台的主要控件样式与分课进度。
 - 本次通过软件检查、公式复算和浏览器试用。尚未做真实教室投影、实体手机试用、教师逐句听审或独立同行逐式审阅。合成音轨时长约 13 小时 5 分钟，课堂时间另含板演、实验、汇报和练习。
 
 备课可使用[教师手册](../outputs/thermodynamics-teaching-handbook.pdf)、[课堂记录 45 页](../outputs/thermodynamics-worksheets.pdf)、[第三章自学记录 7 页](../outputs/thermodynamics-chapter-03-worksheets.pdf)和[推导讲义 207 页](../outputs/thermodynamics-derivations.pdf)。[全课 PDF](../outputs/thermodynamics-slides.pdf)中的实验页保留静态画面。[离线放映 HTML](../outputs/thermodynamics-slides.html)支持逐步放映和交互实验，不含音轨。完整有声课堂使用本机站点，也可单独打开[第 6 周有声演示](../outputs/thermodynamics-week06.html)。

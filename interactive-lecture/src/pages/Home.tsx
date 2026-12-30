@@ -21,7 +21,7 @@ import { bookmarkLecturePage, lectureHref, readLecturePosition, saveLecturePosit
 import textbookMap from '@/lib/textbook-map.json'
 import CourseMenu from '@/pages/CourseMenu'
 import TeachingHome from '@/pages/TeachingHome'
-import { hasStudyMenu, menuNav, seriesHref, teachingSeries, thermodynamicsCourses, thermodynamicsLesson, thermalLabUrl, thermalPeriod, directThermalLab, weeklyNeighbors, weeklyStart, type CourseEntry } from '@/lib/teaching-series'
+import { hasStudyMenu, menuNav, seriesHref, teachingSeries, thermalCourseTitle, thermodynamicsCourses, thermodynamicsLesson, thermalLabUrl, thermalPeriod, directThermalLab, weeklyNeighbors, weeklyStart, type CourseEntry } from '@/lib/teaching-series'
 import PageChrome, { type LessonTone } from '@/components/PageChrome'
 import '@/chrome.css'
 
@@ -111,7 +111,7 @@ const lessonTones: Record<string, LessonTone> = {
   'courses_analytical.json': 'mathematics', 'courses_special.json': 'special',
 }
 
-const chapterFallback = { physics: '大学物理', thermodynamics: '热力学', analysis: '分析力学', special: '教学节段专题' }
+const chapterFallback = { physics: '大学物理', thermodynamics: thermalCourseTitle, analysis: '分析力学', special: '教学节段专题' }
 
 /** Main-course navigation follows the chapter sequence and never mixes separate series. */
 function weekly() {

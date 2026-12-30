@@ -1,6 +1,6 @@
-# 热力学 39 讲的备课与复测
+# 热学 39 讲的备课与复测
 
-2026-12-29　本机候选版。可从[热力学目录](http://127.0.0.1:8793/?menu=thermodynamics)或[按周学习计划](http://127.0.0.1:8793/thermodynamics/index.html?mode=plan)选课。启动与整体验收见[系列升级记录](series-upgrade.md)。文中有供教师核对的数值，课堂请只共享放映窗口。
+2026-12-29　本机候选版。可从[热学目录](http://127.0.0.1:8793/?menu=thermodynamics)或[按周学习计划](http://127.0.0.1:8793/thermodynamics/index.html?mode=plan)选课。启动与整体验收见[系列升级记录](series-upgrade.md)。文中有供教师核对的数值，课堂请只共享放映窗口。
 
 ## 先试一段降温时仍吸热的过程
 

@@ -121,7 +121,7 @@ export function notebook({calendar,lessons},main,{inline,escape,link,reading,wee
     return text.trim()?[{week:i+1,...p,text}]:[]
   }))
   const done=lessons.filter(l=>readPractice(l.id).complete).length
-  document.title='我的复习本 · 热力学'
+  document.title='我的复习本 · 热学'
   const remedial=({l,i,q,opts,key,why,value,note,missed},index)=>{
     const r=l.review[i]
     return `<section class="panel retry-question" data-entry="${index}">
@@ -134,7 +134,7 @@ export function notebook({calendar,lessons},main,{inline,escape,link,reading,wee
       <label>我的订正<textarea rows="2" placeholder="写下漏掉的条件、符号或单位。">${escape(note)}</textarea></label>
       <small class="write-status" role="status"></small></section>`
   }
-  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热力学　/　自主学习</div>
+  main.innerHTML=`<header class="unit-banner"><div class="ub-kicker">热学　/　自主学习</div>
     <h1>我的复习本</h1><div>完成自测 ${done} / ${lessons.length} 讲　·　<span id="remaining">待复习 ${remaining.length} 题</span>　·　课堂笔记 ${notes.length} 节</div></header>
     <div class="actions">${link('?mode=plan','← 学习计划')}${link('#notes','课堂笔记')}<button id="save-book">导出复习本</button></div>
     <p class="info">仅记录本机的独立自测与课堂笔记。复测答对后从待复习中移出，保留文字订正和原自测分数。</p>
@@ -164,7 +164,7 @@ export function notebook({calendar,lessons},main,{inline,escape,link,reading,wee
     })
   })
   main.querySelector('#save-book').onclick=()=>{
-    const lines=['热力学　我的复习本','已完成自测 '+done+' / '+lessons.length+' 讲','课堂笔记',
+    const lines=['热学　我的复习本','已完成自测 '+done+' / '+lessons.length+' 讲','课堂笔记',
       ...notes.flatMap(p=>['第 '+p.week+' 周　第 '+p.number+' 节　'+p.focus,p.activity,p.board.problem,p.question,p.text]),
       '独立自测订正',...order.flatMap(v=>[v.l.title+'　'+(v.missed?'待复习':'已订正'),v.q,'解题依据　'+v.why,'我的订正　'+v.note])]
     download('thermodynamics-notes.txt',lines.join('\n\n'))

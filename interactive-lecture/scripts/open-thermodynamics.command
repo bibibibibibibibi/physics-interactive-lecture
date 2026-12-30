@@ -23,7 +23,7 @@ thermodynamics_ready() {
     curl -fs --noproxy '*' --max-time 3 "$base/api/classroom/session" -o /dev/null
 }
 thermodynamics_open() {
-  echo "热力学课程已就绪　$course_url"
+  echo "热学课程已就绪　$course_url"
   if [[ "${THERMODYNAMICS_NO_OPEN:-0}" != 1 ]]; then
     open "$course_url" || echo '请用常用浏览器打开上面的地址。'
   fi
@@ -36,7 +36,7 @@ if ! command -v node >/dev/null; then
   echo '请先安装 Node.js 24 或更新的兼容版本。'
   exit 1
 fi
-echo '启动热力学本机课堂。请保留这个终端窗口，按 Control+C 停止。'
+echo '启动热学本机课堂。请保留这个终端窗口，按 Control+C 停止。'
 echo '学习笔记、进度和自测保存在当前浏览器。此预览使用临时班级数据库。'
 node server/main.mjs &
 server_pid=$!

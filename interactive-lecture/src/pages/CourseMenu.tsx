@@ -237,7 +237,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
       <main>
         {mainMenu ? <section className="atlas-catalog" id="catalog" ref={catalogRef} aria-labelledby="atlas-title" tabIndex={-1}>
           <div className="atlas-physics-heading">
-            <CoursePlate key={selectedSubject} subject={groups[selectedSubject]?.name} />
+            <CoursePlate key={selectedSubject} subject={groups[selectedSubject]?.name} warm={series.id === 'thermodynamics'} />
             <div className="atlas-wrap atlas-study-title">
               <div className="catalog-label" lang="en">{series.englishTitle}</div>
               <h1 id="atlas-title">{title}</h1>

@@ -82,13 +82,15 @@ node scripts/verify-lecture-quiz.mjs
 
 ### 教学站和课程系列
 
-`/` 是「物含妙理」总主页。大学物理、分析力学和热力学各有独立目录，教学节段专题作为选讲入口。原有 `/?course=…` 课节链接和 `/#catalog` 书签仍可使用。
+`/` 是「物含妙理」总主页。大学物理、分析力学和热学各有独立目录，教学节段专题作为选讲入口。原有 `/?course=…` 课节链接和 `/#catalog` 书签仍可使用。
 
-### 热力学本机课堂
+<a id="热力学本机课堂"></a>
+
+### 热学本机课堂
 
 双击 Mac 启动器 [open-thermodynamics.command](scripts/open-thermodynamics.command)，从[第一章目录](http://127.0.0.1:8788/?menu=thermodynamics&chapter=1)开始。保留终端窗口，按 Control+C 可停止服务。教学站仅监听本机。进度、自测与复习本保存在当前浏览器，换设备前可导出笔记。这个入口使用临时班级数据库，不会启用新班级、正式作业、成绩或截止日期。
 
-热力学沿用大学物理的课程菜单、交互课堂、授课幻灯片、实验台、公式速查与知识图谱。六章共 39 讲、1078 页，有 207 项逐步推导、847 个计算或论证步骤，39 套 3D 装置可按课件切换到 68 项操作。见[全课核对记录](../docs/thermodynamics-review.md)。普通话合成讲解约 13 小时 5 分钟。第一章 6 讲、127 页，讲解约 87 分钟。第二章 7 讲、177 页，讲解约 127 分钟。第三章 7 讲、193 页，讲解约 148 分钟。第四章 8 讲、230 页，讲解约 165 分钟。第五章 6 讲、179 页，讲解约 124 分钟。第六章 5 讲、172 页，讲解约 133 分钟。音轨时长只计算讲解部分，另有板演、实验、讨论和独立练习。课件仍需教师听审和教学核准。
+热学沿用大学物理的课程菜单、交互课堂、授课幻灯片、实验台、公式速查与知识图谱。六章共 39 讲、1078 页，有 207 项逐步推导、847 个计算或论证步骤，39 套 3D 装置可按课件切换到 68 项操作。见[全课核对记录](../docs/thermodynamics-review.md)。普通话合成讲解约 13 小时 5 分钟。第一章 6 讲、127 页，讲解约 87 分钟。第二章 7 讲、177 页，讲解约 127 分钟。第三章 7 讲、193 页，讲解约 148 分钟。第四章 8 讲、230 页，讲解约 165 分钟。第五章 6 讲、179 页，讲解约 124 分钟。第六章 5 讲、172 页，讲解约 133 分钟。音轨时长只计算讲解部分，另有板演、实验、讨论和独立练习。课件仍需教师听审和教学核准。
 
 - **上第一节课**　从[第 1 周课堂讲义](http://127.0.0.1:8788/thermodynamics/index.html?mode=meeting&week=1&route=week)进入。第 7 节讲测量与模型（1–8 页），第 8 节讲边界、平均和约束（9–21 页），第 9 节讲稳态与平衡（22–33 页）。按周播放会在分节处停下，按章学习可连续播放。
 - **演示推导**　打开[首讲](http://127.0.0.1:8788/?course=td-c01-s01&derive=1)或[教师放映](http://127.0.0.1:8788/slides.html?course=td-c01-s01&page=1)。按方向键逐步推演，Page Up 或 Page Down 翻页，F 切换全屏。每讲一次自动预测，其他题目由师生按需展开。点讲稿或公式可在「本课答疑」查本讲内容，沿返回链接核对推导。
@@ -197,9 +199,11 @@ node scripts/verify-lecture-quiz.mjs
 - [全课课件 PDF](../outputs/thermodynamics-slides.pdf)按章、讲、推导和实验设置书签，实验页保留静态画面。[全课推导讲义 PDF](../outputs/thermodynamics-derivations.pdf)共 207 页，每页一项推导。[第 6 周有声单讲](../outputs/thermodynamics-week06.html)可以离线单独演示直线膨胀。
 - [学生讲义 PDF](../outputs/thermodynamics-worksheets.pdf)每节一张 A4，共 45 页。按周进入可打印带个人笔记的版本。[教师手册 HTML](../outputs/thermodynamics-teaching-handbook.html)和[教师手册 PDF](../outputs/thermodynamics-teaching-handbook.pdf)含板书步骤、讨论提示和参考答案，仅供备课，留在网站目录外。HTML 手册的课堂链接使用本机 8788 端口。
 
-### 热力学本地制作
+<a id="热力学本地制作"></a>
 
-按[热力学课程建设方案](../docs/thermodynamics-course-plan.md)、[网页课件制作流程](../README.md#做一门新课的完整流程)、[3D 实验制作交接](../docs/3d-experiment-production.md)与[课程质量工程](../docs/课程质量工程.md)制作。原课件、日历、教材扫描件不随网站分发。现有网页与音轨可直接构建。以下命令在 `interactive-lecture/` 执行。
+### 热学本地制作
+
+按[热学课程建设方案](../docs/thermodynamics-course-plan.md)、[网页课件制作流程](../README.md#做一门新课的完整流程)、[3D 实验制作交接](../docs/3d-experiment-production.md)与[课程质量工程](../docs/课程质量工程.md)制作。原课件、日历、教材扫描件不随网站分发。现有网页与音轨可直接构建。以下命令在 `interactive-lecture/` 执行。
 
 1. 修改 [六章源稿](../lecture_factory/courses_web/td-course/) 中的讲稿、推导、选择题和读图函数。源课件范围与周序由 `scripts/thermodynamics-source.mjs` 校验。插图入口为 `scripts/thermodynamics-figures.mjs`。第三至六章分别使用 `scripts/thermodynamics-transport-figures.mjs`、`scripts/thermodynamics-first-law-figures.mjs`、`scripts/thermodynamics-second-law-figures.mjs` 和 `scripts/thermodynamics-phase-figures.mjs`。第 6 周综合课的板图由 `public/thermodynamics/td-c04-s06/graphs.js` 生成。可展开的推导步骤见源稿中的 `derivations.mjs`。第三章分组与实验任务见 `public/thermodynamics/transport-study.js`。源稿每页的第五项可选，用于在固定高度的结论栏显示简短表述，完整结论仍用于课本与语音。
 2. 改动讲稿后，在安装了 Yue (Premium) 的 macOS 和带 imageio_ffmpeg 的 Python 环境执行 `../.venv/bin/python scripts/narrate-thermodynamics.py`。可在末尾加章节号，只生成所选章。逐句录音和计时缓存位于 `../work/thermodynamics-preview/`。

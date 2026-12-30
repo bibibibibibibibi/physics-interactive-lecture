@@ -44,6 +44,7 @@ export interface TeachingSeries {
 }
 
 // 独立课使用自己的讲义、实验和练习，不按课节编号关联大学物理的教材或作业。
+export const thermalCourseTitle = '热学'
 const sampleId = 'td-c04-s06'
 const sampleUrl = `/thermodynamics/${sampleId}/index.html`
 export const thermodynamicsSample = {
@@ -187,8 +188,8 @@ export const teachingSeries: TeachingSeries[] = [
     groups: [{ name: '拉格朗日力学', src: '/weblec/courses_analytical.json' }],
   },
   {
-    id: 'thermodynamics', title: '热力学',
-    englishTitle: 'Thermodynamics', tagline: '从分子运动到热力学与相变',
+    id: 'thermodynamics', title: thermalCourseTitle,
+    englishTitle: 'Thermal Physics', tagline: '从分子运动到熵与相变',
     description: '从气体压强的微观起源出发，研究热、功与熵，理解物态变化。可按章自学，也可跟随教学周历。',
     studyLink: { href: studyPath + 'plan', prefix: '学习', label: '计划' },
     resources: [
@@ -197,7 +198,7 @@ export const teachingSeries: TeachingSeries[] = [
       { href: '/learn/knowledge-map.html?menu=thermodynamics', label: '知识图谱' },
       { href: studyPath + 'notebook', label: '我的复习本' },
     ],
-    groups: [{ name: '热力学', chapters: thermalChapters }],
+    groups: [{ name: thermalCourseTitle, chapters: thermalChapters }],
   },
   {
     id: 'special', title: '教学节段专题', description: '跨篇选讲。每讲围绕一个独立主题，可作为课堂补充。',

@@ -8,21 +8,21 @@ export const reading = (id,page=1) =>
 async function catalogue(map) {
   const title = map ? '知识图谱' : '公式速查'
   document.body.classList.add('thermodynamics')
-  document.title = title+' · 热力学'
-  document.querySelector('h1').textContent = '热力学'+title
+  document.title = title+' · 热学'
+  document.querySelector('h1').textContent = '热学'+title
   document.querySelector('.nav-meta').textContent = '配套教材　《热学》第四版'
   const links = document.querySelectorAll('.site-nav .nav-link')
   links[0].href='/?menu=thermodynamics#catalog'
   links[1].href=(map?'formulas':'knowledge-map')+'.html?menu=thermodynamics'
   if(map) {
-    document.querySelector('.footer-brand').textContent='热力学学习平台'
+    document.querySelector('.footer-brand').textContent='热学 · 物含妙理'
     document.querySelector('.footer-brand + span').textContent='《热学》第四版'
   } else {
     document.querySelector('#fx-q').placeholder='搜索公式、推导或课节，例如 熵变、pV'
     document.querySelector('.fx-head .sub').textContent='按章查找公式，点击条目回到课本中的推导。'
   }
   const result = await fetch('/thermodynamics/course.json')
-  if(!result.ok) throw Error('热力学目录加载失败')
+  if(!result.ok) throw Error('热学目录加载失败')
   return (await result.json()).lessons
 }
 
