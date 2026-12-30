@@ -242,7 +242,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
               <div className="catalog-label" lang="en">{series.englishTitle}</div>
               <h1 id="atlas-title">{title}</h1>
               <p>{multipleSubjects && <>{groups.length} 个学科<i /></>}{groups.reduce((n, s) => n + (s.chapters?.length ?? 1), 0)} 章
-                {totalLessons != null && <><i />{!multipleSubjects && (series.id === 'thermodynamics' ? '本地预览 · ' : '已开放 ')}{totalLessons} 节课</>}</p>
+                {totalLessons != null && <><i />{!multipleSubjects && (series.id === 'thermodynamics' ? '课程预览 · ' : '已开放 ')}{totalLessons} 节课</>}</p>
               {recentLesson && recentPage && <a className="atlas-last-lesson" href={lectureHref(recentLesson.id, true)}>
                 <span>继续学习</span>
                 <strong>{recentLesson.title}</strong>
@@ -308,7 +308,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
             <div className="atlas-intro-copy">
               <div className="catalog-label" lang="en">{series.englishTitle}</div>
               <h1 id="atlas-title">{title}</h1>
-              <p>{description}</p>
+              <p>{series.id === 'special' && import.meta.env.MODE === 'inquiry' && '课程预览 · '}{description}</p>
               {!groups.length && <a href="/#courses">← 返回课程首页</a>}
             </div>
             {specialMenu && <AqiangHero />}

@@ -33,7 +33,13 @@
 
 ## 在线 Demo 发布
 
-### 2026-12-30 公开课网站
+### 2026-12-30 热力学与教学节段专题预览
+
+从[热力学目录](http://8.134.180.157:8080/?menu=thermodynamics&chapter=1)选择六章中的任一讲，或按[教学周历](http://8.134.180.157:8080/thermodynamics/index.html?mode=plan)学习。[教学节段专题](http://8.134.180.157:8080/?menu=special)沿用原有 8 个课节编号。两套预览均提供学生交互课堂与教师手动放映，仍待教师试讲和学生试用。
+
+仓库保留常规构建和预览构建两条路径。普通 `npm run build` 不切换专题版本。预览另用 `node scripts/preview-series.mjs --build`，需要本机 `work/special-series/` 中 sp2 至 sp6 对应版本的录音和时间表。校验值见 [prepare_inquiry_audio.py](../interactive-lecture/scripts/prepare_inquiry_audio.py)。原始教材、课件、班级数据库及录音工作目录不随源码分发。
+
+### 2026-12-30 大学物理发布记录（预览上线前）
 
 [物含妙理](http://8.134.180.157:8080/) 已上线[大学物理 128 讲](http://8.134.180.157:8080/?menu=physics)、原有 8 讲专题与 1 讲分析力学。以 `0755d946` 为源码基线，叠加本机已安装的录音、字幕和板书修订。具体课节见[逐讲清单](lecture-narration-task.md)。热力学与专题探究预览留在本机。公开版提供静态自学和教师放映，班级账号、作业和数据库仍由本机课堂服务管理。
 
