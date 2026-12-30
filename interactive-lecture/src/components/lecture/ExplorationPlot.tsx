@@ -39,12 +39,25 @@ function sample(d: Exploration) {
 }
 
 /** Keep the scale fixed while a student compares two measurements. */
-export function ExplorationPlot({ data: d }: { data: Exploration }) {
+export function ExplorationPlot({ data: d, onRead, measurement = label }: {
+  data: Exploration
+  onRead?: (x: number, mark?: number) => void
+  measurement?: (v: number) => string
+}) {
   const plot = useMemo(() => sample(d), [d])
   const [index, setIndex] = useState(() => Math.round((d.start - d.min) / d.step))
   const [mark, setMark] = useState<number>()
   const [explain, setExplain] = useState(false)
   const x = (i: number) => Number((d.min + i * d.step).toPrecision(12))
+  function update(i: number) {
+    setIndex(i)
+    onRead?.(x(i), mark === undefined ? undefined : x(mark))
+  }
+  function record() {
+    const next = mark === undefined ? index : undefined
+    setMark(next)
+    onRead?.(x(index), next === undefined ? undefined : x(next))
+  }
   const position = (i: number) => left + (width * i) / plot.n
   const values = (i: number) => [d.fn(x(i)), ...(d.compare ? [d.compare(x(i))] : [])]
   const current = values(index)
@@ -53,11 +66,11 @@ export function ExplorationPlot({ data: d }: { data: Exploration }) {
     label(x(i), 6) +
     ' → ' +
     values(i)
-      .map((v) => label(v))
+      .map((v) => measurement(v))
       .join(' / ')
   const move = (e: PointerEvent<SVGRectElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
-    setIndex(Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * plot.n))
+    update(Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * plot.n))
   }
   return (
     <div
@@ -160,7 +173,7 @@ export function ExplorationPlot({ data: d }: { data: Exploration }) {
           <div className="explore-value" aria-live="polite">
             {current.map((v, i) => (
               <span key={i} style={{ color: colors[i] }}>
-                {d.legend?.[i] ?? d.y} <b>{label(v)}</b>
+                {d.legend?.[i] ?? d.y} <b>{measurement(v)}</b>
               </span>
             ))}
           </div>
@@ -173,12 +186,12 @@ export function ExplorationPlot({ data: d }: { data: Exploration }) {
               type="range"
               step="1"
               value={index}
-              onChange={(e) => setIndex(e.currentTarget.valueAsNumber)}
+              onChange={(e) => update(e.currentTarget.valueAsNumber)}
             />
             <output>{label(x(index), 6)}</output>
           </div>
           <div className="explore-tools">
-            <button type="button" onClick={() => setMark(mark === undefined ? index : undefined)}>
+            <button type="button" onClick={record}>
               {mark === undefined ? '记录读数' : '清除记录'}
             </button>
             <span>{mark === undefined ? '拖动曲线上的点' : readout(mark)}</span>

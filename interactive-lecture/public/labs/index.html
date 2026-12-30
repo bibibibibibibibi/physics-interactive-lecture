@@ -72,18 +72,31 @@
   </ul>
 </main>
 <script type="module">
-  import { experimentUrl, labExperiments } from './lab-experiments.js';
+  import { courseExperiments, experimentUrl, labExperiments } from './lab-experiments.js';
 
   const filters = document.getElementById('lab-filters');
   const status = document.getElementById('lab-status');
   const buttons = [...filters.querySelectorAll('button')];
   const list = document.getElementById('lab-list');
-  for (const experiment of labExperiments) {
+  const menu = new URLSearchParams(location.search).get('menu');
+  const requested = new URLSearchParams(location.search).get('chapter');
+  const chapter = menu === 'thermodynamics' && ['1','2','3','4','5','6'].includes(requested) ? requested : '';
+  const suffix = chapter ? '&chapter='+chapter : '';
+  const course = courseExperiments.filter(experiment => experiment.menu === menu && (!chapter || experiment.section.startsWith(chapter+'.')));
+  if (course.length) {
+    list.replaceChildren();
+    const back = document.querySelector('.lab-return-link');
+    back.href = '/?menu=' + encodeURIComponent(menu) + suffix;
+    back.textContent = '热力学课程目录';
+    document.title = '交互实验 · 热力学';
+    document.querySelector('.lab-directory-heading p').textContent = '在实验台上调节参数，记录读数和画面，回到导学比较两次观察。';
+  }
+  for (const experiment of course.length ? course : labExperiments) {
     const item = document.createElement('li');
     item.dataset.subject = experiment.subject;
     const card = document.createElement('a');
     card.className = 'lab-card';
-    card.href = experimentUrl(experiment.id);
+    card.href = experimentUrl(experiment.id) + (course.length ? '&from=catalog' + suffix : '');
     const preview = new Image(640, 266);
     preview.alt = '';
     preview.loading = 'lazy';
@@ -92,7 +105,7 @@
     copy.className = 'lab-card-copy';
     const subject = document.createElement('span');
     subject.className = 'lab-subject';
-    const label = buttons.find(button => button.dataset.subject === experiment.subject).textContent;
+    const label = course.length ? '热力学' : buttons.find(button => button.dataset.subject === experiment.subject).textContent;
     subject.textContent = label + ' · §' + experiment.section;
     const title = document.createElement('h2');
     title.textContent = experiment.title;
@@ -111,8 +124,21 @@
   }
   const url = new URL(location.href);
   const initial = url.searchParams.get('subject');
-  if (buttons.some(button => button.dataset.subject === initial)) selectSubject(initial);
-  filters.hidden = false;
+  if (course.length) {
+    filters.remove();
+    const names = {'1':'第一章','2':'第二章','3':'第三章','4':'第四章','5':'第五章','6':'第六章'};
+    status.textContent = (chapter ? names[chapter]+' · ' : '已显示 ') + course.length + ' 个实验　';
+    for(const target of ['', '1', '2', '3', '4', '5']){
+      if(target===chapter)continue;
+      const switcher=document.createElement('a');
+      switcher.textContent=target?'只看'+names[target]:'全部实验 →';
+      switcher.href='?menu=thermodynamics'+(target?'&chapter='+target:'');
+      status.append(switcher,'　');
+    }
+  } else {
+    if (buttons.some(button => button.dataset.subject === initial)) selectSubject(initial);
+    filters.hidden = false;
+  }
   for (const button of buttons) button.addEventListener('click', () => {
     const { subject } = button.dataset;
     if (subject) url.searchParams.set('subject', subject);

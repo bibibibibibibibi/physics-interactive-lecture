@@ -538,6 +538,10 @@
 @media (max-width: 520px) {
   .kg-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4px; }
   .kg-filter { justify-self: start; }
+  /* The final three thermodynamics chapter names need the whole second row. */
+  .thermodynamics .kg-filters { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .thermodynamics .kg-filter { grid-column: span 3; }
+  .thermodynamics .kg-filter:nth-child(n+5) { grid-column: span 4; }
 }
 @media (max-width: 450px) {
   .knowledge-map-page .site-nav { padding-inline: 11px; gap: 12px; }
@@ -547,4 +551,5 @@
 }
 @media (max-width: 360px) {
   .knowledge-map-page .site-nav { gap: 9px; }
+  .thermodynamics .kg-filter { gap: 4px; }
 }

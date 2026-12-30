@@ -91,6 +91,12 @@ try {
   page = await context.newPage()
   page.on('pageerror', error => errors.push(String(error)))
   page.on('response', response => {
+    // The standalone launchers only serve files. The account menu probes
+    // for a classroom backend and accepts 404 as a signed-out visitor.
+    if (response.status() === 404 && response.url() === base + '/api/classroom/session') {
+      evidence.static_session_probes = (evidence.static_session_probes ?? 0) + 1
+      return
+    }
     if (response.url().startsWith(base + '/') && response.status() >= 400 && !response.url().includes('/api/ask')) {
       if (expectedFailures.delete(response.url())) evidence.expected_data_failures.push({ status: response.status(), url: response.url() })
       else errors.push(`${response.status()} ${response.url()}`)
@@ -139,7 +145,9 @@ try {
     let reportRequest
     const held = new Promise(resolve => { releaseData = resolve })
     const requested = new Promise(resolve => { reportRequest = resolve })
-    const pattern = `**/weblec/${course}/weblec.json?*`
+    const recording = course === 'shm' ? 'shm/live' : course
+    const transport = page.locator(course === 'shm' ? '.transport-play' : 'button[title="播放/暂停（空格）"]')
+    const pattern = `**/weblec/${recording}/weblec.json?*`
     await page.route(pattern, async route => {
       reportRequest()
       await held
@@ -149,21 +157,24 @@ try {
     let timer
     try {
       await Promise.race([requested, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`No course request for ${course}`)), 20000) })])
-      await page.getByRole('heading', { name: '正在加载课件…', exact: true }).waitFor()
+      await page.getByRole('status').filter({hasText: '正在加载课件…'}).waitFor()
       assert.equal(await page.locator('audio').count(), 0, 'Audio must not mount before its version is bound')
-      assert.equal(await page.locator('button[title="播放/暂停（空格）"]').count(), 0, 'Playback must not be offered before course data')
+      assert.equal(await transport.count(), 0, 'Playback must not be offered before course data')
       evidence.delayed_data_cases.push({ course, held_state: await mediaSnapshot() })
     } finally { clearTimeout(timer); releaseData() }
-    await page.locator('button[title="播放/暂停（空格）"]').waitFor({ state: 'visible' })
-    await page.locator('button[title="播放/暂停（空格）"]').click()
+    await transport.click()
     await page.waitForFunction(() => { const a = document.querySelector('audio'); return a && !a.paused && a.currentTime > 4 })
     const state = await mediaSnapshot()
-    const data = JSON.parse(await readFile(path.join(dist, 'weblec', course, 'weblec.json'), 'utf8'))
-    assert.ok(state.media[0].currentSrc.endsWith(`audio.mp3?v=${data.build_ts}`))
+    const data = JSON.parse(await readFile(path.join(dist, 'weblec', recording, 'weblec.json'), 'utf8'))
+    assert.ok(state.media[0].currentSrc.endsWith(`/weblec/${recording}/audio.mp3?v=${data.build_ts}`))
+    if (course === 'shm') {
+      assert.equal(await page.locator('.hs-studio').count(), 1)
+      assert.ok(Math.abs(state.media[0].duration - data.duration) < .1)
+    }
     assert.equal(state.media[0].error, null)
     assert.ok(!state.trace.some(item => ['src-change', 'unhandledrejection', 'error'].includes(item.event)), 'First playback must keep one bound source')
     evidence.delayed_data_cases.at(-1).single_click_playback = state
-    await page.locator('button[title="播放/暂停（空格）"]').click()
+    await transport.click()
     await page.unroute(pattern)
   }
   evidence.operations.push('Special and ordinary classrooms hold delayed JSON without audio, then sustain a single-click playback with one versioned source')
@@ -174,7 +185,7 @@ try {
       return route.fulfill({ status: failure === 'http-503' ? 503 : 200, contentType: 'application/json', body: '{invalid-json' })
     })
     await page.goto(`${base}/?course=sp1`)
-    await page.getByRole('heading', { name: '课件读取失败', exact: true }).waitFor()
+    await page.getByRole('status').filter({hasText: '课件读取失败'}).waitFor()
     assert.equal(await page.locator('audio').count(), 0)
     assert.equal(expectedFailures.size, 0)
     await page.unroute(pattern)
@@ -201,8 +212,8 @@ try {
   assert.equal(await page.locator('audio').evaluate(a => a.paused), true)
   assert.ok(Math.abs(await page.locator('audio').evaluate(a => a.currentTime) - lockedTime) < 0.1)
   await page.getByRole('button').filter({ hasText: quiz.options[quiz.answer] }).click()
-  await page.getByText('回答正确！', { exact: true }).waitFor()
-  await page.getByRole('button', { name: '继续播放 ▶', exact: true }).click()
+  await page.locator('.quiz-card [role="status"]').filter({ hasText: '回答正确 · ' + String.fromCharCode(65 + quiz.answer) }).waitFor()
+  await page.getByRole('button', { name: '继续课堂', exact: true }).click()
   await page.waitForFunction(time => { const a = document.querySelector('audio'); return a && !a.paused && a.currentTime > time + 1 }, lockedTime)
   await page.locator('button[title="播放/暂停（空格）"]').click()
   evidence.quiz_after_loading = await mediaSnapshot()

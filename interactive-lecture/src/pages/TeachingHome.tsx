@@ -5,7 +5,7 @@ import { useCourseAccount } from '@/lib/course-account'
 import CoursePlate from '@/components/CoursePlate'
 import WaveField from '@/components/WaveField'
 import { lectureHref, readRecentLecture } from '@/lib/lecture-progress'
-import { seriesHref, teachingSeries } from '@/lib/teaching-series'
+import { seriesHref, teachingSeries, thermodynamicsLesson } from '@/lib/teaching-series'
 import { CHAPTER_FILES } from '@/lib/course'
 import textbookMap from '@/lib/textbook-map.json'
 import './teaching-home.css'
@@ -40,7 +40,7 @@ function useRecentLesson() {
     return () => controller.abort()
   },[id])
 
-  return recent && { ...recent, title: lesson?.id === id ? lesson?.title : undefined }
+  return recent && { ...recent, title: thermodynamicsLesson(id)?.title ?? (lesson?.id === id ? lesson?.title : undefined) }
 }
 
 export default function TeachingHome() {
@@ -85,12 +85,12 @@ export default function TeachingHome() {
         <section className="course-shelf" id="courses" aria-labelledby="portal-courses">
           <h2 id="portal-courses">课程目录</h2>
           <nav className="teaching-hero-links" aria-label="选择课程">
-            {teachingSeries.map(course => <a key={course.id} href={seriesHref(course.id)} aria-label={course.title}>
+            {teachingSeries.map(course => <a key={course.id} data-series={course.id} href={seriesHref(course.id)} aria-label={course.title}>
               <CoursePlate subject={course.id === 'special' ? '光学' : course.title} />
               <span className="teaching-course-copy">
-                <small lang="en">{course.id === 'physics' ? 'University Physics' : course.id === 'analysis' ? 'Analytical Mechanics' : 'Selected Lectures'}</small>
+                <small lang="en">{course.englishTitle}</small>
                 <strong>{course.title}<ArrowUpRight size={18} aria-hidden="true" /></strong>
-                <span>{course.id === 'physics' ? '从经典力学到近代物理' : course.id === 'analysis' ? '从约束到拉格朗日方程' : '精选课堂演示与专题讲解'}</span>
+                <span>{course.tagline}</span>
               </span>
             </a>)}
           </nav>

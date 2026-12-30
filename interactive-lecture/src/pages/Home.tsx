@@ -8,25 +8,26 @@ import { aiAnswer, lessonAnswer, offlineAnswer } from '@/lib/qa'
 import type { AskContext } from '@/lib/qa'
 import { projectLecture } from '@/components/lecture/layouts'
 import { lectureCorrection } from '@/lib/lecture-corrections'
-import { narratedPageAt, revealSteps } from '@/lib/lecture-steps'
+import { narratedPageAt, narrationCursor, revealSteps } from '@/lib/lecture-steps'
 import { PageQuestion } from '@/components/lecture/PageQuestion'
 import { getLectureCard, type LectureCard } from '@/lib/lecture-card'
+import { studyAt, availableStudy, spokenCheck } from '@/lib/inquiry-study'
 import { renderMath, stripMath } from '@/lib/lecture'
 import type { Active, Bullet, Msg, Pose, Slide, Sub, Timeline } from '@/lib/lecture'
 import type { WebLec, WebPage } from '@/lib/weblec'
 import { COURSE_ID, CHAPTER_FILES } from '@/lib/course'
-import { hasIllustratedBoard, isSpringFile, isSpringPreview, loadLectureBoard, playbackBase, passageHelp, promptIndex, type GaussBoard } from '@/components/lecture/harmonic/preview'
+import { hasIllustratedBoard, hasInquiryBoard, isSpringFile, isSpringPreview, loadLectureBoard, playbackBase, passageHelp, promptIndex, type GaussBoard } from '@/components/lecture/harmonic/preview'
 import { bookmarkLecturePage, lectureHref, readLecturePosition, saveLecturePosition } from '@/lib/lecture-progress'
 import textbookMap from '@/lib/textbook-map.json'
 import CourseMenu from '@/pages/CourseMenu'
 import TeachingHome from '@/pages/TeachingHome'
-import { menuNav, seriesHref, teachingSeries } from '@/lib/teaching-series'
-import type { CourseEntry } from '@/components/SubjectCard'
+import { hasStudyMenu, menuNav, seriesHref, teachingSeries, thermodynamicsCourses, thermodynamicsLesson, thermalLabUrl, thermalPeriod, directThermalLab, weeklyNeighbors, weeklyStart, type CourseEntry } from '@/lib/teaching-series'
 import PageChrome, { type LessonTone } from '@/components/PageChrome'
 import '@/chrome.css'
 
 /** 返回当前课程系列的目录。 */
 function courseHome(id: string | null | undefined) {
+  if (id && thermodynamicsLesson(id)) return { href: seriesHref('thermodynamics') + '&chapter=' + Number(id.slice(4, 6)) + '#catalog', label: '课程目录' }
   if (id && /^sp\d+$/.test(id)) return { href: seriesHref('special'), label: '课程目录' }
   if (id === 'analytical-mechanics') return { href: seriesHref('analysis'), label: '课程目录' }
   return { href: seriesHref('physics') + '#catalog', label: '课程目录' }
@@ -110,14 +111,18 @@ const lessonTones: Record<string, LessonTone> = {
   'courses_analytical.json': 'mathematics', 'courses_special.json': 'special',
 }
 
-const chapterFallback = { physics: '大学物理', analysis: '分析力学', special: '教学节段专题' }
+const chapterFallback = { physics: '大学物理', thermodynamics: '热力学', analysis: '分析力学', special: '教学节段专题' }
 
 /** Main-course navigation follows the chapter sequence and never mixes separate series. */
-function useCourseSiblings(board: keyof typeof chapterFallback) {
+function weekly() {
+  return new URLSearchParams(location.search).get('route') === 'week'
+}
+
+function useCourseSiblings(board: keyof typeof chapterFallback, page: number) {
   type Siblings = { prev: CourseEntry | null; next: CourseEntry | null; current: CourseEntry; tone: LessonTone }
   const [siblings, setSiblings] = useState<Siblings | null>(null)
   useEffect(() => {
-    if (!COURSE_ID || isSpringFile) return
+    if (!COURSE_ID || board === 'thermodynamics' || isSpringFile) return
     const controller = new AbortController()
     const files = board === 'physics' ? CHAPTER_FILES : [board === 'analysis' ? 'courses_analytical.json' : 'courses_special.json']
     Promise.all(files.map(f =>
@@ -142,6 +147,17 @@ function useCourseSiblings(board: keyof typeof chapterFallback) {
       .catch(() => { /* 清单读取失败时隐藏相邻导航 */ })
     return () => controller.abort()
   }, [board])
+  if (board === 'thermodynamics') {
+    const current: CourseEntry | undefined = thermodynamicsLesson(COURSE_ID)
+    if (!current) return null
+    const neighbors = !window.__WEBLEC__ && weekly() && weeklyNeighbors(current.id, page)
+    if (neighbors) return { current, tone: 'thermal' as const, ...neighbors }
+    const route = window.__WEBLEC__ ? [current.id] : thermodynamicsCourses.map(c => c.id)
+    const i = route.indexOf(current.id)
+    const result: Siblings = { current, tone: 'thermal', prev: thermodynamicsLesson(route[i-1]) ?? null,
+      next: i < 0 ? null : thermodynamicsLesson(route[i+1]) ?? null }
+    return result
+  }
   return siblings
 }
 
@@ -179,8 +195,12 @@ const PageNotes = memo(function PageNotes({ page }: { page: WebPage }) {
 function Lecture() {
   const mediaRef = useRef<HTMLAudioElement>(null)
   const [guide, setGuide] = useState<LectureCard>()
-  const board = /^sp\d+$/.test(COURSE_ID ?? '') ? 'special' : COURSE_ID === 'analytical-mechanics' ? 'analysis' : 'physics'
-  const study = board === 'physics'
+  const thermal = thermodynamicsLesson(COURSE_ID)
+  const firstAssigned = thermal && weekly() ? weeklyStart(thermal.id) : undefined
+  const byWeek = firstAssigned != null
+  const routeParam = byWeek ? '&route=week' : ''
+  const board = thermal ? 'thermodynamics' : /^sp\d+$/.test(COURSE_ID ?? '') ? 'special' : COURSE_ID === 'analytical-mechanics' ? 'analysis' : 'physics'
+  const study = hasStudyMenu(board) || hasInquiryBoard
   /** Move one stable portal host so fullscreen changes preserve quiz answers. */
   const [quizHost] = useState(() => document.createElement('div'))
   useEffect(() => {
@@ -203,10 +223,16 @@ function Lecture() {
   const helpToggle = useRef<HTMLButtonElement>(null)
   // The local classroom server serves the lesson library. The development
   // server can additionally provide the existing /api/ask proxy.
-  const localGauss = !!gauss && !import.meta.env.DEV && !import.meta.env.VITE_LECTURE_ASK
+  const localGauss = hasInquiryBoard || (!!gauss && !import.meta.env.DEV && !import.meta.env.VITE_LECTURE_ASK)
   const [loadFailed, setLoadFailed] = useState(false)
   /** 版式质检模式：地址栏带 ?qa=1 时自动巡检全部页面 */
   const qaMode = useMemo(() => new URLSearchParams(window.location.search).has('qa'), [])
+  const bookPractice = useMemo(() => {
+    if(!hasInquiryBoard)return
+    const query=new URLSearchParams(location.search)
+    const step=query.get('practice')
+    if(step && /^[0-4]$/.test(step))return {page:Number(query.get('derive')),step}
+  },[])
   const [resumePosition] = useState(() => COURSE_ID && study && !qaMode &&
     new URLSearchParams(window.location.search).get('resume') === '1' ? readLecturePosition(COURSE_ID) : null)
   const savedPage = useRef(0)
@@ -268,15 +294,15 @@ function Lecture() {
         if (!r.ok) throw new Error('Course data unavailable')
         return r.json() as Promise<WebLec>
       })
-    const card = study && COURSE_ID
+    const card = study && COURSE_ID && !(hasInquiryBoard && !thermal)
       ? getLectureCard(COURSE_ID) : undefined
     Promise.all([lesson, card, loadLectureBoard(lesson)])
       .then(([source, prompt, board]) => {
         if (controller.signal.aborted) return
         setGauss(board)
-        const projected = hasIllustratedBoard ? { ...source, slides: source.slides.map((p, i) => ({
+        const projected = board?.recording ?? (hasIllustratedBoard ? { ...source, slides: source.slides.map((p, i) => ({
           ...p, studyPrompts: board?.studyPrompts?.[i],
-        })) } : projectLecture(COURSE_ID, source)
+        })) } : projectLecture(COURSE_ID, source))
         // Resolve guide questions before restoring a recorded passage. In
         // 5-3 the page 4 question comes from the guide, in 9-1 from the track.
         const data: WebLec = !prompt || projected.slides.some(page => page.interactions?.length)
@@ -290,13 +316,18 @@ function Lecture() {
         const focus = Number.isInteger(derive) && derive > 0 && data.slides[derive - 1]
           ? derive : params.get('focus') === '1' ? prompt?.page : undefined
         const point = focus ? board?.stepStart(focus, Number(params.get('step'))) : undefined
-        const start = point ?? data.slides[(focus ?? resumePosition?.page ?? 1) - 1]?.t_start
-        const at = Number(params.get('at'))
-        const returnToStep = board && focus && start != null && at >= start && at < data.slides[focus - 1].t_end
-        startTime.current = returnToStep ? at : start ? start + 0.01 : 0
-        if (board && focus && (point != null || returnToStep)) {
-          const skipped = data.slides[focus-1].interactions?.filter(q=>q.t<startTime.current).at(-1)
-          setMissed(skipped ? {page:focus, time:skipped.t, end:data.slides[focus]?.t_start ?? Infinity} : null)
+        const start = point ?? data.slides[(focus ?? resumePosition?.page ?? firstAssigned ?? 1) - 1]?.t_start
+        const cursor = hasInquiryBoard && !focus && resumePosition?.total===data.slides.length
+          ? resumePosition.cursor : undefined
+        const resumed = cursor && resumePosition && cursor.duration===data.duration &&
+          Number.isFinite(cursor.at) && cursor.at>=start && cursor.at<data.slides[resumePosition.page-1].t_end
+        const at = resumed ? cursor.at : Number(params.get('at'))
+        const returnToStep = (thermal || board) && focus && start != null && at >= start && at < data.slides[focus - 1].t_end
+        startTime.current = returnToStep || resumed ? at : start ? start + 0.01 : 0
+        const target=resumed ? resumePosition.page : focus
+        if (board && target && (point != null || returnToStep || resumed)) {
+          const skipped = data.slides[target-1].interactions?.filter(q=>q.t<startTime.current).at(-1)
+          setMissed(skipped ? {page:target, time:skipped.t, end:data.slides[target]?.t_start ?? Infinity} : null)
         }
         setTime(startTime.current)
         setGuide(prompt)
@@ -304,7 +335,7 @@ function Lecture() {
       })
       .catch(() => { if (!controller.signal.aborted) setLoadFailed(true) })
     return () => controller.abort()
-  }, [study, resumePosition])
+  }, [study, resumePosition, thermal, firstAssigned])
 
   useLayoutEffect(() => {
     // Before metadata arrives currentTime sets the pending start position.
@@ -330,6 +361,44 @@ function Lecture() {
   const curTime = timeline && narratedPageAt(timeline.slides, t)
   const curPage: WebPage | null = weblec?.slides.find(s => s.id === curTime?.id) ?? null
   const pageNumber = curPage && weblec ? weblec.slides.indexOf(curPage) + 1 : 0
+  const period = useMemo(() => thermal && thermalPeriod(thermal.id, pageNumber), [thermal, pageNumber])
+  const pauseTime = byWeek && !qaMode && period && weblec && period.last < weblec.slides.length
+    ? weblec.slides[period.last - 1].t_end - 0.45 : null
+  const lastMediaTime = useRef(0)
+  const pausedAt = useRef<number | null>(null)
+  useLayoutEffect(() => {
+    const audio = mediaRef.current
+    if (!byWeek || !audio || !weblec) return
+    const seek = () => {
+      lastMediaTime.current = audio.currentTime
+      if (pausedAt.current != null && audio.currentTime < pausedAt.current - .1) pausedAt.current = null
+    }
+    seek()
+    audio.addEventListener('seeking', seek)
+    audio.addEventListener('seeked', seek)
+    return () => {
+      audio.removeEventListener('seeking', seek)
+      audio.removeEventListener('seeked', seek)
+    }
+  }, [byWeek, weblec])
+  const updateTime = useCallback((time: number) => {
+    const audio = mediaRef.current
+    // WebGL initialization may span the whole silent tail. Detect crossing
+    // the cue even after a late frame, keeping explicit seeks and Play free.
+    const previous = lastMediaTime.current
+    lastMediaTime.current = time
+    if (pauseTime != null && audio && !audio.paused && !audio.seeking &&
+        previous < pauseTime && time >= pauseTime && pausedAt.current !== pauseTime) {
+      // The media timeline may round a seek down by a microsecond.
+      pausedAt.current = pauseTime
+      audio.pause()
+      lastMediaTime.current = pauseTime
+      if (time > pauseTime + .08) audio.currentTime = pauseTime + .01
+      setT(pauseTime)
+      return
+    }
+    setT(time)
+  }, [pauseTime, setT])
   const hasMoved = pageNumber > 1 || t >= 1
   useEffect(() => {
     if (!study || qaMode || !COURSE_ID || !weblec || !pageNumber || savedPage.current === pageNumber) return
@@ -351,7 +420,7 @@ function Lecture() {
       return el.step <= openingStep || t >= (curPage.stepTimes[String(el.step)] ?? Infinity) - .05
     }),
   } : null
-  const subs = useMemo(() => weblec?.subtitles ?? [], [weblec])
+  const subs = useMemo(() => gauss?.reviewLines ?? weblec?.subtitles ?? [], [gauss,weblec])
 
   /** 网页小人姿态与时间轴、讲稿语义联动。全部纯派生（由 t 与各时刻直接算出），
       重放/跳页/拖进度条结果一致。**不做强制轮换**：没有语义触发时保持讲解姿态，
@@ -439,22 +508,84 @@ function Lecture() {
       拖进度条一次跨过多道未答题时只弹最后越过的那道，前面的记为跳过（视为不触发）。
       qa 质检模式（?qa=1）自动巡页时不触发，避免打断巡检。 */
   const [answeredQuiz, setAnsweredQuiz] = useState<Record<string, boolean>>({})
+  const currentStudy=hasInquiryBoard && curPage ? studyAt(curPage,t,answeredQuiz) : undefined
   const resumeAfterQuestion = useRef(false)
   const outstanding = !qaMode && curPage?.interactions
     ? curPage.interactions.filter(q => !answeredQuiz[`${curPage.id}:${q.t}`]) : []
-  const due = outstanding.filter(q => t >= q.t && !(missed && curPage?.id === missed.page && q.t<=missed.time))
+  const queued = outstanding.filter(q => !(missed && curPage?.id === missed.page && q.t<=missed.time))
+  const due = queued.filter(q => t >= q.t)
+  const nextStop = hasInquiryBoard && !due.length ? queued[0]?.t : undefined
   const prompt = due.at(-1)
   const activeQuiz = curPage && prompt ? { pageId: curPage.id, quiz: prompt } : null
+  // Keep only a local listening position. No question text, selections or
+  // student identity are written. An interrupted question opens again.
+  useEffect(()=>{
+    const media=mediaRef.current
+    const id=COURSE_ID
+    if(!hasInquiryBoard || qaMode || !media || !curPage || !weblec || !id || !hasMoved)return
+    const save=()=>{
+      const at=prompt?.t??media.currentTime
+      if(media.seeking || media.error || at<curPage.t_start || at>=curPage.t_end)return
+      saveLecturePosition(id,pageNumber,weblec.slides.length,{at,duration:weblec.duration})
+    }
+    const hide=()=>{if(document.hidden)save()}
+    if(media.paused)save()
+    media.addEventListener('pause',save)
+    media.addEventListener('seeked',save)
+    window.addEventListener('pagehide',save)
+    document.addEventListener('visibilitychange',hide)
+    return ()=>{
+      media.removeEventListener('pause',save)
+      media.removeEventListener('seeked',save)
+      window.removeEventListener('pagehide',save)
+      document.removeEventListener('visibilitychange',hide)
+    }
+  },[curPage,hasMoved,pageNumber,prompt,qaMode,weblec])
+  // Pause before the browser can paint a question over the recorded scene.
+  useLayoutEffect(() => {
+    if (hasInquiryBoard && prompt) mediaRef.current?.pause()
+  }, [prompt])
   useEffect(() => {
-    if (!prompt || !mediaRef.current) return
+    if (hasInquiryBoard || !prompt || !mediaRef.current) return
     mediaRef.current.pause()
   }, [prompt])
 
   // WebKit may report the earlier seek target again just after pause.
   // Freeze both the prompt and the underlying slide until the student leaves it.
   const syncPlayback = useCallback((time: number) => {
-    if (!prompt) setT(time)
-  }, [prompt, setT])
+    if (prompt) return
+    const audio=mediaRef.current
+    // Do not wait for a React render or a 3D frame before stopping the audio.
+    if (nextStop!=null && time>=nextStop && curPage && time<curPage.t_end &&
+        audio && !audio.seeking && !audio.paused) audio.pause()
+    updateTime(time)
+  }, [prompt, updateTime, nextStop, curPage])
+
+  // The player normally samples the clock on animation frames. A busy or
+  // hidden tab can miss the short silent tail after a spoken problem. Arm
+  // a single additional wake-up at the next question, using the media clock
+  // as the only trigger. Never edit the playhead or turn a seek into play.
+  useEffect(()=>{
+    const a=mediaRef.current
+    if (!a || nextStop==null || !curPage) return
+    let timer:number|undefined
+    const cancel=()=>window.clearTimeout(timer)
+    const arm=()=>{
+      cancel()
+      if (a.paused || a.seeking || a.ended || a.error || a.playbackRate<=0) return
+      const now=a.currentTime
+      if (now<curPage.t_start || now>=curPage.t_end) return
+      if (now>=nextStop) { syncPlayback(now); return }
+      timer=window.setTimeout(arm,Math.max(10,(nextStop-now)*1000/a.playbackRate))
+    }
+    const events=['playing','seeked','ratechange','pause','seeking']
+    events.forEach(event=>a.addEventListener(event,arm))
+    arm()
+    return ()=>{
+      cancel()
+      events.forEach(event=>a.removeEventListener(event,arm))
+    }
+  },[curPage,nextStop,syncPlayback])
 
   /** 作答完成：记为已答、关掉答题卡、恢复播放 */
   function finishQuiz() {
@@ -497,9 +628,16 @@ function Lecture() {
         }
       : null
 
+  function localThread(base:string,id:number) {
+    if(!hasInquiryBoard)return base
+    // A previous hint-only answer should not replace the requested worked
+    // explanation when a student returns to the same sentence after a check.
+    const passed=weblec?.slides[id-1]?.interactions?.filter(q=>answeredQuiz[id+':'+q.t]).length
+    return passed?base+'/'+passed:base
+  }
   const chatKey = active
-    ? (active.kind === 'bullet' ? `b-${active.slide.id}-${active.bulletIdx}` : `s-${active.sub.start}`)
-    : `g-${curPage?.id ?? 0}`
+    ? localThread(active.kind === 'bullet' ? `b-${active.slide.id}-${active.bulletIdx}` : `s-${active.sub.start}`,active.slide.id)
+    : localThread(`g-${curPage?.id ?? 0}`,curPage?.id??0)
   const messages = chats[chatKey] ?? []
 
   const [sidebarRevealVersion, setSidebarRevealVersion] = useState(0)
@@ -556,7 +694,7 @@ function Lecture() {
     openInSidebar(() => {
       const a: Active = { kind: 'bullet', slide, bullet, bulletIdx: idx }
       setActive(a)
-      const key = `b-${slide.id}-${idx}`
+      const key = localThread(`b-${slide.id}-${idx}`,slide.id)
       if (!(chats[key]?.length)) {
         send(`请讲解这个知识点：${bullet.text}`, contextOf(a), key)
       }
@@ -569,7 +707,7 @@ function Lecture() {
     openInSidebar(() => {
       const a: Active = { kind: 'subtitle', slide, sub }
       setActive(a)
-      const key = `s-${sub.start}`
+      const key = localThread(`s-${sub.start}`,slide.id)
       if (!(chats[key]?.length)) {
         send(`请讲解这句话：${sub.text}`, contextOf(a), key)
       }
@@ -590,8 +728,38 @@ function Lecture() {
     // A different subtitle can be selected before this request finishes.
     // Deliver each answer to the question that originated it.
     let reply: string
+    let source: Msg['source']
     try {
-      if (hasIllustratedBoard && localGauss) {
+      if (hasInquiryBoard) {
+        const page=weblec.slides[ctx.slide.id-1]
+        const at=key.startsWith('s-') ? Math.min(t,Number(key.slice(2).split('/')[0])) : t
+        const {items,waiting}=studyAt(page,at,answeredQuiz)
+        const checked=key.startsWith('s-') ? spokenCheck(page,at,answeredQuiz) : undefined
+        const first=items[0]
+        // A new question after a check can refer to an earlier example.
+        // Keep the explanation pinned only for requests about the selection.
+        const aboutSelection=q.startsWith('请讲解这句话') || q.startsWith('请讲解这个知识点') ||
+          (!key.startsWith('g-') && /(?:选中|这句|这段|这道题|这一步|这里|再讲一遍|再解释)/.test(q))
+        if(checked && (!checked.done || aboutSelection || q===checked.question)) {
+          reply=checked.question+'\n\n'+checked.reply+(checked.done?'':'\n\n先完成本页随堂题，再核对解释。')
+        } else if(!first) {
+          reply='请先回到这段讲解，再对照当前的图或读数提问。'
+        } else if (waiting || first.followUp) {
+          reply=chats[key]?.length ? first.answer : first.hint ?? first.question
+          if(waiting)reply+='\n\n先完成本页随堂题，再核对解释。'
+        } else if(aboutSelection){
+          const note=items.find(v=>v.question===ctx.qa[0]?.q) ?? items.at(-1)!
+          reply=note.question+'\n\n'+note.answer
+        } else {
+          const search=availableStudy(weblec,at,answeredQuiz)
+          const local=items.map(p=>({q:p.question,a:p.answer}))
+          const tutorial=guide?.tutorial?.filter(v=>weblec.slides[v.page-1]?.t_end<=at)??[]
+          const result=lessonAnswer(q,{...ctx,qa:local,qaAll:local},search.lecture,[...search.rows,...tutorial])
+          reply=result.text
+          if(thermal && result.page)source={href:thermal.textbookUrl+'&page='+result.page+routeParam,
+            label:'第 '+result.page+' 页　'+weblec.slides[result.page-1].heading+' →'}
+        }
+      } else if (hasIllustratedBoard && localGauss) {
         // For a selected caption the context follows its original passage,
         // even if playback has since moved to another page.
         const rows = weblec.slides.flatMap(p => (p.studyPrompts ?? []).map(v => ({
@@ -599,6 +767,12 @@ function Lecture() {
         })))
         const note = q.startsWith('请讲解这句话') ? ctx.qa[0] : undefined
         reply = note ? note.q + '\n\n' + note.a : lessonAnswer(q, ctx, weblec, rows).text
+      } else if (thermal) {
+        const result = lessonAnswer(q, ctx, weblec, guide?.tutorial)
+        reply = result.text
+        const n = result.page
+        if (n && !window.__WEBLEC__) source = { href: thermal.textbookUrl + '&page=' + n + routeParam,
+          label: '第 ' + n + ' 页　' + weblec.slides[n-1].heading + ' →' }
       } else {
         const { text, online } = localGauss
           ? { text: offlineAnswer(q, ctx, weblec), online: false }
@@ -610,7 +784,7 @@ function Lecture() {
     }
     setChats(prev => ({
       ...prev,
-      [key]: [...(prev[key] ?? []), { role: 'ai', text: reply }],
+      [key]: [...(prev[key] ?? []), { role: 'ai', text: reply, source }],
     }))
     setPending(prev => {
       const next = new Set(prev)
@@ -645,7 +819,7 @@ function Lecture() {
     ? sections.reduce((acc, s, i) => (s.page <= curPage.id ? i + 1 : acc), 0)
     : curTime?.id
 
-  const siblings = useCourseSiblings(board)
+  const siblings = useCourseSiblings(board, pageNumber)
   const chapter = board === 'special' ? chapterFallback.special : siblings?.current.desc?.split('·')[0].trim() || chapterFallback[board]
   const tone = siblings?.tone ?? (board === 'special' ? 'special' : board === 'analysis' ? 'mathematics' : 'mechanics')
 
@@ -676,15 +850,35 @@ function Lecture() {
     </PageChrome>
   )
 
-  const pageParam = '&page=' + Math.max(1, pageNumber)
-  const textbookHref = textbookMap[COURSE_ID as keyof typeof textbookMap]
-  const resources = isSpringFile ? [{label:'9-1　简谐振动 · AI 配音试听',href:'',current:true}] : gauss && COURSE_ID ? [
+  const pageParam = '&page=' + Math.max(1, pageNumber) + routeParam
+  const cursor = thermal && curPage && !window.__WEBLEC__ ? narrationCursor(curPage, pageNumber - 1, t) : null
+  const labHref = thermal && cursor ? thermalLabUrl(thermal.id, pageNumber, 'class') + routeParam + '&at=' + cursor.at : undefined
+  const presenterPosition = cursor ? '&mode=step&step=' + cursor.step + '&at=' + cursor.at : ''
+  const directLab = thermal && directThermalLab(thermal.id)
+  const proof = guide?.derivations?.find(d => d.page === pageNumber)
+  const example = proof ?? guide?.examples?.find(b => period && b.page && b.page >= period.first && b.page <= period.last) ?? guide?.example
+  const selfCheck = thermal ? thermal.selfCheckUrl + pageParam : undefined
+  const backToPractice = bookPractice?.page===pageNumber ? '&practice='+bookPractice.step+'#page-'+pageNumber : ''
+  const textbookHref = thermal ? thermal.textbookUrl + pageParam + backToPractice : textbookMap[COURSE_ID as keyof typeof textbookMap]
+  const resources = hasInquiryBoard ? [
+    shortNav ? {label:'目录',href:courseHome(COURSE_ID).href} : courseHome(COURSE_ID),
+    ...(thermal && textbookHref && selfCheck && labHref ? [
+      {label:'课本', href:textbookHref},
+      ...shortNav ? [] : [{label:'导学', href:thermal.textbookUrl + pageParam + '#guide'}],
+      {label:'自测', href:selfCheck},
+      {label:'实验', href:labHref},
+    ] : []),
+    ...shortNav && thermal ? [] : [{label:thermal ? '探究放映' : '20 分钟放映', href:'/slides.html?course=' + COURSE_ID + '&segment=1&mode=step' + routeParam}],
+  ] : isSpringFile ? [{label:'9-1　简谐振动 · AI 配音试听',href:'',current:true}] : gauss && COURSE_ID ? [
     shortNav ? { label: '目录', href: courseHome(COURSE_ID).href } : courseHome(COURSE_ID),
     { label: shortNav ? '课本' : '课本内容', href: textbookHref },
     { label: shortNav ? '导学' : '本节导学', href: guideHref(COURSE_ID) },
     { label: '作业', href: '/classroom/?lesson=' + encodeURIComponent(COURSE_ID) },
   ] : menuNav(board)
-  const question = study && COURSE_ID && curPage && <PageQuestion key={curPage.id} courseId={COURSE_ID} page={curPage} initial={promptIndex(curPage, t)} onOpen={() => {
+  const currentPrompt = currentStudy ? Math.max(0,currentStudy.items.length-1) : curPage ? promptIndex(curPage,t) : 0
+  const thinkingPage = currentStudy && curPage ? {...curPage,studyPrompts:currentStudy.items} : curPage
+  const specialNav=hasInquiryBoard && COURSE_ID?.startsWith('sp')
+  const question = study && COURSE_ID && thinkingPage && <PageQuestion key={thinkingPage.id} courseId={COURSE_ID} page={thinkingPage} initial={currentPrompt} beforeQuiz={currentStudy?.waiting} onOpen={() => {
       resumeAfterQuestion.current = mediaRef.current?.paused === false
       mediaRef.current?.pause()
     }} onClose={() => {
@@ -699,8 +893,9 @@ function Lecture() {
       lessonId={COURSE_ID}
       compact={!!gauss}
       textbookHref={textbookHref}
+      selfCheckHref={selfCheck}
       slidesHref={study && COURSE_ID
-        ? '/slides.html?course=' + encodeURIComponent(COURSE_ID) + pageParam
+        ? '/slides.html?course=' + encodeURIComponent(COURSE_ID) + pageParam + presenterPosition
         : siblings?.current.slidesUrl ?? `/slides.html?course=${encodeURIComponent(COURSE_ID ?? '')}`}
       context={{ chapter, tone, minutes: Math.max(1, Math.ceil(weblec.duration / 60)), pages: weblec.slides.length }}
       back={courseHome(COURSE_ID)}
@@ -713,7 +908,9 @@ function Lecture() {
               openHelp={toggleHelp} expanded={helpOpen} question={question} outline={outline} />
               : <div className="studio-lesson-player-heading">
               <h2 id="studio-lesson-heading"><MonitorPlay size={19} aria-hidden="true" /> 交互课堂</h2>
-              {guide && COURSE_ID && <a className="chrome-btn" href={guideHref(COURSE_ID)}>本节导学</a>}
+              {guide && COURSE_ID && <a className="chrome-btn" href={thermal ? thermal.textbookUrl + pageParam + '#guide' : guideHref(COURSE_ID)}>本节导学</a>}
+              {labHref && directLab && <a className="chrome-btn lesson-lab" href={labHref}
+                onClick={() => mediaRef.current?.pause()}>3D 实验</a>}
               {question}
               {outline}
             </div>}
@@ -747,23 +944,37 @@ function Lecture() {
             onSwitchCharacter={switchCharacter}
             onToggleNav={toggleNavigation}
           />
-            {guide && curPage && <div className="lesson-reading">
+            {guide && curPage && (!hasInquiryBoard || t >= curPage.t_end - 0.5) && <div className="lesson-reading">
               <PageNotes page={curPage} />
             </div>}
             {guide && COURSE_ID && !isSpringFile && <p className="lesson-goal">{curPage?.heading === '封面' ? '' : guide.goal}{' '}
-              <a href={guideHref(COURSE_ID) + '#check'}>独立自测与后续学习 →</a></p>}
-            {guide && COURSE_ID && !isSpringFile && <LessonReasoning id={COURSE_ID} key={COURSE_ID} />}
+              {labHref && !directLab && <a href={labHref} onClick={() => mediaRef.current?.pause()}>本章 3D 实验</a>}{' '}
+              {period && !window.__WEBLEC__ && <a href={period.href}>{period.label} · 课堂讲义</a>}{' '}
+              <a href={selfCheck ?? guideHref(COURSE_ID) + '#check'}>独立自测与后续学习 →</a></p>}
+            {guide && COURSE_ID && !isSpringFile && (thermal && example ? <details className="lesson-physics lesson-worked">
+              <summary>物理推导与例题</summary>
+              <p dangerouslySetInnerHTML={{ __html: renderMath(example.problem) }} />
+              {proof && <p dangerouslySetInnerHTML={{ __html: renderMath(proof.setup) }} />}
+              <ol>{example.steps.map((step, i) => <li key={i} dangerouslySetInnerHTML={{ __html: renderMath(step) }} />)}</ol>
+              <p dangerouslySetInnerHTML={{ __html: renderMath(example.conclusion) }} />
+              {proof && <details key={proof.page}><summary>验算与适用条件</summary>
+                <p dangerouslySetInnerHTML={{ __html: renderMath(proof.check) }} />
+              </details>}
+              <a href={thermal.textbookUrl + '&page=' + (example.page ?? pageNumber) + routeParam + (proof ? '#proof-' + proof.page : '')}>
+                {example.page ? '查阅第 ' + example.page + ' 页推导 →' : '查阅完整推导 →'}
+              </a>
+            </details> : <LessonReasoning id={COURSE_ID} key={COURSE_ID} />)}
             <p className="studio-lesson-shortcuts">快捷键 <kbd>空格</kbd> 播放或暂停 {study && <><kbd>←</kbd><kbd>→</kbd> 逐步推演</>}<kbd>F</kbd> 全屏 <kbd>B</kbd> 黑屏</p>
           </div>
-          {curPage && hotspotPage && <HotspotList slide={hotspotPage}
+          {curPage && hotspotPage && !currentStudy?.waiting && <HotspotList slide={hotspotPage}
             onOpenBullet={(_slide, bullet) => openBullet(curPage, bullet,
               curPage.bullets.findIndex(original => original === bullet))} />}
           {(siblings?.prev || siblings?.next) && <nav className="chrome-neighbors" aria-label="相邻课节">
-            {siblings.prev && <a href={lectureHref(siblings.prev.id)} rel="prev">
-              <span>{guide ? '← 目录上一节' : '← 上一节'}</span><strong>{siblings.prev.title}</strong>
+            {siblings.prev && <a href={byWeek ? siblings.prev.lectureUrl : lectureHref(siblings.prev.id)} rel="prev">
+              <span>{byWeek ? '← 周历上一节' : specialNav ? '← 上一专题' : guide ? '← 目录上一节' : '← 上一节'}</span><strong>{siblings.prev.title}</strong>
             </a>}
-            {siblings.next && <a href={lectureHref(siblings.next.id)} rel="next">
-              <span>{guide ? '目录下一节 →' : '下一节 →'}</span><strong>{siblings.next.title}</strong>
+            {siblings.next && <a href={byWeek ? siblings.next.lectureUrl : lectureHref(siblings.next.id)} rel="next">
+              <span>{byWeek ? '周历下一节 →' : specialNav ? '下一专题 →' : guide ? '目录下一节 →' : '下一节 →'}</span><strong>{siblings.next.title}</strong>
             </a>}
           </nav>}
         </section>
@@ -773,8 +984,8 @@ function Lecture() {
         {(!gauss || helpOpen) && <Sidebar
           closePanel={gauss ? closeHelp : undefined}
           revealVersion={sidebarRevealVersion}
-          localLesson={localGauss}
-          subs={/^sp\d+$/.test(COURSE_ID ?? '') ? subs.filter(s => s.start <= t) : subs}
+          localLesson={!!thermal || localGauss}
+          subs={hasInquiryBoard || /^sp\d+$/.test(COURSE_ID ?? '') ? subs.filter(s => s.start <= t) : subs}
           curSubStart={correction ? correction.start : curSub?.start ?? null}
           textOnly={!!correction}
           t={t}
@@ -785,7 +996,8 @@ function Lecture() {
           input={input}
           onInputChange={setInput}
           onAsk={ask}
-          suggestions={activeCtx?.qa ?? []}
+          suggestions={currentStudy && (!active || currentStudy.waiting) ?
+            currentStudy.items.slice(-4).reverse().map(p=>({q:p.question,a:p.hint??''})) : activeCtx?.qa ?? []}
           contextLabel={active && activeCtx ? stripMath(activeCtx.label) : null}
           onClearContext={() => clearContext(true)}
         />}

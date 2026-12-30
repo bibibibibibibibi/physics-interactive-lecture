@@ -1,6 +1,7 @@
 import type { StudyPrompt, WebLec, WebPage } from '@/lib/weblec'
 import { hasRecordedScenes } from '@/lib/illustrated-courses'
 import { COURSE_BASE, COURSE_ID } from '@/lib/course'
+import { inquiryCourse, inquiryFolder } from '@/lib/inquiry'
 import { loadGaussBoard, playbackBase as regularMedia, type GaussBoard as Gauss } from '../gauss/load'
 import type { SceneFrame, Probe } from '../gauss/scene'
 
@@ -11,14 +12,20 @@ export const isSpringFile = studio && !!window.__WEBLEC__ && window.__WEBLEC_LES
   && document.documentElement.hasAttribute('data-native-offline')
 export const isSpringPreview = isSpringFile ||
   (studio && !window.__WEBLEC__ && new URLSearchParams(location.search).get('studio') === '1')
-export const hasIllustratedBoard = isSpringPreview || (hasRecordedScenes(COURSE_ID) && !window.__WEBLEC__)
-export const playbackBase = hasIllustratedBoard
+export const hasInquiryBoard = inquiryCourse(COURSE_ID)
+const paired = inquiryFolder(COURSE_ID)
+export const playbackAudio = paired ? 'audio.wav' : 'audio.mp3'
+export const hasIllustratedBoard = hasInquiryBoard || isSpringPreview || (hasRecordedScenes(COURSE_ID) && !window.__WEBLEC__)
+export const playbackBase = hasIllustratedBoard && !hasInquiryBoard
   ? COURSE_BASE + (isSpringPreview ? 'studio/' : 'live/')
-  : regularMedia
+  : regularMedia + paired
 export type GaussBoard = Pick<Gauss,
   'LectureHeader' | 'Sections' | 'sheetHeight' | 'stopsFor' | 'stepStart' | 'outlineTitle'> & {
     studyPrompts?: StudyPrompt[][]
-    LiveBoard: (props: SceneFrame & { projecting?: boolean; adjust?: (p: Probe) => void }) => React.JSX.Element
+    recording?: WebLec
+    reviewLines?: WebLec['subtitles']
+    LiveBoard: (props: SceneFrame & { projecting?: boolean; adjust?: (p: Probe) => void
+      audio?: React.RefObject<HTMLAudioElement | null>; playing?: boolean; rate?: number; locked?: boolean }) => React.JSX.Element
   }
 export type { Probe }
 
@@ -37,6 +44,10 @@ export function passageHelp(page: WebPage | undefined, t: number) {
 }
 
 export function loadLectureBoard(source: Promise<WebLec>): Promise<GaussBoard> | undefined {
+  if (hasInquiryBoard && COURSE_ID) {
+    const id = COURSE_ID
+    return Promise.all([import('../inquiry/student'), source]).then(([module, data]) => module.classroom(id, data))
+  }
   if (hasIllustratedBoard && COURSE_ID?.startsWith('kin1-')) {
     const id = COURSE_ID
     return Promise.all([import('../kinematics'), source]).then(([module, data]) => module.kinematicsBoard(id, data))

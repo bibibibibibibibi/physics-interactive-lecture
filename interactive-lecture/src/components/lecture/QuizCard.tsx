@@ -27,6 +27,8 @@ export default function QuizCard({ quiz, onContinue, continueLabel = '继续播�
   const matches = correct.length === picks.length && correct.every(i => picks.includes(i))
   const Diagram = quiz.diagram ? DIAGRAMS[quiz.diagram] : undefined
   const [revealed, setRevealed] = useState(false)
+  const [hintOpen, setHintOpen] = useState(false)
+  const hint = import.meta.env?.MODE === 'inquiry' && !revealed ? quiz.inquiryHint : undefined
   const [operating, setOperating] = useState(false)
   const predictionDone = revealed
   const [operationDone, setOperationDone] = useState(false)
@@ -163,9 +165,12 @@ export default function QuizCard({ quiz, onContinue, continueLabel = '继续播�
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 text-xs font-semibold tracking-wider text-[#2359ca]">
             <span>随堂互动 · {isActivity ? operationDone ? '观察后的理论解释' : '操作前的预测' : multi ? '多选题' : isChoice ? '选择题' : '思考题'}</span>
             {isChoice && canChoose && <span className="quiz-key-hint">按 A–{letter(quiz.options!.length - 1)} 选择{multi ? '，回车提交' : ''}</span>}
+            {hint && <button type="button" className="iq-clue-toggle" aria-expanded={hintOpen}
+              aria-controls={titleId+'-hint'} onClick={()=>setHintOpen(v=>!v)}>{hintOpen?'收起提示':'给我提示'}</button>}
           </div>
           <div id={titleId} className="mb-4 text-base leading-relaxed text-[#102646]"
             dangerouslySetInnerHTML={{ __html: renderMath(quiz.q) }} />
+          {hint && <div id={titleId+'-hint'} className="iq-clue text-sm" aria-live="polite" hidden={!hintOpen}>{hintOpen?hint:null}</div>}
           {Diagram && <div className="mb-3 h-[clamp(150px,23vh,200px)]"><Diagram /></div>}
 
           {isChoice ? (

@@ -344,3 +344,127 @@ body.experiment-body { background: #eef3f9; }
 .flyby-placement-hint:empty { display:none; }
 .flyby-presets [aria-pressed="true"] { box-shadow:inset 0 0 0 2px #477b94; }
 @media (max-width:900px) { .flyby-audio button,.flyby-audio select { min-height:42px; } }
+
+/* A lab inside a lecture uses the same canvas, instruments and readings.
+   Expanding the parent dialog restores the data and parameter panels. */
+html[data-slide-instrument] body.experiment-body:not(.lab-no-webgl) { grid-template-rows: minmax(0,1fr); }
+html[data-slide-instrument] body .lab-workspace { padding-top: 6px; }
+html[data-slide-instrument] .lab-workspace-pane { min-width: 0; }
+html[data-slide-instrument] .lab-webgl-fallback { margin: auto; max-width: 99%; }
+@media (min-width: 560px) and (max-width: 800px) and (max-height: 600px) {
+  html[data-slide-instrument] body.experiment-body:not(.lab-no-webgl),
+  html[data-slide-instrument] body .lab-workspace,
+  html[data-slide-instrument] body .lab-workspace-grid {
+    display:block; overflow:hidden; margin:0; padding:0; height:100dvh; min-height:0; gap:0;
+  }
+  html[data-slide-instrument] :is(.lab-masthead,.lab-workspace-pane,.lab-workspace-bar,.experiment-legend,
+    .thermo-plot-dock,.experiment-glance,.lab-view-presets,.thermo-direct-hint,.lab-instrument-toggle) { display:none !important; }
+  html[data-slide-instrument] body .lab-workspace-stage {
+    position:relative; width:100%; height:100%; overflow:hidden; border:0; border-radius:0;
+    display:flex; flex-direction:column;
+  }
+  html[data-slide-instrument] body .thermo-pair,
+  html[data-slide-instrument] body .lab-viewport {
+    display:flex; flex:1 1 0%; height:auto; min-height:0; width:100%;
+  }
+  html[data-slide-instrument] .lab-stage-controls {
+    position:absolute; z-index:5; top:8px; left:8px; min-height:0;
+    display:block; background:none; padding:0; border:0; pointer-events:none;
+  }
+  html[data-slide-instrument] .lab-stage-controls > :not(.experiment-transport),
+  html[data-slide-instrument] .lab-stage-controls .experiment-transport > :not(#toggle-motion) { display:none }
+  html[data-slide-instrument] .experiment-camera-select { width:128px; min-height:44px; font-size:18px; }
+  html[data-slide-instrument] .lab-workspace-stage:has(#transport:not([hidden])) .experiment-camera-select { left:91px; }
+  html[data-slide-instrument] #toggle-motion {
+    background:#0c213cdd; color:white; font-size:20px; line-height:1.2; padding:9px 13px; pointer-events:auto;
+  }
+  html[data-slide-instrument] body .thermo-presets { gap:7px; padding-block:7px }
+  html[data-slide-instrument] body .thermo-presets button, html[data-slide-instrument] body .thermo-timeline button {
+    font-size:21px; line-height:1.27; min-height:44px; padding-inline:6px;
+  }
+  html[data-slide-instrument] body .thermo-balance { margin:5px 0 0; }
+  html[data-slide-instrument] body .thermo-balance dt { font-size:19px; line-height:1.4; }
+  html[data-slide-instrument] body .thermo-balance dd { font-size:27px; margin:1px 0 3px; }
+  html[data-slide-instrument] body .thermo-timeline label { font-size:20px; }
+  html[data-slide-instrument] body .thermo-timeline input { min-height:48px; }
+  html[data-slide-instrument] body .thermo-state { font-size:18px; padding:6px 10px; }
+  html[data-slide-instrument] body .thermo-equation { display:none; }
+  html[data-slide-instrument] body .lab-webgl-fallback { max-height:99dvh!important; padding:8px 16px; }
+  html[data-slide-instrument] body #fallback-heading { font-size:21px; margin:0; }
+}
+
+/* Preserve the same measurement task and record sheet without WebGL. */
+.lab-webgl-fallback .experiment-navigation { margin: 0 0 12px; flex-wrap: wrap; }
+.lab-webgl-fallback.thermo-data-lab {
+  width: min(976px, calc(100% - 28px));
+  max-height: 94dvh;
+  padding: clamp(14px, 2vw, 26px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.thermo-data-lab .numeric-note { display: block; color: var(--lab-muted); margin-bottom: 8px; }
+.thermo-data-lab #fallback-message { font-size: 15px; }
+.thermo-data-lab > details { margin-block: 10px; font-size: 14px; color: var(--lab-muted); }
+.thermo-data-lab > details summary { cursor: pointer; padding-block: 8px; color: var(--lab-blue); }
+.thermo-data-lab #fallback-textbook { display: inline-block; padding-block: 8px; }
+.thermo-data-lab .numeric-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px clamp(14px, 2vw, 28px);
+  align-items: start;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.numeric-panel > div { min-width: 0; }
+.numeric-panel .thermo-diagram svg { max-height: 32dvh; }
+.numeric-panel label {
+  display: grid;
+  grid-template-columns: auto minmax(50px, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 39px;
+  padding-block: 2px;
+}
+.numeric-panel label span { color: var(--lab-blue); }
+.numeric-panel input, .numeric-panel select {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  accent-color: var(--lab-blue);
+}
+.numeric-panel select { grid-column: 2 / -1; font: inherit; }
+.numeric-panel select + span { display: none; }
+.numeric-panel dl {
+  margin: 9px 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--lab-control-radius);
+  background: var(--lab-bg);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+}
+.numeric-panel dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.numeric-panel .numeric-primary { font-weight: 700; color: var(--lab-blue); }
+.numeric-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.numeric-presets .lab-control { min-height: 40px; padding: 6px 9px; font-size: 14px; }
+.numeric-presets [aria-pressed="true"] { background: var(--lab-tint); border-color: #a9c5e4; color: var(--lab-blue); }
+.thermo-data-lab #observation-section { margin-top: 14px; }
+.thermo-data-lab #record-observation { width: 100%; }
+@media (max-width: 659px) {
+  .lab-webgl-fallback.thermo-data-lab { width: calc(100% - 12px); padding: 12px; max-height: 98dvh; }
+  .thermo-data-lab .numeric-panel { grid-template-columns: 1fr; }
+  .thermo-data-lab #fallback-heading { font-size: 20px; }
+  .numeric-panel label { min-height: 44px; font-size: 13px; }
+  .numeric-panel dl { padding: 8px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .numeric-presets .lab-control { min-height: 44px; }
+}
+@media (min-width: 560px) and (max-width: 800px) and (max-height: 600px) {
+  html[data-slide-instrument] .thermo-data-lab .numeric-panel { grid-template-columns: 1fr 1fr; }
+  html[data-slide-instrument] .thermo-data-lab #fallback-heading { font-size: 18px; margin: 0; }
+  html[data-slide-instrument] .thermo-data-lab .numeric-note { font-size: 12px; margin: 0 0 4px; }
+  html[data-slide-instrument] .thermo-data-lab #fallback-message { line-height: 1.4; font-size: 14px; margin-bottom: 5px; }
+  html[data-slide-instrument] .numeric-panel label { min-height: 30px; padding: 0; }
+  html[data-slide-instrument] .numeric-panel :is(input,select) { min-height: 28px; }
+  html[data-slide-instrument] .numeric-panel dl { padding: 5px 8px; gap: 1px 6px; margin-block: 5px; }
+}

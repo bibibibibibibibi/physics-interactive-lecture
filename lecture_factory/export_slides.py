@@ -117,20 +117,33 @@ def all_lessons(cards):
     registry = json.loads((APP / 'src/lib/textbook-map.json').read_text(encoding='utf-8'))
     if not cards or set(cards) != set(registry):
         raise ValueError('课堂清单和教材目录不一致，无法生成完整的离线课件。')
+    # Use the same verified public headings, page order and equations as
+    # the classroom. The student deck is only a bank of selected source
+    # elements. Timings, captions, recordings and embedded apps stay out.
+    index = json.loads(subprocess.check_output(
+        ['node', 'scripts/check-teaching-slides.mjs', '--catalog'], cwd=APP))
+    if set(index) != set(registry):
+        raise ValueError('请核对离线课件的讲次。')
     directory, scripts = [], []
     for course, card in cards.items():
         if not re.fullmatch(r'[a-z0-9_-]+', course):
             raise ValueError(course)
-        deck, media, _ = payload(course, cards, collection=True)
-        # A few lectures combine textbook sections. Match the projection
-        # header first and use the book's section for unnumbered lectures.
-        match = re.match(r'^(\d+-\d+)\s', deck['title'])
-        number = match.group(1) if match else re.search(
-            r'[?&]sec=(\d+\.\d+)', registry[course]).group(1).replace('.', '-')
-        title = re.sub(r'^\d+-\d+\s*', '', deck['title'])
+        item = index[course]
+        number, title = item['title'].split(' ', 1)
+        material = projector_source(course)
+        slides = material['slides']
+        if len(slides) != len(item['topics']):
+            raise ValueError(f'{course} 的页数与授课提纲不符。')
+        for page in slides:
+            page.update(narration='', laser=[], stepTimes={}, t_start=0, t_end=0, duration=0)
+            for element in page['elements']:
+                for key in ('msgs', 'src', 'srcDoc'):
+                    element.pop(key, None)
+        deck = dict(title=item['title'], nav=material.get('nav'), footer=material['footer'],
+                    slides=slides, duration=0, subtitles=[])
         directory.append(dict(id=course, number=number, title=title, chapter=deck['footer'],
-                              goal=card['goal'], pages=len(deck['slides'])))
-        doc = encode(dict(deck=deck, media=media, lesson=dict(id=course, card=card)))
+                              goal=card['goal'], pages=len(slides)))
+        doc = encode(dict(deck=deck, media={}, board=item['topics'], lesson=dict(id=course, card=card)))
         scripts.append(f'<script id="lesson-{course}" type="application/json">{doc}</script>')
     scripts.append('<script>window.__WEBLEC_DIRECTORY__=' + encode(directory) + """;
     const params = new URLSearchParams(location.search);
@@ -195,7 +208,7 @@ def main() -> int:
     card_file = APP / 'public' / 'learn' / 'lesson-cards.json'
     cards = json.loads(card_file.read_text(encoding='utf-8')) if card_file.is_file() else {}
     if args.collection:
-        if '__WEBLEC_DIRECTORY__' not in js:
+        if '__WEBLEC_DIRECTORY__' not in js or 'ct-slide' not in js:
             print('× 请先用 --build 更新离线放映程序。')
             return 1
         inject, count = all_lessons(cards)

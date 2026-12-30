@@ -63,6 +63,16 @@
   .paper-prompt .prompt-modes { padding: 6px 0; }
 }
 
+.paper-prompt .paper-example[aria-label="分步推导"] :is(.paper-problem,.paper-solution) {
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.paper-prompt .paper-example[aria-label="分步推导"] .katex {
+  font-size: 1.04em;
+  white-space: normal;
+}
+.paper-prompt .paper-check { margin-top: 14px; }
+.paper-prompt .paper-check summary { color: #17498b; cursor: pointer; font-size: 17px; font-weight: 600; }
 @media (max-width: 540px) {
   .paper-prompt .prompt-modes:has(button:nth-child(3)) button { padding-inline: 8px; }
 }

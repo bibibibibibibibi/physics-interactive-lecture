@@ -1,0 +1,257 @@
+/* Fixed coordinates keep the original pen layer aligned across reveals. */
+.lecture-paper .iq-paper {
+  --blue:#2355cc; --ink:#122747; --grey:#405778; --green:#00786c;
+  position:absolute; inset:0; display:grid; grid-template-rows:116px minmax(0,1fr); padding:0 90px;
+  background:radial-gradient(ellipse 39% 70% at 76% 45%,#e8f0ff94,transparent),#fcfdff;
+  color:var(--ink); line-break:strict; font:400 40px/1.5 'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+.iq-paper :where(h1,h2,p,figure,figcaption) { margin:0; padding:0 }
+.iq-paper[data-cc=true] { grid-template-rows:116px minmax(0,1fr) 170px }
+.iq-paper[data-mode=teacher] { grid-template-rows:153px minmax(0,1fr); background:white; padding:0 100px }
+.iq-band { display:flex; align-items:center; gap:24px; color:var(--grey); border-bottom:2px solid #cfdbed; white-space:nowrap }
+.iq-band svg { width:45px; height:45px; color:var(--blue); stroke-width:1.7 }
+.iq-band strong { font-size:28px; letter-spacing:.03em; font-weight:580; min-width:0; white-space:normal }
+.iq-band span { margin-left:auto; color:var(--blue); font-size:26px; font-weight:600 }
+.iq-band b { font:530 26px/1.3 ui-monospace,monospace; font-variant-numeric:tabular-nums }
+.iq-band .iq-project-lab { flex:none; background:#e0f4ef; color:#006f63; border-radius:.47em; padding:.48em .86em; font-size:29px; font-weight:600; line-height:1.3; cursor:pointer }
+.iq-band .iq-project-lab:is(:hover,:focus-visible) { color:white; background:#00786c }
+.iq-band h1 { font-size:66px; letter-spacing:-.012em; font-weight:680; min-width:0; color:var(--ink); white-space:nowrap }
+.iq-paper[data-mode=teacher] .iq-band span { font-size:30px; color:var(--grey) }
+.iq-paper[data-mode=teacher] .iq-band b { font-size:36px; color:var(--blue); font-weight:600 }
+.iq-layout { display:grid; gap:56px; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); min-height:0; padding:40px 0 44px }
+.iq-layout[data-art=true] { grid-template-columns:minmax(0,1.07fr) minmax(0,1fr) }
+.iq-layout[data-art=false] { width:100%; max-width:1620px; margin:auto; height:100% }
+.iq-layout[data-cover=true] { gap:84px; padding-inline:15px }
+.iq-main { display:flex; flex-direction:column; min-height:0; min-width:0 }
+.iq-main h2 { margin:0 0 22px; font-size:52px; line-height:1.32; font-weight:650; letter-spacing:-.015em; text-wrap:balance }
+.iq-area { display:flex; flex:1 1 auto; min-width:0; min-height:0; align-items:center }
+.iq-writing { line-height:1.46; font-size:42px; width:100%; min-width:0; text-wrap:pretty }
+.iq-opening small { display:flex; gap:.6em; align-items:center; color:var(--blue); font-size:.75em; letter-spacing:.1em; font-weight:600 }
+.iq-opening small:before { content:''; width:1.4em; height:4px; background:currentColor }
+.iq-opening h2 { font-weight:670; line-height:1.35; font-size:1.53em; margin:.47em 0; letter-spacing:-.03em; text-wrap:balance }
+.iq-opening p { color:var(--grey); font-size:.9em; line-height:1.72 }
+.iq-opening .iq-premise { margin:1em 0 }
+.iq-cover-source img { border-radius:20px }
+.iq-cover-source:not(:has(figcaption)) { grid-template-rows:minmax(0,1fr); gap:0 }
+.iq-opening .iq-begin { font-size:.79em; border-radius:.47em; padding:.46em .92em; color:#006f63; background:#e0f4ef; font-weight:580; margin-top:1em; cursor:pointer }
+.iq-opening .iq-begin:is(:hover,:focus-visible) { color:white; background:#00786c }
+.iq-line { display:flex; gap:.5em; align-items:flex-start; margin:.48em 0; color:var(--grey) }
+.iq-line:first-child { margin-top:0 }
+.iq-line:last-child { margin-bottom:0 }
+.iq-line>b { display:grid; place-items:center; width:1.62em; height:1.62em; flex:none; font-size:.77em; font-weight:540; color:var(--blue); border:1.7px solid #bacce6; border-radius:50%; margin-top:.16em; font-variant-numeric:tabular-nums }
+.iq-line[data-current=true]>b { background:var(--blue); color:white; border-color:var(--blue) }
+.iq-line>div { min-width:0; flex:1 }
+.iq-line p, .iq-lead { margin:0; line-height:1.48; white-space:pre-line }
+.iq-line[data-role=term] p:first-child { color:var(--ink); font-weight:540 }
+.iq-line[data-role=term] p+p,.iq-line[data-role=term] .iq-math+p { font-size:.88em }
+.iq-math { color:var(--blue); font-size:1.06em; text-wrap:nowrap; line-height:1.47; padding:.04em 0 .1em }
+.iq-calc+.iq-calc { margin-inline-start:.45em }
+:is(.paper-tall,.iq-math[data-stack=true]) .iq-calc { display:block }
+:is(.paper-tall,.iq-math[data-stack=true]) .iq-calc+.iq-calc { margin-inline-start:0 }
+/* Portrait step view has no persistent ink. Whole-page and annotated views
+   retain the entire proof, with the same coordinates across reveals. */
+.paper-tall .iq-writing[data-follow=true] .iq-line[data-recent=false] { display:none }
+.paper-tall .iq-writing[data-follow=true] .iq-line[data-current=true] p:first-child { font-weight:620 }
+.iq-writing .katex { font-size:1.06em }
+.iq-line[data-role=result] { color:var(--green); border-left:.1em solid #47a399; padding-left:.5em; font-weight:550 }
+.iq-line table { width:100%; border-collapse:collapse; font-size:.82em; text-align:center }
+.iq-line td { border-bottom:2px solid #d4e0ee; padding:.25em }
+.iq-line tr:first-child { background:#ebf2ff }
+.iq-lead { color:var(--grey); font-weight:500 }
+.iq-writing[data-special=true] .iq-line { margin:.58em 0 }
+.iq-writing[data-special=true] .iq-line p { line-height:1.57 }
+.iq-art,.iq-cover { min-height:0; min-width:0; height:100%; width:100%; display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(0,1fr); align-items:center; gap:20px }
+.iq-cover { grid-template-rows:minmax(0,1fr) auto; padding:15px 0 }
+.iq-cover figcaption { font-size:32px; text-align:center; color:var(--grey); font-weight:550 }
+.iq-object { min-width:0; min-height:0; height:100%; position:relative; display:grid; place-items:center; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) }
+.iq-image,.iq-object>video { width:100%; height:100%; object-fit:contain }
+.iq-phase { width:100%; height:100%; fill:#163259; background:#f5f9ff; border-radius:16px }
+.iq-writing[data-special=true] .iq-lead { color:var(--ink); font-size:1.18em; line-height:1.6; font-weight:550 }
+.iq-layout[data-art=false] .iq-writing[data-special=true] .iq-lead { max-width:22em; margin:auto }
+.iq-media { position:absolute; inset:0 }
+.iq-media>div { width:100%!important; height:100%!important }
+.iq-media[data-type=html]>div { height:calc(100% - 65px)!important }
+/* The presenter limits floating dialogs to the physical viewport. An
+   embedded experiment is still on the 1920-unit board until enlarged. */
+.iq-media dialog.lecture-experiment:not([open]) { max-height:none; margin:0 }
+.iq-media dialog[data-scaled=true] { overflow:hidden }
+.iq-media dialog[data-scaled=true] iframe {
+  flex:none; width:var(--lab-w,100%)!important; height:var(--lab-h,100%)!important;
+  transform:scale(var(--lab-zoom,1)); transform-origin:left top;
+}
+.iq-media video { object-fit:contain!important }
+.iq-enlarge { position:absolute; inset:auto 0 0 auto; padding:5px 20px; border-radius:10px; font-size:29px; display:flex; align-items:center; gap:10px; color:var(--blue); background:#e9f2ff; font-weight:500; cursor:pointer }
+.iq-enlarge svg { width:.95em; height:.95em }
+.iq-caption { border-top:2px solid #cfdbed; display:grid; grid-template-rows:minmax(0,1fr); min-height:0; align-items:stretch }
+.iq-caption button { font:480 40px/1.46 'PingFang SC','Microsoft YaHei',sans-serif; color:var(--ink); text-align:center; padding:9px 12px; cursor:pointer; width:100%; height:100%; text-wrap:balance }
+.iq-caption button:is(:hover,:focus-visible) { background:#eff5fc; color:var(--blue) }
+.paper-tall .iq-paper { grid-template-rows:171px minmax(0,1fr); padding:0 78px }
+.paper-tall .iq-paper[data-cc=true] { grid-template-rows:171px minmax(0,1fr) 396px }
+.paper-tall .iq-band strong { font-size:53px; line-height:1.32 }
+.paper-tall .iq-band svg { width:65px; height:65px; flex:none }
+.paper-tall .iq-band span { display:none }
+.paper-tall .iq-band b { margin-left:auto; font-size:46px }
+.paper-tall .iq-project-lab { margin-left:auto; font-size:66px; padding:.5em .6em }
+.paper-tall .iq-project-lab+b { margin-left:0 }
+.paper-tall .iq-band h1 { font-size:84px }
+.paper-tall .iq-main h2 { font-size:85px }
+.paper-tall .iq-layout[data-art=true] { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1.11fr) minmax(0,1fr); gap:26px }
+.iq-plot-task p { font-size:.9em; color:var(--grey); line-height:1.45 }
+.iq-plot-task strong { display:block; color:var(--ink); font-weight:650; line-height:1.37; margin:.5em 0 }
+.iq-layout[data-plot=true] .iq-line[aria-hidden=true] { display:none }
+.paper-tall .iq-layout[data-plot=true] { grid-template-rows:minmax(0,.72fr) minmax(0,1fr); gap:14px }
+.paper-tall .iq-layout[data-plot=true] .iq-main h2 { font-size:74px; margin-bottom:12px }
+.paper-tall .iq-layout[data-plot=true] .iq-writing[data-manual=true]:has(.iq-line[data-current=true]) .iq-plot-task p { font-size:1em; line-height:1.33 }
+.paper-tall .iq-layout[data-plot=true] .iq-writing[data-manual=true] .iq-line[data-current=true] { margin-block:.28em 0 }
+.paper-tall .iq-layout[data-plot=true] .iq-writing[data-manual=true] .iq-line[data-current=true] p { line-height:1.34 }
+.iq-layout[data-plot=true] .iq-enlarge { inset-inline:0; justify-content:center; min-height:1.86em }
+.paper-tall .iq-art[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.paper-tall .iq-art[data-count="3"] { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.paper-tall .iq-cover figcaption { font-size:56px }
+.paper-tall .iq-opening h2 { font-size:1.32em }
+.paper-tall .iq-opening .iq-begin { font-size:.98em }
+.paper-tall .iq-caption button { font-size:75px; line-height:1.39 }
+.paper-tall .iq-media[data-type=html]>div { height:calc(100% - 132px)!important }
+.paper-tall .iq-enlarge { font-size:58px; padding:12px 32px }
+@media (prefers-reduced-motion:no-preference) {
+  .iq-line[data-current=true] { animation:iq-ink .2s ease-out }
+  @keyframes iq-ink { from {opacity:.18} }
+}
+
+/* Preserve the comparisons made in the source. Isolated arrows and headings
+   lose their meaning if they are treated as separate paragraphs. */
+.iq-writing .iq-line[data-layout] > div { display:grid; align-items:center; gap:.18em .6em }
+.iq-line[data-layout=agenda] > div { grid-template-columns:2.1em minmax(0,1fr) auto; border-bottom:1px solid #c3d8e8; padding:.25em }
+.iq-line[data-layout=agenda] > div > p:first-child { color:var(--blue); font-variant-numeric:tabular-nums }
+.iq-line[data-layout=agenda] > div > p:nth-child(2) { font-size:1.1em; color:var(--ink); white-space:normal; font-weight:550 }
+.iq-line[data-layout=agenda] > div > p:nth-child(3) { color:var(--green); font-size:.88em }
+.iq-line[data-layout=table-head] > div { grid-template-columns:1.15fr 2.13fr; background:#ebf2ff; color:var(--blue); padding:.23em .45em }
+.iq-line[data-layout=table-row] > div { grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr) minmax(0,1.13fr); padding:.1em .45em }
+.iq-line[data-layout=table-row] .katex { white-space:nowrap }
+.iq-line[data-layout=pairs] > div { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) }
+.iq-line[data-layout=answers] > div { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.iq-line[data-layout=answers] > div > p:first-child { grid-column:1/-1 }
+.iq-writing[data-windowed=true] .iq-line { margin:.67em 0 }
+.iq-writing[data-windowed=true] .iq-line[aria-hidden=false]:not([data-current=true]) { color:#435b76 }
+.iq-writing[data-windowed=true] .iq-line[data-current=true] p:first-child { color:var(--ink); font-weight:620 }
+.iq-writing[data-windowed=true] .iq-line[data-current=true][data-role=result] p { color:var(--green) }
+.iq-writing[data-windowed=true] .iq-line[data-current=true] .iq-math { font-size:1.22em; margin:.2em 0 }
+.iq-lead[hidden] { display:none }
+.iq-read { font-size:30px; line-height:1.45; display:flex; align-items:center; color:#174fbd; background:#e9f2ff; gap:.34em; padding:.32em .68em; border-radius:1em; font-weight:570 }
+.iq-read:is(:hover,:focus-visible) { background:#d8e6ff; cursor:pointer }
+.iq-read svg { width:1.18em; height:1.18em }
+.paper-tall .iq-band span:has(.iq-read) { display:block }
+.paper-tall .iq-read { font-size:54px; white-space:nowrap; padding:.4em .56em }
+.paper-tall .iq-band:has(.iq-read) strong { font-size:46px; line-height:1.2 }
+.paper-tall .iq-band:has(.iq-read) b { margin-left:0 }
+body:has(.iq-reader[open]) { overflow:hidden }
+.iq-reader { width:min(860px,94vw); max-width:none; min-width:0; margin:auto; padding:0; border:1px solid #d4dfee; border-radius:18px; background:white; color:#162e51; font:400 clamp(17px,1.65vw,23px)/1.65 'PingFang SC','Microsoft YaHei',sans-serif; max-height:92dvh; overscroll-behavior:contain; text-align:left }
+.iq-reader::backdrop { background:#13264688; backdrop-filter:blur(4px) }
+.iq-reader header { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:.8em; padding:.9em 5%; z-index:1; background:#f5f9ff; border-bottom:1px solid #d7e0ee }
+.iq-reader header button { display:flex; flex:none; align-items:center; gap:.28em; color:#1550b7; font-size:.9em; cursor:pointer; min-height:40px; }
+.iq-reader header svg { width:1em; height:1em }
+.iq-reader > div { padding:.1em 5% 1em }
+.iq-reader section { padding:1em 0; border-bottom:1px solid #ebeff5; overflow:auto; min-width:0 }
+.iq-reader section p { margin:0; color:#254462; white-space:pre-line }
+.iq-reader section p:first-child { font-weight:540; color:#10284b }
+.iq-reader .iq-math { font-size:1em; line-height:1.8; margin-top:.25em; color:#1649a8; white-space:nowrap; width:max-content }
+.iq-reader img { width:100%; max-height:78dvh; object-fit:contain; margin:1em 0 }
+@media(max-width:650px) {
+  .iq-reader { max-height:100dvh; width:100%; border-radius:.7em }
+  .iq-reader .katex { font-size:1em }
+}
+
+
+.iq-media[data-fixed=true] iframe:not([data-ready=true]) { visibility:hidden }
+.iq-media .lecture-experiment-head { gap:.8em }
+.iq-media .lecture-experiment-head strong { line-height:1.35; font-size:clamp(15px,2vw,19px) }
+.iq-media .lecture-experiment-head button { flex:none }
+.iq-guide { display:none }
+.iq-media dialog[open] .iq-guide {
+  display:block; padding:0 16px; background:#eef5fd; color:#193755; font:400 16px/1.55 system-ui,sans-serif;
+  border-block:1px solid #dce7f4; max-height:32dvh; overflow:auto; flex:none;
+}
+.iq-guide summary { cursor:pointer; font-weight:550; color:#194ba7; padding:.56em 0 }
+.iq-guide p { padding:0 0 .58em; margin:0 }
+.iq-guide p:last-child { color:#066c67 }
+.iq-narrow-tip,.iq-enlarge>.iq-meter { display:none }
+.quiz-card .iq-clue-toggle {
+  color:#075b54; background:#e4f5f1; border-radius:8px; padding:0 .85em; font-size:max(14px,.89em);
+  margin-top:-6px; margin-bottom:2px; font-weight:600; letter-spacing:0;
+}
+.quiz-card .iq-clue-toggle:hover,.quiz-card .iq-clue-toggle[aria-expanded=true] { background:#cdece4 }
+.quiz-card .iq-clue { color:#07534d; background:#e9f6f3; border-left:3px solid #078473; margin:-3px 0 14px; padding:9px 12px; line-height:1.55 }
+@media(max-width:900px) { .iq-narrow-tip { display:block } }
+.paper-tall .iq-media[data-lab=true]>div { height:calc(100% - 178px)!important }
+.paper-tall .iq-media[data-lab=true] .iq-enlarge { min-height:158px; width:100%; justify-content:center; gap:24px; border-radius:25px }
+.paper-tall .iq-enlarge>.iq-meter:not(:empty) { display:block; margin-right:auto; font-size:64px; color:#163f76; line-height:1.16; text-align:left; font-variant-numeric:tabular-nums }
+.paper-tall .iq-enlarge>.iq-meter:not(:empty)~span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.paper-tall .iq-enlarge>.iq-meter+svg { flex:none; width:75px; height:75px }
+@media (max-height:500px) {
+  .iq-media dialog[open] .iq-guide { max-height:37dvh }
+  .iq-guide summary { padding:.3em 0 }
+}
+
+/* Keep inline solutions readable in the smaller self-study dialog. KaTeX
+   still keeps individual factors and fraction bars intact. */
+body:has(.iq-paper) .paper-prompt .prompt-content small {
+  display:block; margin-top:1.1em; color:#466080; font-size:15px; line-height:1.55;
+}
+@media (max-width:430px){
+  body:has(.iq-paper) .paper-prompt .prompt-content p .katex {font-size:1.04em;white-space:normal}
+  body:has(.iq-paper) .paper-prompt .prompt-content h2 .katex {font-size:1.03em;white-space:normal}
+}
+
+/* A row of given quantities may wrap as complete units on narrow boards. */
+.paper-tall .iq-writing .iq-math[data-fields=true] {
+  min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.62em;
+}
+.paper-tall .iq-writing .iq-math[data-fields=true] > .iq-calc { flex:none }
+.paper-tall .iq-writing[data-manual=true][data-special=true] .iq-line { margin-block:.32em }
+.paper-tall .iq-writing[data-manual=true][data-special=true] .iq-line p { line-height:1.42 }
+.paper-tall .iq-writing .iq-line[data-layout=agenda] > div { column-gap:.3em }
+.paper-tall .iq-writing .iq-line[data-layout=agenda] > div > p:nth-child(3) { font-size:.95em }
+.paper-tall .iq-paper[data-short-paper] .iq-layout[data-cover=true] {
+  grid-template-rows:minmax(0,1.18fr) minmax(0,1fr); padding-block:24px; gap:12px;
+}
+.paper-tall .iq-paper[data-short-paper] .iq-opening .iq-premise { margin:.67em 0 }
+.paper-tall .iq-paper[data-short-paper] .iq-opening h2 { margin:.3em 0 }
+
+/* The picture remains the hit area even when a phone has little room for
+   the icon. Side-by-side images each open their own current step. */
+.iq-object .iq-peek {
+  position:absolute; inset:0; width:100%; height:100%; display:flex;
+  justify-content:flex-end; align-items:flex-start; background:transparent; cursor:zoom-in; padding:0;
+}
+.iq-peek svg { height:47px; width:47px; color:#2655a6; padding:7px; border-radius:50%; background:#eff5ffdf }
+.paper-tall .iq-peek svg { height:100px; width:100px; padding:13px }
+.iq-peek:focus-visible { outline:5px solid #3c74cc }
+@media (hover:hover) {
+  .iq-peek:not(:hover,:focus-visible) svg { opacity:0 }
+}
+dialog.iq-detail[open] { grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr) }
+.iq-detail header strong { overflow-wrap:anywhere }
+.iq-detail-view { min-height:0; min-width:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-x pan-y pinch-zoom; user-select:none }
+.iq-detail-view :is(.iq-image,.iq-phase) { display:block; margin:0; width:100%; height:100%; object-fit:contain }
+.iq-detail-view[data-zoom=true] { cursor:grab }
+.iq-detail-view[data-zoom=true]:active { cursor:grabbing }
+.iq-detail-view[data-zoom=true] :is(.iq-image,.iq-phase) { width:max(720px,155%); height:auto; max-width:none; max-height:none }
+
+
+/* Portrait teachers can also choose the complete board. Preserve the ink
+   coordinate system in landscape and the step-by-step layouts everywhere. */
+.paper-tall .iq-paper[data-whole=true] .iq-layout[data-art=true][data-cover=false][data-plot=false] {
+  grid-template-rows:var(--whole-writing,minmax(0,1.9fr)) minmax(0,1fr);
+  padding-block:18px; gap:14px;
+}
+.paper-tall .iq-paper[data-whole=true] .iq-writing .iq-line { margin-block:.21em; line-height:1.36 }
+.paper-tall .iq-paper[data-whole=true] .iq-writing .iq-line p { line-height:1.36 }
+.paper-tall .iq-paper[data-whole=true] .iq-line .iq-math { line-height:1.28; padding:.04em 0 }
+.paper-tall .iq-paper[data-whole=true] .iq-math:not([data-stack=true]) {
+  display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.4em;
+}
+.paper-tall .iq-paper[data-whole=true] .iq-math .iq-calc { flex:none }
+.paper-tall .iq-paper[data-whole=true] .iq-writing .iq-line:has(table) table {
+  font-size:1em; line-height:1.27; margin-bottom:.23em
+}
+

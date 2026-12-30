@@ -61,6 +61,8 @@ export interface WebQuiz {
   explain?: string
   /** 与 options 顺序一致的理由；普通题立即反馈，活动题完成操作后反馈。 */
   feedbackPerOption?: string[]
+  /** 候选课末题可主动展开的思路线索，不记录作答。 */
+  inquiryHint?: string
   /** 活动操作任务和应观察的量；计时是教学安排参考，不自动放行。 */
   task?: string
   observe?: string
@@ -71,11 +73,18 @@ export interface StudyPrompt {
   question: string
   hint?: string
   answer: string
+  /** Assigned discussions offer a second question in place of a solution. */
+  followUp?: boolean
   /** Passage start in seconds, or reveal number in an untimed teaching edition. */
   start?: number
 }
 export interface WebPage extends Omit<Slide, 'bullets'> {
   studyPrompts?: StudyPrompt[]
+  /** Observation cues paired with the timed in-class questions. */
+  checkHints?: string[]
+  checkStarts?: number[]
+  /** A short change of topic within a discussion or a two-question page. */
+  checkPassage?: { index: number; start: number; end: number }
   elements: WebElement[]
   bullets: WebBullet[]
   /** 步进揭示的绝对时刻（秒），键为步号 */
@@ -90,6 +99,10 @@ export interface WebPage extends Omit<Slide, 'bullets'> {
 }
 
 export interface WebLec extends Omit<Lecture, 'slides'> {
+  /** SHA-256 of the duration-preserving local pronunciation edit. */
+  inquiryTake?: string
+  /** One-based cue numbers with wording corrected in this particular take. */
+  inquiryLines?: Record<number, string>
   nav: string
   footer: string
   /** 可选：页面版式主题（见 lib/theme.ts；缺省=default，第九章样式） */

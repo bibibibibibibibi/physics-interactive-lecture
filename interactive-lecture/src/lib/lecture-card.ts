@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
 import textbook from './textbook-map.json'
+import { thermodynamicsSample, thermodynamicsLesson } from './teaching-series'
+import thermodynamicsCard from './thermodynamics-card.json'
+
+interface WorkedExample { problem: string; steps: string[]; conclusion: string; page?: number }
 
 export interface LectureCard {
   goal: string
@@ -9,7 +13,10 @@ export interface LectureCard {
   correct: number
   feedback: string[]
   options: string[]
-  example: { problem: string; steps: string[]; conclusion: string }
+  example: WorkedExample
+  examples?: WorkedExample[]
+  derivations?: (WorkedExample & { page: number; setup: string; check: string })[]
+  tutorial?: { q: string; a: string; page: number }[]
 }
 
 declare global {
@@ -19,16 +26,23 @@ declare global {
   }
 }
 
-export function isLectureCourse(id: string | null): id is keyof typeof textbook {
-  return !!id && Object.hasOwn(textbook, id)
+export function isLectureCourse(id: string | null): boolean {
+  return !!id && (Object.hasOwn(textbook, id) || !!thermodynamicsLesson(id))
 }
 
 // Both views share the same public learning material. The slides remain readable
 // when the optional study cards cannot be retrieved (e.g. local media copies).
+let thermalCards: Promise<Record<string, LectureCard>> | undefined
 let cards: Promise<Record<string, LectureCard>> | undefined
 export function getLectureCard(id: string) {
   const embedded = window.__WEBLEC_LESSON__
   if (embedded?.id === id) return Promise.resolve(embedded.card)
+  if (thermodynamicsLesson(id)) {
+    thermalCards ??= fetch('/thermodynamics/cards.json')
+      .then(r => r.json() as Promise<Record<string, LectureCard>>)
+      .catch(() => ({} as Record<string, LectureCard>))
+    return thermalCards.then(c => c[id] ?? (id === thermodynamicsSample.id ? thermodynamicsCard : undefined))
+  }
   if (!cards) {
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 3500)

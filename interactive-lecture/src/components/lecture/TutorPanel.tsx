@@ -66,6 +66,7 @@ export default function TutorPanel({ typesetSuggestions, questionPaused, localLe
               m.role === 'user' ? 'chrome-bubble-user' : 'chrome-bubble-ai'
             }`}
               dangerouslySetInnerHTML={{ __html: renderMath(m.text) }} />
+            {m.source && <a href={m.source.href} className="block text-sm mt-2 font-semibold" style={{ color: 'var(--studio-accent)' }}>{m.source.label}</a>}
           </div>
         ))}
         {thinking && (

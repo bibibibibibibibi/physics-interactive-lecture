@@ -12,16 +12,17 @@ interface PageChromeProps {
   textbookHref?: string
   slidesHref?: string
   compact?: boolean
+  selfCheckHref?: string
   nav?: SiteNavItem[]
   lessonId?: string | null
   context: { chapter: string; tone: LessonTone; minutes?: number; pages?: number }
   children: React.ReactNode
 }
 
-export default function PageChrome({ title, compact, back, textbookHref, slidesHref, nav, lessonId, context, children }: PageChromeProps) {
+export default function PageChrome({ title, compact, back, textbookHref, slidesHref, selfCheckHref, nav, lessonId, context, children }: PageChromeProps) {
   const { chapter, tone, minutes, pages } = context
   return (
-    <div className="chrome studio-lesson min-h-screen" data-lesson-tone={tone} data-lecture={!!(lessonId && textbookHref)}>
+    <div className="chrome studio-lesson min-h-screen" data-lesson-tone={tone} data-lecture={!!(lessonId && (textbookHref || compact))}>
       <title>{`${title} · 物含妙理`}</title>
       <SiteHeader nav={nav} />
       {compact ? <h1 className="sr-only">{title}</h1> : <header className="studio-lesson-masthead studio-lesson-wrap">
@@ -37,7 +38,8 @@ export default function PageChrome({ title, compact, back, textbookHref, slidesH
           {back && <a href={back.href}><ArrowLeft size={16} aria-hidden="true" />{back.label}</a>}
           {textbookHref && <a href={textbookHref}><BookOpenText size={16} aria-hidden="true" />课本内容</a>}
           {slidesHref && <a href={slidesHref}><Presentation size={16} aria-hidden="true" />{presenterLabel(lessonId)}</a>}
-          {lessonId && <a href={`/classroom/?lesson=${encodeURIComponent(lessonId)}`}><ClipboardList size={16} aria-hidden="true" />作业</a>}
+          {selfCheckHref ? <a href={selfCheckHref}><ClipboardList size={16} aria-hidden="true" />随堂自测</a>
+            : lessonId && <a href={`/classroom/?lesson=${encodeURIComponent(lessonId)}`}><ClipboardList size={16} aria-hidden="true" />作业</a>}
         </nav>
       </header>}
       {children}

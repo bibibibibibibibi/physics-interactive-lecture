@@ -68,6 +68,9 @@
 .atlas-intro .atlas-opening { width: var(--page-size); margin: auto; }
 .atlas-intro-copy > p { width: min(40%, 31em); line-height: 1.85; text-wrap: pretty; }
 .atlas-intro-special .atlas-intro-copy > p { width: 100%; }
+.atlas-upcoming { min-height: clamp(320px, 56svh, 540px); display: grid; align-items: center; }
+.atlas-upcoming a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: var(--sky-accent); }
+.atlas-upcoming a:hover { text-decoration: underline; }
 .atlas-workspace { padding-block: 28px 64px; }
 .atlas-tools { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; padding: 0 0 18px; }
 .atlas-count { color: var(--mute); font-size: 14px; }
@@ -176,6 +179,8 @@
 .atlas-current h2, .atlas-catalog-bar h2 { font: 650 26px/1.3 var(--display); }
 .atlas-physics-content { min-width: 0; display: grid; gap: 16px; }
 .atlas-physics-select { display: none; }
+.atlas-single-subject { padding-top: 28px; }
+.atlas-single-subject .chapter-toggle:disabled { color: var(--mute); cursor: default; }
 @media (max-width: 1130px) {
   .atlas-physics-subjects { gap: 8px; }
   .atlas-physics-subjects button { gap: 5px; padding-inline: 0; font-size: 14px; }
@@ -209,6 +214,8 @@
   }
   .atlas-physics-select svg { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--accent); }
   .atlas-physics-content { grid-column: 1 / -1; }
+  /* Chapter choices are in the mobile selector. Keep unavailable chapters in search results. */
+  .atlas-single-subject .chapter-grid .chapter-row:has(.chapter-toggle:disabled) { display: none; }
   .atlas-physics-search-heading { min-width: 0; }
   .atlas-current { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .atlas-search { width: 100%; min-height: 44px; padding-left: 11px; gap: 7px; }

@@ -1,0 +1,53 @@
+#course .book-mode { padding:5px 11px; white-space:nowrap; font-size:14px; color:#095d57; border-color:#95c9c2 }
+#course .choice-note { font-size:.88em; font-weight:600; display:inline-block; border:1px solid currentColor; padding:0 6px; border-radius:5px; white-space:nowrap }
+#course :is(#practice,.retry-question) [tabindex="-1"] { scroll-margin-block:1em }
+#course :is(#practice,.retry-question) [tabindex="-1"]:focus-visible { outline:2px solid #1667aa; outline-offset:4px }
+#course .book-mode[aria-pressed=true] { background:#e1f5f1 }
+#course .book-think, #course .book-stage { display:none }
+#course .book-think { margin:18px 0 4px; padding:15px 20px; border-left:3px solid #285dc0; background:#eff5ff; color:#162f50 }
+#course .book-think:focus { outline:0 }
+#course .book-kicker { color:#265399; font-weight:600; font-size:14px }
+#course .book-think > p { font-weight:550; font-size:1.08em; line-height:1.72 }
+#course .book-think p { overflow-wrap:anywhere; overflow-x:auto }
+#course .book-think .katex { font-size:1.04em; white-space:normal }
+#course .book-think details { color:#095d57 }
+#course .book-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; margin-top:13px }
+#course .book-controls :is(a,button) { font-size:15px; line-height:1.5; min-height:40px }
+#course .book-controls a { display:inline-flex; align-items:center }
+@media screen {
+  #course.book-practising :is(.book-think,.book-stage) { display:block }
+  #course.book-practising :is(.book-covered,.book-original) { display:none }
+  #course.book-practising :is(h3,.conclusion,.book-think) { scroll-margin-top:135px }
+  #course .math .katex-display { min-width:max-content }
+}
+@media screen and (max-width:720px) {
+  #course .page-jump:has(.book-mode) { gap:clamp(5px,2.3vw,10px) }
+  #course .book-mode { font-size:13px; padding:8px 6px }
+  #course .book-think { padding:12px; font-size:16px }
+  #course .book-controls { gap:6px 10px }
+  #course .book-controls button { padding:8px 10px }
+  #course.book-practising :is(h3,.conclusion,.book-think) { scroll-margin-top:158px }
+}
+@media screen and (max-width:350px) {
+  #course .book-think .katex { font-size:1em }
+}
+#course img.book-model { width:min(100%,610px); aspect-ratio:720/502 }
+#course img.book-picture { cursor:zoom-in }
+#course .book-figure-tools:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 20px;
+  width:min(100%,740px); margin:0 auto 16px; color:#006b64; text-align:center;
+}
+#course .book-figure-note { line-height:1.5; text-wrap:balance }
+:is(#course,.td-reading) .book-diagram { font:560 15px/1.4 -apple-system,'PingFang SC',sans-serif; color:#164987; background:#f5f9ff; padding:8px 14px; min-height:42px; border:1px solid #b6cfe9; border-radius:8px; cursor:pointer }
+.iq-sketch-focus button { font:inherit; border:0; cursor:pointer }
+.iq-sketch-focus .iq-sketch-slider button { padding:0 }
+.iq-sketch-focus button:focus-visible { outline:2px solid #2158ae; outline-offset:2px }
+.iq-sketch-focus header button { background:transparent }
+dialog.iq-sketch-focus.book-figure-view[open] { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) }
+.book-figure-view img { display:block; width:100%; height:100%; object-fit:contain; min-height:0; background:white }
+.book-figure-view [data-zoom=true] img { width:max(860px,170%); max-width:none; height:auto }
+@media print {
+  #course .book-diagram,.td-reading .book-diagram,dialog.iq-sketch-focus[open],dialog.iq-sketch-focus::backdrop { display:none }
+  #course img.book-model { width:min(100%,124mm); break-after:avoid }
+  #course .book-figure-tools { break-before:avoid }
+}

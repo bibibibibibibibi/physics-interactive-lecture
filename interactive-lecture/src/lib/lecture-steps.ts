@@ -44,3 +44,12 @@ export function stepStops(page: WebPage, index: number): number[] {
   return [...new Set(revealSteps(page, index, true).map((step, i) =>
     i === 0 ? page.t_start : page.stepTimes[step]).filter(Number.isFinite))]
 }
+
+/** Match the player's 50 ms reveal tolerance. Keep an end-of-lecture
+ * bookmark just inside the last page so returning cannot restart it. */
+export function narrationCursor(page: WebPage, index: number, time: number) {
+  const at = Math.min(page.t_end - .001, Math.max(page.t_start, time))
+  const stops = stepStops(page, index)
+  const next = stops.findIndex(start => start > at + .05)
+  return { at: at.toFixed(3), step: next < 0 ? stops.length : next }
+}

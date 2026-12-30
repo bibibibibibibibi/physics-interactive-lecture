@@ -32,6 +32,13 @@
   .fx-item { border: 1px solid #e8e8ee; border-radius: 10px; padding: 12px 14px 8px;
              background: #fff; overflow-x: auto; }
   .fx-item .katex-display { margin: 4px 0; }
+  @media (max-width: 900px) {
+    .thermodynamics .fx-tools { top: 96px; }
+    .thermodynamics .fx-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  }
+  @media (max-height: 520px) {
+    .thermodynamics .fx-tools { position: static; }
+  }
   .fx-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px;
              font-size: 12px; color: var(--ink-soft, #667); }
   .fx-meta .sec { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

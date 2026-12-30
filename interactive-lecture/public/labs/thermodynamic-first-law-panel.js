@@ -20,7 +20,9 @@ function svgNode(tag, attrs, text) {
   return element;
 }
 
-function processDiagram() {
+export function processDiagram({
+  minVolume = 0, maxVolume = 13, ticks = [0, 4, 8, 12], describe,
+} = {}) {
   const figure = node('figure', '', 'thermo-diagram');
   const caption = node('figcaption');
   const coordinate = node('span', '', 'thermo-point-reading');
@@ -43,7 +45,7 @@ function processDiagram() {
   figure.append(caption, svg, legend, note);
   let points, peak, comparing;
   const left = 36, right = 262, top = 22, bottom = 151;
-  const x = volume => left + volume / 13 * (right - left);
+  const x = volume => left + (volume - minVolume) / (maxVolume - minVolume) * (right - left);
   const y = pressure => bottom - pressure / peak * (bottom - top);
   const xy = state => x(state.volume).toFixed(2) + ',' + y(state.pressure).toFixed(2);
   const line = states => states.length ? 'M' + states.map(xy).join('L') : '';
@@ -51,7 +53,7 @@ function processDiagram() {
     circle.setAttribute('cx', x(state.volume));
     circle.setAttribute('cy', y(state.pressure));
   }
-  function configure(samples, alternative) {
+  function configure(samples, alternative = [], markers = []) {
     points = samples;
     comparing = alternative.length > 0;
     alternativeKey.hidden = !comparing;
@@ -64,7 +66,7 @@ function processDiagram() {
       grid.append(svgNode('path', { d: `M${left} ${h}H${right}` }),
         svgNode('text', { x: left - 5, y: h + 4, 'text-anchor': 'end' }, String(p)));
     }
-    for (const v of [0, 4, 8, 12]) {
+    for (const v of ticks) {
       const w = x(v);
       grid.append(svgNode('path', { d: `M${w} ${top}V${bottom}` }),
         svgNode('text', { x: w, y: bottom + 15, 'text-anchor': 'middle' }, String(v)));
@@ -72,24 +74,30 @@ function processDiagram() {
     grid.append(svgNode('path', { class: 'thermo-axis', d: `M${left} ${top}V${bottom}H${right}` }),
       svgNode('text', { x: 4, y: 12 }, 'p / kPa'),
       svgNode('text', { x: right, y: 181, 'text-anchor': 'end' }, 'V / L'));
+    for (const { volume, pressure, label } of markers) {
+      const cx = x(volume), cy = y(pressure);
+      grid.append(svgNode('circle', { cx, cy, r: 3.5, class: 'thermo-initial' }),
+        svgNode('text', { x: cx + 3, y: cy - 8, 'font-weight': 700 }, label));
+    }
     planned.setAttribute('d', line(points));
     other.setAttribute('d', line(alternative));
     dot(initial, points[0]);
     dot(end, points.at(-1));
   }
-  function show(state, fraction) {
-    const section = points.slice(0, Math.floor(fraction * (points.length - 1)) + 1);
+  function show(state, fraction, reference) {
+    // A straight segment can be measured from either endpoint or a movable reference.
+    const section = reference ? [reference] : points.slice(0, Math.floor(fraction * (points.length - 1)) + 1);
     section.push(state);
     const trace = line(section);
     const px = x(state.volume), py = y(state.pressure);
     traveled.setAttribute('d', trace);
-    area.setAttribute('d', trace + `L${px},${bottom}L${x(points[0].volume)},${bottom}Z`);
-    area.classList.toggle('thermo-compression', state.work < 0);
+    area.setAttribute('d', trace + `L${px},${bottom}L${x((reference ?? points[0]).volume)},${bottom}Z`);
+    area.classList.toggle('thermo-compression', reference ? state.volume < reference.volume : state.work < 0);
     guides.setAttribute('d', `M${left} ${py}H${px}V${bottom}`);
     dot(cursor, state);
     const point = state.volume.toFixed(2) + ' L · ' + state.pressure.toFixed(1) + ' kPa';
     if (coordinate.textContent !== point) coordinate.textContent = point;
-    const instruction = comparing ? '两条路径连接同一初态与终态。比较路径下方的面积。' :
+    const instruction = describe ? describe(state, reference) : comparing ? '两条路径连接同一初态与终态。比较路径下方的面积。' :
       state.work < 0 ? '向左压缩，W < 0。阴影面积给出外界对气体做的功。' :
         state.work > 0 ? '向右膨胀，W > 0。阴影面积给出气体对外做的功。' :
           '体积功等于压强沿体积的积分，1 kPa·L = 1 J。';
@@ -99,7 +107,7 @@ function processDiagram() {
   return { figure, configure, show };
 }
 
-function connectPlotDock(stage, viewport, data, chart) {
+export function connectPlotDock(stage, viewport, data, chart) {
   const workspace = stage.closest('[data-lab-workspace]');
   const panels = [...workspace.querySelectorAll('[data-lab-toggle]')];
   const compact = matchMedia('(max-width: 900px)');

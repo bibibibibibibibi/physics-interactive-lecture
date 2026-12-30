@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { RefObject } from 'react'
+import type { ReactNode, RefObject } from 'react'
 import katex from 'katex'
 import DIAGRAMS from './diagrams'
 import { isLectureCourse } from '@/lib/lecture-card'
@@ -17,7 +17,7 @@ import type { PageTheme } from '@/lib/theme'
 import type { Bullet, LaserTarget, Pose, Slide } from '@/lib/lecture'
 import type { WebElement, WebLec, WebPage } from '@/lib/weblec'
 import { COURSE_BASE, COURSE_ID } from '@/lib/course'
-import { playbackBase, type GaussBoard, type Probe } from './harmonic/preview'
+import { hasInquiryBoard, playbackBase, playbackAudio, type GaussBoard, type Probe } from './harmonic/preview'
 import { lectureCorrection } from '@/lib/lecture-corrections'
 
 interface Props {
@@ -100,12 +100,15 @@ const tones: Record<string, string> = {
 }
 
 /** 单个元素渲染（SlidesOnly 静态导出也复用） */
-export const Element = memo(function SlideElement({ el, t, iframeRef, onIframeLoad, expandable, videoClock, theme }: {
+export const Element = memo(function SlideElement({ el, t, iframeRef, onIframeLoad, experimentReturnLabel, experimentTitle = '随堂实验', guide, videoClock, theme }: {
   el: WebElement; t: number
   /** html 元素用：iframe 引用回调与加载完成回调（步进消息补发兜底） */
   iframeRef?: (node: HTMLIFrameElement | null) => void
   onIframeLoad?: () => void
-  expandable?: boolean
+  /** A return label opts the live simulation into the shared enlarge dialog. */
+  experimentReturnLabel?: string
+  experimentTitle?: string
+  guide?: ReactNode
   videoClock?: VideoClock
   /** 主题（色彩/图版/提示框风格）；缺省时按老课件的硬边样式渲染 */
   theme?: PageTheme
@@ -156,11 +159,12 @@ export const Element = memo(function SlideElement({ el, t, iframeRef, onIframeLo
     // Keep one live document when enlarging or returning so the measured
     // values, reference frame and paused simulation are preserved.
     return <div style={base}>
-      {expandable ? <dialog className="lecture-experiment" aria-label="随堂实验">
+      {experimentReturnLabel ? <dialog className="lecture-experiment" aria-label={experimentTitle}>
         <div className="lecture-experiment-head">
-          <strong>随堂实验</strong>
-          <button type="button" onClick={e => e.currentTarget.closest('dialog')?.close()}>返回课堂</button>
+          <strong>{experimentTitle}</strong>
+          <button type="button" onClick={e => e.currentTarget.closest('dialog')?.close()}>{experimentReturnLabel}</button>
         </div>
+        {guide}
         {frame}
       </dialog> : frame}
     </div>
@@ -245,7 +249,7 @@ export default function SlideStage({
     if (box) setScale(box.getBoundingClientRect().width / VIDEO_W)
   }, [])
   const [narrowCaption, setNarrowCaption] = useState(() => window.innerWidth < 900)
-  const modern = isLectureCourse(COURSE_ID)
+  const modern = !!gauss || isLectureCourse(COURSE_ID)
   const cover = !gauss && modern && curPage?.heading === '封面' && weblec?.slides[0] === curPage
   const [teacher, setTeacher] = useState(false)
   const [caption, setCaption] = useState(!!gauss)
@@ -679,6 +683,10 @@ export default function SlideStage({
     </div>
   )
 
+  const audioFile = hasInquiryBoard && weblec?.inquiryTake
+    ? 'pronunciation.wav?v=' + weblec.inquiryTake
+    : playbackAudio + (weblec?.build_ts ? '?v=' + weblec.build_ts : '')
+
   return (
     <div ref={stageRef} data-projecting={modern && fs ? true : undefined} className={(modern ? 'lecture-stage ' : '') + (fs ? 'fixed inset-0 z-50 flex h-screen w-screen flex-col items-center justify-center bg-black' : '')}>
       <style>{`
@@ -707,7 +715,7 @@ export default function SlideStage({
               mediaRef.current?.pause()
           } : undefined}
           style={{ aspectRatio: tallCover ? '1920 / ' + tallHeight : undefined, background: th.background, transition: 'background .6s ease' }}>
-          <audio ref={mediaRef} src={window.__WEBLEC_MEDIA__?.['audio.mp3'] ?? `${playbackBase}audio.mp3${weblec?.build_ts ? `?v=${weblec.build_ts}` : ''}`} preload="auto"
+          <audio ref={mediaRef} src={window.__WEBLEC_MEDIA__?.['audio.mp3'] ?? playbackBase + audioFile} preload="auto"
             onError={() => {
               retryAt.current = null
               setPlaying(false)
@@ -723,6 +731,11 @@ export default function SlideStage({
             onTimeUpdate={e => {
               if (!e.currentTarget.error && retryAt.current === null) onTimeUpdate(e.currentTarget.currentTime)
             }}
+            onSeeked={hasInquiryBoard ? e => {
+              // Paused fast seeks can coalesce timeupdate while a 3D frame loads.
+              const a=e.currentTarget
+              if (a.paused && !a.seeking && !a.error && retryAt.current===null) onTimeUpdate(a.currentTime)
+            } : undefined}
             onPlay={e => {
               if (playbackLocked) (e.target as HTMLAudioElement).pause()
               else setPlaying(true)
@@ -734,6 +747,7 @@ export default function SlideStage({
             color: '#111',
           }}>
             {gauss ? <gauss.LiveBoard pageIndex={pageIdx} time={t} show={caption} manual={manual} projecting={fs}
+              audio={mediaRef} playing={playing} rate={rate} locked={playbackLocked}
               adjust={fs || playbackLocked ? undefined : changeProbe} ask={() => {
               leaveFallbackFullscreen()
               askCaption?.()
@@ -817,7 +831,7 @@ export default function SlideStage({
                           if (n) htmlRefs.current.set(i, n)
                           else htmlRefs.current.delete(i)
                         }) : undefined}
-                        expandable={modern && el.type === 'html' && !el.msgs && !el.timelineSync}
+                        experimentReturnLabel={modern && el.type === 'html' && !el.msgs && !el.timelineSync ? '返回课堂' : undefined}
                         onIframeLoad={el.type === 'html' && (modern || el.msgs || el.timelineSync) ? () => flushHtmlMsgs(i, el) : undefined} />
                     </div>
                   : null
@@ -935,7 +949,7 @@ export default function SlideStage({
         <span>音频加载失败，仍可手动翻页。</span>
         <button type="button" disabled={playbackLocked} onClick={retryAudio}>重试音频</button>
       </div>}
-      {labIndex >= 0 && <button type="button" className="lecture-lab-open" aria-haspopup="dialog"
+      {labIndex >= 0 && !gauss && <button type="button" className="lecture-lab-open" aria-haspopup="dialog"
         disabled={playbackLocked} onClick={expandExperiment}>放大实验</button>}
       {/* Keep the scrubber stationary when a text-only correction begins or ends. */}
       {!fs && correction && <p role="status" className="lesson-correction">本句以文字讲解 {correction.text}</p>}

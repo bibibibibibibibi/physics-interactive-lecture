@@ -15,24 +15,34 @@ const experimentPrompts: Record<string, [string, string]> = {
   'kin13-2': ['同样膨胀到原体积的两倍，气体做功的能量从哪里来？', '移动活塞，比较三种过程的能量收支。'],
 }
 
-export function Example({ example }: { example: LectureCard['example'] }) {
+type ExampleProps =
+  | { example: LectureCard['example']; derivation?: false }
+  | { example: NonNullable<LectureCard['derivations']>[number]; derivation: true }
+
+export function Example({ example, derivation }: ExampleProps) {
   const [step, setStep] = useState(0)
   const stages = [...example.steps, example.conclusion]
   const end = step === stages.length
-  return <section className="paper-example" aria-label="分步例题"
+  return <section className="paper-example" aria-label={derivation ? '分步推导' : '分步例题'}
     onClick={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}
     onKeyDown={e => { if (e.key !== 'Escape') e.stopPropagation() }}
     onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()}>
-    <div className="paper-label">随堂例题</div>
+    <div className="paper-label">{derivation ? '逐步推导' : '随堂例题'}</div>
     <p className="paper-problem" dangerouslySetInnerHTML={{ __html: renderMath(example.problem) }} />
     <div className="paper-solution" aria-live="polite">
-      {step > 0 && <><div className="paper-label">{end ? '结论' : '第 ' + step + ' 步'}</div>
+      {derivation && step === 0 && <><div className="paper-label">条件</div>
+        <p dangerouslySetInnerHTML={{ __html: renderMath(example.setup) }} /></>}
+      {step > 0 && <><div className="paper-label">{end ? '结论' : '第 ' + step + (derivation ? ' / ' + example.steps.length : '') + ' 步'}</div>
         <p dangerouslySetInnerHTML={{ __html: renderMath(stages[step - 1]) }} /></>}
+      {derivation && end && <details className="paper-check">
+        <summary>核对结果</summary>
+        <p dangerouslySetInnerHTML={{ __html: renderMath(example.check) }} />
+      </details>}
     </div>
     <div className="paper-actions">
-      {step > 0 && <button type="button" onClick={() => setStep(step - 1)} aria-label="例题上一步"><ArrowLeft size={42} /></button>}
+      {step > 0 && <button type="button" onClick={() => setStep(step - 1)} aria-label={derivation ? '推导上一步' : '例题上一步'}><ArrowLeft size={42} /></button>}
       <button type="button" onClick={() => setStep(end ? 0 : step + 1)}>
-        {end ? '重新思考' : step === 0 ? '查看思路' : step === stages.length - 1 ? '查看结论' : '下一步'}
+        {end ? '重新思考' : step === 0 ? (derivation ? '开始推导' : '查看思路') : step === stages.length - 1 ? '查看结论' : '下一步'}
         {end ? <RotateCcw size={36} /> : <ArrowRight size={40} />}
       </button>
     </div>

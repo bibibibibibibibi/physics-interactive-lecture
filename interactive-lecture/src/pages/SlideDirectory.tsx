@@ -5,11 +5,18 @@ import type { WebLec } from '@/lib/weblec'
 import './slide-directory.css'
 
 type Entry = { id: string; title: string; chapter: string; number: string; goal: string; pages: number }
+type LessonStart = { id: string; focus: string; first: number }
 
 declare global {
   interface Window {
     /** Only present when the entire semester has been exported to a single file. */
     __WEBLEC_DIRECTORY__?: Entry[]
+    __WEBLEC_LABS__?: {
+      items: { id: string; title: string; section: string }[]
+      open: (id: string, page?: number) => void
+      units: Record<string, string>
+      weeks: { week: number; periods: (LessonStart & { number: number; recap?: LessonStart })[] }[]
+    }
   }
 }
 
@@ -27,7 +34,14 @@ function indexPages(id: string): Topic[] {
   if (cached) return cached
   const json = document.getElementById('lesson-' + id)?.textContent
   if (!json) return []
-  const { deck } = JSON.parse(json) as { deck: WebLec }
+  const { deck, board } = JSON.parse(json) as { deck: WebLec; board?: [string,string][] }
+  if (board) {
+    const pages = board.map(([heading, body], i) => ({
+      page: i + 1, heading, title: compact(heading), text: compact(heading + ' ' + body),
+    }))
+    topics.set(id, pages)
+    return pages
+  }
   const pages = projectLecture(id, deck).slides.flatMap(({ id: page, heading, elements }) => {
     // The cover's old text is replaced by an interactive exercise.
     if (heading === '封面') return []
@@ -64,6 +78,7 @@ function findLesson(entry: Entry, terms: string[]): Array<Entry & { topic?: Topi
 }
 
 export function SlideDirectory({ entries }: { entries: Entry[] }) {
+  const labs = window.__WEBLEC_LABS__
   const [query, setQuery] = useState(params.get('q') || '')
   const [chapter, setChapter] = useState(params.get('chapter') || '')
   const [full, setFull] = useState(params.get('mode') === 'full')
@@ -92,10 +107,10 @@ export function SlideDirectory({ entries }: { entries: Entry[] }) {
           <div className="sd-mark">
             物含妙理 <span>离线放映</span>
           </div>
-          <h1>大学物理</h1>
+          <h1>{labs ? '热力学' : '大学物理'}</h1>
           <p>
             {entries.length} 讲 · {total.toLocaleString('zh-CN')} 页&#x3000;
-            <span>← → 分步讲解&#x3000;PgUp / PgDn 翻页&#x3000;F 全屏</span>
+            <span>← → 分步讲解&#x3000;{!labs && 'Shift + '}PgUp / PgDn 翻页&#x3000;F 全屏</span>
           </p>
         </div>
         <svg aria-hidden="true" viewBox="0 0 454 190" fill="none">
@@ -146,6 +161,29 @@ export function SlideDirectory({ entries }: { entries: Entry[] }) {
           </button>
         </div>
       </section>
+      {labs && <div className="sd-course-tools">
+        <details>
+          <summary>按教学周放映</summary>
+          <div className="sd-weeks">
+            {labs.weeks.map(w => <section key={w.week}>
+              <strong>第 {w.week} 周</strong>
+              {w.periods.map(p => <div className="sd-period" key={p.number}>
+                <a href={link(p.id, p.first)}>{p.number}&#x3000;{p.focus}</a>
+                {p.recap && <a className="sd-recap" href={link(p.recap.id,p.recap.first)}>↳ {p.recap.focus}</a>}
+              </div>)}
+              {!w.periods.length && <span>五一假期</span>}
+            </section>)}
+          </div>
+        </details>
+        <details>
+          <summary>3D 实验&#x3000;{labs.items.length} 项</summary>
+          <div className="sd-labs">
+            {labs.items.map(l => <button key={l.id} onClick={() => labs.open(l.id)}>
+              <span>{l.section}</span>&#x3000;{l.title}
+            </button>)}
+          </div>
+        </details>
+      </div>}
       <div role="status" className="sd-status">
         {query || chapter ? '找到 ' + match.length + ' 讲' : ''}
         {(query || chapter) && (

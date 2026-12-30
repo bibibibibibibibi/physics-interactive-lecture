@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path'
 const app = fileURLToPath(new URL('../',import.meta.url))
 const assets = resolve(process.env.LECTURE_BUILD || join(app,'dist'))
 const resources = join(app,'public')
-const output = resolve(app,'../work/lecture-layout')
+const output = resolve(app,'../work/lecture-layout/teaching')
 const read = path => JSON.parse(readFileSync(join(resources,path),'utf8'))
 const ids = Object.keys(read('learn/lesson-cards.json'))
 // --projector uses a 4:3 display. --motion samples the entire slider.
@@ -51,6 +51,40 @@ const pairedRows = {
 async function checkPlayback(tab) {
   const url = 'https://classroom.invalid/slides.html?course='
   const wait = predicate => tab.waitForFunction(predicate, undefined, {timeout:5000})
+  if (await tab.locator('.gt-slide').count()) {
+    await tab.goto(url + 'shm&page=8&mode=step&step=4')
+    await wait(() => document.querySelector('.ct-slide')?.dataset.step === '4')
+    const slider = tab.locator('.ct-controls:not([hidden]) input')
+    await slider.press('Home')
+    await tab.keyboard.press('m')
+    await wait(() => {
+      const el = document.querySelector('.ct-controls input')
+      return el && +el.value > +el.min
+    })
+    await tab.keyboard.press('r')
+    await wait(() => document.querySelector('[data-motion-toggle]')?.ariaPressed === 'false')
+    // Opening with P from the keyboard can leave the return button focused
+    // in a closed dialog. The next key must operate the projector again.
+    await slider.focus()
+    await tab.keyboard.press('z')
+    await tab.locator('[data-slide-pan]').waitFor()
+    await tab.keyboard.press('Escape')
+    await tab.locator('[data-slide-pan]').waitFor({state:'detached'})
+    await slider.blur()
+    await tab.keyboard.press('p')
+    await tab.locator('dialog.ct-lens[open] button[aria-label="返回幻灯片"]').click()
+    await tab.keyboard.press('z')
+    await tab.locator('[data-slide-pan]').waitFor()
+    await tab.keyboard.press('Escape')
+    await tab.keyboard.press('Shift+PageDown')
+    await wait(() => document.querySelector('.ct-slide')?.dataset.original === '9')
+    await tab.keyboard.press('PageDown')
+    await wait(() => new URLSearchParams(location.search).get('step') === '2')
+    await tab.reload()
+    await wait(() => document.querySelector('.ct-slide')?.dataset.original === '9' &&
+      document.querySelector('.ct-slide')?.dataset.step === '2')
+    return
+  }
   await tab.goto(url + 'rotvec&page=4&mode=full&frame=23.95')
   await wait(() => document.querySelector('.presenter-anim input')?.value === '23.95')
   await tab.keyboard.press('p')
@@ -129,6 +163,17 @@ try {
           copy.setAttribute('height',String(h))
           copy.style.fontFamily=getComputedStyle(svg).fontFamily
           copy.style.fontSize=getComputedStyle(svg).fontSize
+          // An SVG snapshot loses the external CSS of the mounted classroom.
+          // Preserve computed lettering and the knockout stroke on math labels.
+          const original=[...svg.querySelectorAll('text,tspan')]
+          copy.querySelectorAll('text,tspan').forEach((el,i)=>{
+            const css=getComputedStyle(original[i])
+            for(const name of ['font-family','font-size','font-style','font-weight','text-anchor',
+              'letter-spacing','stroke','stroke-width','stroke-linecap','stroke-linejoin','paint-order'])
+              el.style.setProperty(name,css.getPropertyValue(name))
+            if(css.stroke==='rgb(255, 255, 255)' && parseFloat(css.strokeWidth)>0)
+              el.setAttribute('data-light-stroke','')
+          })
           const style=document.createElementNS('http://www.w3.org/2000/svg','style')
           copy.appendChild(style)
           canvas.width=w
@@ -149,7 +194,8 @@ try {
             } finally { URL.revokeObjectURL(url) }
           }
           const text = await layer('circle,path,rect,polyline,polygon,line,ellipse,image,foreignObject,use{display:none!important} text,tspan{fill:black!important;stroke:none!important}',false)
-          const art = await layer('text,tspan{display:none!important}',true)
+          // Keep the actual white outline where it protects labels over curves.
+          const art = await layer('text,tspan{fill:none!important} [data-light-stroke]{fill:white!important}',true)
           for (const {box,name} of labels) {
             const left=Math.max(0,Math.floor((box.left-frame.left)*w/frame.width)-1)
             const right=Math.min(w,Math.ceil((box.right-frame.left)*w/frame.width)+1)
@@ -209,6 +255,76 @@ try {
         }
         for (const [n,p] of pages.entries()) {
           const issue = (...info) => result.issues.push([n+1,...info])
+          // The live instructor edition has its own reveal order. Its text,
+          // table and figure positions do not use the student element indices.
+          if (query('.gt-slide')) {
+            const count=Number(query('.presenter-steps [aria-live]').textContent.split('/')[1].match(/\d+/)[0])
+            const items=sel=>Array.from(document.querySelectorAll(sel))
+            const fits=(node,area)=> {
+              const a=rect(node),b=rect(area)
+              return Math.max(a.right-b.right,a.bottom-b.bottom,b.top-a.top,b.left-a.left)<1.6
+            }
+            const visibleControls='.gt-slide .gt-plot-controls:not([hidden]) input'
+            const inspectFigure=(slide,step)=>{
+              const svg=slide.querySelector('.ct-art>svg,.ct-svg>svg,.gt-moving-art svg')
+              if (!svg) {
+                if (slide.querySelector('.ct-figure')) issue('missing diagram',step)
+                return
+              }
+              if (!fits(svg,slide) || rect(svg).height<25) issue('diagram outside slide',step)
+              if (svg.querySelector('[d*="NaN"],[cx*="NaN"],[cy*="NaN"],[d*="Infinity"]') ||
+                /NaN|Infinity/.test(slide.innerText)) issue('non-finite diagram or reading',step)
+            }
+            result.pages++
+            for (let step=1;step<=count;step++) {
+              await document.fonts.ready
+              const slide=query('.gt-slide')
+              result.steps++
+              if (Number(slide.dataset.original || slide.dataset.page)!==n+1 ||
+                Number(slide.dataset.step || slide.dataset.build)!==step) issue('incorrect reveal',step)
+              if (query('.katex-error,.slide-reading,.presenter-transcript,.paper-utterance,audio,video'))
+                issue('typesetting or unexpected narration',step)
+              if (query('.ct-slide')) {
+                if (!fits(query('.ct-copy'),query('.ct-writing'))) issue('copy overflow',step)
+                if (items('.ct-stage[aria-hidden=false]').length!==step) issue('step visibility',step)
+                for (const el of items('.ct-stage[aria-hidden=false] > *, .ct-head h1,.ct-opening h1,.ct-reading')) {
+                  if (el.clientWidth && el.scrollWidth>el.clientWidth+3) issue('line overflow',step,el.textContent.slice(0,32))
+                  if (!fits(el,slide)) issue('outside sheet',step,el.textContent.slice(0,32))
+                  result.checked++
+                }
+              } else result.checked+=slide.querySelectorAll('p, .katex, svg').length
+              inspectFigure(slide,step)
+              const slider=query(visibleControls)
+              if (step===count && slider && rect(slider).width) {
+                result.animations++
+                if (motion) {
+                  const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set
+                  const home=slider.value
+                  const samples=Math.min(160,Math.round((slider.max-slider.min)/slider.step))
+                  for(let j=0;j<=samples;j++) {
+                    setter.call(slider,+slider.min+(slider.max-slider.min)*j/samples)
+                    slider.dispatchEvent(new Event('input',{bubbles:true}))
+                    await Promise.resolve()
+                    inspectFigure(slide,step)
+                    result.frames++
+                  }
+                  setter.call(slider,home)
+                  slider.dispatchEvent(new Event('input',{bubbles:true}))
+                  await tick()
+                }
+              }
+              if (step===count && ink) {
+                for (const svg of items('.ct-art>svg, .ct-svg>svg, .gt-moving-art svg')) {
+                  await checkInk(svg,rect(slide).width/1920,n,issue)
+                }
+              }
+              if (fullscreen && step===count)
+                for (const state of ['top','bottom','none']) await checkBars(state,issue)
+              if (step<count || n+1<pages.length) { next().click(); await tick() }
+              else if (!next().disabled) issue('next step enabled on last page')
+            }
+            continue
+          }
           const paper = query('.lecture-paper')
           // The presenter may resize when an animation toolbar appears.
           // Compare positions in the page plane, independently of that scale.

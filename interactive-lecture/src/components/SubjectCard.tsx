@@ -1,11 +1,12 @@
-import { presenterLabel } from '@/lib/teaching-series'
 import { useId, useState, type CSSProperties } from 'react'
 import {
-  Atom, Axis3d, BookOpenText, ChevronDown, ChevronRight, ClipboardList, Clock3, Compass, FileText, FlaskConical, Magnet,
+  Atom, Axis3d, BookOpenText, CalendarDays, ChevronDown, ChevronRight, ClipboardList, Clock3, Compass, FileText, FlaskConical, Magnet,
   Orbit, Pause, Play, Presentation, Thermometer, Triangle, Waves,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { lectureHref, type LecturePosition } from '@/lib/lecture-progress'
+import { inquiryCourse } from '@/lib/inquiry'
+import { presenterLabel, type CourseEntry } from '@/lib/teaching-series'
 import OrbitPlate from './OrbitPlate'
 import './subject-card.css'
 
@@ -15,6 +16,7 @@ const subjectIcons: Record<string, LucideIcon> = {
   '振动与波': Waves,
   '光学': Triangle,
   '热学': Thermometer,
+  '热力学': Thermometer,
   '相对论': Clock3,
   '量子与粒子物理': Atom,
   '数学基础（预备）': Axis3d,
@@ -27,19 +29,10 @@ export function SubjectGlyph({ name }: { name: string }) {
   return <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
 }
 
-export interface CourseEntry {
-  id: string
-  title: string
-  desc?: string
-  lectureAvailable?: boolean
-  slidesUrl?: string
-  /** 对应课本小节阅读页（build-textbook.mjs 生成的映射） */
-  textbookUrl?: string
-}
-
 export interface RenderedChapter {
   index: number
   title?: string
+  planned?: boolean
   note?: string
   /** 配套交互实验链接（可选） */
   labs?: { href: string; label: string }[]
@@ -106,7 +99,7 @@ export default function SubjectCard({
     const label = <>
       {prefix && <span className="chapter-number">{prefix.trim()}</span>}
       <span className="chapter-name">{chapter.title.slice(prefix.length)}</span>
-      <span className="chapter-count">{empty ? '未制作' : `${chapter.courses.length} 节`}</span>
+      <span className="chapter-count">{empty ? (chapter.planned ? '筹备中' : '未制作') : `${chapter.courses.length} 节`}</span>
     </>
     return <button type="button" className="chapter-toggle" disabled={empty}
       aria-expanded={selected} aria-controls={selected ? summaryId + '-' + chapter.index : undefined}
@@ -125,13 +118,17 @@ export default function SubjectCard({
 
   function chapterContent(chapter: RenderedChapter) {
     const empty = chapter.courses.length === 0
+    if (chapter.planned && empty) return null
     const chapterTitle = chapter.title?.replace(/\s+/g, ' ')
     if (chapter.title && !empty && !isChapterOpen(chapter.index)) return null
     return <div id={summaryId + '-' + chapter.index} className="chapter-content">
       {empty && <p className="chapter-note">{chapter.note ?? '课节尚未制作'}</p>}
       {!!chapter.labs?.length && (
         <div className="chapter-labs">
-          {chapter.labs.map(lab => <a key={lab.href} href={lab.href}><FlaskConical size={13} aria-hidden="true" />{lab.label}</a>)}
+          {chapter.labs.map(({href, label}) => {
+            const Icon = href.includes('mode=plan') ? CalendarDays : href.includes('mode=worksheets') ? FileText : FlaskConical
+            return <a key={href} href={href}><Icon size={13} aria-hidden="true" />{label}</a>
+          })}
         </div>
       )}
       {!empty && (
@@ -139,10 +136,12 @@ export default function SubjectCard({
           {chapter.courses.map(course => {
             const position = positions.get(course.id)
             const prefix = `${chapterTitle} · `
-            const description = chapterTitle && course.desc?.startsWith(prefix) ? course.desc.slice(prefix.length) : course.desc
+            const desc = course.desc?.replace(/\s+/g, ' ')
+            const description = chapterTitle && desc?.startsWith(prefix) ? desc.slice(prefix.length) : desc
             const code = groupMaterials ? course.title.match(/^\d+-\d+\s+/)?.[0] : undefined
-            const slidesLabel = presenterLabel(course.id)
-            const slides = <a href={course.slidesUrl ?? `/slides.html?course=${encodeURIComponent(course.id)}`} className="course-slides"
+            const preview = inquiryCourse(course.id)
+            const slidesLabel = preview ? '授课幻灯片' : presenterLabel(course.id)
+            const slides = <a href={preview ? '/slides.html?course=' + course.id + '&mode=step' : course.slidesUrl ?? `/slides.html?course=${encodeURIComponent(course.id)}`} className="course-slides"
               aria-label={`${course.title} · ${slidesLabel}`}>
               <Presentation size={14} aria-hidden="true" />{slidesLabel}
             </a>
@@ -151,15 +150,18 @@ export default function SubjectCard({
                 <BookOpenText size={13} aria-hidden="true" />课本内容
               </a>
             )
-            const homework = <a href={`/classroom/?lesson=${encodeURIComponent(course.id)}`} className="course-homework"
+            const practice = course.selfCheckUrl ? <a href={course.selfCheckUrl} className="course-self-check"
+              aria-label={`${course.title} · 自测`}>
+              <ClipboardList size={14} aria-hidden="true" />自测
+            </a> : <a href={`/classroom/?lesson=${encodeURIComponent(course.id)}`} className="course-homework"
               aria-label={`${course.title} · 作业`}>
               <ClipboardList size={14} aria-hidden="true" />作业
             </a>
             return (
               <li key={course.id} className="course-row">
                 <div className="course-copy">
-                  <h4 className="course-title">{groupMaterials ?
-                    <a className="course-guide" href={`/learn/study.html?lesson=${encodeURIComponent(course.id)}`}>
+                  <h4 className="course-title">{groupMaterials || course.guideUrl ?
+                    <a className="course-guide" href={course.guideUrl ?? `/learn/study.html?lesson=${encodeURIComponent(course.id)}`}>
                       {code && <span className="lesson-code">{code.trim()}</span>}
                       <span>{course.title.slice(code?.length ?? 0)} <span className="guide-label">导学<ChevronRight size={13} aria-hidden="true" /></span></span>
                     </a> : course.title}</h4>
@@ -169,13 +171,13 @@ export default function SubjectCard({
                 </div>
                 <div className={groupMaterials ? 'course-links course-links-compact' : 'course-links'}>
                   {course.lectureAvailable !== false && (
-                    <a href={lectureHref(course.id, Boolean(position))} className="course-lecture"
+                    <a href={course.lectureUrl ?? lectureHref(course.id, Boolean(position))} className="course-lecture"
                       aria-label={`${course.title} · ${position ? '继续学习' : '交互课堂'}`}>
                       <Play size={13} fill="currentColor" aria-hidden="true" />{position ? '继续学习' : '交互课堂'}
                     </a>
                   )}
                   {groupMaterials ? <>
-                    {homework}
+                    {practice}
                     <details className="course-materials" name="physics-course-materials" onToggle={event => {
                       const menu = event.currentTarget
                       if (!menu.open) return
@@ -192,10 +194,14 @@ export default function SubjectCard({
                     }}>
                       <summary aria-label={`${course.title} · 资料`}>资料 <ChevronDown size={14} aria-hidden="true" /></summary>
                       <div className="course-materials-panel">
-                        <div className="course-materials-links">{textbook}{slides}</div>
+                        <div className="course-materials-links">{textbook}{slides}
+                          {course.experimentUrl && <a href={course.experimentUrl} aria-label={`${course.title} · 3D 实验`}>
+                            <FlaskConical size={14} aria-hidden="true" />3D 实验
+                          </a>}
+                        </div>
                       </div>
                     </details>
-                  </> : <>{slides}{textbook}{homework}</>}
+                  </> : <>{slides}{textbook}{practice}</>}
                 </div>
                 {course.id === 'pendulum' && <PendulumDemo />}
               </li>
@@ -211,7 +217,7 @@ export default function SubjectCard({
     {chapterContent(chapter)}
   </div>)
 
-  const chapterGrid = groupMaterials && chapters.every(chapter => chapter.courses.length)
+  const chapterGrid = groupMaterials && chapters.every(chapter => chapter.courses.length || chapter.planned)
   if (hideSubjectHeading) return <section className="subject-card subject-chapter-picker" data-subject={index + 1} aria-label={title}>
     <div className={chapterGrid ? 'subject-chapter-options chapter-grid' : 'subject-chapter-options'}
       style={{'--chapter-count': chapters.length} as CSSProperties} role="group" aria-label={namedChapters ? '章节' : '课节'}>

@@ -1,0 +1,14 @@
+.thermal-plot { width: 100%; min-height: 100dvh; display: grid; grid-template-columns: min(45vw,101vh) 1fr; align-items: center; gap: 4vw; padding: 0 2vw; background: white; color:#163457; font: 500 clamp(15px,2.15vw,5vh)/1.5 system-ui,"PingFang SC",sans-serif }
+.thermal-plot section { min-width: 0 }
+.thermal-plot h2 { color:#174781; font-size: 1.18em; font-weight: 680; margin-bottom:.6em }
+.thermal-plot table { margin:1em 0 .6em; width:100%; text-align:right; font-size:.84em; font-variant-numeric:tabular-nums }
+.thermal-plot :is(th,td) { padding:.52em .35em; border-bottom:1px solid #d2deed; overflow-wrap:anywhere }
+.thermal-plot th { font-weight:590 }
+.thermal-plot tr>*:first-child { text-align:left; max-width:9em }
+.thermal-plot thead { background:#ecf4ff }
+.thermal-plot td:nth-child(3) { color:#1c55bc; font-weight:680 }
+.thermal-plot td:last-child { color:#087462 }
+.thermal-plot small { color:#4c6784; font-size:.76em }
+@media(max-aspect-ratio: 6/5), (max-width: 580px) {
+  .thermal-plot { grid-template-columns: 1fr; max-width:560px; margin:auto; padding:10px 3vw; min-height:auto; font-size:clamp(16px,3.8vw,20px) }
+}

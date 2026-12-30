@@ -1,0 +1,136 @@
+.iq-scene { display:grid; min-height:0; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:65px; padding:42px 0 48px; grid-template-rows:minmax(0,1fr) }
+.iq-scene [data-wait=true] { visibility:hidden }
+.iq-segment { grid-template-columns:minmax(0,1fr) }
+.iq-scene section { align-self:center; color:#122747; font-size:43px; line-height:1.52; min-width:0 }
+.iq-scene section h2 { font-size:1.29em; font-weight:650; text-wrap:balance; line-height:1.45; padding:.42em 0 }
+.iq-scene section p { color:#364d6c; margin-bottom:.5em; line-height:1.55 }
+.iq-scene ol { display:grid; margin-top:.46em; gap:.46em; padding:0; list-style:none }
+.iq-scene li { display:flex; align-items:baseline; gap:.68em; font-weight:500 }
+.iq-scene li b { color:#2355cc; font-size:.85em; font-weight:600 }
+.iq-scene .iq-instrument.gt-moving-art { align-self:stretch; position:static; padding:0; height:100%; cursor:auto; font-size:29px; line-height:1.44; touch-action:auto; color:#122747 }
+.iq-scene .iq-derivation { margin-bottom:.57em }
+.iq-scene .iq-derivation p { font-size:.91em; margin:0; line-height:1.31 }
+.iq-derivation[data-current=true] p { color:#122747; font-weight:640 }
+.iq-equation { padding:.2em 0; color:#2355cc; font-size:1.04em; line-height:1.45; white-space:nowrap }
+.iq-equation .katex { font-size:1.04em }
+.iq-equation .katex .katex-html { white-space:nowrap }
+.iq-board-note { display:grid; grid-template-columns:minmax(0,1fr); padding-top:.39em; border-top:2px solid #cadced }
+.iq-board-note p { grid-area:1/1; font-size:.86em; margin:0; line-height:1.44; color:#006b61 }
+.iq-results { width:100%; border-collapse:collapse; text-align:center; font-size:.72em; margin:.8em 0; font-variant-numeric:tabular-nums }
+.iq-results th { background:#ecf3ff; color:#254e85 }
+.iq-results :is(th,td) { padding:.56em .18em; border-bottom:2px solid #cdd9ee }
+.iq-scene section p.iq-conclusion { margin-top:1em; color:#00786c; font-weight:550; text-wrap:balance }
+.iq-scene section .iq-board-note p.iq-conclusion { margin:0; text-wrap:pretty }
+.iq-segment[data-phase="5"] .iq-board-note p { font-size:.97em; line-height:1.48 }
+.iq-segment[data-phase="5"] .iq-board-note b { font-weight:650 }
+.iq-scene .iq-reference { order:-1; margin-bottom:-.38em; text-align:center; color:#364d6c; font-weight:550; line-height:1.26 }
+.iq-scene figcaption b { color:#006b61; font-weight:650 }
+.iq-band .iq-plot-open { display:none }
+.paper-tall .iq-band .iq-plot-open { display:block; flex:none; min-height:154px; font-size:63px; line-height:1.2; padding:.4em .68em }
+.iq-plot-focus { width:min(880px,100%); font-size:clamp(16px,2.4vw,22px); max-height:100dvh }
+.iq-plot-focus .iq-exit { flex:none; padding:.25em; min-height:44px }
+.iq-plot-focus .iq-instrument { padding:12px 3% 18px; gap:.72em; box-sizing:border-box }
+.iq-plot-focus .iq-instrument > svg { flex:none; height:auto; max-height:55dvh; aspect-ratio:720/502 }
+.iq-plot-focus .iq-reference { order:-1; color:#364d6c; font-size:.94em; line-height:1.4; text-align:center }
+.iq-plot-focus .iq-reference b { color:#006b61 }
+.iq-plot-focus .iq-stops button { min-height:44px }
+.iq-plot-focus .iq-control .iq-control-line button { width:44px; height:44px; flex:none }
+.iq-plot-focus .iq-control .iq-control-line input[type=range] { height:44px }
+@media(max-width:420px) and (max-height:640px) {
+  .iq-plot-focus header { padding:5px 3% }
+  .iq-plot-focus .iq-instrument { padding:6px 3% 8px; gap:.35em }
+  .iq-plot-focus .iq-stops { margin-top:.22em }
+  .iq-plot-focus .iq-meter { row-gap:.12em }
+}
+.iq-segment[data-phase="3"] .iq-results { font-size:.84em }
+.iq-demo .iq-instrument { min-height:450px }
+.iq-demo .iq-picture { height:auto }
+.iq-question { position:fixed; inset:0; z-index:100; display:grid; place-items:safe center; background:#122747a8; color:#122747; padding:4vmin; overflow:auto }
+.iq-question section { width:min(92vw,1240px); background:white; border-radius:18px; padding:4vmin; font-size:clamp(18px,3.2vmin,46px); line-height:1.55; overflow-wrap:anywhere }
+.iq-question h2 { font-weight:600; margin-bottom:1em }
+.iq-question p { display:flex; gap:1em; margin:.6em 0 }
+.iq-question b { color:#2355cc }
+.iq-question button { padding:.5em 1em; border-radius:8px; font-size:.8em; background:#ecf2ff; color:#2355cc; cursor:pointer }
+@media(max-width:570px){
+  .iq-question section { font-size:clamp(16px,4.75vw,19px) }
+  .iq-question p { gap:.55em }
+  .iq-question button { min-height:42px; font-size:.94em }
+}
+.paper-tall .iq-scene { grid-template-columns:minmax(0,1fr); grid-template-rows:var(--iq-writing-height,42%) minmax(0,1fr); gap:20px }
+.paper-tall .iq-scene section { font-size:66px; line-height:1.38 }
+.paper-tall .iq-scene .iq-instrument.gt-moving-art { font-size:57px }
+.paper-tall .iq-scene h2 { font-size:1.2em }
+.paper-tall .iq-scene ol { gap:.2em }
+.paper-tall .iq-scene .iq-derivation { margin-bottom:.4em }
+.paper-tall .iq-scene .iq-results { font-size:max(.9em,56px); margin:.35em 0; line-height:1.25 }
+.paper-tall .iq-scene .iq-results :is(th,td) { padding:.28em .12em }
+.paper-tall .iq-segment[data-phase="3"] section :is(.iq-given,.iq-conclusion) { margin:.18em 0; line-height:1.32 }
+.paper-tall .iq-segment[data-phase="3"] section h2 { padding:.21em 0; line-height:1.33 }
+.paper-tall .iq-scene .iq-control .iq-control-line button { width:3.23em; height:3.23em }
+.paper-tall .iq-scene .iq-control .iq-stops button { padding:.54em .7em }
+.paper-tall .iq-scene .iq-stops { gap:.45em }
+.paper-tall .iq-scene .iq-meter { font-size:.96em }
+.paper-tall .iq-scene .iq-control .iq-control-line input[type=range] { height:3.23em }
+.paper-tall .iq-scene .iq-control .iq-control-line input[type=range]::-webkit-slider-thumb { transform:scale(2.15) }
+.paper-tall .iq-scene .iq-control .iq-control-line input[type=range]::-moz-range-thumb { transform:scale(2.15) }
+
+/* Speaker is a separate window. Keep all live values with its controls. */
+.remote:has(.iq-control) { display:flex; flex-direction:column }
+.remote .iq-control.gt-plot-controls { display:block; margin:0; order:1 }
+.remote .iq-speaker-readouts { order:2 }
+.remote .iq-verify { order:3; margin-top:9px; padding-top:9px; border-top:1px solid #cbd9e8 }
+.remote .iq-verify p { font-size:15px; color:#122747; line-height:1.5; margin:0 0 6px }
+.remote .iq-verify div { display:flex; flex-wrap:wrap; gap:8px }
+.remote .iq-verify button { min-width:68px; min-height:42px; height:auto; width:auto; padding:5px 14px; border-radius:8px; font-weight:600 }
+.remote .iq-verify button[aria-pressed=false] { color:#075b54; background:white; border:1px solid #a7cfc7 }
+.remote .iq-verify button[aria-pressed=true] { color:#fff; background:#096055 }
+.remote .iq-recall { order:4 }
+.remote .iq-control-line { display:flex; align-items:center; gap:12px }
+.remote .iq-control-line output { font-weight:600; min-width:4.5em; text-align:center; font-variant-numeric:tabular-nums }
+.remote .iq-stops { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:.5em 0 }
+.remote .iq-stops b { font-weight:600; margin-right:auto }
+.remote .iq-stops button { border-radius:8px; padding:5px 12px; width:auto; min-height:42px; height:auto }
+.remote .iq-stops button[aria-pressed=false]:hover { background:#c7d9f4; color:#183e82 }
+.remote .iq-recall { font-size:14px; width:100%; background:white; color:#164996; border:1px solid #d7e4f8; margin-top:8px }
+.remote .iq-recall:disabled { color:#495d79; opacity:1; cursor:default; border-color:transparent; background:none }
+.remote .iq-speaker-readouts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-top:.7em; padding-top:.62em; border-top:1px solid #cbd9e8; text-align:center; font-size:15px; line-height:1.4 }
+.remote .iq-speaker-readouts span { flex:1 1 7em }
+.remote .iq-speaker-readouts strong { display:block; font-size:16px; font-weight:650; color:#00786c; font-variant-numeric:tabular-nums }
+.remote .iq-speaker-readouts span:first-child strong { color:#2355cc }
+.remote .iq-speaker-readouts span:last-child strong { color:#a74a28 }
+@media(min-width:821px) {
+  .iq-demo.iq-lab { width:min(94vw,1460px); font-size:clamp(18px,1.6vw,28px) }
+  .iq-demo .iq-instrument { min-height:0; height:65vh }
+}
+
+/* Leave the full board width available on a small phone. The compact
+   toolbar is scoped to the two candidate series, including the full route. */
+@media(max-width:570px) {
+  .presenter:has(.iq-paper[data-mode=teacher]) :is(.presenter-head,.presenter-tools) { padding-inline:4px; gap:2px; padding-block:3px }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head:not(:has(.presenter-pens)) { gap:1px; justify-content:space-evenly; padding-top:max(3px,env(safe-area-inset-top)) }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head:not(:has(.presenter-pens)) :is(button,a) { min-width:32px; min-height:40px; padding-inline:3px }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head .presenter-back { font-size:0; gap:0; margin:0 }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head .presenter-fs { margin:0 }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-tools { padding-bottom:max(3px,env(safe-area-inset-bottom)) }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-nav { width:100%; justify-content:space-evenly; gap:2px }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-pages { gap:1px }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-mode { padding:2px; gap:2px }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-nav :is(button,.presenter-jump) { padding-inline:3px; gap:2px; min-height:40px }
+  .presenter:has(.iq-paper[data-mode=teacher]) :is(.presenter-mode,.presenter-pages) button { min-width:32px }
+  .presenter:has(.iq-paper[data-mode=teacher]) .gt-route { color:#2355cc; font-weight:600 }
+}
+@media(max-width:349px) {
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head:not(:has(.presenter-pens)) { column-gap:0 }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head:not(:has(.presenter-pens)) :is(button,a) { min-width:30px; padding-inline:1px }
+}
+@media(max-width:410px) {
+  /* Multiple classroom questions share a row. Keep the full accessible
+     name on each button, even where only the short label fits. */
+  .presenter .presenter-head [data-inquiry-number] { font-size:0; gap:0 }
+  .presenter .presenter-head [data-inquiry-number]::after { content:"题 " attr(data-inquiry-number); font-size:13px }
+}
+@media(max-width:365px) {
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head:has([data-inquiry-number]) { padding-inline:2px; column-gap:0 }
+  .presenter:has(.iq-paper[data-mode=teacher]) .presenter-head:has([data-inquiry-number]) :is(button,a) { min-width:clamp(29px,9vw,32px); padding-inline:1px }
+  .presenter .presenter-head [data-inquiry-number] { box-shadow:inset 0 0 0 1px white }
+}

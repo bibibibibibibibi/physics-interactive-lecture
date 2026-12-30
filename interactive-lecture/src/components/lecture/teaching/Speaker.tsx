@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { MonitorSpeaker } from 'lucide-react'
 import { plotShortcut } from '../gauss/teaching/motion'
@@ -15,6 +15,9 @@ function MathText({ text }: { text: string }) {
 
 interface SpeakerProps {
   seminar: Seminar
+  resetScroll?: boolean
+  optionNotes?: boolean
+  endNote?: {label:string; content:ReactNode}
   page: number
   build: number
   order: number[]
@@ -25,13 +28,24 @@ interface SpeakerProps {
   plotRef: (node: HTMLElement | null) => void
 }
 
-function Key({q}: {q: WebQuiz}) {
+function Key({q, optionNotes}: {q: WebQuiz; optionNotes?:boolean}) {
   const choices=typeof q.answer==='number' ? [q.answer] : Array.isArray(q.answer)?q.answer:[]
   const letters=choices.map(i=>String.fromCharCode(65+i)).join('、')
   const reason=q.explain ?? choices.map(i=>q.feedbackPerOption?.[i] ?? '').join(' ')
   return <div className="key">
     <strong>随堂互动&emsp;<MathText text={q.q}/></strong>
     <p>{letters && <b>{letters}&emsp;</b>}<MathText text={typeof q.answer==='string' ? q.answer : reason}/></p>
+    {optionNotes && q.feedbackPerOption?.map((raw,i)=>{
+      if(choices.includes(i)||!raw)return null
+      // Several student responses include the common solution at the end.
+      // The teacher has already seen that part immediately above.
+      const answer=choices.length===1?q.feedbackPerOption?.[choices[0]]:undefined
+      const note=answer&&raw.endsWith(answer)&&raw!==answer?raw.slice(0,-answer.length).trim():raw
+      return <div className="iq-wrong" key={i} data-choice={i}>
+        <strong>选 {String.fromCharCode(65+i)}　<MathText text={q.options?.[i]??''}/></strong>
+        <p><MathText text={note}/></p>
+      </div>
+    })}
   </div>
 }
 
@@ -52,7 +66,7 @@ function Clock() {
   </div>
 }
 
-function Notes({ seminar, page, build, order, whole, locked, navigate, jump, plotRef }: SpeakerProps) {
+function Notes({ seminar, page, build, order, whole, locked, navigate, jump, plotRef, endNote, optionNotes }: SpeakerProps) {
   const { topics, number, name } = seminar
   const topic = topics[page]
   const position = order.indexOf(page)
@@ -83,8 +97,9 @@ function Notes({ seminar, page, build, order, whole, locked, navigate, jump, plo
       <h2>留意学生的回答</h2><p><MathText text={topic.watch} /></p>
       {checks.map((q,i) => <div className="prompt" key={page+':'+i}>
         <button type="button" disabled={locked} onClick={() => document.querySelectorAll<HTMLButtonElement>('[data-teaching-check]')[i]?.click()}>投影互动题{checks.length>1?' '+(i+1):''}</button>
-        <details><summary>查看答案与讲解</summary><Key q={q}/></details>
+        <details><summary>查看答案与讲解</summary><Key q={q} optionNotes={optionNotes}/></details>
       </div>)}
+      {endNote && !following && <details><summary>{endNote.label}</summary>{endNote.content}</details>}
       {next && <><h2>{build === topic.builds.length ? '下一页' : '下一步'}</h2><p><MathText text={next} /></p></>}
       <details><summary>放映与备课</summary>
         <p>使用扩展显示，将本窗口留在电脑上，把课件窗口移到投影屏并按 F 全屏。镜像显示会同时显示两个窗口的内容。</p>
@@ -107,15 +122,19 @@ function Notes({ seminar, page, build, order, whole, locked, navigate, jump, plo
           <h2>{n + 1}&emsp;{t.title}{order === seminar.shortOrder && t.period ? '　' + t.period.join('–') + ' 分钟' : ''}</h2>
           {t.builds.map(([, prompt, note], j) => <div key={j}><strong><MathText text={prompt} /></strong><p><MathText text={note} /></p></div>)}
           <p><MathText text={t.watch} /></p>
-          {t.checks.map((q,j)=><Key key={j} q={q}/>)}
+          {t.checks.map((q,j)=><Key key={j} q={q} optionNotes={optionNotes}/>)}
         </article>
       })}
+      {endNote && <div style={{breakInside:'avoid'}}><h2>{endNote.label}</h2>{endNote.content}</div>}
     </div>
   </main>
 }
 
 export function Speaker(props: SpeakerProps) {
   const [win, setWin] = useState<Window | null>(null)
+  useLayoutEffect(() => {
+    if (props.resetScroll && win && !win.closed) win.scrollTo({top:0,behavior:'instant'})
+  }, [win, props.resetScroll, props.page, props.build, props.whole])
   const [blocked, setBlocked] = useState(false)
   const open = useCallback(() => {
     if (win && !win.closed) { win.focus(); return }
@@ -145,10 +164,11 @@ export function Speaker(props: SpeakerProps) {
     }
     style.textContent += '\n.now, .handout, li p, section>p { overflow-wrap:anywhere } .katex { font-size:1.1em } .katex .katex-html{white-space:normal} .handout article>div {overflow-wrap:anywhere}'
     style.textContent += '\n.remote:empty{display:none} .remote-actions,.prompt{display:flex;flex-wrap:wrap;align-items:start;gap:6px;margin-top:10px} .remote-actions button{padding:7px 13px;background:#fff;color:#096055} .remote-actions button[aria-pressed=true]{background:#096055;color:white} .prompt details{flex:1 1 15em;border:none;margin:0;padding:5px 10px} .prompt summary{color:#2453a9} .key{border-left:3px solid #75b5a7;padding:0 0 0 12px;margin:14px 0} .key p{margin:5px 0} li>span{flex:none} li p span{font-weight:inherit;color:inherit}'
+    if(props.optionNotes)style.textContent += '\n.key{overflow-wrap:anywhere}.key .iq-wrong{margin-top:10px;padding-top:9px;border-top:1px solid #d9e3ed;break-inside:avoid}.iq-wrong>strong{color:#29578a}.prompt details{min-width:0}'
     doc.head.append(viewport, style)
     setWin(w)
     w.addEventListener('pagehide', () => setWin(null), { once: true })
-  }, [win, props.seminar.number])
+  }, [win, props.seminar.number, props.optionNotes])
 
   useEffect(() => {
     if (!win) return

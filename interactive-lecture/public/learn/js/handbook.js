@@ -3,32 +3,7 @@
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const line = (title,text) => '<p><b>'+title+'</b>　'+escape(text)+'</p>'
 
-export function handbook(course, plans, selected=[]) {
-  const weeks=Array.from({length:16},(_,i)=>course.meetings.filter(m=>m.week===i+1))
-  const index=weeks.map((week,i)=>'<section><h3>第 '+(i+1)+' 周</h3>'+
-    week.map(m=>'<a href="#m'+m.week+'-'+m.number+'">'+m.number+'　'+escape(m.title)+'</a>').join('')+'</section>').join('')
-  const used=new Set()
-  const pages=course.meetings.map(m=>{
-    const key=m.week+'-'+m.number
-    const pack=plans[key]
-    if (!pack || pack.lessonIds.join('|')!==m.lessonIds.join('|')) throw Error('参考课表与教案版本不一致，请刷新页面。')
-    const advice=selected.filter(r=>m.lessonIds.includes(r.lessonId) && !used.has(r))
-    advice.forEach(r=>used.add(r))
-    return '<article id="m'+key+'"><header><a href="#directory">返回课表 ↑</a>第 '+m.week+' 周　/　第 '+m.number+' 次课　/　45 分钟</header>'+
-      '<h2>'+escape(m.title)+'</h2><small>'+m.lessonIds.map(k=>escape(course.lessons[k].title)).join('　·　')+'</small>'+
-      '<aside>'+line('本课目标',m.check.goal)+line('准备',pack.prep)+'</aside>'+
-      '<ol>'+pack.timeline.map(([time,task])=>'<li><strong>'+escape(time)+'</strong><span>'+escape(task)+'</span></li>').join('')+'</ol>'+
-      line('板书',pack.board)+line('误区与追问',pack.misconception)+line('无设备时',pack.fallback)+
-      '<aside>'+line('离堂问题',m.check.question)+line('遇到困难时',m.check.help)+line('核对要点',m.check.answer)+'</aside>'+
-      line('下次复测',pack.retest)+
-      advice.map(r=>line('同行建议 · '+escape(course.lessons[r.lessonId].title),r.advice)).join('')+'</article>'
-  }).join('')
-  const extra=selected.filter(r=>!used.has(r) && Object.hasOwn(course.lessons,r.lessonId))
-  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
-<title>大学物理 · 16 周教师手册 | 物含妙理</title>
-<style>
+export const handbookStyles = `<style>
 *{box-sizing:border-box}
 body{margin:0;color:#182741;background:#f4f7fa;line-height:1.72;font:16px/1.72 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;overflow-wrap:anywhere}
 main{max-width:920px;margin:0 auto}
@@ -59,7 +34,34 @@ section,li,aside,p{break-inside:avoid}
 section a{line-height:1.48}section{margin-bottom:8pt}h3{margin:4pt 0}h2{font-size:18pt}
 li{padding:5px 0}aside{margin:10px 0;padding:4px 12px}
 }
-</style></head><body><main>
+</style>`
+
+export function handbook(course, plans, selected=[]) {
+  const weeks=Array.from({length:16},(_,i)=>course.meetings.filter(m=>m.week===i+1))
+  const index=weeks.map((week,i)=>'<section><h3>第 '+(i+1)+' 周</h3>'+
+    week.map(m=>'<a href="#m'+m.week+'-'+m.number+'">'+m.number+'　'+escape(m.title)+'</a>').join('')+'</section>').join('')
+  const used=new Set()
+  const pages=course.meetings.map(m=>{
+    const key=m.week+'-'+m.number
+    const pack=plans[key]
+    if (!pack || pack.lessonIds.join('|')!==m.lessonIds.join('|')) throw Error('参考课表与教案版本不一致，请刷新页面。')
+    const advice=selected.filter(r=>m.lessonIds.includes(r.lessonId) && !used.has(r))
+    advice.forEach(r=>used.add(r))
+    return '<article id="m'+key+'"><header><a href="#directory">返回课表 ↑</a>第 '+m.week+' 周　/　第 '+m.number+' 次课　/　45 分钟</header>'+
+      '<h2>'+escape(m.title)+'</h2><small>'+m.lessonIds.map(k=>escape(course.lessons[k].title)).join('　·　')+'</small>'+
+      '<aside>'+line('本课目标',m.check.goal)+line('准备',pack.prep)+'</aside>'+
+      '<ol>'+pack.timeline.map(([time,task])=>'<li><strong>'+escape(time)+'</strong><span>'+escape(task)+'</span></li>').join('')+'</ol>'+
+      line('板书',pack.board)+line('误区与追问',pack.misconception)+line('无设备时',pack.fallback)+
+      '<aside>'+line('离堂问题',m.check.question)+line('遇到困难时',m.check.help)+line('核对要点',m.check.answer)+'</aside>'+
+      line('下次复测',pack.retest)+
+      advice.map(r=>line('同行建议 · '+escape(course.lessons[r.lessonId].title),r.advice)).join('')+'</article>'
+  }).join('')
+  const extra=selected.filter(r=>!used.has(r) && Object.hasOwn(course.lessons,r.lessonId))
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>大学物理 · 16 周教师手册 | 物含妙理</title>
+${handbookStyles}</head><body><main>
 <div class="cover"><header>物含妙理　/　教师用书　/　含参考答案</header>
 <h1>大学物理<br>16 周教师手册</h1>
 <p>每周 4 次课，每次 45 分钟，共 64 课时。手册使用参考课表，调课和考试周以本班安排为准。</p>

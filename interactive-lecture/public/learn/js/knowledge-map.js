@@ -2,6 +2,7 @@ const radiansPerDegree = Math.PI / 180
 const idleTurnDuration = 80_000
 const drawingTop = 14
 const footerSpace = 54
+const thermal = new URLSearchParams(location.search).get('menu') === 'thermodynamics'
 const subjects = [
   { id: 'mechanics', name: '力学', ink: '#006744', line: '#00845a', accent: '#23d996', center: [-.69, .32, .64], roll: 29 * radiansPerDegree },
   { id: 'electromagnetism', name: '电磁学', ink: '#124ab4', line: '#226ef2', accent: '#477eff', center: [.69, .32, .64] },
@@ -24,6 +25,7 @@ const labelLayer = get('kg-label-layer')
 const search = get('kg-search-input')
 const searchResults = get('kg-search-results')
 const filterBar = get('kg-filters')
+if (thermal) subjects.forEach((subject,i) => { subject.id = 'td'+(i+1) })
 const topicById = new Map(subjects.map(topic => [topic.id, topic]))
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -156,6 +158,7 @@ function make(tag, className, content) {
 }
 
 function textbookHref(concept) {
+  if (concept.href) return concept.href
   const params = new URLSearchParams({ ch: concept.ch, sec: concept.sec })
   return '/learn/textbook.html?' + params + '#concept-' + concept.id
 }
@@ -326,7 +329,7 @@ function changeGroup(group) {
 function showSearchResults() {
   const value = search.value.toLocaleLowerCase().trim()
   searchMatches = value ? masterList.filter(concept =>
-    [concept.label, concept.id, concept.sec, topicById.get(concept.group).name].some(text => text.toLocaleLowerCase().includes(value))) : []
+    [concept.label, concept.id, concept.sec, topicById.get(concept.group).name, concept.keywords || ''].some(text => text.toLocaleLowerCase().includes(value))) : []
   searchMatches.sort((a, b) => Number(b.label.toLocaleLowerCase().startsWith(value)) -
     Number(a.label.toLocaleLowerCase().startsWith(value)) || subjectOrder(a, b))
   searchResults.hidden = !value
@@ -1065,7 +1068,9 @@ function buildLinks(datasets, layout) {
 }
 
 async function start() {
-  const [layout, ...datasets] = await Promise.all(['sphere-layout.json', 'concepts-00-08.json', 'concepts-09-16.json'].map(async name => {
+  const [layout, ...datasets] = thermal
+    ? await (await import('../../thermodynamics/study-tools.js')).knowledge(subjects)
+    : await Promise.all(['sphere-layout.json', 'concepts-00-08.json', 'concepts-09-16.json'].map(async name => {
     const response = await fetch('./data/knowledge/' + name)
     if (!response.ok) throw new Error('Knowledge data unavailable: ' + name)
     return response.json()

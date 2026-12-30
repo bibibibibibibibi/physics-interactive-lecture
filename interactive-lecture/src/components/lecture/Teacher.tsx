@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { TEACHER_IMGS, VIDEO_H, VIDEO_W } from '@/lib/lecture'
 import type { LaserTarget, Pose, TeacherImg } from '@/lib/lecture'
@@ -56,38 +56,36 @@ export default function Teacher({ character, characterName, switchable, onSwitch
     window.addEventListener('mousemove', onMove)
     window.addEventListener('mouseup', onUp)
   }
-  /** 全屏切换后把小人放回默认右下角（视频角落在两种模式下尺寸差异大，
-      保留旧坐标容易让人找不到他），用户再拖一次即可 */
-  useEffect(() => {
-    setTeacherPos(null)
-  }, [fs])
   function onTeacherClick() {
     if (teacherDraggedRef.current) { teacherDraggedRef.current = false; return }
     onSwitch()
   }
 
-  /** 激光指点方向自适应：小人在知识点右侧时保持原图（手臂朝左），
-      被拖到知识点左侧时水平镜像，让手臂始终朝向知识点（视口坐标比较） */
-  const flipTeacher = useMemo(() => {
-    if (shownPose !== 'laser' || !laserTarget) return false
+  // Measure after the slide is laid out. Both the arm pose and the
+  // direction of the drawing use the same stage coordinates.
+  const [bounds, setBounds] = useState<DOMRect>()
+  useLayoutEffect(() => {
     const stage = stageRef.current
-    if (!stage) return false
-    const sr = stage.getBoundingClientRect()
-    const targetX = sr.left + (laserTarget.x / VIDEO_W) * sr.width
-    let cx: number
-    if (teacherPos) cx = teacherPos.x + 48
-    else cx = sr.right + 4  // 默认在视频右下角外侧
-    return cx < targetX
-  }, [shownPose, laserTarget, teacherPos, stageRef])
+    if (!stage || shownPose !== 'laser') return
+    const measure = () => setBounds(stage.getBoundingClientRect())
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(stage)
+    window.addEventListener('scroll', measure, true)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', measure, true)
+    }
+  }, [stageRef, shownPose, fs])
+  const flipTeacher = shownPose === 'laser' && laserTarget && bounds &&
+    (teacherPos ? teacherPos.x + 48 : bounds.right + 4) < bounds.left + (laserTarget.x / VIDEO_W) * bounds.width
 
   /** 激光姿态按方位/距离选变体：高位分「斜上/高举」两档，低位分「斜下/俯身」两档，
       平指按横向距离选「远指/平指/侧身」；同一档内按目标下标奇偶确定性轮换，
       避免同一页相邻知识点姿态雷同，也保证重放/跳页结果一致（不依赖随机数） */
   const laserVariant = useMemo((): TeacherImg => {
-    if (shownPose !== 'laser' || !laserTarget) return 'laser'
-    const stage = stageRef.current
-    if (!stage) return 'laser'
-    const sr = stage.getBoundingClientRect()
+    if (shownPose !== 'laser' || !laserTarget || !bounds) return 'laser'
+    const sr = bounds
     const dotY = sr.top + (laserTarget.y / VIDEO_H) * sr.height
     const dotX = sr.left + (laserTarget.x / VIDEO_W) * sr.width
     const cy = teacherPos ? teacherPos.y + 60 : sr.bottom - 60
@@ -102,7 +100,7 @@ export default function Teacher({ character, characterName, switchable, onSwitch
     /** 远指用舞台宽度的相对阈值：窄窗口下固定 600px 永远达不到 */
     if (dx > sr.width * 0.5) return 'laser_far'
     return alt ? 'laser_lean' : 'laser'
-  }, [shownPose, laserTarget, teacherPos, stageRef])
+  }, [shownPose, laserTarget, teacherPos, bounds])
 
   /** 同一知识点持续指点超过 4 秒：换成「画圈强调」变体，避免一个姿势僵住。
       纯派生（elapsed 由 Home 按时间轴算出），跳进激光中段也立即正确 */
@@ -133,7 +131,7 @@ export default function Teacher({ character, characterName, switchable, onSwitch
       {TEACHER_IMGS.map(p => (
         <img
           key={`${character}-${p}-${p === effPose ? 'on' : 'off'}`}
-          src={`/poses/${character}/pose_${p}.png`}
+          src={window.__WEBLEC_MEDIA__?.[`${character}/pose_${p}.png`] ?? `/poses/${character}/pose_${p}.png`}
           alt=""
           draggable={false}
           className={`absolute bottom-0 right-0 h-full w-auto object-contain origin-bottom transition-opacity duration-500 ${p === effPose ? 'opacity-100 anim-in' : 'opacity-0'}`}

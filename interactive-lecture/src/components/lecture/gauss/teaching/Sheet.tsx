@@ -8,6 +8,7 @@ import { topics } from './lesson'
 import './teaching.css'
 
 interface Frame {
+  whole?: boolean
   page: number
   build: number
   tall: boolean

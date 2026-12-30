@@ -1,19 +1,55 @@
-import { classroomExperiments } from '../../fieldwaves/models'
-import { waveExperiments } from '../../waveoptics/models'
-import { modernExperiments } from '../../heatmodern/models'
 import { foundationExperiments } from '../../foundations/models'
+import { modernExperiments } from '../../heatmodern/models'
+import { waveExperiments } from '../../waveoptics/models'
+import { classroomExperiments } from '../../fieldwaves/models'
 import { chapterSixModels } from '../../matter/models'
 import { chapterFiveModels } from '../../electric/models'
 import { chapterThreeModels } from '../../conservation/models'
 import { chapterTwoModels } from '../../dynamics/models'
 import { chapterOneModels } from '../../kinematics/models'
 import { explorations } from '../../explorations'
+import { kinematics } from './kinematics'
+import { dynamics } from './dynamics'
+import { momentum } from './momentum'
+import { rotation } from './rotation'
+import { electrostatic } from './electrostatic'
+import { matter } from './matter'
+import { magnetic } from './magnetic'
+import { induction } from './induction'
+import { oscillations } from './oscillations'
+import { propagation } from './propagation'
+import { interference } from './interference'
+import { diffraction } from './diffraction'
+import { polarization } from './polarization'
+import { kinetic } from './kinetic'
 import { harmonic } from '../../harmonic/art'
+import { heat } from './heat'
+import { relativity } from './relativity'
+import { quantum } from './quantum'
+import { particles } from './particles'
 import type { Model } from './kit'
 
 const sources: Record<string, Partial<Model>> = {
+  ...kinematics,
+  ...particles,
+  ...quantum,
+  ...relativity,
+  ...heat,
   ...harmonic,
   ...chapterOneModels,
+  ...kinetic,
+  ...polarization,
+  ...diffraction,
+  ...interference,
+  ...propagation,
+  ...oscillations,
+  ...induction,
+  ...magnetic,
+  ...matter,
+  ...electrostatic,
+  ...rotation,
+  ...momentum,
+  ...dynamics,
   ...chapterTwoModels,
   ...chapterThreeModels,
   ...chapterFiveModels,

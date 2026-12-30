@@ -79,3 +79,15 @@ html:has(.slide-directory) body { background: #fcfdff; }
   .sd-count, .sd-goal { font-size: 14px; }
   .sd-controls button { font-size: 14px; padding: 6px; }
 }
+
+.sd-course-tools { margin:12px 0; color:var(--blue); font-size:16px }
+.sd-course-tools summary { padding:10px 0; cursor:pointer; font-weight:610 }
+.sd-course-tools details[open] { border-bottom:1px solid var(--line); padding-bottom:10px }
+.sd-labs { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:4px }
+.sd-weeks section { display:grid; grid-template-columns:104px repeat(3,minmax(0,1fr)); align-items:baseline; border-top:1px solid var(--line); padding-block:6px }
+.sd-weeks strong,.sd-labs span,.sd-weeks span { color:var(--muted); font-variant-numeric:tabular-nums }
+.sd-weeks a,.sd-labs button { text-align:left; padding:10px 9px; border-radius:7px }
+.sd-weeks .sd-period { display:grid; min-width:0 }
+.sd-weeks .sd-recap { font-size:15px; padding-top:4px }
+.sd-weeks a:hover,.sd-labs button:hover { background:#eff5ff; text-decoration:underline }
+@media(max-width:840px){.sd-weeks section{grid-template-columns:83px minmax(0,1fr)}.sd-weeks section strong{grid-row:1/4}}

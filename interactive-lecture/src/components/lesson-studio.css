@@ -205,3 +205,14 @@
   .studio-lesson[data-lecture=true] .studio-lesson-player-heading h2 svg,
   .studio-lesson[data-lecture=true] .studio-lesson-resources a svg { display: none; }
 }
+
+.studio-lesson .studio-lesson-player-heading > a + a.lesson-lab {margin-left:0}
+.studio-lesson .lesson-worked {padding:12px;color:var(--c-body);line-height:1.8;font-size:16px}
+.studio-lesson .lesson-worked summary {font-size:15px;font-weight:650;cursor:pointer;color:var(--studio-accent)}
+.studio-lesson .lesson-worked ol {padding-left:1.65em}
+.studio-lesson .lesson-worked :is(p,li) {margin-block:10px;overflow-x:auto}
+.studio-lesson .lesson-worked a {color:var(--studio-accent)}
+@media(max-width:400px) {
+  .studio-lesson[data-lecture=true] .studio-lesson-player-heading:has(.lesson-lab) .studio-nav-toggle svg {display:none}
+  .studio-lesson[data-lecture=true] .studio-lesson-player-heading:has(.lesson-lab) > :is(a,button) {padding-inline:4px}
+}

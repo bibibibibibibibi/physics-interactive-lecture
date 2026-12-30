@@ -18,7 +18,7 @@ export interface Lecture {
   characters?: { id: string; name: string }[]
   character?: string
 }
-export interface Msg { role: 'user' | 'ai'; text: string }
+export interface Msg { role: 'user' | 'ai'; text: string; source?: { href: string; label: string } }
 export type Active =
   | { kind: 'bullet'; slide: Slide; bullet: Bullet; bulletIdx: number }
   | { kind: 'subtitle'; slide: Slide; sub: Sub }

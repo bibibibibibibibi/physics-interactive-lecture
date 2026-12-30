@@ -1,24 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, BookOpen, CalendarDays, ChevronDown, FlaskConical, LayoutGrid, Network, Search, Sigma, TriangleAlert, X, ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
-import SubjectCard, { SubjectGlyph, type CourseEntry, type RenderedChapter } from '@/components/SubjectCard'
+import { ArrowUpRight, BookOpen, CalendarDays, ChevronDown, ClipboardList, FlaskConical, LayoutGrid, Network, Search, Sigma, TriangleAlert, X, ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
+import SubjectCard, { SubjectGlyph, type RenderedChapter } from '@/components/SubjectCard'
 import SiteHeader, { type SiteNavItem } from '@/components/SiteHeader'
 import CoursePlate from '@/components/CoursePlate'
-import type { CourseChapter, TeachingSeries } from '@/lib/teaching-series'
+import { hasStudyMenu, type CourseChapter, type CourseEntry, type TeachingSeries } from '@/lib/teaching-series'
 import { lectureHref, readLecturePosition, type LecturePosition } from '@/lib/lecture-progress'
 import textbookMap from '@/lib/textbook-map.json'
 import './course-menu.css'
 import AqiangHero from '@/components/AqiangHero'
 
 const personalSite = 'https://phys.caoxuanmin.chatgpt.site/'
-const resourceIcons = { '交互实验': FlaskConical, '公式速查': Sigma, '知识图谱': Network }
+const resourceIcons = { '交互实验': FlaskConical, '公式速查': Sigma, '知识图谱': Network, '随堂自测': ClipboardList }
 interface CourseMenuProps {
   series: TeachingSeries
   nav: SiteNavItem[]
 }
 
 export default function CourseMenu({ series, nav }: CourseMenuProps) {
-  const { title, description, groups, resources: extras = [] } = series
-  const mainMenu = series.id === 'physics'
+  const { title, description, groups, studyLink, resources: extras = [] } = series
+  const mainMenu = hasStudyMenu(series.id)
+  const rememberProgress = mainMenu || (import.meta.env.MODE==='inquiry' && series.id==='special')
+  const multipleSubjects = groups.length > 1
   const [sections, setSections] = useState<{ name: string; chapters: RenderedChapter[] }[] | null>(null)
   const [failedCount, setFailedCount] = useState(0)
   const [retryKey, setRetryKey] = useState(0)
@@ -26,7 +28,10 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   const searchRef = useRef<HTMLInputElement>(null)
   const toolsRef = useRef<HTMLDetailsElement>(null)
   const [subjectIndex, setSubjectIndex] = useState<number | null>(null)
-  const [chapterChoices, setChapterChoices] = useState<Partial<Record<number, number>>>({})
+  const [chapterChoices, setChapterChoices] = useState<Partial<Record<number, number>>>(() => {
+    const start = Number(new URLSearchParams(location.search).get('chapter')) - 1
+    return series.id === 'thermodynamics' && groups[0]?.chapters?.[start]?.courses?.length ? { 0: start } : {}
+  })
   const [query, setQuery] = useState('')
   const [positions, setPositions] = useState<Map<string, LecturePosition>>(() => new Map())
   const term = query.trim().toLowerCase()
@@ -71,7 +76,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
       chs.forEach(ch => jobs.push({ si, ch }))
     })
     Promise.all(jobs.map(({ ch }) => {
-      if (!ch.src) return Promise.resolve({ ok: true, courses: [] as CourseEntry[] })
+      if (!ch.src) return Promise.resolve({ ok: true, courses: ch.courses ?? [] })
       const sep = ch.src.includes('?') ? '&' : '?'
       return fetch(`${ch.src}${sep}t=${Date.now()}`, { cache: 'no-store' })
         .then(r => {
@@ -89,9 +94,9 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
           .map((j, i) => ({ j, i }))
           .filter(({ j }) => j.si === si)
           .map(({ j, i }, index) => ({
-            index, title: j.ch.title, note: j.ch.note, labs: j.ch.labs,
+            index, title: j.ch.title, planned: j.ch.planned, note: j.ch.note, labs: j.ch.labs,
             courses: (res[i]?.courses ?? []).map(c =>
-              textbookMap[c.id as keyof typeof textbookMap]
+              !c.textbookUrl && textbookMap[c.id as keyof typeof textbookMap]
                 ? { ...c, textbookUrl: textbookMap[c.id as keyof typeof textbookMap] }
                 : c),
           })),
@@ -101,7 +106,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   }, [groups, retryKey])
 
   useEffect(() => {
-    if (!mainMenu || !sections) return
+    if (!rememberProgress || !sections) return
     function refreshPositions() {
       const next = new Map<string, LecturePosition>()
       for (const subject of sections ?? []) for (const chapter of subject.chapters) for (const course of chapter.courses) {
@@ -118,7 +123,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
       window.removeEventListener('pageshow', refreshPositions)
       window.removeEventListener('storage', refreshPositions)
     }
-  }, [mainMenu, sections])
+  }, [rememberProgress, sections])
 
   const recentId = [...positions].sort((a, b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0]
   const catalogChapters = sections?.flatMap((subject, index) => subject.chapters.map(chapter => ({ subject: index, chapter })))
@@ -127,6 +132,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   const recentLesson = startingChapter?.chapter.courses.find(course => course.id === recentId)
   const recentPage = recentLesson && positions.get(recentLesson.id)
   const selectedSubject = subjectIndex ?? startingChapter?.subject ?? 0
+  const selectedChapter = chapterChoices[selectedSubject] ?? startingChapter?.chapter.index
 
   const specialMenu = series.id === 'special'
   const totalLessons = catalogChapters?.reduce((sum, {chapter}) => sum + chapter.courses.length, 0)
@@ -160,10 +166,11 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   }
   const matchCount = visible.reduce((n, s) => n + s.chapters.reduce((m, ch) => m + ch.courses.length, 0), 0)
   const hasBulkControls = visible.length > 1 || visible.some(s => s.chapters.some(chapter => chapter.title && chapter.courses.length))
+  const searchLabel = mainMenu && !multipleSubjects ? '搜索章节或课节' : '搜索学科、章节或课节'
   const search = <div className="atlas-search">
     <Search size={18} aria-hidden="true" />
-    <input ref={searchRef} type="search" aria-label="搜索学科、章节或课节" aria-keyshortcuts="/"
-      placeholder={mainMenu ? '搜索学科、章节或课节' : '搜索本系列课程'} value={query} onChange={e => changeQuery(e.target.value)}
+    <input ref={searchRef} type="search" aria-label={searchLabel} aria-keyshortcuts="/"
+      placeholder={mainMenu ? searchLabel : '搜索本系列课程'} value={query} onChange={e => changeQuery(e.target.value)}
       onKeyDown={event => {
         if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
           event.preventDefault()
@@ -210,9 +217,9 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
   })
 
   const actions = mainMenu && <div className="atlas-actions">
-    <a className="atlas-plan" href="/learn/study.html" aria-label="学习计划">
-      <CalendarDays size={17} aria-hidden="true" /><span><span className="tool-label-prefix">学习</span>计划</span>
-    </a>
+    {studyLink && <a className="atlas-plan" href={studyLink.href} aria-label={studyLink.prefix + studyLink.label}>
+      <CalendarDays size={17} aria-hidden="true" /><span><span className="tool-label-prefix">{studyLink.prefix}</span>{studyLink.label}</span>
+    </a>}
     <details ref={toolsRef} className="atlas-tool-menu" onKeyDown={event => {
       if (event.key === 'Escape' && event.currentTarget.open) {
         event.currentTarget.open = false
@@ -232,10 +239,10 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
           <div className="atlas-physics-heading">
             <CoursePlate key={selectedSubject} subject={groups[selectedSubject]?.name} />
             <div className="atlas-wrap atlas-study-title">
-              <div className="catalog-label" lang="en">University Physics</div>
+              <div className="catalog-label" lang="en">{series.englishTitle}</div>
               <h1 id="atlas-title">{title}</h1>
-              <p>{groups.length} 个学科<i />{groups.reduce((n, s) => n + (s.chapters?.length ?? 1), 0)} 章
-                {totalLessons != null && <><i />{totalLessons} 节课</>}</p>
+              <p>{multipleSubjects && <>{groups.length} 个学科<i /></>}{groups.reduce((n, s) => n + (s.chapters?.length ?? 1), 0)} 章
+                {totalLessons != null && <><i />{!multipleSubjects && (series.id === 'thermodynamics' ? '本地预览 · ' : '已开放 ')}{totalLessons} 节课</>}</p>
               {recentLesson && recentPage && <a className="atlas-last-lesson" href={lectureHref(recentLesson.id, true)}>
                 <span>继续学习</span>
                 <strong>{recentLesson.title}</strong>
@@ -244,14 +251,14 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
               </a>}
             </div>
           </div>
-          <div className="atlas-wrap atlas-physics-workspace">
-            <div className="atlas-physics-subjects" role="group" aria-label="按学科浏览">
+          <div className={`atlas-wrap atlas-physics-workspace${multipleSubjects ? '' : ' atlas-single-subject'}`}>
+            {multipleSubjects && <div className="atlas-physics-subjects" role="group" aria-label="按学科浏览">
               {groups.map((group, index) => <button type="button" key={group.name}
                 aria-pressed={!term && index === selectedSubject} onClick={() => selectSubject(index)}>
                 <SubjectGlyph name={group.name} />{group.name}
               </button>)}
-            </div>
-            <label className="atlas-physics-select">
+            </div>}
+            {multipleSubjects && <label className="atlas-physics-select">
               <span className="sr-only">学科</span>
               <span>
                 <select value={term ? '' : selectedSubject} onChange={event => selectSubject(Number(event.target.value))}>
@@ -260,11 +267,29 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
                 </select>
                 <ChevronDown size={16} aria-hidden="true" />
               </span>
-            </label>
+            </label>}
+            {!multipleSubjects && <label className="atlas-physics-select">
+              <span className="sr-only">按章节浏览</span>
+              <span>
+                <select value={term ? '' : selectedChapter ?? -1} onChange={event => {
+                  changeQuery('')
+                  setChapterChoices({ [selectedSubject]: Number(event.target.value) })
+                }}>
+                  {term && <option disabled value="">全部章节</option>}
+                  <option disabled value={-1}>选择章节</option>
+                  {sections?.[selectedSubject]?.chapters.map(chapter => (
+                    <option key={chapter.index} value={chapter.index} disabled={!chapter.courses.length}>
+                      {chapter.title}{chapter.planned && '（筹备中）'}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </span>
+            </label>}
             <div className="atlas-physics-search-heading">
               <div className="atlas-current">
-                <h2>{term ? '搜索结果' : groups[selectedSubject]?.name}</h2>
-                {sections && <span role="status">{term ? `全部学科中找到 ${matchCount} 节课` :
+                <h2>{term ? '搜索结果' : multipleSubjects ? groups[selectedSubject]?.name : '课程目录'}</h2>
+                {sections && <span role="status">{term ? `${multipleSubjects ? '全部学科' : '全部章节'}中找到 ${matchCount} 节课` :
                   `${visible[0]?.chapters.length ?? 0} 章 · ${matchCount} 节课`}</span>}
               </div>
               {search}
@@ -278,18 +303,19 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
           </div>
         </section> : <>
         <section className={`atlas-wrap atlas-intro ${specialMenu ? 'atlas-intro-special' : ''}`} aria-labelledby="atlas-title">
-          <div className="atlas-opening">
+          <div className={groups.length ? 'atlas-opening' : 'atlas-opening atlas-upcoming'}>
             {!specialMenu && <CoursePlate subject={title} />}
             <div className="atlas-intro-copy">
-              <div className="catalog-label" lang="en">{specialMenu ? 'Selected Lectures' : 'Analytical Mechanics'}</div>
+              <div className="catalog-label" lang="en">{series.englishTitle}</div>
               <h1 id="atlas-title">{title}</h1>
               <p>{description}</p>
+              {!groups.length && <a href="/#courses">← 返回课程首页</a>}
             </div>
             {specialMenu && <AqiangHero />}
           </div>
         </section>
 
-        <div className="atlas-wrap atlas-workspace">
+        {groups.length > 0 && <div className="atlas-wrap atlas-workspace">
           {resources}
           <section ref={catalogRef} id="catalog" aria-labelledby="catalog-heading" className="atlas-catalog" tabIndex={-1}>
             <div className="atlas-catalog-bar">
@@ -310,7 +336,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
               {cards}
             </div>
           </section>
-        </div>
+        </div>}
         </>}
       </main>
       <footer className="atlas-wrap atlas-footer"><span>物含妙理 · 暨南大学物理学系</span><a href={personalSite}>操宣敏的个人主页 <ArrowUpRight size={13} /></a></footer>

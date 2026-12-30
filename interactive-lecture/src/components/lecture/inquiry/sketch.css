@@ -1,0 +1,156 @@
+/* Use the slide coordinates for the inline view. In the enlarged and
+   presenter windows the controls use ordinary browser pixels. */
+.iq-paper .iq-sketch.gt-moving-art {
+  display:grid; grid-template-rows:minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr);
+  min-width:0; min-height:0; align-self:stretch; font-size:29px; touch-action:auto;
+}
+.iq-sketch-diagram { display:block; width:100%; height:100%; min-height:0; font-family:'PingFang SC','Microsoft YaHei',sans-serif; font-variant-numeric:tabular-nums }
+.iq-sketch-diagram[data-drag=true] { cursor:ew-resize; user-select:none; touch-action:none }
+.iq-sketch-panel { --gt-blue:#1953be; min-width:0; color:#183459; font-variant-numeric:tabular-nums; line-height:1.35 }
+.iq-sketch-read {
+  display:grid; place-content:center; text-align:center; font-weight:530; color:#036f66;
+  text-wrap:balance; overflow-wrap:anywhere; margin:.22em 0;
+}
+.iq-sketch-panel[data-place=inline] .iq-sketch-read { height:2.74em }
+.iq-sketch-setting { display:flex; align-items:center; gap:.58em; min-height:1.8em }
+.iq-sketch-setting b { font-weight:530 }
+.iq-sketch-setting output { font-weight:660; color:var(--gt-blue) }
+.iq-sketch-setting span { font-size:.83em; color:#506888; margin-left:auto }
+.iq-sketch-setting .iq-sketch-open {
+  margin-left:auto; flex:none; cursor:pointer; color:#154ea7; background:#e7f0ff;
+  display:flex; align-items:center; justify-content:center; gap:.38em; border-radius:.4em;
+  font-size:.94em; font-weight:550; padding:.31em .58em;
+}
+.iq-sketch-open svg { width:1em; height:1em }
+.gt-plot-controls.iq-sketch-slider {
+  --button:62px; --knob:29px;
+  display:flex; width:100%; min-width:0; min-height:0; gap:.72em; margin:0; padding:.32em 0 0;
+  font:inherit; align-items:center; justify-content:center; touch-action:manipulation;
+}
+.iq-sketch-slider button { color:#1953be; background:#e9f1fe; width:var(--button); height:var(--button); border-radius:50%; display:grid; place-items:center; cursor:pointer; padding:0 }
+.iq-sketch-slider :is(input,button):focus-visible,.iq-sketch-open:focus-visible,.iq-sketch-focus button:focus-visible { outline:3px solid #5381d9; outline-offset:2px }
+.iq-sketch-slider button svg { width:55%; height:55%; stroke-width:2 }
+.iq-sketch-panel .iq-sketch-slider input {
+  width:100%; min-width:2em; margin:0; flex:1; height:var(--button); accent-color:#1953be;
+  cursor:ew-resize; touch-action:none; appearance:none; background:transparent;
+}
+.iq-sketch-slider input::-webkit-slider-runnable-track {
+  height:6px; border-radius:4px; background:linear-gradient(to right,#1953be var(--fraction),#d7e2f1 var(--fraction));
+}
+.iq-sketch-slider input::-webkit-slider-thumb {
+  appearance:none; background:#1953be; border-radius:50%; height:var(--knob); width:var(--knob);
+  box-shadow:0 0 0 3px white,0 0 0 5px #ccdbee; margin-top:calc(3px - var(--knob)/2);
+}
+.iq-sketch-slider input::-moz-range-track { background:#d7e2f1; height:6px; border-radius:4px }
+.iq-sketch-slider input::-moz-range-thumb {
+  width:var(--knob); height:var(--knob); background:#1953be; border:3px solid white; border-radius:50%;
+}
+.iq-sketch-panel button:is(:hover,:focus-visible,[aria-pressed=true]) { color:white; background:#1953be }
+.paper-tall .iq-paper .iq-sketch.gt-moving-art { font-size:54px }
+.paper-tall .iq-sketch-slider.gt-plot-controls { --button:182px; --knob:76px; gap:.54em; padding:0 }
+.paper-tall .iq-sketch-slider input::-webkit-slider-runnable-track { height:14px; border-radius:8px }
+.paper-tall .iq-sketch-slider input::-webkit-slider-thumb { margin-top:calc(7px - var(--knob)/2) }
+.paper-tall .iq-sketch-setting .iq-sketch-open { min-height:2.13em; padding-inline:.78em }
+body:has(.iq-sketch-focus[open]) { overflow:hidden }
+dialog.iq-sketch-focus {
+  margin:auto; padding:0; border:1px solid #cddcef; border-radius:18px; width:min(96vw,1250px);
+  height:min(94dvh,1100px); max-width:none; max-height:none; overflow:hidden;
+  color:#142f52; font:450 clamp(16px,1.65vw,24px)/1.4 'PingFang SC','Microsoft YaHei',sans-serif; background:white;
+}
+.iq-sketch-focus::backdrop { background:#0e234865; backdrop-filter:blur(4px) }
+dialog.iq-sketch-focus[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr) }
+.iq-sketch-focus header { display:flex; align-items:center; flex-wrap:wrap; padding:.6em 3%; border-bottom:1px solid #deebfa; background:#f5f9ff; gap:.12em .7em }
+.iq-sketch-focus header strong { margin-right:auto; flex:1 1 7em; text-align:left; font-weight:600; min-width:0 }
+.iq-sketch-focus header button { display:flex; flex:none; align-items:center; min-height:42px; gap:.23em; color:#2053ab; font-size:.94em; font-weight:550; cursor:pointer; padding:0 }
+.iq-sketch-focus header button svg { width:1.12em; height:1.12em }
+.iq-sketch-window { min-width:0; min-height:0; display:grid; place-items:center; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); overflow:auto; overscroll-behavior:contain }
+.iq-sketch-window[data-zoom=true] { display:block; place-items:start; text-align:left; background:#f8fbff }
+.iq-sketch-window[data-zoom=true] svg { width:max(720px,155%); height:auto; margin:0; background:white; aspect-ratio:720/502; max-width:none }
+.iq-sketch-focus .iq-sketch-panel { width:min(100%,890px); margin:auto; padding:0 3% .55em; background:white }
+.iq-sketch-panel:not([data-place=inline]) .iq-sketch-setting { gap:.25em .65em; flex-wrap:wrap }
+.iq-sketch-panel:not([data-place=inline]) .iq-sketch-slider { --button:44px; --knob:22px }
+.iq-sketch-panel:not([data-place=inline]) .iq-sketch-read { min-height:2.75em; padding-inline:.3em }
+.remote .iq-sketch-panel { font-size:16px }
+@media(max-width:650px),(max-height:550px) {
+  dialog.iq-sketch-focus { width:100vw; height:100dvh; border-radius:0; font-size:16px }
+  .iq-sketch-focus header { padding:.25em 3%; font-size:15px }
+  .iq-sketch-focus .iq-sketch-panel { padding-bottom:max(.42em,env(safe-area-inset-bottom)) }
+}
+@media(max-height:550px) and (orientation:landscape) {
+  dialog.iq-sketch-focus[open] { grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr) minmax(250px,37%) }
+  .iq-sketch-focus header { grid-column:1 / -1 }
+  .iq-sketch-focus .iq-sketch-setting { margin:.8em 0 }
+  .iq-sketch-focus .iq-sketch-panel { padding:4%; max-height:100%; overflow:auto }
+}
+/* On tall displays reclaim the whitespace under a short calculation. */
+.paper-tall .iq-paper .iq-layout[data-sketch=true] {
+  grid-template-rows:var(--sketch-writing,minmax(0,1.11fr)) minmax(0,1fr);
+}
+.paper-tall .iq-layout[data-sketch=true] .iq-writing .iq-line { margin:.3em 0 }
+.paper-tall .iq-layout[data-sketch=true] .iq-writing .iq-line:first-child { margin-top:0 }
+.paper-tall .iq-layout[data-sketch=true] .iq-writing .iq-line:last-child { margin-bottom:0 }
+.paper-tall .iq-layout[data-sketch=true] .iq-writing[data-windowed=true] .iq-line[data-current=true] .iq-math { margin:.06em 0 }
+/* The balance sheet already contains each intermediate result. */
+.paper-tall :is(.iq-writing[data-windowed=true],.iq-writing[data-follow=true]):has(.iq-line[data-current=true] table) .iq-line[data-current=false] { display:none }
+.paper-tall .iq-layout[data-sketch=true] table td { padding:.085em .13em; font-variant-numeric:tabular-nums }
+.paper-tall .iq-layout[data-sketch=true] .iq-line:has(table) table { margin-bottom:.26em; font-size:.93em }
+.paper-tall .iq-sketch-panel[data-place=inline] {
+  position:relative; display:grid; grid-template-columns:47% minmax(0,1fr); grid-template-rows:184px 188px; align-items:center;
+}
+.paper-tall .iq-sketch-panel[data-place=inline] .iq-sketch-open {
+  position:absolute; right:0; top:8px; height:162px; padding-inline:.66em;
+}
+.paper-tall .iq-sketch-panel[data-place=inline] .iq-sketch-read {
+  font-size:1.11em; grid-column:1/-1; padding-right:315px; margin:0; text-align:left; justify-content:start;
+}
+.paper-tall .iq-sketch-panel[data-place=inline] .iq-sketch-setting {
+  font-size:1.08em; display:flex; flex-wrap:wrap; gap:.08em .45em; align-content:center; padding-right:.3em; line-height:1.35;
+}
+.paper-tall .iq-sketch-setting span { margin-left:0; flex-basis:100% }
+.paper-tall .iq-sketch-slider input::-moz-range-track { height:14px }
+
+/* The board and the enlarged picture use the same model. In portrait put
+   the page heading in the band to give the graph its full natural height. */
+.iq-page-name { display:none }
+.paper-tall .iq-band:has(.iq-page-name) > :is(svg,strong:not(.iq-page-name)) { display:none }
+.paper-tall .iq-band:has(.iq-read) .iq-page-name {
+  display:block; font-size:66px; line-height:1.2; font-weight:640; color:var(--ink); letter-spacing:0;
+}
+.paper-tall .iq-band:has(.iq-page-name) + .iq-layout .iq-main h2 { display:none }
+.paper-tall .iq-paper .iq-layout[data-sketch=true] { padding:18px 0 14px; row-gap:12px }
+.paper-tall .iq-paper[data-short-paper] .iq-layout[data-sketch=true] {
+  grid-template-rows:var(--sketch-writing,minmax(0,.71fr)) minmax(0,1fr);
+}
+.paper-tall .iq-paper .iq-writing[data-manual=true] .iq-line[aria-hidden=true] { display:none }
+.paper-tall .iq-paper .iq-writing[data-focus-step=true] .iq-line:not([data-layout=table-head])[data-current=false] { display:none }
+.paper-tall .iq-paper .iq-layout[data-sketch=true] .iq-writing .iq-line { margin:.18em 0 }
+.paper-tall .iq-layout[data-sketch=true] .iq-writing .iq-line p { line-height:1.37 }
+.paper-tall .iq-writing .iq-line[data-role=term] p+p,
+.paper-tall .iq-writing .iq-line[data-role=term] .iq-math+p { font-size:1em }
+.paper-tall .iq-writing .iq-line[data-layout=table-row] > div {
+  grid-template-columns:minmax(0,1.1fr) 1em minmax(0,1fr) minmax(0,1.18fr);
+  gap:.06em .3em; padding:.09em .16em;
+}
+.paper-tall .iq-writing .iq-line[data-layout=table-head] > div { padding:.1em .16em }
+.iq-writing .iq-line[data-layout=translation] > div,
+.iq-writing .iq-line[data-layout=rotation] > div {
+  grid-template-columns:1.3em 2.15em minmax(0,1fr) minmax(0,1.75fr);
+  gap:.04em .27em; align-items:baseline;
+}
+.iq-line[data-layout=translation] > div > p:first-child { grid-column:1/-1 }
+.iq-line[data-layout=rotation] > div > p:nth-child(3) { grid-column:3/-1; color:var(--ink); font-weight:560 }
+.iq-line:is([data-layout=translation],[data-layout=rotation]) > div > .iq-math { grid-column:1/4 }
+.iq-writing .iq-line[data-layout=analogies] > div { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:.05em .36em }
+.iq-line[data-layout=analogies] > div > p { grid-column:1/-1 }
+.paper-tall .iq-paper .iq-writing .iq-line[data-layout=analogies] .iq-math { margin:0 }
+
+
+/* On the shortest phones the three interval balances already give Q and W.
+   The conclusion remains in the live readout and in the board transcript. */
+.paper-tall .iq-paper[data-mode=student][data-short-paper] .iq-line:has(table) > div > p { display:none }
+.paper-tall .iq-paper[data-short-paper] .iq-layout[data-sketch=true]:has(.iq-line[data-current=true] table) {
+  grid-template-rows:var(--sketch-writing,minmax(0,.92fr)) minmax(0,1fr)
+}
+.paper-tall .iq-paper[data-short-paper] .iq-line:has(table) table { font-size:1em; line-height:1.29 }
+.paper-tall .iq-layout[data-sketch=true] .iq-writing[data-follow=true] .iq-line[data-layout=table-head][aria-hidden=false] { display:flex }
+.paper-tall .iq-line[data-layout=analogies] > div > .iq-math:nth-child(odd) { padding-left:.55em }

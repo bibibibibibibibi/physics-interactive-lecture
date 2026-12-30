@@ -8,7 +8,8 @@ async function readWorkshopPhoto() {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), 4000);
   async function local(path) {
-    const response = await fetch(new URL(path, import.meta.url), { signal: abort.signal });
+    const source = globalThis.__LAB_IMAGES__?.[path] ?? new URL(path, import.meta.url);
+    const response = await fetch(source, { signal: abort.signal });
     if (!response.ok) throw new Error('Workshop image unavailable');
     return response;
   }

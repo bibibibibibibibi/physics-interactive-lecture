@@ -12,7 +12,7 @@ function validRecord(record) {
       ['key', 'label', 'value'].every(field => typeof row[field] === 'string'));
 }
 
-export function connectObservations({ id, focus, snapshot, capture }) {
+export function connectObservations({ id, focus, snapshot, capture, keepPair }) {
   const byId = key => document.getElementById(key);
   const section = byId('observation-section');
   const note = byId('observation-note');
@@ -153,6 +153,21 @@ export function connectObservations({ id, focus, snapshot, capture }) {
         comparison.append(label);
       }
       comparison.append(enlarge, table);
+      if (keepPair) {
+        const keep = element('button', keepPair.label);
+        keep.type = 'button';
+        keep.className = 'lab-control lab-reset-parameters';
+        keep.addEventListener('click', () => {
+          const readings = [selected, latest].map(({number, rows}) => ({number, rows}));
+          try {
+            localStorage.setItem(keepPair.key, JSON.stringify({records: readings}));
+            note.textContent = keepPair.message;
+          } catch {
+            note.textContent = '未能保存在本机，请抄录下方的对照表。';
+          }
+        });
+        comparison.append(keep);
+      }
       const display = document.createElement('label');
       display.className = 'observation-show-all';
       const check = document.createElement('input');

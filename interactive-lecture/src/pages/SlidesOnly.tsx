@@ -1,9 +1,11 @@
 import { hasRecordedScenes } from '@/lib/illustrated-courses'
+import { inquiryCourse, inquiryFolder } from '@/lib/inquiry'
 import { projectLecture } from '@/components/lecture/layouts'
 import type { PlotSelection } from '@/components/lecture/gauss/teaching/motion'
 import { hasGaussBoard } from '@/components/lecture/gauss/load'
 import { hasIllustratedBoard, isSpringFile, isSpringPreview } from '@/components/lecture/harmonic/preview'
-import { revealSteps } from '@/lib/lecture-steps'
+import { thermalPosition } from '@/lib/lecture-progress'
+import { narrationCursor, revealSteps, stepStops } from '@/lib/lecture-steps'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Maximize, Minimize, Pause, PenLine, Play, RotateCcw, Undo2, X } from 'lucide-react'
 import { useSlideZoom } from '@/components/lecture/useSlideZoom'
@@ -19,6 +21,7 @@ import CourseAccount from '@/components/CourseAccount'
 import { renderMath, stripMath, VIDEO_H, VIDEO_W } from '@/lib/lecture'
 import { resolveTheme } from '@/lib/theme'
 import type { WebElement, WebLec, WebPage } from '@/lib/weblec'
+import { thermodynamicsLesson, thermalLabUrl, thermalPeriod, directThermalLab, weeklyStart } from '@/lib/teaching-series'
 import { COURSE_BASE, COURSE_ID, DEFAULT_COURSE } from '@/lib/course'
 import '@/chrome.css'
 import './presenter.css'
@@ -37,15 +40,19 @@ declare global {
 // Only use a layout when the embedded file identifies its own course.
 // Legacy exports and the separate teaching demos keep their original stage.
 const courseId = window.__WEBLEC_LESSON__?.id ?? COURSE_ID ?? DEFAULT_COURSE
-const modern = (!window.__WEBLEC__ || !!window.__WEBLEC_LESSON__) && isLectureCourse(courseId)
+const thermal = thermodynamicsLesson(courseId)
+const weekRoute = thermal && new URLSearchParams(location.search).get('route') === 'week' ? '&route=week' : ''
+const inquiry = inquiryCourse(courseId)
+const modern = inquiry || ((!window.__WEBLEC__ || !!window.__WEBLEC_LESSON__) && isLectureCourse(courseId))
 const params = new URLSearchParams(location.search)
 // A file URL can safely replace its fragment, even where replacing its
 // search string is forbidden. The original query still selects the lecture.
 const standalone = document.documentElement.hasAttribute('data-native-offline')
 const gaussFile = courseId === 'kin5-3' && document.documentElement.hasAttribute('data-gauss-classroom')
 const teachingGauss = hasGaussBoard || gaussFile || (courseId === 'kin5-3' && modern && !!window.__WEBLEC__)
-const universitySlides = modern && hasRecordedScenes(courseId)
-const classroomSheet = teachingGauss || universitySlides
+const universitySlides = modern && !thermal && !inquiry && courseId !== 'kin5-3'
+const classroomSheet = teachingGauss || universitySlides || inquiry
+const segment = inquiry && params.get('segment') === '1'
 const offline = modern && (!!window.__WEBLEC__ || gaussFile)
 const resume = offline ? new URLSearchParams(location.hash.slice(1)) : null
 if (resume && (gaussFile || resume.has('page'))) {
@@ -55,7 +62,7 @@ if (resume && (gaussFile || resume.has('page'))) {
     else params.set(key, value)
   }
 }
-const requestedPage = Number(params.get('page'))
+const requestedPage = Number(params.get('page') ?? (weekRoute && !segment ? weeklyStart(courseId) : 0))
 const requestedStep = Number(params.get('step'))
 const requestedReturn = Number(params.get('at') ?? NaN)
 const sourceBlock = Number(params.get('fromBlock') ?? requestedStep) || 1
@@ -83,14 +90,25 @@ function inlineMedia(lec: WebLec): WebLec {
 interface Stroke { color: string; pts: [number, number][] }
 interface AnnStore { strokes: Record<string, Stroke[]>; notes: Record<string, string[]> }
 
+const { previous, expanded } = thermalPosition(courseId) ?? {}
 const originalKey = `slides-annotations-${courseId}`
+const expandedKey = originalKey + ':expanded'
 // Ink on the older video frames cannot be projected onto the new proof layout.
-const LS_KEY = classroomSheet ? originalKey + ':classroom' : originalKey
+const LS_KEY = classroomSheet ? originalKey + ':classroom' :
+  expanded ? originalKey + ':kinetics' : previous ? expandedKey : originalKey
 const PEN_COLORS = ['#e03131', '#1971c2', '#212529']
 
 function loadAnn(): AnnStore {
   try {
     const saved = localStorage.getItem(LS_KEY)
+    if (previous && !saved) {
+      const snapshot = expanded ? localStorage.getItem(expandedKey) : null
+      const mapping = expanded && snapshot ? expanded : previous
+      const prior = JSON.parse(snapshot ?? localStorage.getItem(originalKey) ?? '{}')
+      const mapPages = (values: Record<string, unknown>) => Object.fromEntries(
+        Object.entries(values ?? {}).map(([page,data]) => [mapping[Number(page)-1] ?? page, data]))
+      return { strokes:mapPages(prior.strokes), notes:mapPages(prior.notes) } as AnnStore
+    }
     const d = JSON.parse(saved ?? '{}')
     return { strokes: d.strokes ?? {}, notes: d.notes ?? {} }
   } catch {
@@ -232,8 +250,8 @@ export default function SlidesOnly() {
       setGauss(board)
       if (!d.slides?.length) { setLoadFailed(true); return }
       const deck = modern && !board ? projectLecture(courseId, d) : d
-      const selected = Number.isInteger(requestedPage) && deck.slides[requestedPage - 1]
-      if (board && params.get('route') === '45' && (!selected || board.shortOrder.includes(requestedPage - 1))) {
+      const selected = Number.isInteger(requestedPage) && (!segment || board?.shortOrder.includes(requestedPage - 1)) && deck.slides[requestedPage - 1]
+      if (board && (inquiry ? segment : params.get('route') === '45') && (!selected || board.shortOrder.includes(requestedPage - 1))) {
         setShortClass(true)
       }
       if (selected) {
@@ -256,7 +274,17 @@ export default function SlidesOnly() {
       }
       setWeblec(inlineMedia(deck))
     }
-    if (universitySlides) {
+    if (inquiry) {
+      const data = fetch(COURSE_BASE + inquiryFolder(courseId) + 'weblec.json', { signal: controller.signal })
+        .then(r => { if (!r.ok) throw Error('Course data unavailable'); return r.json() as Promise<WebLec> })
+      Promise.all([data, import('@/components/lecture/inquiry/projector')])
+        .then(([source, { projector }]) => {
+          if (controller.signal.aborted) return
+          const deck = projector(courseId, source, segment)
+          ready(deck.lecture, deck)
+        })
+        .catch(error => { if (!controller.signal.aborted) { console.error(error); setLoadFailed(true) } })
+    } else if (universitySlides) {
       // Teacher pages are independently written. For recorded chapters, reuse
       // only the page IDs and current questions, never the playback clock.
       const fromStudio = hasRecordedScenes(courseId) && courseId !== 'shm'
@@ -301,6 +329,15 @@ export default function SlidesOnly() {
     return () => observer.disconnect()
   }, [weblec])
 
+  // Retain the exact audio position for an unchanged thermodynamics reveal.
+  // Moving to another reveal instead cues the corresponding explanation.
+  const recorded = thermal && !inquiry && !offline ? weblec?.slides[pageIdx] : undefined
+  const samePassage = recorded && requestedPage === pageIdx + 1 &&
+    requestedReturn >= recorded.t_start && requestedReturn < recorded.t_end &&
+    (whole || narrationCursor(recorded, pageIdx, requestedReturn).step === stepIdx + 1)
+  const returnTime = samePassage ? requestedReturn :
+    recorded && !whole && stepIdx > 0 ? stepStops(recorded, pageIdx)[stepIdx] : undefined
+  const returnAudio = returnTime == null ? '' : '&at=' + returnTime
   const atSource = (teachingGauss || hasIllustratedBoard) && gauss && pageIdx + 1 === requestedPage && Number.isFinite(requestedReturn) &&
     gauss.fromRecording(pageIdx, sourceBlock) === stepIdx
   useEffect(() => {
@@ -314,8 +351,10 @@ export default function SlidesOnly() {
     if (modern && (!whole || gauss) && stepIdx > 0) state.set('step', String(stepIdx + 1))
     else state.delete('step')
     if (gauss) {
-      if (shortClass) state.set('route', '45')
-      else state.delete('route')
+      if (!inquiry) {
+        if (shortClass) state.set('route', '45')
+        else state.delete('route')
+      }
       if (atSource) {
         state.set('fromBlock', String(sourceBlock))
         state.set('at', String(requestedReturn))
@@ -324,6 +363,7 @@ export default function SlidesOnly() {
         state.delete('at')
       }
     }
+    if (recorded && !samePassage) state.delete('at')
     if (atFrame && whole) state.set('frame', String(requestedFrame))
     else state.delete('frame')
     if (offline) url.hash = state.toString()
@@ -331,7 +371,7 @@ export default function SlidesOnly() {
       try { history.replaceState(history.state, '', url) }
       catch { /* Restricted file viewers may disallow local bookmarks. */ }
     }
-  }, [weblec, pageIdx, stepIdx, whole, atFrame, gauss, shortClass, atSource])
+  }, [weblec, pageIdx, stepIdx, whole, atFrame, gauss, shortClass, atSource, recorded, samePassage])
 
   /** 批注持久化到浏览器本地 */
   useEffect(() => {
@@ -352,7 +392,7 @@ export default function SlidesOnly() {
     : pages.map((_, i) => i), [gauss, pages, shortClass])
   const position = order.indexOf(pageIdx)
   const { proof, items } = useComposition(Element, page, modern && !gauss, resolveTheme(weblec?.theme))
-  const pageKey = page ? String(page.id) : ''
+  const pageKey = page ? (segment ? 'segment-' : '') + String(page.id) : ''
   const transcript = useMemo(() => modern && !gauss && page?.narration ? renderMath(page.narration) : '', [page, gauss])
   const steps = useMemo(
     () => gauss?.stepsFor(pageIdx) ?? (page ? revealSteps(page, pageIdx, modern) : [0]),
@@ -363,7 +403,13 @@ export default function SlidesOnly() {
   // Keep ink on the standard sheet so saved coordinates survive device rotation.
   const showInk = !!gauss && !!ann.strokes[pageKey]?.length
   const tall = !!(gauss || cover) && !annotate && !showInk && room.width < (gauss ? 980 : 660) && room.height >= room.width
-  const sheetHeight = tall ? (gauss ? 2830 : 2880) : VIDEO_H
+  // In a portrait teaching segment the space between the two toolbars can
+  // be much taller than a page. Use the extra height for the plot. Saved
+  // pen strokes always stay on the original landscape board.
+  const portraitBoard = tall && segment && gauss?.shortOrder.includes(pageIdx)
+  const sheetHeight = portraitBoard
+    ? Math.min(3680, Math.max(2830, Math.floor(room.height * VIDEO_W / Math.max(1, room.width))))
+    : tall ? (gauss ? 2830 : 2880) : VIDEO_H
   const scale = Math.min(room.width / VIDEO_W, room.height / sheetHeight)
   const curStep = steps[whole ? steps.length - 1 : stepIdx] ?? 0
   const activeQuiz = quizIdx === null ? null : page?.interactions?.[quizIdx] ?? null
@@ -490,8 +536,8 @@ export default function SlidesOnly() {
         // Many lecture remotes send PageDown / PageUp rather than arrows.
         case 'pagedown': if (gauss && !e.shiftKey) nav(1); else goPage(order[position + 1]); break
         case 'pageup': if (gauss && !e.shiftKey) nav(-1); else goPage(order[position - 1]); break
-        case 'home': goPage(0); break
-        case 'end': goPage(pages.length - 1); break
+        case 'home': goPage(inquiry ? order[0] : 0); break
+        case 'end': goPage(inquiry ? order[order.length - 1] : pages.length - 1); break
         case 'p':
           if (demoButton.current) demoButton.current.click()
           else if (hasAnim) toggleAnimation()
@@ -635,7 +681,7 @@ export default function SlidesOnly() {
     return <main className="presenter-error">
       <h1>这份幻灯片暂时无法打开</h1>
       <button onClick={() => location.reload()}>重新加载</button>
-      <a href={home?.href ?? '/?menu=physics'}>返回课程目录</a>
+      <a href={home?.href ?? (thermal ? '/?menu=thermodynamics' : '/?menu=physics')}>返回课程目录</a>
     </main>
   }
   if (!weblec || !page) {
@@ -644,35 +690,66 @@ export default function SlidesOnly() {
   /** 页面版式主题：缺省/未知回落 default（与交互课堂同一套 token） */
   const th = resolveTheme(weblec.theme)
 
-  const lectureUrl = (isSpringFile ? '' : '/') + `?course=${encodeURIComponent(courseId)}&derive=${pageIdx + 1}`
+  const lectureUrl = (isSpringFile ? '' : '/') + `?course=${encodeURIComponent(courseId)}&derive=${pageIdx + 1}${weekRoute}`
     + (isSpringPreview ? '&studio=1' : '')
     + ((teachingGauss || hasIllustratedBoard) && gauss ? '&step=' + (atSource ? sourceBlock : gauss.topics[pageIdx].builds[stepIdx][0][0]) : '')
-    + (atSource ? '&at=' + requestedReturn : '')
+    + (atSource ? '&at=' + requestedReturn : returnAudio)
   const bars = fullscreen && !annotate ? controls : 'both'
   const lastStep = stepIdx === steps.length - 1
   const lastPage = position === order.length - 1
   const animPosition = animT
+  // Open the existing frame in the top layer. Remounting it or changing
+  // the slide would discard the reference volume and camera position.
+  const period = thermal && thermalPeriod(thermal.id, pageIdx + 1)
+  const instrument = window.__WEBLEC_LABS__?.units[courseId]
+  const labIndex = thermal && page.kind === 'lab' ? page.elements.findIndex(el =>
+    el.type === 'html' && el.step <= curStep && !el.timelineSync && !el.msgs) : -1
+  function expandExperiment() {
+    const dialog = htmlRefs.current.get(labIndex)?.closest('dialog')
+    if (dialog && !dialog.open) dialog.showModal()
+  }
+  function onFigureLoad(i: number, el: WebElement) {
+    if (i !== labIndex) return sendHtmlTimeline(i, el)
+    // Keyboard events in an iframe don't reach the presenter document.
+    const frame = htmlRefs.current.get(i)
+    frame?.contentDocument?.addEventListener('keydown', e => {
+      if (e.key === 'Escape') frame.closest<HTMLDialogElement>('dialog[open]')?.close()
+    }, true)
+  }
 
   return (
     <div className="chrome presenter" data-fullscreen={fullscreen} data-controls={bars} data-pen={annotate}
-      data-teaching={universitySlides ? 'seminar' : gauss ? 'gauss' : undefined}>
+      data-teaching={universitySlides || inquiry ? 'seminar' : gauss ? 'gauss' : undefined}>
       <header className="presenter-head" inert={!!activeQuiz}>
         {!annotate ? <>
           {!gaussFile && (home || standalone || !window.__WEBLEC__) &&
             <a className="presenter-back" href={home?.href ?? lectureUrl} title={home?.label ?? '在交互课堂打开本页'}>
               <ArrowLeft />{home?.label ?? '交互课堂'}
             </a>}
-          <span className="presenter-title">{gauss ? weblec.title.split(' ')[0] + '　授课幻灯片' : weblec.title}</span>
+          <span className="presenter-title">{inquiry ? weblec.title : gauss ? weblec.title.split(' ')[0] + '　授课幻灯片' : weblec.title}</span>
+          {instrument && <button type="button" aria-haspopup="dialog" onClick={() => window.__WEBLEC_LABS__?.open(instrument, pageIdx + 1)}>
+            {directThermalLab(courseId) ? '3D 实验' : '本章 3D 实验'}
+          </button>}
           {!gaussFile && !window.__WEBLEC__ && !fullscreen && <>
-            <a href={`/classroom/?lesson=${encodeURIComponent(courseId)}`}>作业</a>
+            {period && weekRoute && <a href={period.href} title={period.focus}>第 {period.number} 节讲义</a>}
+            {thermal && (labIndex >= 0 || directThermalLab(thermal.id)) ? <a href={thermalLabUrl(thermal.id, pageIdx + 1, 'slides') + weekRoute + returnAudio +
+              (whole ? '&mode=full' : '&mode=step&step=' + (stepIdx + 1))}>3D 实验</a>
+              : thermal ? <a href={thermal.selfCheckUrl + '&page=' + (pageIdx + 1) + weekRoute}>随堂自测</a>
+              : inquiry ? <a href="/?menu=special">专题目录</a>
+              : <a href={`/classroom/?lesson=${encodeURIComponent(courseId)}`}>作业</a>}
             <CourseAccount className="presenter-account" />
           </>}
           {gauss && <gauss.Experiment key={pageIdx} page={pageIdx + 1} selection={plotSelection} buttonRef={demoButton} />}
           {zoom.button}
-          {modern && <PageQuestion key={pageKey} courseId={courseId} page={page} folio={shortClass ? position + 1 : undefined}
+          {labIndex >= 0 && <button type="button" className="presenter-primary lecture-lab-open"
+            aria-haspopup="dialog" onClick={expandExperiment}>放大实验</button>}
+          {modern && !inquiry && <PageQuestion key={pageKey} courseId={courseId} page={page} folio={shortClass ? position + 1 : undefined}
             initial={Math.max(0, page.studyPrompts?.findIndex(q=>q.start===curStep) ?? 0)} />}
           {page.interactions?.map((_, i) => (
-            <button key={i} data-teaching-check={universitySlides || undefined} onClick={() => setQuizIdx(i)} className="presenter-primary" title="打开随堂互动题（Q）">
+            <button key={i} data-teaching-check={universitySlides || inquiry || undefined}
+              data-inquiry-number={inquiry && page.interactions!.length>1?i+1:undefined}
+              aria-label={inquiry && page.interactions!.length>1?'互动题 '+(i+1):undefined}
+              onClick={() => setQuizIdx(i)} className="presenter-primary" title="打开随堂互动题（Q）">
               互动题{page.interactions!.length > 1 ? ` ${i + 1}` : ''}
             </button>
           ))}
@@ -737,7 +814,7 @@ export default function SlidesOnly() {
             }}
           >
             {gauss ? <gauss.Sheet key={pageIdx} folio={position + 1} page={pageIdx + 1} build={curStep}
-              plotTarget={plotTarget} selection={plotSelection} animate={!whole && !showInk} tall={tall}
+              plotTarget={plotTarget} selection={plotSelection} animate={!whole && !showInk} tall={tall} whole={whole}
               blocked={annotate || !!activeQuiz || !!zoom.transform} /> : <>
             {modern ? <LecturePaper courseId={courseId} lecture={weblec} index={pageIdx} /> : <>
               <img src={logoSrc} alt="" style={{
@@ -789,7 +866,8 @@ export default function SlidesOnly() {
                 el.step <= curStep
                   ? <div key={`${page.id}-${i}`} className="wl-in" data-elidx={i}><Element el={el} t={el.type === 'diagram' ? animT : 0} theme={th}
                       iframeRef={node => { if (node) htmlRefs.current.set(i, node); else htmlRefs.current.delete(i) }}
-                      onIframeLoad={() => sendHtmlTimeline(i, el)} /></div>
+                      experimentReturnLabel={i === labIndex ? '返回幻灯片' : undefined}
+                      onIframeLoad={() => onFigureLoad(i, el)} /></div>
                   : null,
               )}
             </div>}
@@ -840,16 +918,26 @@ export default function SlidesOnly() {
         )}
         <nav className="presenter-nav" aria-label="幻灯片控制">
           {gauss && <label className="presenter-jump gt-route" title="选择授课顺序">
-            <span>{shortClass ? '45 分钟' : '完整课件'}</span><ChevronDown />
+            <span>{shortClass ? inquiry ? thermal ? '课内探究' : '20 分钟' : '45 分钟' : '完整课件'}</span><ChevronDown />
             <select aria-label="授课顺序" value={shortClass ? '45' : 'all'}
               onChange={e => {
                 const shorter = e.currentTarget.value === '45'
+                if (inquiry) {
+                  const target = new URL(location.href)
+                  if (shorter) target.searchParams.set('segment', '1')
+                  else target.searchParams.delete('segment')
+                  for (const k of ['at','step','fromBlock','frame']) target.searchParams.delete(k)
+                  target.searchParams.set('mode', 'step')
+                  target.searchParams.set('page', String(shorter ? 1 : pageIdx + 1))
+                  location.assign(target)
+                  return
+                }
                 if (shorter && !gauss.shortOrder.includes(pageIdx)) goPage(0)
                 setShortClass(shorter)
                 e.currentTarget.blur()
               }}>
               <option value="all">完整课件（{pages.length} 页）</option>
-              <option value="45">45 分钟课堂（{gauss.shortOrder.length} 页）</option>
+              <option value="45">{inquiry ? thermal ? '课内探究' : '20 分钟专题' : '45 分钟课堂'}（{gauss.shortOrder.length} 页）</option>
             </select>
           </label>}
           <div className="presenter-pages">
@@ -888,9 +976,16 @@ export default function SlidesOnly() {
 
       {activeQuiz && (
         <div onClick={e => e.stopPropagation()} onContextMenu={e => { e.preventDefault(); e.stopPropagation() }}>
-          <QuizCard key={`${pageKey}-${quizIdx}`} quiz={activeQuiz}
+          {inquiry ? <div className="iq-question" role="dialog" aria-modal="true" aria-label="课堂提问">
+            <section>
+              <h2 dangerouslySetInnerHTML={{__html:renderMath(activeQuiz.q)}}/>
+              {activeQuiz.options?.map((o,i)=><p key={i}><b>{'ABCDEFG'[i]}</b>
+                <span dangerouslySetInnerHTML={{__html:renderMath(o)}}/></p>)}
+              <button type="button" autoFocus onClick={()=>setQuizIdx(null)}>返回放映</button>
+            </section>
+          </div> : <QuizCard key={`${pageKey}-${quizIdx}`} quiz={activeQuiz}
             largeDisplay={modern || !!weblec?.projectedSubtitles}
-            skipLabel="关闭题目" continueLabel="返回幻灯片" onContinue={() => setQuizIdx(null)} />
+            skipLabel="关闭题目" continueLabel="返回幻灯片" onContinue={() => setQuizIdx(null)} />}
         </div>
       )}
 

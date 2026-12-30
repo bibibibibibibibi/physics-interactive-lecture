@@ -5,7 +5,7 @@ import { contactShadow, laboratoryTable, slab, workshopLighting } from './andrew
 // A section through a closed gas charge with a movable piston. Distances in
 // the bore are proportional to volume; molecule radii and speeds are illustrative.
 const boreFloor = -1.16;
-const heightPerLitre = 0.222;
+const fullStroke = 12 * 0.222;
 const boreRadius = 0.89;
 const fullTurn = Math.PI * 2;
 
@@ -225,7 +225,9 @@ function flowArrow(THREE, parent, height, radius, symbol) {
   };
 }
 
-export function createPistonScene({ THREE, scene, renderer }) {
+export function createPistonScene({ THREE, scene, renderer, maxVolume = 12 }) {
+  // Keep the same instrument and calibrate both the ruler and drag travel in litres.
+  const heightPerLitre = fullStroke / maxVolume;
   const environment = workshopLighting(THREE, scene, renderer);
   const fixture = new THREE.Group();
   fixture.name = 'Thermodynamics teaching apparatus';
@@ -379,7 +381,7 @@ export function createPistonScene({ THREE, scene, renderer }) {
   const thumb = cylinder(lock, 0.107, 0.107, 0.086, -1.186, 0.14, -0.57, copper, 12);
   thumb.rotation.z = Math.PI / 2;
 
-  // Ruler marks occupy the exact gas heights for 0–12 L. It remains fixed
+  // Ruler marks occupy the exact gas heights for the calibrated range. It remains fixed
   // while the effective lower piston face moves past it.
   const rulerWidth = 0.32, rulerHeight = height + 0.12;
   const scale = canvasMaterial(THREE, 154, 1120, (ctx, w, h) => {
@@ -393,10 +395,10 @@ export function createPistonScene({ THREE, scene, renderer }) {
     ctx.fillText('L', 12, 21);
     ctx.font = '600 44px system-ui,sans-serif';
     for (let tick = 0; tick <= 24; tick++) {
-      const y = h * (1 - (tick / 2 * heightPerLitre + 0.06) / rulerHeight);
+      const y = h * (1 - (tick / 24 * fullStroke + 0.06) / rulerHeight);
       const major = tick % 8 === 0;
       ctx.fillRect(major ? 76 : 108, y - (major ? 3 : 2), major ? 65 : 33, major ? 6 : 4);
-      if (major) ctx.fillText(String(tick / 2), 9, y);
+      if (major) ctx.fillText(String(tick / 24 * maxVolume), 9, y);
     }
   });
   const ruler = part(THREE, body, new THREE.BoxGeometry(rulerWidth, rulerHeight, 0.04),
@@ -441,7 +443,7 @@ export function createPistonScene({ THREE, scene, renderer }) {
     heat(heatRate, -0.34, boreFloor + 0.11, 0.88, time, heatColor);
     work(workRate, 0.68, piston.position.y + 0.68, 0.035, time, 0x277d8b);
   }
-  update({ volume: 8, temperature: 300, pressure: 100 }, 0);
+  update({ volume: maxVolume * 2 / 3, temperature: 300, pressure: 100 }, 0);
   return {
     update, piston, volumeToY, heater,
     idle(state, dt) { animateMolecules(state.volume * heightPerLitre, state.temperature, dt); },

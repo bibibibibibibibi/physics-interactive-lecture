@@ -38,6 +38,9 @@
   padding: 7px 0;
   border-bottom: 1px solid #46616a;
 }
+.thermo-presets:has(> button:nth-child(5)) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 .thermo-presets button, .thermo-timeline button {
   min-height: 36px;
   padding: 3px 5px;
@@ -49,7 +52,12 @@
   cursor: pointer;
 }
 .thermo-presets button[aria-pressed="true"] { border-color: #b0d8cf; color: #163730; background: #b0d8cf; }
-.thermo-presets button:hover:not([aria-pressed="true"]), .thermo-timeline button:hover { background: #30555f; }
+.thermo-presets button:hover:not([aria-pressed="true"]),
+.thermo-timeline button.lab-control:enabled:is(:hover, :focus-visible) {
+  background: #30555f;
+  color: #fff;
+  border-color: #b0d8cf;
+}
 .thermo-balance {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -152,4 +160,70 @@
 @media (max-width: 600px) and (max-height: 680px) {
   body:has(.thermo-stage) { height: auto; min-height: 100dvh; overflow: auto; }
   .thermo-stage .thermo-pair { min-height: max(185px, 33dvh); }
+}
+
+/* Leave room for the apparatus while comparing the mobile controls and
+   readings. The separate slide frames already size their own instruments. */
+@media (max-width: 900px) {
+  html:not([data-slide-instrument]) body:has(.thermo-work-on-gas) {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+  html:not([data-slide-instrument]) .lab-workspace:not(.thermo-linked) .thermo-work-on-gas {
+    flex: 1 0 auto;
+  }
+  html:not([data-slide-instrument]) .thermo-work-on-gas .thermo-pair {
+    min-height: clamp(200px, 28dvh, 320px);
+  }
+  html:not([data-slide-instrument]) .lab-workspace-grid:has(.thermo-work-on-gas) .lab-workspace-pane {
+    flex: none;
+    max-height: none;
+    overflow: visible;
+  }
+  .lab-workspace-grid:has(.thermo-work-on-gas) .lab-pane-heading {
+    position: static;
+    border-radius: 14px 14px 0 0;
+  }
+  .lab-workspace:has(.thermo-work-on-gas) .lab-workspace-bar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: #eef3f9;
+  }
+}
+
+/* Thermodynamics uses the sign of the work done on the gas. */
+.thermo-work-on-gas .thermo-balance-work::before { content: '+'; }
+.thermo-work-on-gas .thermo-timeline label { min-width: 5.6em; font-variant-numeric: tabular-nums; }
+.thermo-work-on-gas .thermo-diagram { margin-top: 12px; }
+.thermo-work-on-gas .thermo-route-tools { align-items: center; margin-top: 10px; }
+@container (max-width: 420px) {
+  .thermo-work-on-gas .thermo-balance dd { font-size: clamp(12px, 4.3cqw, 15px); }
+  .thermo-work-on-gas .thermo-balance dt { font-size: 11px; gap: 2px; }
+  .thermo-work-on-gas .thermo-presets button { font-size: 12px; padding-inline: 1px; }
+}
+.thermo-intervals { margin: 15px 0; color: #254942; font-size: 14px; }
+.thermo-intervals summary { cursor: pointer; padding-block: 9px; font-weight: 600; }
+.thermo-intervals .thermo-comparison { font-size: clamp(11px, .95vw, 13px); }
+.thermo-intervals caption { display: none; }
+.thermo-intervals summary::after { content: '（J）'; }
+.lab-webgl-fallback.thermo-fallback { max-height: 94dvh; overflow: auto; }
+.thermo-fallback .thermo-diagram svg { max-height: 26dvh; }
+@media (min-width: 901px) {
+  .thermo-work-on-gas .thermo-plot-dock .thermo-diagram svg { max-height: max(140px, calc(100cqh - 170px)); }
+  .lab-workspace:has(.thermo-work-on-gas) #parameters:not([hidden]) ~ #data .thermo-route-tools { display: none; }
+}
+
+/* Keep the two time axes on the tracer instrument at the same scale.
+   Independent height limits would silently give them different widths. */
+.thermo-diagram:has(> [data-center-trace]) > svg {
+  max-height: none;
+  margin-inline: auto;
+}
+@media (min-width: 901px) {
+  .thermo-work-on-gas .thermo-plot-dock .thermo-diagram:has(> [data-center-trace]) > svg {
+    max-height: none;
+    max-width: max(278px, calc((100cqh - 66px) * .92));
+  }
 }

@@ -30,7 +30,17 @@
     });
   }
 
+  var thermal = new URLSearchParams(location.search).get('menu') === 'thermodynamics';
   function load() {
+    if (thermal) {
+      import('../../thermodynamics/study-tools.js').then(m => m.formulas()).then(data => {
+        ALL = data.entries;
+        subjectsMeta = data.subjects;
+        buildChips();
+        render();
+      }).catch(() => { root.textContent = '公式数据加载失败，请刷新页面。'; });
+      return;
+    }
     var pj = fetch('data/subjects.json').then(function (r) { return r.json(); });
     var pcs = fetch('reading/index.json').then(function (r) { return r.json(); }).then(function (index) {
       return Promise.all(Object.keys(index).map(function (id) {
@@ -98,7 +108,7 @@
   function match(f, q) {
     if (!q) return true;
     q = q.toLowerCase();
-    return (f.label + ' ' + f.sec + ' ' + f.chtitle + ' ' + f.latex)
+    return (f.subject + ' ' + f.label + ' ' + f.sec + ' ' + f.chtitle + ' ' + f.latex + ' ' + (f.keywords || ''))
       .toLowerCase().indexOf(q) >= 0;
   }
 
@@ -107,7 +117,7 @@
     var list = ALL.filter(function (f) {
       return (!activeSubject || f.subject === activeSubject) && match(f, q);
     });
-    countEl.textContent = '共 ' + list.length + ' 条公式（全站 ' + ALL.length + ' 条）';
+    countEl.textContent = '共 ' + list.length + ' 条公式（' + (thermal ? '本课 ' : '全站 ') + ALL.length + ' 条）';
     root.innerHTML = '';
     if (!list.length) {
       root.innerHTML = '<div class="fx-empty">没有匹配的公式</div>';
@@ -140,10 +150,12 @@
         var cDiv = document.createElement('div');
         cDiv.className = 'fx-chapter';
         cDiv.innerHTML = '<h3><a href="/learn/textbook.html?ch=' + parts[1] + '&amp;sec=intro">' + parts[0] + ' →</a></h3>';
+        if (thermal) cDiv.querySelector('a').href = chapters[k][0].href;
         var grid = document.createElement('div');
         grid.className = 'fx-grid';
         chapters[k].forEach(function (f) {
-          var item = document.createElement('div');
+          var item = document.createElement(f.href ? 'a' : 'div');
+          if (f.href) { item.href = f.href; item.style.cssText = 'color:inherit;text-decoration:none'; }
           item.className = 'fx-item';
           var body = document.createElement('div');
           item.appendChild(body);

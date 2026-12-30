@@ -5,11 +5,33 @@ import { connectLabWorkspace } from './lab-workspace.js';
 import { connectObservations } from './experiment-observations.js';
 import { connectExperimentViews } from './experiment-views.js';
 import { connectInstruments } from './lab-instruments.js';
-import { experimentUrl, labExperiments } from './lab-experiments.js';
+import { courseExperiments, experimentUrl, labExperiments } from './lab-experiments.js';
 
 const $ = id => document.getElementById(id);
-const id = new URLSearchParams(location.search).get('lab');
+const embeddedLab = document.documentElement.dataset.presenterLab;
+const onSlide = document.documentElement.dataset.slideInstrument;
+const query = new URLSearchParams(embeddedLab || onSlide ? {lab:embeddedLab || onSlide} : location.search);
+const id = query.get('lab');
 const index = labExperiments.findIndex(entry => entry.id === id);
+const course = courseExperiments.find(entry => entry.id === id);
+const inline = course && (onSlide || (self !== top && query.get('embed') === 'slide'));
+if (inline) document.documentElement.dataset.slideInstrument = id;
+const offline = document.documentElement.hasAttribute('data-native-offline');
+const courseLink = href => offline ? href.slice(href.indexOf('?')) : href;
+const sourcePage = Number(document.documentElement.dataset.instrumentPage || query.get('page'));
+const page = Number.isSafeInteger(sourcePage) && sourcePage > 0 ? sourcePage : course?.page;
+const unit = query.get('unit');
+const related = course && /^td-c0[1-6]-s0[1-8]$/.test(unit) &&
+  (Number(unit.slice(4,6)) === Number(course.section.split('.')[0]) || course.also?.includes(unit)) &&
+  Number(unit.slice(-2)) <= [0,6,7,7,8,6,5][Number(unit.slice(4,6))];
+const lesson = related ? unit : course?.lesson ?? id;
+const route = query.get('route') === 'week' ? '&route=week' : '';
+const reading = course && (lesson === 'td-c04-s06' ? course.textbook :
+  '/thermodynamics/index.html?mode=read&id=' + lesson) + '&page=' + page + route;
+const from = query.get('from');
+const arrangement = document.documentElement.dataset.instrumentSetup || query.get('setup') || course?.stations?.find(([p]) => p === page)?.[1] || (id==='td-dewar' && page>=20 && page<=22 ? 'leak'
+  : id==='td-field' && page>=13 && page<=19 ? 'rotor'
+  : id==='td-velocity-space' && page>=21 ? 'shell' : '');
 
 function textbookUrl(section) {
   const chapter = section.split('.')[0].padStart(2, '0');
@@ -23,11 +45,39 @@ function text(tag, content, className) {
   return element;
 }
 
+function observationKey(lab) {
+  if (course?.sharedReadings) return lab;
+  const state = course?.stations?.find(([,key])=>key && key===arrangement);
+  return state ? lab+':'+state[1] : lab;
+}
+
+function pairFor(lab) {
+  if (course?.menu !== 'thermodynamics') return
+  const key = 'thermodynamics:measurements:v1:' + observationKey(lab)
+  if (lab === 'td-equipartition') return {
+    key, label: '保留这组量热数据到第 14 周',
+    message: '两组量热数据已保存在本机。第 4 周和第 14 周讲义可调出，不含截图。',
+  };
+  if (lab === 'td-wall-pressure') return {
+    key, label: '保留这组对照到第 13 周',
+    message: '两组测压读数已保存在本机。第 3 周和第 13 周讲义可调出，不含截图。',
+  };
+  if (course.section.startsWith('3.')) return {
+    key, label: '保存这两次读数到第三章自学',
+    message: '两次读数已保存在本机浏览器的第三章自学讲义中，不含截图。',
+  };
+  const chapter = '一二三四五六'[Number(course.section.split('.')[0]) - 1]
+  return {
+    key, label: '保存这两次读数到第' + chapter + '章讲义',
+    message: '已在本机保存两组数值。回到对应教学周的课堂讲义可抄录，不含截图。',
+  };
+}
+
 function fail(message, description, section) {
   $('fallback-heading').textContent = message;
   $('fallback-message').textContent = description;
-  if (section) {
-    $('fallback-textbook').href = textbookUrl(section);
+  if (!embeddedLab && !inline && (course || section)) {
+    $('fallback-textbook').href = course ? courseLink(reading + course.readingAnchor) : textbookUrl(section);
     $('fallback-textbook').hidden = false;
   }
   $('lab-webgl-fallback').hidden = false;
@@ -105,7 +155,12 @@ function showExperiment(manifest, experiment, renderer) {
   $('task-section').hidden = !experiment.task;
   $('model-note').textContent = experiment.model;
   $('model-section').hidden = false;
-  for (const section of [manifest.section, ...(manifest.related ?? [])]) {
+  if (course && !embeddedLab && !inline) {
+    const link = text('a', '课本内容');
+    link.href = courseLink(reading + course.readingAnchor);
+    $('textbook-links').append(link);
+  }
+  for (const section of course ? [] : [manifest.section, ...(manifest.related ?? [])]) {
     const link = text('a', '课本 §' + section);
     link.href = textbookUrl(section);
     $('textbook-links').append(link);
@@ -308,7 +363,8 @@ function showExperiment(manifest, experiment, renderer) {
     ctx.drawImage(source, 0, 0, photo.width, photo.height);
     return photo.toDataURL('image/webp', 0.82);
   }
-  connectObservations({ id: manifest.id, focus: manifest.focus,
+  connectObservations({ id: observationKey(manifest.id), focus: manifest.focus,
+    keepPair: pairFor(manifest.id),
     capture: manifest.id === 'michelson-interferometer' ? null : captureScene, snapshot() {
     if (model.read) renderReadings(model.read(values));
     const rows = [];
@@ -337,7 +393,24 @@ function showExperiment(manifest, experiment, renderer) {
       else dirty = true;
     }
   });
-  const showView = connectExperimentViews({ id: manifest.id, camera, controls, viewport, getValues: () => values });
+  if (inline) {
+    // The shared workspace folds both panes when the slide shrinks. Remember
+    // explicit desktop choices separately from the compact layout.
+    const desktop = matchMedia('(min-width: 901px)');
+    for (const button of document.querySelectorAll('[data-lab-toggle]')) {
+      let preferred = true;
+      const expanded = () => button.getAttribute('aria-expanded') === 'true';
+      const restore = () => {
+        if (desktop.matches && expanded() !== preferred) button.click();
+      };
+      button.addEventListener('click', () => {
+        if (desktop.matches) preferred = expanded();
+      });
+      desktop.addEventListener('change', restore);
+      restore();
+    }
+  }
+  const showView = connectExperimentViews({ id: manifest.views ?? manifest.id, camera, controls, viewport, getValues: () => values });
   const instruments = connectInstruments({ THREE, canvas: renderer.domElement, camera, controls,
     viewport, inputs, applyValues });
   model.connect?.({
@@ -355,6 +428,7 @@ function showExperiment(manifest, experiment, renderer) {
     setPlaying,
     invalidate: () => { dirty = true; },
   });
+  if (inline && model.frame && matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
   if (model.dispose) window.addEventListener('pagehide', event => {
     if (!event.persisted) model.dispose();
   });
@@ -391,26 +465,109 @@ function showExperiment(manifest, experiment, renderer) {
 }
 
 async function start() {
-  if (index === -1) {
+  if (index === -1 && !course) {
     fail('找不到这个实验', '请从实验目录选择一个三维实验。');
     return;
   }
-  const entry = labExperiments[index];
+  const station = course?.stations?.find(([,key]) => key && key===arrangement);
+  const entry = station?.[3] ? {...course, title:station[2], summary:station[3]} : course ?? labExperiments[index];
   $('lab-title').textContent = entry.title;
   $('lab-summary').textContent = entry.summary;
   document.title = entry.title + ' · 物含妙理';
-  setNavigation($('previous-experiment'), labExperiments[index - 1], '上一项');
-  setNavigation($('next-experiment'), labExperiments[index + 1], '下一项');
+  if (inline) {
+    // Escape and the return control belong to the parent slide's dialog.
+    document.querySelectorAll('.lab-masthead,.lab-return-link,.experiment-navigation,#textbook-links').forEach(node=>{node.hidden=true});
+  } else if (course && embeddedLab) {
+    // The projector keeps the live slide underneath this dialog, including
+    // its annotations and current reveal step. It has no textbook server.
+    const leave = () => parent.postMessage('close-thermodynamics-lab', '*');
+    for (const link of document.querySelectorAll('.lab-return-link')) {
+      link.href = '#';
+      link.textContent = '返回放映';
+      link.addEventListener('click', event => {event.preventDefault();leave()});
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]') && !document.fullscreenElement) leave();
+    });
+    document.querySelector('.experiment-navigation').hidden = !$('lab-arrangement');
+    $('textbook-links').hidden = true;
+  } else if (course) {
+    for (const link of document.querySelectorAll('.lab-return-link')) {
+      const catalog = from === 'catalog' && !offline;
+      const chapter = course.section.split('.')[0]
+      const filter = query.get('chapter') === chapter && /^[1-6]$/.test(chapter) ? '&chapter='+chapter : ''
+      link.href = courseLink((catalog ? '/labs/index.html' : '/') + '?menu=' + course.menu + (catalog ? filter : '&chapter=' + Number(lesson.slice(4,6))));
+      link.textContent = catalog ? '实验目录' : '课程目录';
+    }
+    const nav = document.querySelector('.experiment-navigation');
+    nav.setAttribute('aria-label', '课程材料');
+    const step = Number(query.get('step'))
+    const frame = query.get('mode') === 'full' ? '&mode=full' : query.get('mode') === 'step'
+      ? '&mode=step' + (Number.isSafeInteger(step) && step>0 ? '&step='+step : '') : ''
+    const week = Number(query.get('week')), period = Number(query.get('period'))
+    const meeting = from === 'meeting' && Number.isInteger(week) && week >= 1 && week <= 16 && week !== 10 && [7,8,9].includes(period)
+    const offset = Number(query.get('at'))
+    const audio = Number.isFinite(offset) && offset>0 ? '&at='+offset : ''
+    const classroom = '/?course=' + lesson + '&derive=' + page + route + audio
+    const studyUnit = /^td-c03-s0[1-7]$/.test(lesson) ? Number(lesson.slice(-2)) : 0
+    const studyGroup = studyUnit<=3?1:studyUnit<=5?2:3
+    const source = from === 'study' && studyUnit ? ['返回自学讲义','/thermodynamics/index.html?mode=study&group='+studyGroup+'#study-'+studyUnit]
+      : from === 'class' ? ['返回课堂', classroom]
+      : meeting ? ['返回课堂讲义','/thermodynamics/index.html?mode=meeting&week='+week+'&route=week#period-'+period]
+      : from === 'slides' ? ['返回放映', '/slides.html?course=' + lesson + '&page=' + page + route + frame + audio]
+      : from === 'page' ? ['返回推导',reading + '#page-'+page]
+      : from === 'read' ? ['返回课本', reading + course.readingAnchor]
+      : [from === 'guide' ? '返回导学' : '实验探究', reading + course.guideAnchor];
+    const other = from === 'class' ? ['实验探究', reading + course.guideAnchor] : ['交互课堂', classroom]
+    for (const [label, href] of [source, other]) {
+      const link = text('a', label, 'lab-control');
+      link.href = courseLink(href);
+      nav.append(link);
+    }
+  } else {
+    setNavigation($('previous-experiment'), labExperiments[index - 1], '上一项');
+    setNavigation($('next-experiment'), labExperiments[index + 1], '下一项');
+  }
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    // Probe WebGL2 for course labs with a non-3D lesson fallback.
+    if (course) {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+      if (!context) throw new Error('WebGL2 unavailable');
+      renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+    } else {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    }
   } catch {
-    fail('此设备无法启动三维实验', '可以阅读对应课本小节，或返回实验目录。', entry.section);
+    fail('此设备无法启动三维实验', course ? '可根据下图和分段读数完成同一实验。' : '可以阅读对应课本小节，或返回实验目录。', entry.section);
+    if (course) {
+      const module = await course.load().catch(() => null);
+      const fallback = module?.showFallback?.($('fallback-message'),arrangement);
+      if (fallback?.snapshot) {
+        $('fallback-heading').textContent = entry.title + ' · 读图实验';
+        const button = $('record-observation');
+        button.disabled = false;
+        fallback.recordHost.append(button);
+        const host = $('lab-webgl-fallback');
+        host.querySelector('details').before($('observation-section'));
+        connectObservations({ id:observationKey(entry.id), focus:entry.focus, snapshot:fallback.snapshot, keepPair:pairFor(entry.id) });
+        const note = document.createElement('small');
+        note.className = 'numeric-note';
+        note.textContent = '当前设备未启用 WebGL 2。曲线和读数沿用三维装置的计算模型。';
+        $('fallback-heading').after(note);
+      }
+      if (!inline && (!embeddedLab || $('lab-arrangement'))) {
+        $('fallback-heading').before(document.querySelector('.experiment-navigation'));
+      }
+    }
     return;
   }
   try {
-    const { default: experiment } = await (entry.load?.() ?? import('./' + entry.id + '.js'));
+    const modulePath = './' + entry.id + '.js';
+    const loaded = await (entry.load?.() ?? import(modulePath));
+    const experiment = loaded.arrange?.(arrangement) ?? loaded.default;
     if (experiment.id !== entry.id) throw new Error('实验编号与目录不一致');
     showExperiment(entry, experiment, renderer);
   } catch (error) {
@@ -420,4 +577,25 @@ async function start() {
   }
 }
 
+// Let visitors from the catalog switch between the activities for one lesson.
+// Keep the slide and meeting ids when the learner came from a particular page.
+if (course?.stations?.length > 1 && !inline) {
+  const picker = document.createElement('select');
+  picker.className = 'lab-control';
+  picker.id = 'lab-arrangement';
+  picker.setAttribute('aria-label','选择本讲实验');
+  for (const [,key,title] of course.stations) picker.add(new Option(title, key || 'main'));
+  picker.value = arrangement || 'main';
+  picker.onchange = () => {
+    if (embeddedLab) {
+      parent.postMessage({type:'thermodynamics-setup', setup:picker.value}, '*');
+      return;
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('setup',picker.value);
+    if (!sourcePage || !from || from==='catalog') url.searchParams.set('page',course.stations.find(([,key]) => (key || 'main') === picker.value)[0]);
+    location.assign(url);
+  };
+  document.querySelector('.experiment-navigation').prepend(picker);
+}
 start();
