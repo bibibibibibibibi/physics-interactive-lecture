@@ -85,7 +85,7 @@ function bookModule(){
   }).outputFiles[0].contents
 }
 
-export function prepareCompanions(site){
+export function prepareCompanions(site, evidence=resolve(site,'../evidence')){
   const {thermalQuestions,qualifications,experimentReadings,thermalCorrections}=api
   const content=data('course.json'), cards=data('cards.json')
   const stats={review:0,quiz:0,hints:0,boards:0,periods:0,tutorial:0,linked:0,staged:0,printed:0,practice:0,models:0,qualified:0,reading:0,stations:0}
@@ -320,6 +320,6 @@ export function prepareCompanions(site){
     ...bindHomework(site),
   ]
   for(const [path,text] of files)writeFileSync(path,text)
-  writeFileSync(resolve(site,'../evidence/companion-bindings.json'),JSON.stringify(stats,null,2)+'\n')
+  writeFileSync(resolve(evidence,'companion-bindings.json'),JSON.stringify(stats,null,2)+'\n')
   console.log('已核对课本与练习',stats)
 }

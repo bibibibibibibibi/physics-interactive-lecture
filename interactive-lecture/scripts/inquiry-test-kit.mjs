@@ -1,6 +1,7 @@
 // Load the same TSX definitions as the candidate without starting a server,
 // writing generated modules into src/, or requiring a browser for the math.
 import { api } from './inquiry-data.mjs'
+import { seriesEvidence } from './prepare-series.mjs'
 import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -12,7 +13,8 @@ export const { specialFeedback, sketches, nextMark } = api
 export const { thermalQuestions, qualifications, additionalLineNotes, clarify, recordedLine, fullTopic } = api
 export const { beforeCheck, checkOpenings, assignmentPage, guided, readingHints, studyAt, availableStudy, spokenCheck } = api
 export const reflections = {...api.earlyReflections,...api.laterReflections}
-export const previewRoot=resolve(root,'../work/lecture-upgrade/series/site')
+export const previewRoot=resolve(root,process.env.INQUIRY_SITE_DIR || '../work/lecture-upgrade/series/site')
+export const evidenceRoot=process.env.INQUIRY_SITE_DIR ? seriesEvidence(previewRoot) : resolve(previewRoot,'../evidence')
 
 export function get(id) {
   if (!Object.hasOwn(lessons,id)) throw Error('未知课程 '+id)

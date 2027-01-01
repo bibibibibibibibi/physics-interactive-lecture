@@ -9,7 +9,9 @@ import subprocess
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
-PREVIEW = ROOT.parent / "work/lecture-upgrade/series/site/weblec"
+SITE = Path(os.environ.get("INQUIRY_SITE_DIR", ROOT.parent / "work/lecture-upgrade/series/site"))
+PREVIEW = SITE / "weblec"
+EVIDENCE = Path(os.environ.get("INQUIRY_EVIDENCE_DIR", SITE.parent / "evidence"))
 # These are complete, previously recorded local takes of exactly the same script.
 # Lock both the source and the recording package. A new edition needs a fresh audit.
 # Values are SHA-256 of public script, matching local script, local MP3.
@@ -169,7 +171,7 @@ def render():
         (target / "weblec.json").write_text(json.dumps(timing, ensure_ascii=False, separators=(',', ':')))
         report[key] = dict(source=current, samples=len(pcm)//2, pcm=token, **meta)
         print(key, len(timing["subtitles"]), "sentences", len(pcm)//2, "samples", timing["duration"], "s")
-    evidence = PREVIEW.parents[1] / 'evidence'
+    evidence = EVIDENCE
     evidence.mkdir(exist_ok=True, parents=True)
     (evidence / 'recordings.json').write_text(json.dumps(report, indent=2) + '\n')
 

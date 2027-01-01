@@ -308,7 +308,7 @@ export default function CourseMenu({ series, nav }: CourseMenuProps) {
             <div className="atlas-intro-copy">
               <div className="catalog-label" lang="en">{series.englishTitle}</div>
               <h1 id="atlas-title">{title}</h1>
-              <p>{series.id === 'special' && import.meta.env.MODE === 'inquiry' && '课程预览 · '}{description}</p>
+              <p>{description}</p>
               {!groups.length && <a href="/#courses">← 返回课程首页</a>}
             </div>
             {specialMenu && <AqiangHero />}

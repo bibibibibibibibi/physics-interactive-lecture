@@ -2,12 +2,12 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+from prepare_inquiry_audio import PREVIEW as WEB
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from inquiry_diagrams import REDRAW, half_slit
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT.parent / "work/lecture-upgrade/series/site/weblec"
 HERE = Path(__file__).parent
 ET.register_namespace('', 'http://www.w3.org/2000/svg')
 ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')

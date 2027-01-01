@@ -106,14 +106,18 @@ function publicTextbookPlugin(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command, isPreview }) => {
+  const seriesDev = command === 'serve' && !isPreview && mode === 'inquiry'
+  const generated = path.resolve(__dirname, '../work/series-dev/site')
   const env = loadEnv(mode, process.cwd(), '')
   return {
     base: './',
+    publicDir: seriesDev ? generated : 'public',
     plugins: [publicTextbookPlugin(), inspectAttr(), react(), askAiPlugin(env)],
     server: {
       port: 3000,
       fs: {
+        ...(seriesDev ? { allow: [__dirname, generated] } : {}),
         deny: [
           '.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/**', '**/learn/data/chapters/**',
           // Authoring scripts include reviewed exercise answers and source corrections.

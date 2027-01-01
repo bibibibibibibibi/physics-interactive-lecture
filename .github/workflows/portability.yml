@@ -43,6 +43,12 @@ jobs:
       - name: Build deployment from tracked source inputs
         working-directory: interactive-lecture
         run: npm run build
+      - name: Verify all 47 lessons in the default site
+        working-directory: interactive-lecture
+        env:
+          INQUIRY_VERIFY_PREVIEW: '1'
+          INQUIRY_SITE_DIR: dist
+        run: node --test --test-concurrency=2 scripts/inquiry*.test.mjs
       - name: Formal deployment dependencies and source Git tracking
         run: python -B interactive-lecture/scripts/check-release.py --report work/ci/release-integrity.json
       - name: Unit and launcher retention checks

@@ -57,7 +57,7 @@
 
 ## 复查与恢复
 
-按[启动说明](../README.md#运行新版热学与八讲专题)安装依赖后，Mac 可双击[启动两套课程](../interactive-lecture/scripts/open-series-preview.command)，保留终端窗口，进入[本机热学](http://127.0.0.1:8793/?menu=thermodynamics&chapter=1)或[本机专题](http://127.0.0.1:8793/?menu=special)。将逐讲链接中的 `http://8.134.180.157:8080` 换成 `http://127.0.0.1:8793` 即可定位同一页。进度保存在当前浏览器和站点内。本机预览使用临时班级数据库。
+按[启动说明](../README.md#运行新版热学与八讲专题)安装依赖后，运行 `npm start` 即可从 [8787 主站](http://127.0.0.1:8787/) 使用全部 47 讲。`npm run build` 和 `npm run dev` 默认使用同一版本。下面的 8793 入口用于隔离复查。Mac 可双击[启动两套课程](../interactive-lecture/scripts/open-series-preview.command)，保留终端窗口，进入[本机热学](http://127.0.0.1:8793/?menu=thermodynamics&chapter=1)或[本机专题](http://127.0.0.1:8793/?menu=special)。将逐讲链接中的 `http://8.134.180.157:8080` 换成 `http://127.0.0.1:8793` 即可定位同一页。进度保存在当前浏览器和站点内。本机预览使用临时班级数据库。
 
 **只用仓库源码复查**　在 `interactive-lecture/` 安装锁定的依赖后，可以先检查物理算例和分步图示。依赖完整预览产物的测试会跳过。
 

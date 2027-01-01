@@ -74,8 +74,8 @@ def build_deployment(output):
         raise ValueError("Install Node.js and run npm ci in interactive-lecture first")
     for config in ("tsconfig.app.json", "tsconfig.node.json"):
         subprocess.run([node, str(APP / "node_modules/typescript/bin/tsc"), "--noEmit", "-p", config], cwd=APP, check=True)
-    subprocess.run([node, str(APP / "node_modules/vite/bin/vite.js"), "build", "--outDir", str(output), "--emptyOutDir", "false"], cwd=APP, check=True)
-    subprocess.run([node, str(APP / "scripts/copy-public.mjs"), str(output)], cwd=APP, check=True)
+    subprocess.run([node, str(APP / "node_modules/vite/bin/vite.js"), "build", "--mode", "inquiry", "--outDir", str(output), "--emptyOutDir", "false"], cwd=APP, check=True)
+    subprocess.run([node, str(APP / "scripts/prepare-series.mjs"), str(output)], cwd=APP, check=True)
     subprocess.run([node, str(APP / "scripts/copy-launchers.mjs"), str(output)], cwd=APP, check=True)
 
 

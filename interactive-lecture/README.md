@@ -6,7 +6,9 @@
 
 ## 新版热学与八讲专题
 
-按[根目录启动说明](../README.md#运行新版热学与八讲专题)安装 Python 和 Node 依赖，在本目录运行 `npm run series`。只构建用 `npm run build:series`，已有构建用 `npm run serve:series`。成品配音和时码在 `series-media/` 与 `public/weblec/`，生成的网站位于项目根目录下的 `work/lecture-upgrade/series/site/`。请用 HTTP 服务打开。
+按[根目录启动说明](../README.md#运行新版热学与八讲专题)安装 Python 和 Node 依赖，在本目录运行 `npm start`，进入[主站](http://127.0.0.1:8787/)。首次启动自动构建 `dist/`。更新后用 `npm run build` 重建，开发时用 `npm run dev`。三个入口默认使用相同的 39 讲热学与 8 讲专题。
+
+成品配音和时码在 `series-media/` 与 `public/weblec/`。需要独立备课时可用 `npm run series` 生成 `work/lecture-upgrade/series/site/` 和教师回听页。该服务在 8793 端口运行，使用临时班级数据库。
 
 ## 大学物理课件接入
 

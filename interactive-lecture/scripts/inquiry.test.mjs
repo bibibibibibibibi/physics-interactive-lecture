@@ -8,7 +8,7 @@ import { resolve } from 'node:path'
 import katex from 'katex'
 import { api } from './inquiry-data.mjs'
 import {
-  lessons, practice, prepare, snap, readings, setting, words, frameAt, get, previewData, previewRoot,
+  lessons, practice, prepare, snap, readings, setting, words, frameAt, get, previewData, previewRoot, evidenceRoot,
   introductions, specialPrompts, specialFeedback, reflections, thermalGuides, thermalCorrections,
   thermalQuestions, qualifications, additionalLineNotes, clarify, recordedLine, fullTopic,
   beforeCheck, checkOpenings, readingHints, studyAt, availableStudy, spokenCheck,
@@ -321,7 +321,7 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
   checks.pages+=c.pages.length
   const base=resolve(previewRoot,'weblec',id)
   if(site){
-    const edits=JSON.parse(readFileSync(resolve(previewRoot,'../evidence/pronunciation.json')))[id]
+    const edits=JSON.parse(readFileSync(resolve(evidenceRoot,'pronunciation.json')))[id]
     const planned=JSON.parse(readFileSync(new URL('./inquiry-pronunciation.json',import.meta.url)))[id]
     assert.deepEqual(edits?.fixes,planned?.fixes,id)
     assert.equal(data.inquiryTake,edits?.pcm,id)
@@ -359,7 +359,7 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
     }
   }
   if (site && /^sp[2-6]$/.test(id)){
-    const manifest=JSON.parse(readFileSync(resolve(previewRoot,'../evidence/recordings.json')))[id]
+    const manifest=JSON.parse(readFileSync(resolve(evidenceRoot,'recordings.json')))[id]
     const wav=readFileSync(resolve(base,manifest.flac?'inquiry/pronunciation.wav':'inquiry/audio.wav'))
     assert.equal(wav.toString('ascii',0,4),'RIFF')
     assert.equal(wav.readUInt32LE(24),24000)

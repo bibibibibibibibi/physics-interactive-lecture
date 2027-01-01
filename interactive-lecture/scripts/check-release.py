@@ -77,6 +77,7 @@ class ReleaseCheck:
         # None keeps standalone checker coverage; packaging selects exports.
         self.exports = exports
         self.errors, self.inputs, self.edges, self.external = [], {}, set(), set()
+        self.transforms = {}
         self.service_routes = set()
         self.visited, self.course_titles = set(), {}
         self.counts = {"courses": 0, "menus": 0, "html": 0, "embedded_courses": 0}
@@ -261,6 +262,78 @@ class ReleaseCheck:
                 if attrs.get("type") not in {"application/json", "application/ld+json"}:
                     self.javascript(script, path, webroot, mapping, path)
 
+    def series(self):
+        """Include files selected at runtime by the two course menus in release ZIPs."""
+        public = APP / "public"
+        manifest = self.dist / "series-manifest.json"
+        if self.require(manifest, "series build"):
+            try:
+                self.transforms = json.loads(manifest.read_bytes())
+                if not isinstance(self.transforms, dict):
+                    raise ValueError()
+            except ValueError:
+                self.fail("Invalid series-manifest.json")
+                self.transforms = {}
+        for n in range(2, 7):
+            for suffix in (".json", ".flac"):
+                self.require(APP / "series-media" / ("sp%d" % n + suffix), "published series input")
+        self.require(self.dist / "weblec/sp5/vendor/katex-license.txt", "KaTeX license")
+        for folder in ("thermodynamics", "labs"):
+            for src in (public / folder).rglob("*"):
+                if src.is_file() and src.suffix in RUNTIME_EXT | {".glb", ".rgbe"}:
+                    self.require(src, "series input")
+                    self.require(self.dist / src.relative_to(public), "series reading and labs")
+        for leaf in ("thermodynamics/book-practice.js", "thermodynamics/book-print.js",
+                     "thermodynamics/book-diagram.js", "labs/book-stations.js"):
+            self.require(self.dist / leaf, "series companion")
+        ids = ["td-c%02d-s%02d" % (c, n) for c, count in enumerate((6, 7, 7, 8, 6, 5), 1)
+               for n in range(1, count + 1)] + sorted(MENUS["courses_special.json"])
+        self.counts["series_lessons"] = len(ids)
+        corrections = json.loads((APP / "scripts/inquiry-pronunciation.json").read_bytes())
+        for course in ids:
+            base = self.dist / "weblec" / course
+            folder = base / "inquiry" if course in {"sp2", "sp3", "sp4", "sp5", "sp6"} else base
+            src = public / "weblec" / course
+            for name in ("weblec.json", "audio.mp3"):
+                self.require(src / name, "series input")
+            for asset in src.glob("*"):
+                if asset.suffix in {".svg", ".js", ".css", ".mjs", ".png"}:
+                    self.require(asset, "series input")
+                    self.require(base / asset.name, "series media")
+            for svg in (base / "inquiry").glob("*.svg"):
+                if re.fullmatch(r"(?:book-)?p\d+-[\w.-]+\.svg", svg.name):
+                    self.require(svg, "staged figure")
+            script = folder / "weblec.json"
+            if not self.require(script, "series lesson"):
+                continue
+            try:
+                doc = json.loads(script.read_bytes())
+                if not isinstance(doc, dict):
+                    raise ValueError()
+            except ValueError:
+                self.fail("Invalid lesson: " + course)
+                continue
+            self.course_assets(doc, script, self.dist, course)
+            if course in corrections:
+                wav = folder / "pronunciation.wav"
+                if self.require(wav, "corrected lecture"):
+                    pcm = wav.read_bytes()[44:]
+                    if not pcm or hashlib.sha256(pcm).hexdigest() != doc.get("inquiryTake"):
+                        self.fail("Mismatched corrected audio: " + course)
+            else:
+                self.require(base / "audio.mp3", "original lecture")
+            if course.startswith("sp"):
+                link = base / "slides-preview.html"
+                if self.require(link, "special slides redirect") and "location.replace" not in link.read_text(encoding="utf-8"):
+                    self.fail("Old slides entry: " + course)
+
+    def matching_pair(self, source, output):
+        name = source.relative_to(APP / "public").as_posix()
+        if name == "weblec/courses_special.json" or re.fullmatch(r"weblec/sp[1-8]/weblec\.json", name):
+            return self.transforms.get(name) == {
+                "source": self.inputs[source]["sha256"], "output": self.inputs[output]["sha256"]}
+        return self.inputs[source]["sha256"] == self.inputs[output]["sha256"]
+
     def menus(self):
         for name, expected in MENUS.items():
             copies = [root / "weblec" / name for root in (APP / "public", self.dist)]
@@ -283,7 +356,11 @@ class ReleaseCheck:
                 self.counts["menus"] += 1
             if len(docs) != 2:
                 continue
-            if copies[0].read_bytes() != copies[1].read_bytes():
+            if name == "courses_special.json":
+                for row in docs[1]:
+                    if row.get("slidesUrl") != "/slides.html?course=" + row["id"] + "&mode=step":
+                        self.fail("Incorrect teacher entry: " + row["id"])
+            if not self.matching_pair(*copies):
                 self.fail("public/dist menu bytes differ: %s" % name)
             for row in docs[0]:
                 course = row["id"]
@@ -292,7 +369,7 @@ class ReleaseCheck:
                     pair = [p.parent / course / leaf for p in copies]
                     okay = [self.require(p, "course " + course) for p in pair]
                     if all(okay):
-                        if not pair[0].stat().st_size or pair[0].read_bytes() != pair[1].read_bytes():
+                        if not pair[0].stat().st_size or not self.matching_pair(*pair):
                             self.fail("Empty or different public/dist %s: %s" % (leaf, course))
                 for path in [p.parent / course / "weblec.json" for p in copies]:
                     if not path.is_file():
@@ -356,6 +433,7 @@ class ReleaseCheck:
                 self.walk(path, self.dist)
 
     def run(self):
+        self.series()
         self.menus()
         self.live_recordings()
         webroot = self.dist
@@ -395,10 +473,14 @@ class ReleaseCheck:
         # Verify their tracked source inputs, not generated dist/export copies.
         sources = {path for path in self.inputs if path.is_relative_to(APP / "public")}
         sources.update(path for path in self.inputs if path == REPO / "LICENSE" or path.is_relative_to(REPO / "docs"))
+        sources.update(path for path in self.inputs if path.is_relative_to(APP / "series-media"))
         sources.update(APP / leaf for leaf in ("index.html", "slides.html", "package.json", "package-lock.json", "vite.config.ts"))
         sources.update((APP / "src").rglob("*"))
         sources.update(APP.glob("tsconfig*.json"))
-        sources.update(APP / "scripts" / leaf for leaf in ("copy-launchers.mjs", "check-release.py", "package-release.py"))
+        sources.update(APP / "scripts" / leaf for leaf in ("copy-launchers.mjs", "check-release.py", "package-release.py",
+            "prepare-series.mjs", "prepare-inquiry-companions.mjs", "inquiry-pronunciation.json",
+            "inquiry-figures.json", "inquiry-companions.json", "prepare_inquiry_audio.py",
+            "prepare_inquiry_figures.py", "prepare_inquiry_print.py", "prepare_inquiry_pronunciation.py"))
         sources.update((REPO / "lecture_factory" / "assets" / "launcher").glob("*"))
         paths = sorted(self.label(path) for path in sources if path.is_file())
         for path in paths:

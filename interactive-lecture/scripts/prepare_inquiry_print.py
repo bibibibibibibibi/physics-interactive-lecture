@@ -1,6 +1,7 @@
 """Generate the replacement book figures for pages taught with 3D experiments."""
 from itertools import product
 import json
+from prepare_inquiry_audio import PREVIEW as WEB
 from math import hypot, sqrt
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -8,7 +9,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
-WEB = ROOT.parent / 'work/lecture-upgrade/series/site/weblec'
 SVG = '{http://www.w3.org/2000/svg}'
 ET.register_namespace('', SVG[1:-1])
 INK, BLUE, TEAL, RED, GREY = '#21446b', '#235cb7', '#067b74', '#c54e28', '#8096ab'

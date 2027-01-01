@@ -43,7 +43,7 @@
 
 从[热学目录](http://8.134.180.157:8080/?menu=thermodynamics&chapter=1)选择六章中的任一讲，或按[教学周历](http://8.134.180.157:8080/thermodynamics/index.html?mode=plan)学习。[教学节段专题](http://8.134.180.157:8080/?menu=special)沿用原有 8 个课节编号。两套预览均提供学生交互课堂与教师手动放映，仍待教师试讲和学生试用。
 
-仓库保留常规构建和预览构建两条路径。普通 `npm run build` 不切换专题版本。新版使用 [独立启动命令](../README.md#运行新版热学与八讲专题)。专题 2–6 的校音成品以无损 FLAC 和 JSON 时码保存在 [series-media](../interactive-lecture/series-media/)，其余课节使用仓库内的录音和校音表。原始教材、课件、班级数据库及录音工作目录不随源码分发。
+[主站](../README.md#运行新版热学与八讲专题)、开发站和独立备课站通过同一脚本生成新版 47 讲。主站输出到 `interactive-lecture/dist/`，开发站资源生成在 `work/series-dev/site/`，校验记录在 `work/series-build/`。专题 2–6 的校音成品以无损 FLAC 和 JSON 时码保存在 [series-media](../interactive-lecture/series-media/)，其余课节使用仓库内的录音和校音表。原始教材、课件、班级数据库及录音工作目录不随源码分发。
 
 ### 2026-12-30 大学物理发布记录（预览上线前）
 

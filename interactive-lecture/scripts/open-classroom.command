@@ -5,14 +5,18 @@ umask 077
 cd "${0:A:h}/../.."
 export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 export CLASSROOM_HOST=127.0.0.1 CLASSROOM_PORT=8787
-export CLASSROOM_DB="$PWD/work/classroom/demo.sqlite"
-export CLASSROOM_SITE_DIR="$PWD/work/classroom/lesson-site"
-url="http://$CLASSROOM_HOST:$CLASSROOM_PORT"
-
-if [[ ! -s "$CLASSROOM_DB" || ! -s "$CLASSROOM_SITE_DIR/index.html" ]]; then
-  echo '找不到原有演示数据库或网站文件，请检查 work/classroom 下的 demo.sqlite 和 lesson-site。'
-  exit 1
+# Keep an installed demonstration and its own database together. A GitHub
+# download starts the normal dist site with the server's default database.
+if [[ -s "$PWD/work/classroom/demo.sqlite" && -s "$PWD/work/classroom/lesson-site/index.html" ]]; then
+  export CLASSROOM_DB="$PWD/work/classroom/demo.sqlite"
+  export CLASSROOM_SITE_DIR="$PWD/work/classroom/lesson-site"
+else
+  export CLASSROOM_SITE_DIR="$PWD/interactive-lecture/dist"
+  if [[ ! -s "$CLASSROOM_SITE_DIR/series-manifest.json" || ! -s "$CLASSROOM_SITE_DIR/index.html" ]]; then
+    (cd interactive-lecture && npm run build)
+  fi
 fi
+url="http://$CLASSROOM_HOST:$CLASSROOM_PORT"
 
 classroom_ready() {
   curl -fsS --noproxy '*' --max-time 2 "$url/" 2>/dev/null | cmp -s - "$CLASSROOM_SITE_DIR/index.html" &&

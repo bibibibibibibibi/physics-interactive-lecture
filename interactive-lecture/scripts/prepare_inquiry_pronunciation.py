@@ -10,7 +10,7 @@ import wave
 
 import numpy as np
 
-from prepare_inquiry_audio import PREVIEW, EDITIONS, decoder
+from prepare_inquiry_audio import PREVIEW, EDITIONS, EVIDENCE, decoder
 
 RATE = 24000
 LIST = Path(__file__).with_name('inquiry-pronunciation.json')
@@ -158,7 +158,7 @@ def repair(key, entry, track):
 
 def main():
     entries = json.loads(LIST.read_bytes())
-    log = PREVIEW.parents[1]/'evidence'/'pronunciation.json'
+    log = EVIDENCE/'pronunciation.json'
     tracks = json.loads(log.with_name("recordings.json").read_bytes())
     require(all(key in entries for key, t in tracks.items() if "flac" in t), "成品录音缺少校音清单")
     runs = {key: repair(key, item, tracks.get(key, {})) for key, item in entries.items()}

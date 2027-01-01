@@ -32,10 +32,19 @@ jobs:
       - name: Install locked dependencies
         working-directory: interactive-lecture
         run: npm ci --no-audit --no-fund
+      - name: Install lecture build dependencies
+        run: python -m pip install -r requirements.txt
       - name: Build and package from source
         run: python -B interactive-lecture/scripts/package-release.py --build
       - name: Create draft release for review
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$RELEASE_TAG" work/releases/*-release.zip --verify-tag --draft --title "$RELEASE_TAG" --notes "由所选标签的源码构建；包含课堂启动器和教师放映页。技术文件检查不代替完整人工听审与教师核准。"
+          files=(work/releases/*-release.zip)
+          notes="包含课堂启动器、热学 39 讲与教学节段专题 8 讲。技术检查不代替人工听审和教学核准。"
+          if (( $(stat -c %s "${files[0]}") >= 2000000000 )); then
+            split -b 1800M -a 3 --numeric-suffixes=1 "${files[0]}" "${files[0]}."
+            files=(work/releases/*-release.zip.???)
+            notes="$notes 下载所有分卷放在同一个文件夹，用 7-Zip 打开 .zip.001 解压。"
+          fi
+          gh release create "$RELEASE_TAG" "${files[@]}" --verify-tag --draft --title "$RELEASE_TAG" --notes "$notes"
