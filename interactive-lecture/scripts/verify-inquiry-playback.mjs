@@ -8,29 +8,96 @@ import assert from 'node:assert/strict'
 import { lessons, prepare, recordedLine, previewRoot, previewData } from './inquiry-test-kit.mjs'
 
 const origin='http://127.0.0.1:'+(process.env.INQUIRY_PORT||'8793')
-const requested=process.argv.slice(2)
+const saved=process.argv.includes('--saved')
+const requested=process.argv.slice(2).filter(x=>x!=='--saved')
 const ids=requested.length?requested:Object.keys(lessons)
+assert.equal(new Set(ids).size,ids.length,'不可并行覆盖同一讲的记录')
 const queue=ids.map(id=>({id,length:previewData(id).duration})).sort((a,b)=>b.length-a.length)
 const run=process.env.PLAYBACK_EVIDENCE||'playback-final'
 assert.match(run,/^[a-z0-9-]+$/)
 const output=resolve(previewRoot,'../evidence',run)
-mkdirSync(output,{recursive:true})
+if(!saved)mkdirSync(output,{recursive:true})
 const hash=path=>createHash('sha256').update(readFileSync(resolve(previewRoot,path))).digest('hex')
 const startHash=hash('index.html')
 const workers=Number(process.env.THREADS||4)
 assert.ok(Number.isInteger(workers)&&workers>0&&workers<=16)
-const browser=await chromium.launch({executablePath:process.env.LECTURE_BROWSER_EXECUTABLE||process.env.CHROMIUM_PATH||undefined})
+const browser=saved?null:await chromium.launch({executablePath:process.env.LECTURE_BROWSER_EXECUTABLE||process.env.CHROMIUM_PATH||undefined})
 const results=[]
-async function play({id}){
+function plan(id){
   const data=previewData(id)
   const {pages,recording}=prepare(id,data)
   const src='weblec/'+id+'/'+(/^sp[2-6]$/.test(id)?'inquiry/':'')
   const audio=src+(data.inquiryTake?'pronunciation.wav':/^sp[2-6]$/.test(id)?'audio.wav':'audio.mp3')
-  const p=await browser.newPage({viewport:{width:1366,height:768}})
+  const targets=recording.slides.flatMap(s=>s.interactions.map(q=>[s.id,q.t]))
+  const stagePlan=pages.flatMap(c=>c.steps.map(({start},i)=>({page:c.source.id,stage:i+1,start})))
+  const expected={duration:data.duration,slides:pages.length,stages:stagePlan.length,captions:recording.subtitles.length}
+  return {id,recording,src,audio,targets,stagePlan,expected}
+}
+
+// Recompute against the current lesson, including the order of repeated lines.
+// Never use a saved summary or a rounded millisecond count to decide a pass.
+function assess(report,{id,recording,src,audio,targets,stagePlan,expected}){
+  const {observed:seen,media}=report
+  assert.equal(report.id,id)
+  assert.deepEqual(report.expected,expected)
+  assert.equal(report.file,audio)
+  assert.equal(media.path,'/'+audio)
+  assert.equal(report.index,startHash)
+  assert.equal(report.script,hash(src+'weblec.json'))
+  assert.equal(report.audio,hash(audio))
+  const missingSteps=[],missingLines=[],stageDelays=[],lineDelays=[]
+  for(const [i,{page,stage,start}] of stagePlan.entries()){
+    const actual=seen.steps[i]
+    if(actual?.page!==page||actual.stage!==stage||!Number.isFinite(actual.at))missingSteps.push([page,stage])
+    else stageDelays.push(actual.at-start)
+  }
+  for(const [i,line] of recording.subtitles.entries()){
+    const match=seen.captions[i]
+    if(match?.page!==line.slide||match.text!==recordedLine(id,line.slide,line.text)||
+        !Number.isFinite(match.at)||match.at<line.start-.2||match.at>=line.end)
+      missingLines.push([line.slide,i+1,line.start,line.end])
+    else lineDelays.push(match.at-line.start)
+  }
+  function timing(seconds){
+    const sorted=seconds.slice().sort((a,b)=>a-b)
+    return {maxLate:Math.max(0,...sorted),maxEarly:Math.max(0,-sorted[0]||0),
+      p50:sorted[Math.ceil(.5*sorted.length)-1],p95:sorted[Math.ceil(.95*sorted.length)-1],
+      p99:sorted[Math.ceil(.99*sorted.length)-1],over200ms:sorted.filter(t=>t>.2).length}
+  }
+  const onsets=timing(lineDelays),stageTiming=timing(stageDelays)
+  const exact=report.questions.length===targets.length&&report.questions.every((q,i)=>{
+    const [page,t]=targets[i]
+    return q.page===page&&q.t===t&&q.paused===true&&Number.isFinite(q.at)&&q.error===Math.abs(q.at-t)&&q.error<.2
+  })
+  const passed=report.ended===true&&report.rate===1&&report.muted===true&&exact&&
+    !missingSteps.length&&!missingLines.length&&[onsets,stageTiming].every(t=>t.maxLate<=.2&&t.maxEarly<=.2)&&
+    media.at>=0&&media.at<.05&&Math.abs(media.duration-expected.duration)<.1&&
+    report.elapsed>=media.duration-.1&&Math.abs(report.playedTo-media.duration)<.1&&
+    report.cues===expected.captions&&seen.captions.length===expected.captions&&seen.steps.length===stagePlan.length&&
+    !seen.warnings.length&&!seen.seeks.length&&!report.errors.length&&hash('index.html')===startHash
+  return {missingSteps,missingLines,onsets,stageTiming,passed}
+}
+
+async function play({id}){
+  const lesson=plan(id)
+  const {src,audio,targets,expected}=lesson
   const path=resolve(output,id+'.json')
+  if(saved){
+    try{
+      const report=JSON.parse(readFileSync(path,'utf8'))
+      assert.ok(report.stop&&report.passed===true,'播放记录未完成或已有错误')
+      const result=assess(report,lesson)
+      results.push({id,...result})
+      if(!result.passed)console.error(id,result)
+    }catch(e){
+      results.push({id,passed:false})
+      console.error(id,e.message)
+    }
+    return
+  }
+  const p=await browser.newPage({viewport:{width:1366,height:768}})
   const report={id,start:new Date(),index:hash('index.html'),script:hash(src+'weblec.json'),audio:hash(audio),file:audio,
-    expected:{duration:data.duration,slides:pages.length,stages:pages.reduce((v,c)=>v+c.steps.length,0),captions:data.subtitles.length},
-    rate:1,muted:true,manualListening:false,questions:[],playedTo:0,errors:[]}
+    expected,rate:1,muted:true,manualListening:false,questions:[],playedTo:0,errors:[]}
   results.push(report)
   const save=()=>writeFileSync(path,JSON.stringify(report,null,1))
   p.setDefaultTimeout(18000)
@@ -77,9 +144,8 @@ async function play({id}){
     })
     report.media=media
     assert.equal(media.path,'/'+audio)
-    assert.ok(Math.abs(media.duration-data.duration)<.1)
+    assert.ok(Math.abs(media.duration-expected.duration)<.1)
     assert.ok(media.at<.05)
-    const targets=recording.slides.flatMap(s=>s.interactions.map(q=>[s.id,q.t]))
     await p.locator('.transport-play').first().click()
     const started=Date.now()
     let lastSave=0,progress=started
@@ -108,48 +174,17 @@ async function play({id}){
       if(Date.now()-lastSave>=30000){lastSave=Date.now();save()}
     }
     report.elapsed=(Date.now()-started)/1000
-    const seen=await p.evaluate(()=>window.playbackObservation)
-    report.observed=seen
-    // Compare positions in order. Repeated lines must not pass by matching
-    // an earlier occurrence. Keep the individual delays in the raw log.
-    const stagePlan=pages.flatMap(c=>c.steps.map(({start},i)=>({page:c.source.id,stage:i+1,start})))
-    report.missingSteps=[]
-    const stageDelays=[],lineDelays=[]
-    for(const [i,{page,stage,start}] of stagePlan.entries()){
-      const actual=seen.steps[i]
-      if(actual?.page!==page||actual.stage!==stage)report.missingSteps.push([page,stage])
-      else stageDelays.push(actual.at-start)
-    }
-    report.missingLines=[]
-    for(const [i,line] of recording.subtitles.entries()){
-      const match=seen.captions[i]
-      if(match?.page!==line.slide||match.text!==recordedLine(id,line.slide,line.text)||
-          match.at<line.start-.2||match.at>=line.end)
-        report.missingLines.push([line.slide,i+1,line.start,line.end])
-      else lineDelays.push(match.at-line.start)
-    }
-    function timing(seconds){
-      const sorted=seconds.slice().sort((a,b)=>a-b)
-      return {maxLate:Math.max(0,...sorted),maxEarly:Math.max(0,-sorted[0]||0),
-        p50:sorted[Math.ceil(.5*sorted.length)-1],p95:sorted[Math.ceil(.95*sorted.length)-1],
-        p99:sorted[Math.ceil(.99*sorted.length)-1],over200ms:sorted.filter(t=>t>.2).length}
-    }
-    report.onsets=timing(lineDelays)
-    report.stageTiming=timing(stageDelays)
-    const exact=report.questions.length===targets.length&&report.questions.every(q=>q.error<.2)
-    report.passed=!!(report.ended&&exact&&report.missingSteps.length===0&&report.missingLines.length===0&&
-      report.elapsed>=media.duration-.1&&Math.abs(report.playedTo-media.duration)<.1&&
-      seen.captions.length===recording.subtitles.length&&seen.steps.length===stagePlan.length&&
-      !seen.warnings.length&&!seen.seeks.length&&!report.errors.length&&hash('index.html')===startHash&&
-      report.script===hash(src+'weblec.json')&&report.audio===hash(audio))
+    report.observed=await p.evaluate(()=>window.playbackObservation)
+    Object.assign(report,assess(report,lesson))
   }catch(e){report.errors.push(String(e.stack).slice(0,350));report.passed=false}
   finally{
     report.stop=new Date();save();await p.close()
     console.log(id,report.passed,report.cues,'cues',report.questions.length,'pauses',report.errors[0]??'')
+    if(!report.passed&&report.observed)console.error(id,report.onsets,report.stageTiming,report.missingSteps,report.missingLines)
   }
 }
 await Promise.all(Array.from({length:Math.min(workers,ids.length)},async()=>{while(queue.length)await play(queue.shift())}))
-await browser.close()
+await browser?.close()
 const failed=results.filter(r=>!r.passed).map(r=>r.id)
 console.log(results.length,'lessons. Failed',failed)
 if(failed.length)process.exitCode=1

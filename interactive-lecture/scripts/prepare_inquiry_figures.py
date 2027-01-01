@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
-from inquiry_diagrams import REDRAW
+from inquiry_diagrams import REDRAW, half_slit
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT.parent / "work/lecture-upgrade/series/site/weblec"
@@ -63,7 +63,9 @@ PLACEMENT = {
     "sp2/3/tube-pair.svg": {6: (450, 43)},
     "sp2/10/flux-graph.svg": {7: (168, 290)},
     "sp6/4/geometry.svg": {12: (58, 634)},
-    "sp6/6/geometry.svg": {12: (58, 634)},
+    "sp6/6/geometry.svg": {5: (379, 320), 12: (58, 634)},
+    "sp6/11/envelope.svg": {0: (405, 59)},
+    "sp8/5/classical-wave.svg": {4: (540, 523)},
     "sp6/14/cd-measure.svg": {3: (600, 303)},
     "sp8/8/momentum.svg": {6: (540, 588), 7: (540, 648)},
 }
@@ -86,7 +88,7 @@ SPECIAL = {
     "sp5/13/profile-06.svg": "00003",
     "sp6/4/geometry.svg": "0001190001991",
     "sp6/6/geometry.svg": "0001110011210",
-    "sp6/11/envelope.svg": "0003000000300001002",
+    "sp6/11/envelope.svg": "0003000000300002302",
     "sp6/14/cd-measure.svg": "0000009",
     "sp8/5/classical-wave.svg": "1001112",
     "sp8/8/momentum.svg": "10001121",
@@ -129,6 +131,8 @@ def isotherm(step):
 def render(key, root, plan, stage):
     if key in REDRAW:
         return REDRAW[key](stage)
+    if key == 'sp6/11/envelope.svg' and stage < 2:
+        return half_slit()
     if key == '4-3/13':
         return isotherm(stage)
     result = deepcopy(root)
@@ -136,6 +140,22 @@ def render(key, root, plan, stage):
     for i, (x, y) in PLACEMENT.get(key, {}).items():
         targets[i].set('x', str(x))
         targets[i].set('y', str(y))
+    # Use the component and particle names in the adjacent equations.
+    # The source glyphs denoted a script z and a subscript Greek beta.
+    if key in ('2-4/12', '2-4/14', '3-4/8'):
+        def sub(node, letter):
+            ET.SubElement(node, '{http://www.w3.org/2000/svg}tspan',
+                          {'dy': '7', 'font-size': '20'}).text = letter
+        for node in targets:
+            if node.text in ('v𝓏', 'vₐ', 'vᵦ'):
+                letter = {'v𝓏': 'z', 'vₐ': 'A', 'vᵦ': 'B'}[node.text]
+                node.text = 'v'
+                sub(node, letter)
+            elif node.text == 'g = vₐ − vᵦ':
+                node.text = 'g = v'
+                sub(node, 'A')
+                ET.SubElement(node, '{http://www.w3.org/2000/svg}tspan', {'dy': '-7'}).text = ' − v'
+                sub(node, 'B')
     if key == '2-5/4':
         next(e for e in result if e.get('d') == 'M340 30V487').set('d', 'M340 30V463')
     if key == '6-1/3':
@@ -200,13 +220,18 @@ def render(key, root, plan, stage):
             if j >= 2 and result[j-2].tag.endswith('rect') and result[j-2].get('x') == "184":
                 for mark in result[j-2:j]:
                     mark.set('visibility', 'hidden')
-    if key in ('sp2/12/lenz-pair.svg', 'sp2/15/tube-slices.svg'):
-        forces = [e for e in result if e.tag.endswith('path') and e.get('stroke') == '#bb3434']
-        if len(forces) != 2:
-            raise ValueError('磁场箭头数量变化，请核对 '+key)
-        for i, arrow in enumerate(forces):
-            if stage < (i+1 if 'lenz' in key else 2):
-                arrow.set('visibility','hidden')
+    if key == 'sp6/11/envelope.svg' and stage == 2:
+        # Keep only the single-slit envelope until we multiply by the
+        # interference factor. The missing orders are discussed next.
+        targets[0].text = '取 d/a = 3，便于和光栅比较'
+        targets[0].set('x', '310')
+        targets[16].text = 'I₁(θ) / I₁(0)'
+        targets[16].set('visibility','visible')
+        _, fine = (el for el in result if el.tag.endswith('polyline'))
+        fine.set('visibility','hidden')
+        for mark in result:
+            if mark.get('stroke') == '#bd6354':
+                mark.set('visibility', 'hidden')
     return result
 
 

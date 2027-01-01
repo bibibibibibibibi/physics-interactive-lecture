@@ -67,12 +67,15 @@ def crossings(step):
     left = 50 if balanced else 80
     g = Figure("等浓度时仍有穿越" if balanced else "相同体积，两侧各有多少粒子？")
     g.box(32, 84, 616, 267, "#eff6fb")
-    g.line([(340,72),(340,363)], INK, 3, True)
+    # Break the interface behind both labels, so the vertical dashes do
+    # not look like a stroke between the number and the unit.
+    for top,bottom in ([(72,122),(169,232),(279,363)] if step else [(72,363)]):
+        g.line([(340,top),(340,bottom)], INK, 3, True)
     for i,n in enumerate((left,100-left)):
         x = 63 + i*388
         color = BLUE if i==0 else TEAL
         for j in range(n):
-            # Distribute in the same area using eight or ten rows.
+            # Each population occupies the same available area.
             cols = 8 if n==80 else (5 if n==50 else 4)
             g.dot(x+164*(j%cols)/(cols-1), 111+213*(j//cols)/(n//cols-1), color)
         g.label(x+82, 391, f"起初 {n} 粒", color, 25)
@@ -217,7 +220,133 @@ def survival(step):
     return g.root
 
 
+def arrow(g, a, b, color, role, width=5):
+    """Tip is at b. Store the signed shaft independently of its arrowhead."""
+    x, y = b
+    angle = math.atan2(y-a[1], x-a[0])
+    end = (x-1.6*width*math.cos(angle), y-1.6*width*math.sin(angle))
+    g.line([a, end], color, width)
+    g.root[-1].set("data-vector", role)
+    ends = [(x-3.6*width*math.cos(angle+t), y-3.6*width*math.sin(angle+t))
+            for t in (-.50, .50)]
+    points = ' '.join(f'{u:.2f},{v:.2f}' for u, v in [b, *ends])
+    ET.SubElement(g.root, 'polygon', points=points, fill=color)
+
+
+def magnet(g, cx, y):
+    g.box(cx-33, y, 66, 51, BLUE)
+    g.box(cx-33, y+49, 66, 51, '#b8383a')
+    g.label(cx, y+35, 'S', 'white', 27)
+    g.label(cx, y+85, 'N', 'white', 27)
+
+
+def lenz_pair(step):
+    """The field arrow is on the loop axis. The foreground arc carries I."""
+    g = Figure('取向下为正法向，从上方看电流')
+    g.line([(340,75),(340,435)], '#cad9e9', 2)
+    grey = '#516682'
+    for i, cx in enumerate((170,510)):
+        g.label(cx, 99, 'N 极远离' if i else 'N 极靠近', BLUE, 28)
+        magnet(g, cx, 124)
+        sign = 1 if not i else -1
+        arrow(g, (cx-86,174-38*sign), (cx-86,174+38*sign), BLUE, 'v')
+        g.label(cx-113,182,'v',BLUE,27)
+        ET.SubElement(g.root, 'ellipse', cx=str(cx), cy='303', rx='120', ry='38',
+                      fill='none', stroke='#af7c46', **{'stroke-width':'7'})
+        arrow(g, (cx+58,235), (cx+58,309), grey, 'external')
+        g.label(cx+100,255,'原场',grey,22)
+        if step >= i+1:
+            arrow(g, (cx,274+34*sign), (cx,274-34*sign), RED, 'induced')
+            g.label(cx-62,255,'感应场',RED,22)
+            # From above, a counterclockwise current runs to the right on
+            # the arc nearest us. It reverses only on the receding side.
+            def front(u):
+                return cx+sign*u, 303+38*math.sqrt(1-(u/120)**2)
+            g.line([front(u) for u in range(-80,46)],TEAL,7)
+            arrow(g, front(45), front(77), TEAL, 'current', 6)
+            g.label(cx,392,'顺时针' if i else '逆时针',TEAL,29)
+            g.label(cx,432,'线圈上面相当于 '+('S' if i else 'N')+' 极',INK,24)
+        else:
+            g.label(cx,410,'感应场朝哪边？',grey,25)
+    message = ['先比较向下的磁通量怎样变化', '换到右图，原磁场反向了吗？',
+               '左图排斥，右图吸引。两者阻碍什么？', '阻碍的是穿过线圈的磁通量的变化']
+    g.label(340,497,message[step],INK,25)
+    return g.root
+
+
+def copper_rings(step):
+    """Two open bores in the same conducting wall, forces on the magnet."""
+    g = Figure('磁铁下落，分别看上、下两个铜环')
+    copper, rim = '#d5a66d','#87542f'
+    g.box(67,132,122,257,copper)
+    ET.SubElement(g.root,'ellipse',cx='128',cy='389',rx='61',ry='17',fill=copper)
+    ET.SubElement(g.root,'ellipse',cx='128',cy='132',rx='61',ry='17',fill=rim)
+    ET.SubElement(g.root,'ellipse',cx='128',cy='132',rx='46',ry='10',fill='#f6fbff')
+    g.label(128,455,'整根铜管',INK,24)
+    for i, y in enumerate((137,389)):
+        g.line([(203,y),(304,y)], '#9baec2', 2, True)
+        for r, h, fill in [(119,25,rim),(114,21,copper),(94,13,'white')]:
+            ET.SubElement(g.root,'ellipse',cx='438',cy=str(y),rx=str(r),ry=str(h),fill=fill)
+        name = '下环' if i else '上环'
+        relation = ('排斥' if i else '吸引') if step>=2 else ('磁铁靠近' if i else '磁铁远离')
+        g.label(438,455 if i else 93,name+'　'+relation,TEAL if i else RED,25)
+    magnet(g,438,213)
+    arrow(g,(598,213),(598,314),BLUE,'v')
+    g.label(624,272,'v',BLUE,28)
+    if step >= 2:
+        for i,x in enumerate([359,517]):
+            color=TEAL if i else RED
+            arrow(g,(x,302),(x,225),color,'lower' if i else 'upper')
+            g.label(x,202,'下环' if i else '上环',color,23)
+    g.label(340,501,'环对磁铁的力都向上，箭头只示方向' if step>=2 else '两个环对磁铁的力会相互抵消吗？',INK,24)
+    return g.root
+
+
+def half_slit():
+    """Parallel rays at sin θ=1/2 with a wavefront through each upper point.
+    Each highlighted part of the lower ray up to this wavefront has
+    geometric length (a/2) sin θ. The chosen angle is illustrative.
+    """
+    g = Figure('单缝分成两半，给每一点找一个伙伴')
+    x, y, a = 138, 190, 208
+    s, c = .5, math.sqrt(.75)
+    g.box(x-10, y-58, 20, 58, INK)
+    g.box(x-10, y+a, 20, 46, INK)
+    g.line([(x,y),(x,y+a)], '#7d94ad', 2, True)
+    g.line([(x-60,y),(x-60,y+a)], INK, 2)
+    for j in range(3):
+        t=y+j*a/2
+        g.line([(x-72,t),(x-47,t)],INK,2)
+    for j in [0,1]:
+        g.label(42, y+(j+.5)*a/2+8, 'a/2', INK, 23)
+    def along(y0, dist):
+        return x+dist*c, y0-dist*s
+    for j,color in enumerate([BLUE,TEAL]):
+        base=y+j*30
+        lower=base+a/2
+        tip=along(lower,a*s/2)
+        g.line([(x,base),tip],color,2.5,True)
+        for u in (base,lower):
+            g.dot(x,u,color)
+            arrow(g,(x,u),along(u,235),color,'ray',3.5)
+        g.line([(x,lower),tip],RED,7)
+        g.root[-1].set('data-distance','path')
+    g.line([(x,y+a),(375,y+a)],'#7189a1',2,True)
+    g.line([(x,y+a),along(y+a,235)],'#7189a1',3)
+    g.line([(x+90*math.cos(i*math.pi/120), y+a-90*math.sin(i*math.pi/120))
+            for i in range(21)],INK,2)
+    g.label(252,380,'θ',INK,25)
+    g.label(450,110,'同色两点相距 a/2', INK,24)
+    g.label(505,189,'红段表示光程差',RED,24)
+    g.label(505,237,'Δ = (a/2) sin θ',INK,26)
+    g.label(505,327,'若 a sin θ = λ',INK,26)
+    g.label(505,374,'Δ = λ/2',RED,27)
+    g.label(340,493,'每一对都相差半个波长，合振幅为零',TEAL,26)
+    return g.root
+
+
 REDRAW = {"1-4/2": spacing, "1-4/7": crossings,
           "2-1/15": time_blocks, "2-3/24": speed_window, "3-3/22": insulation,
           "3-3/15": lambda step: layers(step, False), "3-3/16": lambda step: layers(step, True),
-          "3-5/12": survival}
+          "3-5/12": survival, "sp2/12/lenz-pair.svg": lenz_pair,
+          "sp2/15/tube-slices.svg": copper_rings}

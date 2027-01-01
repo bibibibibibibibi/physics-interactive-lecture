@@ -227,12 +227,12 @@ function Lecture() {
   const [loadFailed, setLoadFailed] = useState(false)
   /** 版式质检模式：地址栏带 ?qa=1 时自动巡检全部页面 */
   const qaMode = useMemo(() => new URLSearchParams(window.location.search).has('qa'), [])
-  const bookPractice = useMemo(() => {
-    if(!hasInquiryBoard)return
-    const query=new URLSearchParams(location.search)
-    const step=query.get('practice')
-    if(step && /^[0-4]$/.test(step))return {page:Number(query.get('derive')),step}
-  },[])
+  const [bookPractice] = useState(() => {
+    if (!hasInquiryBoard) return
+    const query = new URLSearchParams(location.search)
+    const step = query.get('practice')
+    if (step && /^[0-4]$/.test(step)) return { page: Number(query.get('derive')), step }
+  })
   const [resumePosition] = useState(() => COURSE_ID && study && !qaMode &&
     new URLSearchParams(window.location.search).get('resume') === '1' ? readLecturePosition(COURSE_ID) : null)
   const savedPage = useRef(0)
@@ -514,7 +514,7 @@ function Lecture() {
     ? curPage.interactions.filter(q => !answeredQuiz[`${curPage.id}:${q.t}`]) : []
   const queued = outstanding.filter(q => !(missed && curPage?.id === missed.page && q.t<=missed.time))
   const due = queued.filter(q => t >= q.t)
-  const nextStop = hasInquiryBoard && !due.length ? queued[0]?.t : undefined
+  const nextStop = hasInquiryBoard && !due.length && queued.length > 0 ? Number(queued[0].t) : undefined
   const prompt = due.at(-1)
   const activeQuiz = curPage && prompt ? { pageId: curPage.id, quiz: prompt } : null
   // Keep only a local listening position. No question text, selections or
@@ -552,14 +552,16 @@ function Lecture() {
 
   // WebKit may report the earlier seek target again just after pause.
   // Freeze both the prompt and the underlying slide until the student leaves it.
+  const blocked = prompt != null
+  const pageEnd = curPage?.t_end
   const syncPlayback = useCallback((time: number) => {
-    if (prompt) return
-    const audio=mediaRef.current
+    if (blocked) return
+    const audio = mediaRef.current
     // Do not wait for a React render or a 3D frame before stopping the audio.
-    if (nextStop!=null && time>=nextStop && curPage && time<curPage.t_end &&
+    if (nextStop != null && time >= nextStop && pageEnd != null && time < pageEnd &&
         audio && !audio.seeking && !audio.paused) audio.pause()
     updateTime(time)
-  }, [prompt, updateTime, nextStop, curPage])
+  }, [blocked, updateTime, nextStop, pageEnd])
 
   // The player normally samples the clock on animation frames. A busy or
   // hidden tab can miss the short silent tail after a spoken problem. Arm

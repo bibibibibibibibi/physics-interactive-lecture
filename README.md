@@ -155,6 +155,10 @@
 
 例如，在学生版 9-1 中，先问两张照片能否区分小球的运动状态。教师版可以停在同一位置，请全班判断速度方向，再放出位移曲线。两端的物理事实一致，讲授节奏分别设计。
 
+**热学与教学节段专题**　打开[热学 §4.6](http://8.134.180.157:8080/?course=td-c04-s06&derive=16)，用活塞判断气体降温时能否吸热。再试[专题 5](http://8.134.180.157:8080/?course=sp5)，调节孔径，看两颗星何时能分开。教师可查[热学逐讲备课](docs/series-thermal.md)、[八讲专题与复测](docs/series-special.md)和[放映操作](docs/series-projection.md)。
+
+[公开站](http://8.134.180.157:8080/)可直接使用新版 47 讲。常规构建沿用原课程入口。完整重建新版还需专题 2–6 的本机录音和时码，详见[重建与验证](docs/series-upgrade.md#复查与恢复)。
+
 **热学本机课堂**　[启动与授课说明](interactive-lecture/README.md#热学本机课堂)包含六章入口、第三章分组自学、逐步推导、3D 实验、按周备课、手动放映、学生讲义和教师手册。[第六章物态及其相变](interactive-lecture/README.md#第六章--物态及其相变)按教学日历第 15、16 周授课。[全课核对记录](docs/thermodynamics-review.md)列出原日历与课件的对应关系、各章可复算的实验和本机检查方法。
 
 **版权与使用：** Copyright © 2026 操宣敏（GitHub：[bibibibibibibibi](https://github.com/bibibibibibibibi)）。保留依法享有的权利；授权联系：[caoxuanmin@qq.com](mailto:caoxuanmin@qq.com)。原创成果的使用范围见 [LICENSE](LICENSE) 和 [版权说明](docs/copyright.md)；第三方内容按各自适用许可或授权处理，见 [第三方说明](docs/third-party-notices.md)。
@@ -163,7 +167,7 @@
 
 ## 在线 Demo
 
-**2026-12-30 公开课网站**　大学物理 128 讲、分析力学 1 讲，另有热学 39 讲和教学节段专题 8 讲供预览。
+**2027-01-01 公开课网站**　大学物理 128 讲、分析力学 1 讲，另有热学 39 讲和教学节段专题 8 讲供预览。
 
 | 入口 | 在线地址 |
 | --- | --- |

@@ -86,6 +86,8 @@ const narrow: Record<string,string> = {
       h2 { font-size:23px }
     }`,
   'sim_standing.html': `
+    body[data-view="basin"] main { display:flex; flex-direction:column; justify-content:center }
+    body[data-view="basin"] .basin-controls { flex-wrap:wrap }
     @media (max-width: 740px) {
       main,body[data-view="basin"] main { padding:10px }
       .toolbar,body[data-view="basin"] .toolbar { flex-wrap:wrap; gap:6px; align-items:center }

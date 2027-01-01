@@ -26,6 +26,7 @@ const {outputFiles} = await build({
       'export * from "./reflections-1-4"',
       'export * from "./reflections-5-8"',
       'export * from "./thermal-guides"',
+      'export * from "./book-stations"',
       'export * from "./thermal-questions"',
       'export * from "./qualifications"',
       'export { plotTask } from "./plot-tasks"',

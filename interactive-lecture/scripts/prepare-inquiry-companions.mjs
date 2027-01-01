@@ -168,9 +168,10 @@ export function prepareCompanions(site){
         if(staged[folio])stats.staged++
         if(bookOnly.has(folio))stats.printed++
       }
-      if(thermalCorrections[key]){
+      const cue=api.bookStations[key]?.task??thermalCorrections[key]
+      if(cue){
         l.labCues??={}
-        l.labCues[n]=thermalCorrections[key]
+        l.labCues[n]=cue
         stats.stations++
       }
       if(l===sample)continue
@@ -212,7 +213,7 @@ export function prepareCompanions(site){
   }
   const qualified=Object.keys(qualifications).filter(key=>key.startsWith('td-')).length
   const reading=Object.keys(experimentReadings).filter(key=>key.startsWith('td-')).length
-  assert.deepEqual(stats,{review:12,quiz:25,hints:2,boards:10,periods:12,tutorial:9,linked:117,staged:755,printed:9,practice:972,models:150,qualified,reading,stations:7})
+  assert.deepEqual(stats,{review:12,quiz:25,hints:2,boards:10,periods:12,tutorial:9,linked:117,staged:755,printed:9,practice:972,models:150,qualified,reading,stations:16})
 
   let script="import { enablePrint } from './book-print.js'\nimport { bindPractice, focusPractice } from './book-practice.js'\n"+source('course.js')
   script=once(script,'start().catch(error=>{','enablePrint()\nstart().catch(error=>{')
@@ -229,6 +230,8 @@ export function prepareCompanions(site){
         question?.focus({preventScroll:true})
         ;(question??page)?.scrollIntoView({block:'start'})
       }`)
+  script=once(script,"      return '<div class=\"actions\">'+link(experimentUrl(related)",
+    "      return (l.labCues?.[page]?'<p>'+escape(l.labCues[page])+'</p>':'')+'<div class=\"actions\">'+link(experimentUrl(related)")
   script=once(script,'station?.[3]??lab.summary','l.labCues?.[p]??station?.[3]??lab.summary')
   script=once(script,'${inline(c)}</button>', '${inline(c)}${done && (j===correct || j===selected) ? ` <strong class="choice-note">${j===correct ? j===selected ? "答对了" : "正解" : "我的选择"}</strong>` : ""}</button>')
   const css=once(source('course.css'),'#course :is(.actions a,button):hover {',
@@ -256,9 +259,30 @@ export function prepareCompanions(site){
   const sampleLesson=once(source('td-c04-s06/lesson.js'),'    board.innerHTML=reading()',
     "    board.innerHTML=reading()\n    if(!local)board.querySelector('#lab-passage').after(diagramButton('td-c04-s06/18','三段膨胀过程的能量收支',()=>4))")
   // Keep the numbered question when a reader uses a 3D instrument.
-  const apparatus=once(source('../labs/experiment-3d.js'),
+  let apparatus=once(source('../labs/experiment-3d.js'),
     "['返回推导',reading + '#page-'+page]",
     "['返回推导',reading + (/^[0-4]$/.test(query.get('practice')??'')?'&practice='+query.get('practice'):'') + '#page-'+page]")
+  const stations=buildSync({
+    absWorkingDir:root,entryPoints:[resolve(dir,'book-stations.ts')],format:'esm',
+    platform:'browser',target:'es2021',bundle:true,write:false,
+  }).outputFiles[0].contents
+  apparatus="import { stationFor } from './book-stations.js'\n"+once(apparatus,
+    "$('lab-summary').textContent = entry.summary;",
+    "$('lab-summary').textContent = stationFor(entry.id)?.summary ?? entry.summary;")
+  const instruments="import { withBookStation } from './book-stations.js'\n"+once(source('../labs/td-instruments.js'),
+    'export function setup(spec) {', 'export function setup(spec) {\n  spec=withBookStation(spec)')
+  const exchange=once(source('../labs/td-exchange.js'),
+    "'η / μPa·s','κ / (mW/m·K)'",
+    "'η / (μPa·s)','κ / (mW·m⁻¹·K⁻¹)'")
+  // The change of gas moves e. On a touch screen the exact former endpoint
+  // is hard to reproduce on a 2,000-step slider. Keep both points accessible.
+  let piston=once(source('../weblec/td-c04-s06/figure.js'),
+    '<input id="volume" type="range" min="1" max="3" step=".001"',
+    '<button type="button" id="same-end" hidden>到 2.5 L</button>\n        <input id="volume" type="range" min="1" max="3" step=".001"')
+  piston=once(piston,"  byId('record').onclick = () => {",
+    "  byId('same-end').onclick = () => { volume = 2.5; update() }\n  byId('record').onclick = () => {")
+  piston=once(piston,'    markPoint(points().indexOf(volume))',
+    "    markPoint(points().indexOf(volume))\n    byId('same-end').hidden = dof === 3\n    byId('same-end').setAttribute('aria-pressed', volume === 2.5 ? 'true' : 'false')")
   const layers=once(source('../labs/td-layers.js'),
     '接缝处读两次温度，再用温差除以接触热阻。',
     '接触热阻大于零时，用接缝温差除以该热阻。理想接触时，改用任一层的温降除以该层热阻。')
@@ -272,6 +296,10 @@ export function prepareCompanions(site){
     .replace("'热浴 → 气体'","'热浴 → 系统'").replace("'气体 → 热浴'","'系统 → 热浴'")
     .replace("legend:['气体吸热','焓增量']","legend:['系统吸热','焓增量']")
   const files=[
+    [resolve(site,'weblec/td-c04-s06/figure.js'),piston],
+    [resolve(site,'labs/book-stations.js'),stations],
+    [resolve(site,'labs/td-instruments.js'),instruments],
+    [resolve(site,'labs/td-exchange.js'),exchange],
     [resolve(site,'labs/td-calorimeter.js'),heater],
     [resolve(site,'labs/lab-experiments.js'),heatKey(source('../labs/lab-experiments.js'))],
     [resolve(site,'labs/td-layers.js'),layers],

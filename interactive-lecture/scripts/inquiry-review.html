@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>备课与回听 · 热学和教学节段专题</title>
+<style>
+:root{--ink:#122e43;--dim:#486476;--paper:#fffefa;--line:#d7e0df;--sea:#00695f;--shade:#e5f2ee;--sand:#fcf0da;--dark:#0c3145;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;color:var(--ink);background:#edf2f1}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{color:var(--sea);text-underline-offset:4px}input,button,select{font:inherit;color:inherit;min-height:40px;border:1px solid #b9cbce;border-radius:6px;padding:6px 12px;background:white}
+button,select,input[type=range],summary{cursor:pointer}button:hover,a:hover,summary:hover{color:var(--sea);background:var(--shade)}button:disabled{opacity:.48;cursor:default}button.primary,.primary:hover{border-color:var(--sea);background:var(--sea);color:white;font-weight:650}small,.sub{font-size:.83rem;color:var(--dim)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #da8a27;outline-offset:2px}
+header{background:var(--dark);color:#f4fcf7;padding:15px max(18px,calc((100vw - 1370px)/2));display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header p{display:flex;align-items:center;gap:.75em;font-size:1.15rem;font-weight:650;letter-spacing:.07em}header nav{margin-left:auto;display:flex;align-items:center;gap:1.35em;font-size:.9rem}header a{color:white;text-decoration:none}header small{color:#bde3dc;font-size:.85rem}
+main{margin:22px auto;padding:0 22px;max-width:1412px;display:grid;grid-template-columns:minmax(280px,29fr) minmax(0,71fr);gap:20px;align-items:start}
+aside,article{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0}
+aside{position:sticky;top:15px;overflow:hidden}.choose{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.choose label{font-size:.93rem;display:block;font-weight:650;margin-bottom:5px}.choose select,.choose input{width:100%;margin-bottom:10px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#list{max-height:calc(100vh - 319px);min-height:190px;overflow:auto;overscroll-behavior:contain}
+#list button{width:100%;display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;border:none;border-bottom:1px solid #e5ece9;padding:11px 16px;border-radius:0;gap:4px;text-align:left;background:transparent;align-items:baseline;font-size:.95rem}
+#list button:hover,#list button[aria-current=true]{color:var(--sea);background:var(--shade)}
+#list button[aria-current=true]{box-shadow:inset 4px 0 var(--sea);font-weight:650}
+#list button:focus-visible{outline-offset:-3px}#list button small{font-variant-numeric:tabular-nums}
+#list button em{font-style:normal;font-size:.82rem;text-align:right;color:var(--dim)}
+article{padding:22px 28px;overflow-wrap:anywhere}.label{color:var(--sea);font-weight:650;letter-spacing:.045em;font-size:.9rem}
+h1{font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.4;letter-spacing:.01em;margin:5px 0}
+nav#visit{display:flex;flex-wrap:wrap;gap:14px 22px;font-size:.92rem}.lead{display:flex;gap:.75em;justify-content:space-between;align-items:center;flex-wrap:wrap}
+details{margin-top:14px}summary{color:var(--sea);font-weight:580}details p{line-height:1.8;margin-top:6px}
+.review{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}.review h2{font-size:1.1rem;font-weight:640}
+#chooser{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#chooser select{max-width:100%;min-width:0;flex:1}#cue{width:100%;min-width:0;flex-basis:100%!important}
+#chooser button{padding:6px 15px}#position{font-size:.88rem;font-variant-numeric:tabular-nums}
+#listen{background:#f1f6f4;border-radius:8px;padding:17px 20px;border:1px solid #d2e3df}
+#headline{font-weight:600;color:var(--dim);font-size:.92rem}#heading{font-size:.91rem}
+#text{line-height:1.85;font-size:clamp(1.1rem,1.6vw,1.27rem);font-family:"Songti SC","STSong","SimSun",serif;margin-top:12px;color:#0a2b3e}
+#gloss{color:#005c54;font-size:.95rem;margin-top:12px}#sourceText{font-size:.95rem;margin-top:8px}
+#changes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#changes span{color:#75471a;background:var(--sand);border:1px solid #ead3af;padding:2px 8px;border-radius:4px;font-size:.89rem}
+.bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:11px;margin-top:18px}
+input[type=range]{width:100%;min-width:0;padding:0;accent-color:var(--sea);min-height:34px;margin:0}
+#elapsed{font-size:.86rem;font-variant-numeric:tabular-nums}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.buttons a{margin-left:auto;font-size:.9rem}
+#state{display:block;margin-top:10px;font-size:.89rem;color:#35586a}
+#scope{accent-color:var(--sea);min-height:0;width:17px;height:17px;margin:0 6px 0 0}.context{display:flex;align-items:center;font-size:.91rem}
+#empty{padding:45px 0;text-align:center}.help{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;color:var(--dim);font-size:.88rem}
+.help summary{font-size:.95rem}footer{max-width:1412px;padding:0 22px 22px;margin:0 auto;color:var(--dim);font-size:.81rem}
+[hidden]{display:none!important}
+@media(max-width:890px){header{gap:8px;padding:12px 16px}header nav{margin-left:0}main{margin:12px auto;grid-template-columns:minmax(0,1fr);gap:12px;padding:0 12px}aside{position:static}.choose{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:12px}.choose label{grid-column:1/-1}.choose .row{grid-column:1/-1}#list{min-height:0;max-height:146px}article{padding:15px}#listen{padding:12px}#chooser select{flex:1 1 100%}.buttons a{margin-left:0}.buttons button{min-height:44px;padding:6px 11px}#chooser button{min-height:44px}.lead{gap:3px}.review{margin-top:13px;padding-top:13px}}
+@media(max-width:460px){header small{display:none}.choose{grid-template-columns:1fr}.choose label{font-size:.88rem}#list{max-height:103px}header p{font-size:1rem}.review h2{font-size:1rem}#list button{padding:9px 12px}#chooser{justify-content:space-between}#position{font-size:.83rem}article{padding:13px}#text{line-height:1.7}#changes span{max-width:100%}.buttons button{flex:1 1 auto}input,select,button{font-size:16px}header nav{gap:18px;font-size:.8rem}#listen{padding:11px}#chooser button{padding:6px 10px}.buttons a{padding:8px 0}footer{padding:0 15px 15px}}
+@media print{aside,header nav,.buttons,#chooser,.bar,footer,nav#visit,.context,#state{display:none}main{display:block}article{border:0}header{color:#000;background:white}}
+#guide p{overflow-wrap:anywhere}
+#guide b{color:var(--dark);font-weight:620}
+#guide .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+#trial{display:none}
+#guide .invite{display:flex;gap:.75em;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--dim)}
+@page{size:A4;margin:15mm}
+@media print{
+ body.sheet>*:not(#trial){display:none!important}
+ body.sheet{background:white;color:#122e43}
+ body.sheet #trial{display:block;font-size:10pt;line-height:1.55}
+ #trial h1{font-size:17pt;line-height:1.3;border-bottom:1.6pt solid;padding:1.5mm 0 2.5mm;margin-bottom:2.5mm}
+ #trial h2{font-size:11pt;color:#00574e;margin:3mm 0 .7mm}
+ #trial p{margin:1mm 0}
+ #trial section{break-inside:avoid}
+ #trial .space{height:7mm;border-bottom:.6pt solid #9aafb2}
+ #trial .take{display:flex;justify-content:space-between;color:#3c586a;font-size:9pt}
+ #trial .end{margin-top:4mm}
+}
+</style>
+</head>
+<body>
+<header>
+<p><svg viewBox="0 0 41 32" width="40" height="32" aria-hidden="true"><path d="M2 16h3M9 9v14m5-17v20m5-23v26m5-18v10m5-14v18m5-14v10m4-5h1" fill="none" stroke="#8de1c8" stroke-width="2.7" stroke-linecap="round"/></svg>备课与回听</p>
+<small>热学 · 教学节段专题</small>
+<nav><a href="http://127.0.0.1:8793/?menu=thermodynamics&amp;chapter=1" target="_blank" rel="noopener">热学目录 ↗</a><a href="http://127.0.0.1:8793/?menu=special" target="_blank" rel="noopener">专题目录 ↗</a></nav>
+</header>
+<main>
+<aside aria-label="检索课程">
+<div class="choose">
+<label for="search">找课名、页码、读音或原句</label>
+<input type="search" id="search" placeholder="例如　4.6 第 17 页、瑞利" autocomplete="off">
+<select id="selection" aria-label="选取回听范围"><option value="edits">校音处</option><option value="all">全部录音</option><option value="gloss">带板书说明的句子</option></select>
+<div class="row"><small id="nHits" role="status"></small><button id="reset">全部课程</button></div>
+</div>
+<div id="list" aria-label="课节与句数"></div>
+</aside>
+<article>
+<div id="empty" hidden><h2>没有符合条件的句子</h2><p>可以缩短关键词，或选择“全部录音”。</p></div>
+<div id="found">
+<div class="lead"><div id="numbers" class="label"></div><nav id="visit"><a id="class" rel="noopener" target="_blank">学生课堂</a><a id="teach" rel="noopener" target="_blank">完整放映</a><a id="segment" rel="noopener" target="_blank">课堂节段</a></nav></div>
+<h1 id="name"></h1>
+<p id="meta" class="sub"></p>
+<details id="guide"><summary>这节课怎样提问</summary>
+<p id="given"></p><p id="predict"></p><p id="action"></p><p id="watch"></p>
+<p id="exit"></p><p id="independent"></p><p id="fallback"></p>
+<div class="invite"><button id="print" type="button">打印试讲记录单</button><small>按当前课节生成一张 A4 纸，供教师手写。</small></div>
+</details>
+<section class="review">
+<div class="row"><h2>逐句回听</h2><label class="context"><input type="checkbox" id="scope">连听前后各一句</label></div>
+<div id="chooser">
+<select id="cue" aria-label="选择句子"></select>
+<button id="back">上一句</button><span id="position"></span><button id="next">下一句</button>
+</div>
+<div id="listen">
+<div class="row"><span id="headline"></span><span id="heading"></span></div>
+<p id="text"></p><p id="gloss" hidden></p><p id="sourceText" hidden></p>
+<div id="changes"></div>
+<div class="bar"><input type="range" min="0" max="1" value="0" step="0.01" aria-label="片段进度" id="seek"><span id="elapsed"></span></div>
+<div class="buttons">
+<button id="play" class="primary">听预览</button><button id="original">听底本</button><button id="stop" disabled>暂停</button><a id="goto" target="_blank" rel="noopener">回到课堂这句 ↗</a>
+</div>
+<span id="state" role="status"></span>
+</div>
+</section>
+</div>
+<details class="help">
+<summary>底本、校音与课堂入口</summary>
+<p>专题第 2 至 6 讲的底本使用本机同稿分讲录音，其他课沿用原入口录音。校音取自同一讲已录的声音。点“听底本”和“听预览”比较同一时间段，拖动进度条可复听。金色标记列出校音词语和读法，绿色括注是供读图用的书面说明。</p>
+<p>本文件供教师备课。音频直接取自旁边的 site 文件夹。打开学生课堂或放映前，请先在项目的 interactive-lecture/scripts 目录双击 open-series-preview.command。建议使用同一个浏览器，手动推进放映，单独向学生共享放映窗。</p>
+<p>这里可以核查助手听审和改动。播放记录不会自动记作教师认可。真人听审、试讲和学生试用需由实际参与者确认。</p>
+</details>
+</article>
+</main>
+<footer id="identity"></footer>
+<article id="trial">
+<div class="take"><span id="trialNo"></span><span>试讲日期　__________　　实际用时　______ 分</span></div>
+<h1 id="trialHeading"></h1>
+<section><h2>01　先给条件，留时间让学生写下预测</h2>
+<p id="trialGiven"></p><p id="trialPredict"></p>
+<p class="take">首次独立回答用了 ______ 分　　原判断与依据</p><div class="space"></div></section>
+<section><h2>02　动手改变一个条件，先记读数再推导</h2>
+<p id="trialAction"></p><p id="trialFallback"></p>
+<p class="take">读数用了 ______ 分　　两组条件、读数与单位</p><div class="space"></div><div class="space"></div></section>
+<section><h2>03　回到原判断，追问推理中用到的条件</h2><p id="trialWatch"></p>
+<p class="take">哪一步需要重新讲？学生用哪条证据修正了判断？</p><div class="space"></div></section>
+<section><h2>04　独立复测，选一道学生还没见过的题</h2>
+<p id="trialExit"></p><p id="trialIndependent"></p>
+<p class="take">复测用了 ______ 分　　是否能独立写出条件、推导和结论？</p><div class="space"></div></section>
+<section><h2>05　下次改哪里</h2>
+<p>□ 后排可辨下标和正负号　□ 学生看不到讲者答案　□ 翻页与返回正常　□ 手机能独立读数</p>
+<p>待改页或句号、具体问题与复查方式</p><div class="space"></div>
+<p class="take end"><span>只记教学现象，不记录学生身份。</span><span id="trialVersion"></span></p></section>
+</article>
+<audio id="audio" preload="none"></audio>
+<script>
+'use strict'
+const data=/*DATA*/
+
+const $=id=>document.getElementById(id)
+const fill=(id,s)=>{$(id).textContent=s}
+const el=(tag,s)=>{const n=document.createElement(tag);n.textContent=s;return n}
+function promptText(id,label,parts){
+ const row=$(id)
+ row.replaceChildren(el('b',label+'　'))
+ for(const part of parts){
+  if(typeof part==='string'){
+   // Keep measured quantities intact on the small screen and the printed sheet.
+   row.append(part.replace(/(\d) +(?=[a-zA-ZμΩ℃°Åν]|[×±] *\d)/gu,'$1\u00a0'))
+  }
+  else{
+   const span=document.createElement('span')
+   span.innerHTML=part.math
+   row.append(span)
+  }
+ }
+ const copy=$('trial'+id[0].toUpperCase()+id.slice(1))
+ copy.replaceChildren(...Array.from(row.childNodes,n=>n.cloneNode(true)))
+}
+const trim=s=>String(s).normalize('NFKD').toLowerCase().replace(/[\s\u0300-\u036f]+/g,'')
+const pad=n=>String(n).padStart(2,'0')
+const shown=s=>Math.floor(s/60)+'∶'+pad(Math.floor(s%60))
+const clock=n=>Math.max(n,0).toFixed(1)+' 秒'
+const a=$('audio'),seek=$('seek')
+let section,lines,index=0,from=0,to=0,previous='',run=0,frame,paused=false,locked=false,playing=''
+const announce=s=>fill('state',s)
+for(const c of data.shelf){
+  c.tag=trim([c.name,c.no,c.id,c.id.startsWith('sp')?'专题':'热学 热力学 Thermal Physics thermodynamics §'+c.no.replace('-','.')].join(' '))
+  for(const s of c.sentences)s.search=trim(['第'+s.page+'页','第'+s.n+'句',s.head,s.text,s.explain,s.old,...s.edits.flatMap(m=>[m.term,m.read])].join(' '))
+}
+const all=data.shelf.flatMap(c=>c.sentences)
+fill('identity','本机教学预览　'+data.shelf.length+' 讲 · '+all.length.toLocaleString('en-US')+' 句 · '+all.reduce((n,s)=>n+s.edits.length,0)+' 处校音　｜　版本 '+data.hash)
+function counter(dt){
+ seek.value=Math.max(0,Math.min(to-from,dt))
+ fill('elapsed',Number(seek.value).toFixed(1)+' / '+clock(to-from))
+}
+function reset(){
+ ++run
+ a.pause()
+ cancelAnimationFrame(frame)
+ locked=false
+ paused=false
+ playing=''
+ a.onloadedmetadata=null
+ a.onerror=null
+ a.onended=null
+ $('stop').disabled=true
+ fill('stop','暂停')
+ counter(0)
+}
+function schedule(){
+ reset()
+ const s=lines[index],margin=$('scope').checked?1:0
+ const first=section.sentences[Math.max(0,s.n-1-margin)],last=section.sentences[Math.min(section.sentences.length-1,s.n-1+margin)]
+ const former=section.sentences[first.n-2],latter=section.sentences[last.n]
+ from=Math.max(0,first.a-.16,former?Math.min(first.a,(former.b+first.a)/2):0)
+ to=Math.min(section.seconds,last.b+.22,latter?Math.max(last.b,(last.b+latter.a)/2):section.seconds)
+ seek.max=String(to-from)
+ counter(0)
+ announce(shown(from)+' – '+shown(to)+'　'+(margin?'连同相邻句回听':s.edits.length?'可对照底本与预览':'这句沿用底本录音'))
+}
+function go(i){
+ index=i
+ const s=lines[i]
+ $('cue').value=String(i)
+ $('back').disabled=i===0
+ $('next').disabled=i===lines.length-1
+ fill('position',(i+1)+' / '+lines.length+' 句')
+ fill('headline','第 '+s.page+' 页　·　第 '+s.n+' 句')
+ fill('heading',s.head)
+ fill('text',s.text)
+ fill('sourceText',s.old?'底本字幕　'+s.old:'')
+ $('sourceText').hidden=!s.old
+ fill('gloss',s.explain)
+ $('gloss').hidden=!s.explain
+ $('changes').replaceChildren(...s.edits.map(m=>el('span',m.term===m.read?m.term:m.term+'　'+m.read)))
+ $('changes').hidden=!s.edits.length
+ $('goto').href=section.urls.student+'&derive='+s.page+'&at='+Math.max(s.a-.08,s.p).toFixed(3)
+ $('original').hidden=section.audio===section.source
+ schedule()
+}
+function select(c,li,pick){
+ section=c
+ lines=li
+ for(const button of $('list').children)button.setAttribute('aria-current',String(button.dataset.id===c.id))
+ fill('numbers',c.id.startsWith('td')?'热学　§'+c.no:c.no)
+ fill('name',c.name)
+ fill('meta',c.slides+' 页　·　'+shown(c.seconds)+'　·　'+c.sentences.length+' 句　·　'+c.edits+' 处校音')
+ promptText('given','条件',c.given)
+ promptText('predict','先问',c.question)
+ promptText('action','动手',c.do)
+ promptText('watch','追问',c.watch)
+ promptText('exit','片尾题',c.exit)
+ promptText('independent','探究末题',c.independent)
+ promptText('fallback','无设备时',c.fallback)
+ fill('trialNo',$('numbers').textContent+'　·　试讲记录　'+(c.id.startsWith('td')?'建议 12 分钟':'建议 20 分钟'))
+ fill('trialHeading',c.name)
+ fill('trialVersion','本机试讲　'+data.hash)
+ $('class').href=c.urls.student
+ $('teach').href=c.urls.teacher
+ $('segment').href=c.urls.short
+ $('cue').replaceChildren(...li.map((s,i)=>{
+   const option=el('option',shown(s.a)+'　'+s.page+' 页 · '+s.n+' 句　'+s.text.slice(0,24)+(s.text.length>24?'…':''))
+   option.value=i
+   return option
+ }))
+ go(Math.max(0,li.findIndex(s=>s.n===pick)))
+}
+function filter(initial=false){
+ const query=$('search').value.normalize('NFKC').replace(/第\s*(\d+)\s*([页句讲])/g,'第$1$2')
+   .replace(/专题\s*(\d+)/g,'专题$1').trim().split(/\s+/).map(trim)
+ const scope=$('selection').value
+ const saved=initial?'td-c04-s06':section?.id,mark=initial?86:lines?.[index]?.n
+ const choices=[]
+ for(const c of data.shelf){
+   const terms=query.filter(q=>!c.tag.includes(q))
+   const li=c.sentences.filter(s=>(scope==='all'||scope==='edits'&&s.edits.length||scope==='gloss'&&s.explain)&&terms.every(q=>s.search.includes(q)))
+   if(li.length)choices.push({c,li})
+ }
+ $('list').replaceChildren(...choices.map(({c,li})=>{
+   const b=el('button','')
+   b.type='button'
+   b.dataset.id=c.id
+   b.append(el('small',c.no),el('span',c.name),el('em',li.length+' 句'))
+   b.onclick=()=>select(c,li)
+   return b
+ }))
+ $('found').hidden=!choices.length
+ $('empty').hidden=!!choices.length
+ fill('nHits',choices.length+' 讲　'+choices.reduce((s,k)=>s+k.li.length,0).toLocaleString('en-US')+' 句')
+ if(!choices.length){reset();return}
+ const pick=choices.find(v=>v.c.id===saved)||choices[0]
+ select(pick.c,pick.li,saved===pick.c.id?mark:null)
+ const active=$('list').querySelector('[aria-current=true]')
+ const item=active.getBoundingClientRect(),bound=$('list').getBoundingClientRect()
+ if(item.top<bound.top||item.bottom>bound.bottom)$('list').scrollTop+=item.top-bound.top-10
+}
+function done(){
+ if(!playing)return
+ const msg=playing
+ reset()
+ counter(to-from)
+ announce(msg+'已播完，可以再听或对照另一轨。')
+}
+function observe(){
+ if(a.currentTime>=to||a.ended){done();return}
+ if(!a.seeking)counter(a.currentTime-from)
+ if(!paused)frame=requestAnimationFrame(observe)
+}
+async function listen(original){
+ const target=original?section.source:section.audio
+ const offset=locked?+seek.value:0
+ reset()
+ const token=run
+ playing=original?'底本':'预览'
+ const fail=()=>{if(token===run){reset();announce('无法读取音频。请在原文件夹打开本页，核对旁边的 site 目录。')}}
+ a.onerror=fail
+ a.onended=()=>{if(token===run)done()}
+ announce('正在读取'+playing+'…')
+ const seekSource=()=>{if(token===run)a.currentTime=from+offset}
+ if(previous!==target||a.error){
+   previous=target
+   a.onloadedmetadata=seekSource
+   a.src=target
+   a.load()
+ }
+ // Assign before play as well, so a first play never starts at the lesson opening.
+ seekSource()
+ try{
+  await a.play()
+  if(token!==run)return
+  $('stop').disabled=false
+  announce('正在播放'+playing+'　'+shown(from)+' – '+shown(to))
+  observe()
+ }catch(e){if(token===run)fail()}
+}
+$('play').onclick=()=>listen(false)
+$('original').onclick=()=>listen(true)
+$('stop').onclick=async()=>{
+ if(paused){
+  const token=run
+  try{await a.play()}catch{if(token===run){reset();announce('播放中断，请重新选择片段。')}return}
+  if(token!==run)return
+  paused=false
+  announce('正在播放'+playing)
+  fill('stop','暂停')
+  observe()
+ }else{
+  paused=true;a.pause();cancelAnimationFrame(frame)
+  announce('已暂停'+playing)
+  fill('stop','继续')
+ }
+}
+seek.oninput=()=>{
+ const d=Math.min(+seek.value,Math.max(0,to-from-.05))
+ counter(d)
+ if(!playing){locked=true;announce('点击播放，从所选位置开始。')}
+ else a.currentTime=from+d
+}
+$('next').onclick=()=>go(index+1)
+$('print').onclick=()=>{
+ if(playing&&!paused)$('stop').click()
+ document.body.classList.add('sheet')
+ window.print()
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('sheet'))
+$('back').onclick=()=>go(index-1)
+$('cue').onchange=()=>go(Number($('cue').value))
+$('scope').onchange=schedule
+$('selection').onchange=()=>filter()
+$('search').oninput=()=>filter()
+$('reset').onclick=()=>{$('selection').value='all';$('search').value='';filter()}
+a.addEventListener('timeupdate',()=>{if(playing&&!paused&&!a.seeking&&!a.paused&&a.currentTime>=to)done()})
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&playing&&!paused){a.pause();cancelAnimationFrame(frame);paused=true;fill('stop','继续');$('stop').disabled=false;announce('已暂停'+playing)}
+})
+window.addEventListener('pagehide',reset)
+filter(true)
+</script>
+</body>
+</html>

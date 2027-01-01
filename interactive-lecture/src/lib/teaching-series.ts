@@ -95,7 +95,7 @@ export function weeklyNeighbors(id: string, page: number) {
   function at(i: number): CourseEntry | null {
     const p = stages[i]
     if (!p) return null
-    return { id: p.id, title: `第 ${p.week} 周 · 第 ${p.number} 节　${p.focus}`,
+    return { id: p.id, title: `第 ${p.week} 周 · 第 ${p.number} 节\u3000${p.focus}`,
       lectureUrl: `/?course=${p.id}&derive=${p.first}&route=week` }
   }
   return { prev: at(index - 1), next: at(index + 1) }

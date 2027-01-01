@@ -492,7 +492,8 @@ export const qualifications: Record<string,Clarification> = {
   'td-c03-s03/3':{
     match:'平均梯度，要得到热流率',
     note:'〔沿坐标增大的方向取温差，平均梯度为 (T₂−T₁)/(x₂−x₁)〕',
-    revise:s=>s.replace(/(?:一对温度给出|温差除以距离是)平均梯度/,'两点的温度差除以两点的坐标差，得到平均梯度'),
+    revise:s=>s.replace(/(?:一对温度给出|温差除以距离是)平均梯度/,'两点的温度差除以两点的坐标差，得到平均梯度')
+      .replace('先让两端温度保持足够久，再移动探头。','待温度稳定、探头对棒的影响可忽略时，也可像实验台那样，用一支探头分两次测温。'),
   },
   'td-c03-s03/4':{
     match:'而热流率翻倍',
@@ -905,6 +906,7 @@ export const qualifications: Record<string,Clarification> = {
 }
 
 export const additionalLineNotes: Record<string, Pick<Clarification,'match'|'note'>> = {
+  'td-c03-s03/3':{match:'把两支探头放在不同位置',note:'〔稳态下，探头影响可忽略时，一支探头可分两次读数〕'},
   'sp8/8':{match:'也就是反冲电子的动量矢量',note:'〔用光子入射动量减去出射动量，注意箭头方向〕'},
   'td-c06-s04/36':{match:'两个外侧交点计算相分数',note:'〔两端给出液相和气相的摩尔体积，还需样品的平均摩尔体积〕'},
   'td-c02-s03/15':{match:'不能给出最大的区间概率',note:'〔这里只找密度最大值。比较概率要规定区间宽度〕'},

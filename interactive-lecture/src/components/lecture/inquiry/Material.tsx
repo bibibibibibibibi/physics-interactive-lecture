@@ -9,6 +9,7 @@ import type { Course, Page } from './pages'
 import { words } from './pages'
 import { Picture } from './Instrument'
 import { SketchBoard } from './SketchBoard'
+import { VideoDetail } from './VideoDetail'
 import { sketches } from './sketches'
 import { OpeningPicture } from './OpeningPicture'
 import { fitSpecialFrame } from './special-frames'
@@ -20,6 +21,14 @@ import { introductions } from './opening'
 import './paper.css'
 
 const Opening = memo(OpeningPicture)
+
+// These recordings name left/right positions. Keep the paired figures in
+// that order even when the board itself changes aspect ratio. The two
+// spacecraft photographs are introduced at top left and bottom left.
+const pairs:Record<string,'across'|'left'>={
+  'sp1/13':'left','sp2/3':'across','sp2/6':'across','sp2/7':'across',
+  'sp3/4':'across','sp4/19':'across','sp5/3':'across',
+}
 
 interface Clock {
   time:number
@@ -135,6 +144,7 @@ const Media = memo(function Media({page,item,step,clock,teacher,blocked}:MediaPr
   },[platform])
   const simulation=item.type==='html' && /(?:^|\/)sim[-_]/.test(item.src??'')
   const largeAxes=/sim(?:_(?:aperture|grating|phase|standing)|-mri)\.html/.test(item.src??'')
+  const basin=page.key==='sp4/19'&&simulation
   const [localVideo,setLocalVideo]=useState(false)
   useLayoutEffect(()=>{
     const iframe=frame.current,dialog=iframe?.closest('dialog')
@@ -154,7 +164,8 @@ const Media = memo(function Media({page,item,step,clock,teacher,blocked}:MediaPr
       const h=dialog.clientHeight-(dialog.querySelector<HTMLElement>('.lecture-experiment-head')?.offsetHeight??0)
       if(!w||!h)return
       const zoom=dialog.open?(largeAxes?Math.min(1,w/580):1):
-        instrument?(dialog.closest('.paper-tall')?w/680:1):Math.min(1,w/1180,h/830)
+        instrument?(dialog.closest('.paper-tall')?w/680:1):
+        basin?Math.min(1,w/580,h/920):Math.min(1,w/1180,h/830)
       dialog.dataset.scaled=String(zoom!==1)
       dialog.style.setProperty('--lab-w',Math.floor(w/zoom)+'px')
       dialog.style.setProperty('--lab-h',Math.floor(h/zoom)+'px')
@@ -163,7 +174,7 @@ const Media = memo(function Media({page,item,step,clock,teacher,blocked}:MediaPr
     const observer=new ResizeObserver(resize)
     if(simulation||instrument){observer.observe(dialog);resize()}
     return ()=>{observer.disconnect();dialog.removeEventListener('close',close)}
-  },[simulation,film,largeAxes,instrument])
+  },[simulation,film,largeAxes,instrument,basin])
   const update = useCallback(()=>{
     const receiver = frame.current?.contentWindow
     if (!receiver) return
@@ -206,8 +217,10 @@ const Media = memo(function Media({page,item,step,clock,teacher,blocked}:MediaPr
   }
   if(item.type==='img'||(page.key==='sp4/12'&&step>=3))
     return <StaticFigure page={page} item={item} step={step} clock={clock} teacher={teacher} blocked={blocked}/>
-  if(item.type==='video' && teacher) return <video src={COURSE_BASE+item.src}
-    muted controls playsInline onClick={e=>e.stopPropagation()}/>
+  const detail=item.type==='video'&&item.src&&<VideoDetail src={item.src} teacher={teacher} audio={audio} blocked={blocked}/>
+  if(item.type==='video' && teacher) return <>
+    <video src={COURSE_BASE+item.src} muted controls playsInline onClick={e=>e.stopPropagation()}/>{detail}
+  </>
   const videoClock = {time:Math.max(0,(time??start)-start),playing:!!playing,rate:rate??1,
     readTime:()=>Math.max(0,(audio?.current?.currentTime??time??start)-start)}
   const title=plot?'记录与比较':film?'课堂视频':platform?'课后 AI 助教平台':fixed?'读图':guide?.[0]??'随堂实验'
@@ -221,6 +234,7 @@ const Media = memo(function Media({page,item,step,clock,teacher,blocked}:MediaPr
         {instrument && <p className="iq-narrow-tip">点「参数」精调，点「数据」查看完整读数。</p>}<p>{guide[2]}</p>
       </details>}
       experimentReturnLabel={teacher?'返回放映':'返回课堂'}/>
+    {detail}
     {item.type==='html' && <button type="button" className="iq-enlarge" onClick={enlarge} aria-haspopup="dialog"
       aria-label={guide?'打开实验与步骤':undefined}>
       {guide && <span ref={meter} className="iq-meter"/>}<Maximize2/>
@@ -487,7 +501,7 @@ export function Material({course,index,stage,teacher=false,whole=false,caption,a
           onClick={e=>{e.stopPropagation();open()}}>探究</button>}
       <b>{String(index+1).padStart(2,'0')}{!teacher && ' / '+pages.length}</b>
     </header>
-    <div className="iq-layout" data-art={hasArt} data-cover={cover} data-plot={!!page.plot} data-sketch={!!sketch}>
+    <div className="iq-layout" data-pair={pairs[page.key]} data-art={hasArt} data-cover={cover} data-plot={!!page.plot} data-sketch={!!sketch}>
       {cover && recorded?<div className="iq-area"><div className="iq-writing iq-opening">
         <small>开场观察</small>
         <p className="iq-premise">{introductions[id][0]}</p>

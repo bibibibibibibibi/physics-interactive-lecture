@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import katex from 'katex'
+import { api } from './inquiry-data.mjs'
 import {
   lessons, practice, prepare, snap, readings, setting, words, frameAt, get, previewData, previewRoot,
   introductions, specialPrompts, specialFeedback, reflections, thermalGuides, thermalCorrections,
@@ -392,6 +393,9 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
       if(['sp1/12','sp1/17','sp2/19','sp2/21','sp3/25','sp4/23','sp5/22','sp5/23','sp6/22','sp7/23','sp8/22'].includes(key)){
         assert.equal(study.length,1,key)
         assert.equal(first.followUp,true)
+        const task=page.lines.map(words).join(' ')
+        if(key==='sp1/17')assert.match(task,/先写清系统、守恒条件和能量来源。.*相对地面的瞬时速度/)
+        if(key==='sp7/23')assert.match(task,/砖面温度与空气露点.*第 8 页.*第 10、15 页.*共存平台和两段亚稳分支/)
         assert.ok(c.recording.slides[i].bullets.every(b=>!b.qa.length))
         assert.ok(c.recording.slides[i].elements.every(e=>!e.qa?.length))
         assert.ok(page.source.bullets.every(b=>!b.qa.length&&!b.hotspot))
@@ -486,4 +490,41 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
 test('coverage across both menus',()=>{
   assert.deepEqual(checks,{pages:1254,subs:6712,steps:site?5842:5838,source:74,transfer:47,lab:68,
     figures:778,stages:3868,options:366})
+})
+
+test('九个课本延伸实验只调整对应页的装置，原实验设置和预设不变',async()=>{
+  const {bookStations,stationFor,withBookStation}=api
+  assert.equal(Object.keys(bookStations).length,9)
+  const content=site?JSON.parse(readFileSync(resolve(previewRoot,'thermodynamics/course.json'))):null
+  for(const [key,plan] of Object.entries(bookStations)){
+    const [id,page]=key.split('/')
+    assert.ok(thermalQuestions[key]&&!thermalGuides[key],key)
+    inspect(plan.summary)
+    inspect(plan.task)
+    const query=new URLSearchParams({from:'page',unit:id,page,lab:plan.lab})
+    const current=await import('../public/labs/'+plan.lab+'.js')
+    const rig=current.default
+    const before=rig.controls.map(c=>c.value)
+    const values=x=>Object.fromEntries(x.controls.map(c=>[c.key,c.value]))
+    const trial=withBookStation(rig,query.toString())
+    assert.deepEqual(values(trial),{...values(rig),...plan.values},key)
+    assert.deepEqual(rig.controls.map(c=>c.value),before)
+    assert.equal(trial.task,plan.task)
+    assert.equal(trial.numericTask,plan.task)
+    assert.equal(trial.presets,rig.presets)
+    for(const c of trial.controls){
+      if(c.options)assert.ok(c.options.some(o=>o.value===c.value),key+' '+c.key)
+      else {
+        assert.ok(c.min<=c.value&&c.value<=c.max,key+' '+c.key)
+        const steps=(c.value-c.min)/c.step
+        assert.ok(Math.abs(steps-Math.round(steps))<1e-8,key+' '+c.key)
+      }
+    }
+    for(const update of [{from:'read'},{from:'class'},{from:'slides'},{from:'catalog'},{lab:'td-other'},{page:'999'},{unit:'td-c01-s01'}]){
+      const changed=new URLSearchParams({...Object.fromEntries(query),...update})
+      assert.equal(stationFor(rig.id,changed.toString()),undefined,key)
+      assert.equal(withBookStation(rig,changed.toString()),rig,key)
+    }
+    if(content)assert.equal(content.lessons.find(l=>l.id===id).labCues[page],plan.task,key)
+  }
 })
