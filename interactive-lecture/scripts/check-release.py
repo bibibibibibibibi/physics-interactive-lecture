@@ -335,6 +335,18 @@ class ReleaseCheck:
         return self.inputs[source]["sha256"] == self.inputs[output]["sha256"]
 
     def menus(self):
+        # The homepage constructs these URLs dynamically. Include the chapter
+        # lists and illustrations in the same checked deployment as the player.
+        public = APP / "public"
+        assets = [Path("aqiang-hero", name + ".png") for name in
+                  ("emphasis", "explain", "flip", "question", "write")]
+        assets.extend(Path("weblec", "courses_" + subject + ".json") for subject in (
+            "mechanics", "newton", "momentum", "rotation", "electric", "conductor", "magnetic",
+            "induction", "wave", "optics", "thermal", "thermo", "relativity", "quantum", "nuclear"))
+        for rel in assets:
+            pair = [root / rel for root in (public, self.dist)]
+            if all(self.require(path, "homepage") for path in pair) and not self.matching_pair(*pair):
+                self.fail("Different homepage asset: " + rel.as_posix())
         for name, expected in MENUS.items():
             copies = [root / "weblec" / name for root in (APP / "public", self.dist)]
             docs = []
