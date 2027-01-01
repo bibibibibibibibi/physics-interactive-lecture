@@ -51,13 +51,13 @@
 
 §4.6 第 17、27 页“切点”按本讲“相切”的用音读 qiē diǎn，可对照[词目](https://www.chinesepod.com/dictionary/%E5%88%87%E7%82%B9)及[“切”的几何义](https://zdic.net/hans/%E5%88%87)。[台湾教育部辞典](https://dict.revised.moe.edu.tw/dictView.jsp?ID=99643&q=1&word=%E9%BB%9E)另收 qiè diǎn，试讲时请教师按授课习惯确认。§4.7 第 23 页“量热器”首字按测量义读 liáng，可查[量热器词条](https://www.ctrans.org/search.php?opts=ex&word=%E9%87%8F%E7%83%AD%E5%99%A8)。
 
-构建时会一并生成教师备课页。单独更新此页可在 `interactive-lecture/` 运行 `node scripts/build-inquiry-review.mjs`。本机打开 `work/lecture-upgrade/series/teacher-review.html`，输入课名、页码、术语或拼音再选句。先点“全部课程”，再试着搜索“4.6 第 16 页”。可以来回听底本和预览，也可以连听前后句或回到课堂对应位置。该页从旁边的 `site/` 读取音频，未随学生课堂公开。助手回听、浏览器播放、真人完整听审分别记录。
+构建时会一并生成教师备课页。单独更新此页可在 `interactive-lecture/` 运行 `node scripts/build-inquiry-review.mjs`。本机打开 `work/lecture-upgrade/series/teacher-review.html`，输入课名、页码、术语或拼音再选句。先点“全部课程”，再试着搜索“4.6 第 16 页”。可以连听前后句或回到课堂对应位置。下载版专题 2–6 只含已校音的完整音轨，未提供底本对照。该页从旁边的 `site/` 读取音频，未随学生课堂公开。助手回听、浏览器播放、真人完整听审分别记录。
 
 **试讲记录单**　在同一页点“全部课程”，选课后展开“这节课怎样提问”，点“打印试讲记录单”。每讲一张 A4 纸，列出初始条件、预测、操作、无设备方案、追问和两道可选的末题。选择学生尚未做过的一道，先听他们讲依据。纸上可记录实际用时、学生卡住的那一步和待改页码，无需填写学生姓名或上传记录。
 
 ## 复查与恢复
 
-已备齐录音的 Mac 可双击[启动两套课程](../interactive-lecture/scripts/open-series-preview.command)，保留终端窗口，进入[本机热学](http://127.0.0.1:8793/?menu=thermodynamics&chapter=1)或[本机专题](http://127.0.0.1:8793/?menu=special)。将逐讲链接中的 `http://8.134.180.157:8080` 换成 `http://127.0.0.1:8793` 即可定位同一页。进度保存在当前浏览器和站点内。本机预览使用临时班级数据库。
+按[启动说明](../README.md#运行新版热学与八讲专题)安装依赖后，Mac 可双击[启动两套课程](../interactive-lecture/scripts/open-series-preview.command)，保留终端窗口，进入[本机热学](http://127.0.0.1:8793/?menu=thermodynamics&chapter=1)或[本机专题](http://127.0.0.1:8793/?menu=special)。将逐讲链接中的 `http://8.134.180.157:8080` 换成 `http://127.0.0.1:8793` 即可定位同一页。进度保存在当前浏览器和站点内。本机预览使用临时班级数据库。
 
 **只用仓库源码复查**　在 `interactive-lecture/` 安装锁定的依赖后，可以先检查物理算例和分步图示。依赖完整预览产物的测试会跳过。
 
@@ -69,7 +69,7 @@ python3 -B scripts/verify_inquiry_figures.py --source
 
 **本机文件**　制作前的原始状态、课件目录和可独立打开的对照站保存在 `work/lecture-upgrade/series/baseline/`。隔离构建写到相邻的 `site/`。逐项测试结果保存在 `evidence/`。本机的 `evidence/review.md` 按课节索引学生入口、放映、底本听审和常速播放记录。教师画面另见 `projector-review/`。入口按 `inquiry` 构建模式启用。本机的验证材料和备份不随 Git 分发。
 
-**重建**　在 `interactive-lecture/` 中执行下列命令。完整构建依赖本机 Node 依赖、项目 Python 环境、FFmpeg 和 `work/special-series/sp2` 至 `sp6` 中对应讲号的 `public/weblec/` 原稿与录音。这五套本机资料不在普通 Git 克隆内。构建脚本比对文件摘要，版本不同会报告具体路径。重建期间先结束本次预览的播放检查，避免把两次生成的文件混在一份记录里。
+**重建**　在 `interactive-lecture/` 中执行下列命令。普通下载使用仓库内的音频与时码。构建时核对专题 2–6 的讲稿、FLAC、解码后波形和校音表摘要，保留已校音的成品，不重复拼接。仅在制作人员需要从原始分讲录音复核底本时，才设置 `INQUIRY_AUTHOR=1` 进行完整构建，该模式需要本机 `work/special-series/` 对应资料。重建期间先结束本次预览的播放检查，避免把两次生成的文件混在一份记录里。
 
 ```sh
 node scripts/preview-series.mjs --build

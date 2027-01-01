@@ -1,13 +1,14 @@
 // Run the private teacher page from file://. Verify the paths, both audio
 // takes, hit counts, and actual hand-off to one student page per course.
 import assert from 'node:assert/strict'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { previewRoot } from './inquiry-test-kit.mjs'
 
 const here=resolve(previewRoot,'..')+sep
+const bundled=Boolean(JSON.parse(readFileSync(here+'evidence/recordings.json')).sp5.flac)
 const origin='http://127.0.0.1:'+(process.env.INQUIRY_PORT||8793)
 const browser=await chromium.launch({
   executablePath:process.env.LECTURE_BROWSER_EXECUTABLE||process.env.CHROMIUM_PATH||undefined,
@@ -58,7 +59,9 @@ async function reviewDesk(){
     await p.locator('#search').fill('')
     await p.locator('#cue').selectOption('53')
     await tap('#scope')
-    await play('#play');await play('#original')
+    await play('#play')
+    if(bundled)assert.ok(await p.locator('#original').isHidden())
+    else await play('#original')
     await tap('#guide summary')
     await shot('airy')
     await tap('#reset')
@@ -149,8 +152,9 @@ async function listeningControls(){
     return logs
    })
    r.media=cap
-   assert.ok(cap.length===92&&cap.every(q=>q[3]<.105),JSON.stringify(cap.filter(q=>q[3]>.105).slice(0,12)))
+   assert.ok(cap.length===(bundled?87:92)&&cap.every(q=>q[3]<.105),JSON.stringify(cap.filter(q=>q[3]>.105).slice(0,12)))
    for(const [id,num,src,tip]of [['td-c04-s06',86,'play',false],['td-c04-s06',86,'original',false],['sp5',54,'original',false],['sp5',54,'play',false],['td-c01-s03',0,'play',true]]){
+    if(bundled&&id==='sp5'&&src==='original')continue
     const [l,h]=await p.evaluate(({id,num,tip})=>{
      const c=data.shelf.find(m=>m.id===id)
      $('scope').checked=tip

@@ -16,7 +16,7 @@ thermal="$base/?menu=thermodynamics&chapter=1"
 special="$base/?menu=special"
 
 series_ready() {
-  [[ -s "$site/index.html" && -s "$site/slides.html" && -s "$site/weblec/sp5/inquiry/audio.wav" &&
+  [[ -s "$site/index.html" && -s "$site/slides.html" && -s "$site/weblec/sp5/inquiry/pronunciation.wav" &&
      -s "$site/thermodynamics/book-practice.js" && -s "$site/thermodynamics/book-print.js" &&
      -s "$site/labs/book-stations.js" && -s "$site/thermodynamics/book-diagram.js" && -s "$site/weblec/td-c01-s04/inquiry/p11-4-figure-model.svg" &&
      -s "$site/weblec/td-c04-s06/pronunciation.wav" ]] &&
@@ -62,8 +62,8 @@ if [[ ! -s "$site/index.html" || ! -s "$site/slides.html" || ! -s "$site/weblec/
       ! -s "$site/thermodynamics/book-practice.js" || ! -s "$site/thermodynamics/book-print.js" ||
       ! -s "$site/labs/book-stations.js" || ! -s "$site/thermodynamics/book-diagram.js" || ! -s "$site/weblec/td-c01-s04/inquiry/p11-4-figure-model.svg" ||
       ! -s "$site/weblec/td-c04-s06/pronunciation.wav" || ! -s "$site/../evidence/pronunciation.json" ||
-      ! -s "$site/weblec/sp5/inquiry/audio.wav" || ! -s "$site/weblec/sp5/inquiry/p9-0-airy-curve.svg" ]]; then
-  echo '首次构建两套课程的本机预览，请保留本机原有录音包。'
+      ! -s "$site/weblec/sp5/inquiry/pronunciation.wav" || ! -s "$site/weblec/sp5/inquiry/p9-0-airy-curve.svg" ]]; then
+  echo '首次构建两套课程的本机预览，使用仓库内的录音和时码。'
   node scripts/preview-series.mjs --build
 else
   # These four build steps generate assets outside the Vite module graph.
@@ -77,7 +77,7 @@ else
       break
     fi
   done
-  for model in scripts/prepare_inquiry_{audio,figures,print}.py scripts/inquiry_diagrams.py scripts/inquiry-figures.json; do
+  for model in series-media/*(.N) scripts/prepare_inquiry_{audio,figures,print}.py scripts/inquiry_diagrams.py scripts/inquiry-figures.json; do
     if [[ "$model" -nt "$site/index.html" ]]; then
       mode=--build
       break

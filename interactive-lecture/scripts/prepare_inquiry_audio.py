@@ -1,5 +1,7 @@
-"""Build seekable, local-only copies of five legacy MP3s from the exact source edition."""
+"""Restore five published tracks and their timings, or rebuild from the author package."""
+from copy import deepcopy
 from hashlib import sha256
+import os
 import json
 from pathlib import Path
 import shutil
@@ -39,6 +41,7 @@ EDITIONS = {
     ),
 }
 SAMPLE_RATE = 24000
+MEDIA = ROOT / "series-media"
 
 
 def decoder():
@@ -53,7 +56,7 @@ def decoder():
 
 def verified(path, digest):
     if not path.exists():
-        raise SystemExit(f"缺少已校对的本机专题材料 {path}，请恢复与本讲同版的本机包。")
+        raise SystemExit(f"缺少文件 {path}，请检查下载是否完整。")
     if sha256(path.read_bytes()).hexdigest() != digest:
         raise SystemExit(f"{path} 的版本已变，需重新校对讲稿与时码。")
     return path
@@ -95,19 +98,53 @@ def bind(public, paired, duration):
     return public
 
 
+def published(key, source):
+    # Keep the deck in public/ as the single source of content. The sidecar
+    # carries only clock values, synchronization flags and version hashes.
+    clock = json.loads((MEDIA / f"{key}.json").read_bytes())
+    paired = deepcopy(source)
+    paired["duration"] = clock["duration"]
+
+    def pairs(items, values):
+        if len(items) != len(values):
+            raise ValueError(key + " 时码数量与讲稿不符")
+        return zip(items, values)
+
+    for sub, (start, end) in pairs(paired["subtitles"], clock["subtitles"]):
+        sub.update(start=start, end=end)
+    for page, times in pairs(paired["slides"], clock["slides"]):
+        for q, t in pairs(page.get("interactions", []), times.pop("questions")):
+            q["t"] = t
+        movies = [e for e in page["elements"] if e["type"] in ("video", "html")]
+        for movie, sync in pairs(movies, times.pop("sync")):
+            movie["timelineSync"] = sync
+        page.update(times)
+    return paired, verified(MEDIA / f"{key}.flac", clock["flac"]), clock
+
+
 def render():
     report = {}
     for key, (current, script, digest) in EDITIONS.items():
         parent = PREVIEW / key
         root = ROOT.parent / "work/special-series" / key / "public/weblec" / key
         source = json.loads(verified(parent / "weblec.json", current).read_bytes())
-        paired = json.loads(verified(root / "weblec.json", script).read_bytes())
-        track = verified(root / "audio.mp3", digest)
+        if os.environ.get("INQUIRY_AUTHOR") == "1":
+            paired = json.loads(verified(root / "weblec.json", script).read_bytes())
+            track = verified(root / "audio.mp3", digest)
+            meta = dict(recording=digest, paired_script=script)
+            name = "audio.wav"
+        else:
+            paired, track, clock = published(key, source)
+            meta = dict(flac=clock["flac"], plan=clock["plan"])
+            name = "pronunciation.wav"
         # Seekable input lets the decoder use the file's gapless trim information.
         # No voice generation, tempo changes, silence insertion, or audio mixing.
         command = [decoder(), "-nostdin", "-v", "error", "-xerror", "-threads", "1",
                    "-i", str(track), "-vn", "-f", "s16le", "-ac", "1", "-ar", str(SAMPLE_RATE), "pipe:1"]
         pcm = subprocess.run(command, stdout=subprocess.PIPE, check=True).stdout
+        token = sha256(pcm).hexdigest()
+        if "flac" in meta and token != clock["pcm"]:
+            raise ValueError(key + " 成品录音解码校验失败")
         timing = bind(source, paired, len(pcm) / 2 / SAMPLE_RATE)
         target = parent / "inquiry"
         target.mkdir(exist_ok=True)
@@ -119,19 +156,18 @@ def render():
             for item in page["elements"]:
                 if item["type"] != "html":
                     continue
-                name = item["src"].split("?")[0]
-                if name in ("sim_induction.html", "sim-resonance.html", "sim-mri.html"):
-                    shutil.copyfile(parent / name, target / name)
+                frame = item["src"].split("?")[0]
+                if frame in ("sim_induction.html", "sim-resonance.html", "sim-mri.html"):
+                    shutil.copyfile(parent / frame, target / frame)
                     item["src"] = "inquiry/" + item["src"]
-        with wave.open(str(target / "audio.wav"), "wb") as out:
+        with wave.open(str(target / name), "wb") as out:
             out.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
             out.writeframes(pcm)
-        with wave.open(str(target / "audio.wav"), "rb") as check:
+        with wave.open(str(target / name), "rb") as check:
             if check.readframes(check.getnframes()) != pcm:
                 raise ValueError(f"{key} 波形校验失败")
         (target / "weblec.json").write_text(json.dumps(timing, ensure_ascii=False, separators=(',', ':')))
-        report[key] = dict(source=current, recording=digest, paired_script=script,
-                           samples=len(pcm)//2, pcm=sha256(pcm).hexdigest())
+        report[key] = dict(source=current, samples=len(pcm)//2, pcm=token, **meta)
         print(key, len(timing["subtitles"]), "sentences", len(pcm)//2, "samples", timing["duration"], "s")
     evidence = PREVIEW.parents[1] / 'evidence'
     evidence.mkdir(exist_ok=True, parents=True)

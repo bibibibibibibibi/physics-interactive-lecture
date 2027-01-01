@@ -7,6 +7,34 @@
 
 [逐讲备课与检查记录](docs/teaching-slides.md)收录本机大学物理 128 讲的完整课件、45 分钟路线、演示和随堂题入口。在本机目录选择「资料 → 授课幻灯片」即可放映。全课程离线文件为 `outputs/lecture-slides.html`，按课时和问题查找可搭配同目录的 `teaching-review.html`。其他课程系列沿用各自的播放方式。
 
+## 运行新版热学与八讲专题
+
+从 GitHub **Code → Download ZIP** 下载并完整解压，或克隆 `main`。热学 39 讲与专题 8 讲的学生课堂、教师放映、配音和时码已随仓库提供。请用 **`npm run series`** 启动新版。普通 `npm run build` 保留原课程入口。
+
+准备 Node.js 24、Python 3.9 或更新版本和现代浏览器。首次安装依赖需要联网，安装后可离线构建和播放。在解压后的项目根目录打开终端。
+
+**macOS / Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+cd interactive-lecture
+npm ci
+npm run series
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd interactive-lecture
+npm.cmd ci
+npm.cmd run series
+```
+
+等终端显示地址后，打开[热学](http://127.0.0.1:8793/?menu=thermodynamics&chapter=1)或[八讲专题](http://127.0.0.1:8793/?menu=special)。保持终端打开，按 Ctrl+C 停止。下次在 `interactive-lecture/` 运行 `npm run serve:series` 可直接复用已构建的网站。更新源码后重新运行 `npm run series`。本机班级数据库随进程结束而清空。
+
 ## 制作大学物理教学材料
 
 本仓库已接入课前矢量代数和第一至十六章共 128 讲。进入「大学物理」，点「交互课堂」听课，或从「资料 → 授课幻灯片」放映。表内课堂链接在 [启动本机教学站](interactive-lecture/README.md#班级教学) 后可用。
@@ -157,7 +185,7 @@
 
 **热学与教学节段专题**　打开[热学 §4.6](http://8.134.180.157:8080/?course=td-c04-s06&derive=16)，用活塞判断气体降温时能否吸热。再试[专题 5](http://8.134.180.157:8080/?course=sp5)，调节孔径，看两颗星何时能分开。教师可查[热学逐讲备课](docs/series-thermal.md)、[八讲专题与复测](docs/series-special.md)和[放映操作](docs/series-projection.md)。
 
-[公开站](http://8.134.180.157:8080/)可直接使用新版 47 讲。常规构建沿用原课程入口。完整重建新版还需专题 2–6 的本机录音和时码，详见[重建与验证](docs/series-upgrade.md#复查与恢复)。
+[公开站](http://8.134.180.157:8080/)可直接使用新版 47 讲。下载后可用 `npm run series` 启动同版课堂，详见[重建与验证](docs/series-upgrade.md#复查与恢复)。
 
 **热学本机课堂**　[启动与授课说明](interactive-lecture/README.md#热学本机课堂)包含六章入口、第三章分组自学、逐步推导、3D 实验、按周备课、手动放映、学生讲义和教师手册。[第六章物态及其相变](interactive-lecture/README.md#第六章--物态及其相变)按教学日历第 15、16 周授课。[全课核对记录](docs/thermodynamics-review.md)列出原日历与课件的对应关系、各章可复算的实验和本机检查方法。
 

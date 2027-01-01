@@ -115,7 +115,7 @@ input[type=range]{width:100%;min-width:0;padding:0;accent-color:var(--sea);min-h
 </div>
 <details class="help">
 <summary>底本、校音与课堂入口</summary>
-<p>专题第 2 至 6 讲的底本使用本机同稿分讲录音，其他课沿用原入口录音。校音取自同一讲已录的声音。点“听底本”和“听预览”比较同一时间段，拖动进度条可复听。金色标记列出校音词语和读法，绿色括注是供读图用的书面说明。</p>
+<p>下载版的专题第 2 至 6 讲只提供校音成品。其余课节或使用原始录音包重建时，可对照底本。校音取自同一讲已录的声音。点“听底本”和“听预览”比较同一时间段，拖动进度条可复听。金色标记列出校音词语和读法，绿色括注是供读图用的书面说明。</p>
 <p>本文件供教师备课。音频直接取自旁边的 site 文件夹。打开学生课堂或放映前，请先在项目的 interactive-lecture/scripts 目录双击 open-series-preview.command。建议使用同一个浏览器，手动推进放映，单独向学生共享放映窗。</p>
 <p>这里可以核查助手听审和改动。播放记录不会自动记作教师认可。真人听审、试讲和学生试用需由实际参与者确认。</p>
 </details>
@@ -206,7 +206,7 @@ function schedule(){
  to=Math.min(section.seconds,last.b+.22,latter?Math.max(last.b,(last.b+latter.a)/2):section.seconds)
  seek.max=String(to-from)
  counter(0)
- announce(shown(from)+' – '+shown(to)+'　'+(margin?'连同相邻句回听':s.edits.length?'可对照底本与预览':'这句沿用底本录音'))
+ announce(shown(from)+' – '+shown(to)+'　'+(margin?'连同相邻句回听':section.source===section.audio?'听本句':s.edits.length?'可对照底本与预览':'这句沿用底本录音'))
 }
 function go(i){
  index=i

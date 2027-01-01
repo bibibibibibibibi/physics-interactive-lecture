@@ -1,5 +1,5 @@
 """Correct a pronunciation or slip using words in the very same recording.
-Only the local review build has a pronunciation track. No speech generation,
+The bundled tracks have already been corrected. No speech generation,
 splicing across takes, resampling in time, or changes to caption times."""
 from hashlib import sha256
 from pathlib import Path
@@ -100,12 +100,29 @@ def apply_fix(pcm, result, row, cues, earliest):
     return b
 
 
-def repair(key, entry):
+def repair(key, entry, track):
     require(re.fullmatch(r'(?:td-c0[1-6]-s0[1-8]|sp[1-8])', key), '请核对课节号')
     folder = PREVIEW/key/('inquiry' if key in EDITIONS else '')
     path = folder/('audio.wav' if key in EDITIONS else 'audio.mp3')
     source = folder/'weblec.json'
     data = json.loads(source.read_bytes())
+    if "flac" in track:
+        # Reuse the published result exactly once, including on --code rebuilds.
+        require(sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest() == track["plan"],
+                key + " 校音清单已变，请重新导出成品")
+        out = folder / "pronunciation.wav"
+        with wave.open(str(out), "rb") as stream:
+            require(sha256(stream.readframes(stream.getnframes())).hexdigest() == track["pcm"],
+                    key + " 成品与时码不匹配")
+        lines = {}
+        for row in entry["fixes"]:
+            if "replace" in row:
+                number = row["cue"]
+                lines[number] = corrected_line(row, lines.get(number, data["subtitles"][number-1]["text"]))
+        data["inquiryTake"] = track["pcm"]
+        data["inquiryLines"] = lines
+        source.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding="utf-8")
+        return dict(entry, **track, file=out.relative_to(PREVIEW).as_posix())
     require(sha256(path.read_bytes()).hexdigest() == entry['recording'], key+' 录音已变，请重新听审')
     command = [decoder(), '-nostdin', '-v', 'error', '-xerror', '-threads', '1', '-i', str(path),
                '-vn', '-ac', '1', '-ar', str(RATE), '-f', 's16le', 'pipe:1']
@@ -136,13 +153,15 @@ def repair(key, entry):
     data['inquiryLines'] = lines
     source.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     return dict(entry, samples=len(pcm), original_pcm=sha256(pcm).hexdigest(), pcm=token,
-                file=str(out.relative_to(PREVIEW)), changed_samples=int(np.sum(result != pcm)))
+                file=out.relative_to(PREVIEW).as_posix(), changed_samples=int(np.sum(result != pcm)))
 
 
 def main():
     entries = json.loads(LIST.read_bytes())
     log = PREVIEW.parents[1]/'evidence'/'pronunciation.json'
-    runs = {key: repair(key, item) for key, item in entries.items()}
+    tracks = json.loads(log.with_name("recordings.json").read_bytes())
+    require(all(key in entries for key, t in tracks.items() if "flac" in t), "成品录音缺少校音清单")
+    runs = {key: repair(key, item, tracks.get(key, {})) for key, item in entries.items()}
     # A code-only rebuild may also withdraw a correction.
     for name in set(json.loads(log.read_bytes()) if log.exists() else {}) - set(runs):
         require(re.fullmatch(r'(?:td-c0[1-6]-s0[1-8]|sp[1-8])', name), '原记录课节号不符')

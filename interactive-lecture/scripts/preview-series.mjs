@@ -7,12 +7,15 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const outDir = resolve(root, '../work/lecture-upgrade/series/site')
-const python = resolve(root, '../.venv/bin/python')
+const windows = process.platform === 'win32'
+const venv = resolve(root, windows ? '../.venv/Scripts/python.exe' : '../.venv/bin/python')
+const python = existsSync(venv) ? venv : windows ? 'python' : 'python3'
+const pythonOptions = {stdio:'inherit', env:{...process.env, PYTHONUTF8:'1'}}
 const args = process.argv.slice(2)
 const specialEntry = 'weblec/courses_special.json'
 const required = ['index.html','slides.html',specialEntry,'thermodynamics/course.json','thermodynamics/book-practice.js','thermodynamics/book-print.js',
   'thermodynamics/book-diagram.js','labs/book-stations.js','weblec/td-c01-s04/inquiry/p11-4-figure-model.svg',
-  ...[2,3,4,5,6].flatMap(n=>['weblec.json','audio.wav'].map(f=>'weblec/sp'+n+'/inquiry/'+f)),
+  ...[2,3,4,5,6].flatMap(n=>['weblec.json','pronunciation.wav'].map(f=>'weblec/sp'+n+'/inquiry/'+f)),
   'weblec/sp5/inquiry/p9-0-airy-curve.svg','weblec/td-c04-s06/audio.mp3']
 
 // Read running times from the files actually selected for this edition.
@@ -38,12 +41,12 @@ if (!args.includes('--serve')) {
   if (!args.includes('--code')) {
     execFileSync(process.execPath,[resolve(root,'scripts/copy-public.mjs'),outDir],{stdio:'inherit'})
     for (const task of ['audio','figures','print']) {
-      execFileSync(existsSync(python) ? python : 'python3',['-B',resolve(root,'scripts/prepare_inquiry_'+task+'.py')],{stdio:'inherit'})
+      execFileSync(python,['-B',resolve(root,'scripts/prepare_inquiry_'+task+'.py')],pythonOptions)
     }
   }
   const {prepareCompanions}=await import('./prepare-inquiry-companions.mjs')
   prepareCompanions(outDir)
-  execFileSync(existsSync(python) ? python : 'python3',['-B',resolve(root,'scripts/prepare_inquiry_pronunciation.py')],{stdio:'inherit'})
+  execFileSync(python,['-B',resolve(root,'scripts/prepare_inquiry_pronunciation.py')],pythonOptions)
   specialMenu()
   await build({ root, mode:'inquiry', logLevel:'warn', build:{ outDir, emptyOutDir:false, copyPublicDir:false } })
   const {writeReview}=await import('./build-inquiry-review.mjs')

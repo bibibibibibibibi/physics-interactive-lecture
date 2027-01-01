@@ -327,8 +327,19 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
     assert.equal(data.inquiryTake,edits?.pcm,id)
     if(edits){
       const file=resolve(previewRoot,'weblec',edits.file)
-      const source=resolve(base,/^sp[2-6]$/.test(id)?'inquiry/audio.wav':'audio.mp3')
-      assert.equal(createHash('sha256').update(readFileSync(source)).digest('hex'),edits.recording)
+      if(edits.flac){
+        assert.match(id,/^sp[2-6]$/)
+        const asset=ext=>readFileSync(new URL('../series-media/'+id+ext,import.meta.url))
+        const clock=JSON.parse(asset('.json'))
+        assert.equal(createHash('sha256').update(asset('.flac')).digest('hex'),clock.flac)
+        assert.equal(edits.flac,clock.flac)
+        assert.equal(edits.pcm,clock.pcm)
+        assert.deepEqual(data.subtitles.map(s=>[s.start,s.end]),clock.subtitles)
+      }else{
+        const source=resolve(base,/^sp[2-6]$/.test(id)?'inquiry/audio.wav':'audio.mp3')
+        assert.equal(createHash('sha256').update(readFileSync(source)).digest('hex'),edits.recording)
+        assert.ok(edits.changed_samples>0)
+      }
       const wav=readFileSync(file)
       assert.equal(wav.toString('ascii',0,4),'RIFF')
       assert.equal(wav.readUInt32LE(24),24000)
@@ -337,7 +348,7 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
       assert.equal((wav.length-44)/2,edits.samples)
       assert.ok(Math.abs(edits.samples/24000-data.duration)<.1)
       assert.equal(createHash('sha256').update(wav.subarray(44)).digest('hex'),data.inquiryTake)
-      assert.ok(edits.changed_samples>0 && edits.fixes.length>0)
+      assert.ok(edits.fixes.length>0)
       let start=0
       for(const {cue,page,target:[lo,hi]} of edits.fixes){
         const line=data.subtitles[cue-1]
@@ -348,8 +359,8 @@ for (const id of ids) test(id+' • 检查仪表、讲稿、字幕、推导、�
     }
   }
   if (site && /^sp[2-6]$/.test(id)){
-    const wav=readFileSync(resolve(base,'inquiry/audio.wav'))
     const manifest=JSON.parse(readFileSync(resolve(previewRoot,'../evidence/recordings.json')))[id]
+    const wav=readFileSync(resolve(base,manifest.flac?'inquiry/pronunciation.wav':'inquiry/audio.wav'))
     assert.equal(wav.toString('ascii',0,4),'RIFF')
     assert.equal(wav.readUInt32LE(24),24000)
     assert.equal(wav.readUInt16LE(22),1)

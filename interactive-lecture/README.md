@@ -4,6 +4,10 @@
 
 新增或改造三维演示时，见 [3D 交互实验制作交接](../docs/3d-experiment-production.md)。
 
+## 新版热学与八讲专题
+
+按[根目录启动说明](../README.md#运行新版热学与八讲专题)安装 Python 和 Node 依赖，在本目录运行 `npm run series`。只构建用 `npm run build:series`，已有构建用 `npm run serve:series`。成品配音和时码在 `series-media/` 与 `public/weblec/`，生成的网站位于项目根目录下的 `work/lecture-upgrade/series/site/`。请用 HTTP 服务打开。
+
 ## 大学物理课件接入
 
 新建和升级以 **5-3** 为教学与视觉样板，按 [新版 9-1 的逐讲做法](../docs/interactive-lecture-upgrade.md) 制作。先确认哪些入口和材料受影响，再按 [课程质量标准](../docs/课程质量工程.md) 验收。应用的登录、导航和播放控件应保持一致，学生视图只给学生可使用的入口。

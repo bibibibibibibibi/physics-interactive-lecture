@@ -28,14 +28,14 @@ function entry(id,log,root){
   const {lesson,name,number,recording}=prepare(id,raw)
   const separate=/^sp[2-6]$/.test(id)
   const folder='weblec/'+id+'/'+(separate?'inquiry/':'')
-  const source=folder+(separate?'audio.wav':'audio.mp3')
+  const source=folder+(log?.flac?'pronunciation.wav':separate?'audio.wav':'audio.mp3')
   const audio=recording.inquiryTake?folder+'pronunciation.wav':source
   const original=read(source)
   assert.ok(original.length,id)
   assert.equal(log?.pcm,recording.inquiryTake,id+' 校音版与讲稿不一致')
   if(log){
     assert.equal('weblec/'+log.file,audio,id)
-    assert.equal(sha(original),log.recording,id+' 回听底本已变')
+    if(!log.flac)assert.equal(sha(original),log.recording,id+' 回听底本已变')
     // prepare_inquiry_pronunciation.py emits uncompressed mono s16 WAV.
     const wave=read(audio)
     assert.equal(wave.toString('ascii',36,40),'data')
